@@ -2348,7 +2348,8 @@ body{line-height:1.5}
 /* ===== 검증 수정: 대화창 터치 · 가려짐 · 잘림 ===== */
 .dialog{cursor:pointer}
 .dialog:focus-visible{outline:2px solid #c9a253;outline-offset:2px}
-.view-chip{top:36px;bottom:auto}
+/* 전신 보기: 기준 화면처럼 일러스트 우측 하단에 두고, 대사창이 열릴 때만 위로 비켜 준다 */
+#app.dlg-open .view-chip{top:36px;bottom:auto}
 .chat-who span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
 .chat-chips{flex-wrap:wrap;overflow-x:visible}
 .chip-reply{white-space:normal}
@@ -4231,6 +4232,9 @@ body{line-height:1.5}
   function toast(msg) {
     var t = $('toast');
     if (!t) return;
+    /* 결말 화면이 떠 있으면 뒤늦게 도착한 알림은 띄우지 않는다 */
+    var end = $('endingLayer');
+    if (end && !end.hidden) return;
     t.textContent = msg;
     t.hidden = false;
     clearTimeout(t._h);
@@ -4320,6 +4324,8 @@ body{line-height:1.5}
     sayFull = ''; sayPages = []; sayPageIdx = 0;
     var dlg = $('dialog');
     if (dlg) dlg.hidden = true;
+    var ap = $('app');
+    if (ap && ap.classList) ap.classList.remove('dlg-open');
     var t = $('dlgText');
     if (t) t.textContent = '';
   }
@@ -4330,6 +4336,8 @@ body{line-height:1.5}
     if (dlg) {
       dlg.hidden = false;
       if (dlg.classList) { dlg.classList.remove('intro'); dlg.classList.remove('gone'); }
+      var ap = $('app');
+      if (ap && ap.classList) ap.classList.add('dlg-open');
       if ($('btnSkipGuide')) $('btnSkipGuide').hidden = true;
       stageTipOn = false;
     }
@@ -4839,6 +4847,11 @@ body{line-height:1.5}
   }
 
   function commitActivity(res) {
+    /* 활동을 적용하기 전 값을 남겨 두면, 상태창이 이번 달에 오르거나 내린 폭을 화살표로 보여 준다 */
+    try {
+      var mkNow = S.age * 12 + S.month;
+      if (statMonthKey !== mkNow) { statMonthKey = mkNow; statBase = snapStats(); }
+    } catch (e) {}
     var item = res.item, kind = res.kind;
     if (kind === 'class') {
       S.classCnt[item.id] = classCntOf(item.id) + 1;
@@ -5109,7 +5122,7 @@ body{line-height:1.5}
 
     checkBirthday();
     funOnAdvance(prevAge, prevMonth);
-    if (careerDue()) after(900, function () { if (careerDue()) { toast('💬 ' + S.name + '이(가) 진로 이야기를 꺼내고 싶어 합니다'); } });
+    if (careerDue()) after(900, function () { if (careerDue()) { toast('💬 진로 이야기를 나누고 싶어 합니다 · 기록 > 진로'); } });
     save();
   }
 
@@ -5514,6 +5527,7 @@ body{line-height:1.5}
 
   function finishGame() {
     S.ended = true;
+    batch = null;
     var e = pickEnding();
     S.endId = e.id;
     save();
@@ -6157,6 +6171,13 @@ body{line-height:1.5}
     return { g: 'E', next: 0, nextG: '' };
   }
   var prevStats = {};
+  var statBase = null, statMonthKey = null; /* 이번 달 첫 활동 직전의 능력치 — 변화 화살표(▲/▼)의 기준 */
+  function snapStats() {
+    var v = statView(), o = {};
+    ['hp', 'str', 'int', 'grace', 'charm', 'moral', 'faith', 'art', 'sense'].forEach(function (k) { o[k] = Math.round(v[k] || 0); });
+    o.fame = S.fame || 0;
+    return o;
+  }
   var statsOpen = true; /* 기본은 스크린샷 양피지 카드, 터치하면 두 줄 요약으로 접힌다 */
   function renderStats() {
     if (!S) return;
@@ -6186,9 +6207,15 @@ body{line-height:1.5}
     }
     var rows = STAT_META.filter(function (m) { return m.k !== 'stress'; });
     rows.push({ k: 'fame', n: '명성', c: '#c9a253' });
+    /* 달이 바뀌면 그 달 첫 순의 값을 기준으로 삼아, 한 달 동안의 변화를 화살표로 보여 준다 */
+    var mk = S.age * 12 + S.month;
+    if (!statBase) {
+      statBase = {};
+      rows.forEach(function (m) { statBase[m.k] = m.k === 'fame' ? (S.fame || 0) : Math.round(v[m.k] || 0); });
+    }
     var vals = rows.map(function (m) {
       var val = m.k === 'fame' ? (S.fame || 0) : Math.round(v[m.k] || 0);
-      var prev = prevStats[m.k];
+      var prev = statBase[m.k];
       var delta = (prev == null || prev === val) ? '' : (val > prev ? ' up' : ' down');
       prevStats[m.k] = val;
       return { m: m, val: val, delta: delta,
@@ -7477,6 +7504,7 @@ body{line-height:1.5}
 
   /* ---------------- ending ---------------- */
   function showEnding(e) {
+    hideDialog();
     $('endingLayer').hidden = false;
     $('endKicker').textContent = '18세 12월 · 마지막 날';
     $('endTitle').textContent = e.title;

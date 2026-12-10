@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#141020">
+<title>여왕이 되는 시간</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="opening-bg" id="openingBg" hidden aria-hidden="true">
+  <div class="intro-slides title-slides">
+    <div class="islide s1"><img class="isl-blur" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/event_festival.webp" alt=""><img class="isl-main" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/event_festival.webp" alt=""></div>
+    <div class="islide s2"><img class="isl-blur" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/end_consort.webp" alt=""><img class="isl-main" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/end_consort.webp" alt=""></div>
+    <div class="islide s3"><img class="isl-blur" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/event_spring.webp" alt=""><img class="isl-main" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/event_spring.webp" alt=""></div>
+    <div class="islide s4"><img class="isl-blur" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/end_queen.webp" alt=""><img class="isl-main" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/end_queen.webp" alt=""></div>
+  </div>
+  <div class="intro-sparks" id="introSparks"></div>
+  <div class="title-shade"></div>
+</div>
+
+<div id="app">
+
+  <header class="topbar">
+    <button class="tb-btn" id="btnMenu" aria-label="메뉴">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <div class="tb-mid">
+      <div class="tb-age"><span id="tbAge">10</span><em>세</em></div>
+      <div class="tb-date" id="tbDate">별력 1년 · 1월 상순</div>
+    </div>
+    <button class="tb-butler" id="btnButler" aria-label="집사 조언">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/butler.webp" alt="">
+      <i class="tb-butler-dot" id="tbButlerDot" hidden></i>
+    </button>
+    <div class="tb-right">
+      <div class="tb-gold"><span id="tbGold">300</span><em>G</em></div>
+    </div>
+  </header>
+
+  <section class="stage" id="stage">
+    <img class="stage-bg" id="stageBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/bg_room.webp" alt="">
+    <div class="stage-glow" id="stageGlow"></div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="stage-figure" id="stageFigure">
+      <div class="girl-wrap" id="girlWrap">
+        <img class="girl" id="girl" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/girl_child.webp" alt="딸의 모습">
+        <svg class="acc-layer" id="accLayer" viewBox="0 0 660 1000" preserveAspectRatio="none" aria-hidden="true"><g id="accG"></g></svg>
+      </div>
+    </div>
+    <div class="stage-top">
+      <div class="chip" id="chipStage">어린 시절</div>
+      <div class="chip chip-aff" id="chipAff">♥ <b>50</b></div>
+      <div class="chip chip-warm" id="chipFame" hidden>명성 <b>0</b></div>
+    </div>
+    <div class="dialog" id="dialog">
+      <div class="dlg-name" id="dlgName">세라</div>
+      <p class="dlg-text" id="dlgText"></p>
+      <div class="dlg-next" id="dlgNext">▼</div>
+    </div>
+    <button class="ui-chip" id="uiChip" hidden>UI 보기</button>
+  </section>
+
+  <section class="stats" id="stats" aria-label="능력치"></section>
+
+  <nav class="cmdbar" id="cmdbar">
+    <button class="cmd" data-cmd="talk"><i>💬</i><span>대화</span></button>
+    <button class="cmd" data-cmd="out"><i>🏘️</i><span>마을</span></button>
+    <button class="cmd" data-cmd="schedule"><i>📜</i><span>스케줄</span></button>
+    <button class="cmd" data-cmd="shop"><i>👗</i><span>상점</span></button>
+    <button class="cmd" data-cmd="adventure"><i>⚔️</i><span>무사수행</span></button>
+    <button class="cmd" data-cmd="court"><i>👑</i><span>알현</span></button>
+    <button class="cmd" data-cmd="diet"><i>🍲</i><span>식단</span></button>
+    <button class="cmd" data-cmd="hospital" id="cmdHospital"><i>🕊️</i><span id="cmdHospitalLabel">병원</span></button>
+    <button class="cmd" data-cmd="menu"><i>📖</i><span>기록</span></button>
+  </nav>
+</div>
+
+<!-- 이름 짓기 / 시작 -->
+<!-- 오프닝 표지 -->
+<div class="layer title-screen" id="titleLayer">
+  <div class="title-inner">
+    <div class="title-top">
+      <p class="title-kicker">THE MAKING OF A QUEEN</p>
+      <h1 class="title-logo"><span>여왕이</span><span>되는 시간</span></h1>
+      <p class="title-sub">10세 1월 ~ 20세 12월 · 132개월의 기록</p>
+    </div>
+    <div class="title-btns">
+      <button class="btn btn-main wide" id="btnTitleNew">새로 시작하기</button>
+      <button class="btn btn-ghost wide" id="btnTitleResume" hidden>이어하기</button>
+      <button class="pq wide" id="btnTitleDex">엔딩 도감</button>
+    </div>
+  </div>
+</div>
+
+<!-- 이름 짓기 / 설정 -->
+<div class="layer intro" id="introLayer" hidden>
+  <div class="intro-card">
+    <button class="title-back" id="btnBackTitle">← 표지로</button>
+    <div class="intro-art"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/girl_child.webp" alt=""></div>
+    <p class="intro-kicker">이야기 만들기</p>
+    <h1 class="intro-title">어떤 아이로<br>키울까요</h1>
+    <p class="intro-lede" id="introLede">한때 왕실의 초대를 받던 가문. 몰락한 뒤 남은 것은 이 저택과 이름뿐입니다. 열 살 소녀와 당신의 열 해가 여기서 시작됩니다.</p>
+
+    <div id="introForm">
+      <label class="intro-label" for="nameInput">아이의 이름</label>
+      <input class="intro-input" id="nameInput" type="text" maxlength="8" value="세라" autocomplete="off" spellcheck="false">
+
+      <label class="intro-label" for="bdM">생일 <em>수호 별자리가 정해집니다</em></label>
+      <div class="intro-row">
+        <select class="intro-sel" id="bdM"></select>
+        <select class="intro-sel" id="bdD"></select>
+      </div>
+      <p class="intro-sign" id="introSign">♓ 물고기자리 · 예술 +6 · 신앙 +4</p>
+
+      <label class="intro-label">혈액형 <em>성향이 조금 달라집니다</em></label>
+      <div class="intro-blood" id="introBlood">
+        <button class="bl" data-blood="A">A형</button>
+        <button class="bl" data-blood="B">B형</button>
+        <button class="bl" data-blood="O">O형</button>
+        <button class="bl" data-blood="AB">AB형</button>
+      </div>
+      <p class="intro-sign" id="introBloodNote">차분하고 성실 · 도덕성 +4 · 기품 +3</p>
+
+      <label class="intro-label">난이도 <em>레아와 왕국의 무게가 달라집니다</em></label>
+      <div class="intro-diff" id="introDiff">
+        <button class="df" data-diff="easy"><b>하</b><em>여유</em></button>
+        <button class="df on" data-diff="normal"><b>중</b><em>표준</em></button>
+        <button class="df" data-diff="hard"><b>상</b><em>도전</em></button>
+      </div>
+      <p class="intro-sign" id="introDiffNote"></p>
+
+      <label class="intro-label">아버지의 과거 <em>가문의 내력이 시작값을 바꿉니다</em></label>
+      <div class="intro-origin" id="introOrigin"></div>
+      <p class="intro-sign" id="introOriginNote"></p>
+    </div>
+
+    <div class="intro-btns" id="introBtns">
+      <button class="btn btn-main" id="btnStart">육성 시작</button>
+      <button class="btn btn-ghost" id="btnIntroDex">엔딩 도감</button>
+    </div>
+    <p class="intro-foot">10세 1월 ~ 20세 12월 · 132개월의 기록</p>
+  </div>
+</div>
+
+<!-- 하단 시트 -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-scrim" id="sheetScrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-orn"></div>
+      <h2 class="sheet-title" id="sheetTitle">스케줄</h2>
+      <button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- 활동 장면 -->
+<div class="layer scene-layer" id="sceneLayer" hidden>
+  <div class="scene-inner" id="sceneInner">
+    <div class="scene-head">
+      <span class="scene-kicker" id="scKicker">학문</span>
+      <span class="scene-date" id="scDate">별력 1년 · 3월 상순</span>
+    </div>
+    <div class="scene-month" id="scMonth"></div>
+    <div class="scene-frame">
+      <img class="scene-img" id="sceneBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/scene_study.webp" alt="">
+      <span class="scene-frame-glow"></span>
+      <div class="act-stage" id="actStage" data-act="study">
+        <span class="act-shadow" id="actShadow"></span>
+        <canvas class="act-canvas" id="actCanvas" width="396" height="600" aria-label="활동하는 딸의 모습"></canvas>
+        <span class="act-flash" id="actFlash"></span>
+      </div>
+      <div class="act-portrait" id="actPortrait" aria-hidden="true">
+        <div class="ap-frame"><img id="apImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/girl_child.webp" alt=""></div>
+        <i class="ap-drop" id="apDrop"></i>
+        <i class="ap-spark" id="apSpark"></i>
+        <span class="ap-mood" id="apMood">집중</span>
+      </div>
+      <div class="act-fx" id="actFx" aria-hidden="true"></div>
+      <div class="act-crowd" id="actCrowd" aria-hidden="true"></div>
+      <div class="act-banner" id="actBanner" hidden></div>
+    </div>
+    <div class="scene-spacer"></div>
+    <div class="scene-panel" id="scPanel"></div>
+    <div class="scene-tap" id="scTap">화면을 눌러 계속 <b>▶</b></div>
+  </div>
+</div>
+
+<!-- 무사수행 탐험 -->
+<div class="layer map-layer" id="mapLayer" hidden>
+  <div class="map-inner">
+    <header class="map-head">
+      <div class="map-title"><b id="mapTitle">별빛 숲</b><em id="mapStep">탐험 중</em></div>
+      <div class="map-stam">
+        <span>기력</span>
+        <div class="map-stam-bar"><b id="mapStamBar" style="width:100%"></b></div>
+        <span class="map-stam-num" id="mapStamNum">20/24</span>
+      </div>
+    </header>
+    <div class="map-meta">
+      <span id="mapMeta">은화 0G · 보물 0 · 걸음 0</span>
+      <span class="map-items" id="mapItems">🧪 ×0</span>
+    </div>
+    <div class="field-wrap" id="fieldWrap">
+      <canvas class="field-canvas" id="fieldCanvas" width="760" height="1000"></canvas>
+      <div class="mini-map">
+        <canvas id="miniCanvas" width="150" height="116"></canvas>
+        <span class="mini-label" id="miniLabel">별빛 숲</span>
+      </div>
+      <button class="field-boss" id="fieldBoss" hidden>☠ 보스</button>
+      <div class="field-tip" id="fieldTip">길을 눌러 걸어가고, 몬스터를 만나면 싸웁니다</div>
+    </div>
+    <div class="map-log" id="mapLog"></div>
+    <div class="map-legend">
+      <span><i class="lg lg-chest"></i>보물</span><span><i class="lg lg-camp"></i>야영지</span><span><i class="lg lg-mon"></i>몬스터</span><span><i class="lg lg-boss"></i>보스</span><span><i class="lg lg-exit"></i>귀환</span><span><i class="lg lg-mono"></i>비석</span>
+    </div>
+    <div class="map-foot">
+      <div class="dpad" id="dpad">
+        <button class="dp dp-up" data-mv="up" aria-label="위">▲</button>
+        <button class="dp dp-left" data-mv="left" aria-label="왼쪽">◀</button>
+        <button class="dp dp-right" data-mv="right" aria-label="오른쪽">▶</button>
+        <button class="dp dp-down" data-mv="down" aria-label="아래">▼</button>
+        <span class="dp-core" aria-hidden="true">✥</span>
+      </div>
+      <div class="map-side">
+        <p class="map-hint" id="mapHint">십자키·방향키·칸 터치로 한 칸씩 이동합니다.</p>
+        <button class="btn btn-ghost wide map-tent" id="mapTent">⛺ 텐트 치고 쉬기</button>
+        <button class="btn btn-ghost wide" id="mapExit">귀환하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 텐트 야영 -->
+<div class="camp-layer" id="campLayer" hidden>
+  <div class="camp-card">
+    <div class="camp-stage" id="campStage">
+      <canvas id="campCanvas" width="320" height="300" aria-label="모닥불 곁에서 쉬는 모습"></canvas>
+      <span class="camp-glow" aria-hidden="true"></span>
+    </div>
+    <p class="camp-title" id="campTitle">텐트를 폈다</p>
+    <p class="camp-line" id="campLine">모닥불이 타오른다. 잠시 숨을 고를 수 있다.</p>
+    <div class="camp-btns">
+      <button class="btn btn-main" id="campRest">모닥불 곁에서 쉬기</button>
+      <button class="btn btn-ghost" id="campSleep">아침까지 자기</button>
+      <button class="btn btn-ghost wide" id="campOut">텐트 접고 길을 나선다</button>
+    </div>
+  </div>
+</div>
+
+<!-- 전투 -->
+<div class="layer battle" id="battleLayer" hidden>
+  <img class="battle-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/bg_battle_forest.webp" alt="" id="battleBg">
+  <div class="battle-inner">
+    <div class="battle-head">
+      <span class="battle-place" id="btPlace">별빛 숲</span>
+      <span class="battle-stage" id="btStage">조우</span>
+    </div>
+    <div class="foe-arena air-forest" id="btArena">
+      <div class="arena-glow"></div>
+      <img class="bt-foe-img" id="btFoeImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/foe_moss_wolf.webp" alt="">
+      <div class="arena-ground"></div>
+      <div class="arena-slash"></div>
+      <div class="bt-hero" id="btHero">
+        <canvas id="btHeroCanvas" width="300" height="360" aria-label="싸우는 딸의 모습"></canvas>
+      </div>
+    </div>
+    <div class="foe-card">
+      <div class="foe-name"><span class="foe-ico" id="btFoeIco">🐺</span><span id="btFoeName">이끼 늑대</span></div>
+      <div class="bar-row"><span class="bar-label">적</span><div class="bar foe"><b id="btFoeBar" style="width:100%"></b></div><span class="bar-num" id="btFoeHp">65</span></div>
+    </div>
+    <div class="battle-log" id="btLog"></div>
+    <div class="self-card">
+      <div class="self-top">
+        <span class="self-name" id="btMe">세라</span>
+        <span class="self-mp">기력 <b id="btMp">20</b></span>
+      </div>
+      <div class="bar-row"><span class="bar-label">나</span><div class="bar me"><b id="btMeBar" style="width:100%"></b></div><span class="bar-num" id="btMeHp">45</span></div>
+      <div class="battle-acts" id="btActs">
+        <button class="btn btn-fight" data-act="attack">검격</button>
+        <button class="btn btn-fight" data-act="magic">주문</button>
+        <button class="btn btn-fight" data-act="guard">방어</button>
+        <button class="btn btn-fight subtle" data-act="potion" id="btPotion">물약</button>
+        <button class="btn btn-fight subtle" data-act="flee">후퇴</button>
+      </div>
+      <div class="battle-spells" id="btSpells" hidden></div>
+      <button class="btn btn-main wide" id="btContinue" hidden>계속</button>
+    </div>
+  </div>
+  <div class="bt-flash" id="btFlash" aria-hidden="true"></div>
+</div>
+
+<!-- 딸과의 대화 -->
+<div class="layer chat-layer" id="chatLayer" hidden>
+  <div class="chat-inner">
+    <header class="chat-head">
+      <img class="chat-av" id="chatAv" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/girl_child.webp" alt="">
+      <div class="chat-who">
+        <b id="chatName">세라</b>
+        <span id="chatState">지금은 저택에서 쉬는 중</span>
+      </div>
+      <div class="chat-fig"><img id="chatFig" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/girl_child.webp" alt=""></div>
+      <button class="chat-close" id="chatClose" aria-label="닫기">✕</button>
+    </header>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="아빠의 한마디를 적어 보내기…" autocomplete="off" maxlength="120" enterkeyhint="send">
+      <button id="chatSend" type="submit">전송</button>
+    </form>
+  </div>
+</div>
+
+<!-- 엔딩 -->
+<div class="layer ending" id="endingLayer" hidden>
+  <img class="ending-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/event_ending.webp" alt="">
+  <img class="ending-art" id="endArt" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="assets/end_queen.webp" alt="결말 일러스트">
+  <div class="ending-inner">
+    <p class="ending-kicker" id="endKicker">18세 12월 · 마지막 날</p>
+    <h1 class="ending-title" id="endTitle">별빛의 여왕</h1>
+    <p class="ending-rank" id="endRank">SSS</p>
+    <div class="ending-timeline" id="endTimeline"></div>
+    <p class="ending-text" id="endText"></p>
+    <div class="ending-stats" id="endStats"></div>
+    <div class="ending-btns">
+      <button class="btn btn-main" id="btnEndNew">새 게임</button>
+      <button class="btn btn-ghost" id="btnEndDex">엔딩 도감</button>
+    </div>
+    <a class="btn btn-ghost wide" id="endLetter" href="prompt:여왕이 되는 시간 결말을 흑풍동자랑 같이 보고 싶어">동자에게 결말 보여주기</a>
+  </div>
+</div>
+
+
+<!-- 마을 가기(외출) -->
+<div class="layer out-layer" id="outLayer" hidden>
+  <img class="out-bg" id="outBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+  <div class="out-veil"></div>
+  <div class="out-petals" id="outPetals" aria-hidden="true"></div>
+  <header class="out-top">
+    <button class="out-back" id="outBack" aria-label="마을로">← 마을</button>
+    <div class="out-head"><b id="outName">왕성 앞 광장</b><span id="outMood">깃발이 펄럭이는 돌바닥</span></div>
+    <span class="out-left" id="outLeft">이번 달 외출 2회 남음</span>
+  </header>
+  <div class="out-stage">
+    <div class="out-fig" id="outFig" hidden><img id="outFigImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+    <div class="out-girl" id="outGirl"><img id="outGirlImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+    <div class="out-face" id="outFace"><img id="outFaceImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><b id="outFaceName">세라</b></div>
+  </div>
+  <div class="out-panel" id="outPanel">
+    <div class="out-who" id="outWho">왕자</div>
+    <p class="out-line" id="outLine"></p>
+    <p class="out-me" id="outMe"></p>
+    <div class="out-fx" id="outFx"></div>
+    <div class="out-choices" id="outChoices"></div>
+  </div>
+</div>
+
+<audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto"></audio>
+<audio id="bgmSceneAudio" preload="auto"></audio>
+<audio id="voiceAudio" preload="auto"></audio>
+<div class="toast" id="toast" hidden></div>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<script>window.A=function(p){return (window.__ASSETS&&window.__ASSETS[p])||p;};</script>
+<script src="assets_pack1.js"></script>
+<script src="assets_pack2.js"></script>
+<script src="assets_pack3.js"></script>
+<script src="assets_pack4.js"></script>
+<script src="game.js"></script>
+<script src="actor.js"></script>
+<script src="shop.js"></script>
+<script src="scene.js"></script>
+<script src="chat.js"></script>
+<script src="explore.js"></script>
+<script src="village.js"></script>
+</body>
+</html>

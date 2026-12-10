@@ -1869,6 +1869,221 @@ body{line-height:1.5}
 .bday-head span,.career-head div span{color:#7a5c33}
 .bday-say,.career-say{color:#3d2a16;background:rgba(255,250,235,.72);
   border-color:rgba(150,110,45,.45);line-height:1.65}
+
+/* ===== 재미 확장: 월간 사건 · 중반 목표 · 미니게임 ===== */
+.fun-card{margin:0 0 10px;padding:11px 12px;border-radius:13px;color:#f3e6cf;
+  background:linear-gradient(160deg,#2b1e3d,#1b1327 70%);border:1px solid rgba(201,162,83,.55);
+  box-shadow:0 8px 22px rgba(30,18,40,.35), inset 0 1px 0 rgba(239,215,155,.25)}
+.fun-card .fc-k{font-size:10px;letter-spacing:.14em;color:#d8bd82}
+.fun-card .fc-t{font-family:var(--font-title);font-size:15px;font-weight:700;color:#f8ead0;margin:2px 0 3px}
+.fun-card .fc-s{font-size:11px;line-height:1.55;color:#cdbb9c}
+.fun-card .fc-s b{color:#efd79b}
+.fun-bar{height:8px;border-radius:99px;background:rgba(243,230,207,.14);overflow:hidden;margin:8px 0 4px}
+.fun-bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a253,#efd79b);transition:width .4s ease}
+.fun-miles{display:flex;gap:5px;margin-top:7px}
+.fun-miles span{flex:1;text-align:center;font-size:9.5px;padding:4px 2px;border-radius:8px;
+  background:rgba(243,230,207,.08);color:#b7a583;border:1px solid rgba(201,162,83,.22)}
+.fun-miles span.on{background:rgba(201,162,83,.28);color:#ffe9b8;border-color:rgba(239,215,155,.6);font-weight:700}
+.fun-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.fun-btns button{flex:1 1 30%;min-width:0;padding:9px 6px;border-radius:10px;font-size:11px;font-weight:700;
+  border:1px solid rgba(239,215,155,.55);background:linear-gradient(180deg,#efd9a4,#c9a253);color:#33220f}
+.fun-btns button.alt{background:rgba(243,230,207,.1);color:#f0dfba}
+.fun-btns button:active{transform:translateY(1px)}
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.preset-row button{flex:1 1 22%;min-width:0;padding:8px 4px;border-radius:10px;font-size:10.5px;
+  border:1px solid rgba(150,110,45,.5);background:rgba(255,252,244,.65);color:#5c4326}
+.preset-row button b{display:block;font-size:11.5px;color:#3d2b18}
+.preset-row button:active{transform:translateY(1px)}
+.ev-choice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px;margin-bottom:8px;
+  border-radius:12px;border:1px solid rgba(150,110,45,.5);background:rgba(255,255,255,.55);color:#3d2b18}
+.ev-choice:active{transform:translateY(1px)}
+.ev-choice .ec-ico{font-size:20px;flex:0 0 auto}
+.ev-choice b{display:block;font-family:var(--font-title);font-size:13px}
+.ev-choice span{display:block;font-size:10.5px;color:#7f6a4a;line-height:1.45;margin-top:2px}
+.ev-choice[disabled]{opacity:.5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mini-card{text-align:left;padding:11px;border-radius:13px;border:1px solid rgba(150,110,45,.55);
+  background:linear-gradient(180deg,#fbf3df,#f0dfba);color:#3d2a16;box-shadow:0 3px 10px rgba(90,60,20,.16)}
+.mini-card:active{transform:translateY(1px)}
+.mini-card .mc-ico{font-size:26px;line-height:1.1}
+.mini-card b{display:block;font-family:var(--font-title);font-size:13.5px;margin:3px 0 2px}
+.mini-card span{display:block;font-size:10px;line-height:1.45;color:#7a5c33}
+.mini-card .mc-best{margin-top:5px;font-weight:700;color:#82621f}
+.mini-card.wide{grid-column:1/-1}
+.fun-log{margin:0;padding:0;list-style:none}
+.fun-log li{font-size:11px;line-height:1.55;color:#6c5535;padding:7px 2px;border-bottom:1px dashed rgba(150,110,45,.3)}
+.fun-log li b{color:#4a3320}
+
+/* 미니게임 오버레이 */
+.mini-layer{position:fixed;inset:0;z-index:75;background:rgba(8,5,14,.82);backdrop-filter:blur(3px);
+  display:flex;align-items:flex-end;justify-content:center}
+.mini-layer[hidden]{display:none !important}
+.mini-box{position:relative;width:100%;max-width:520px;max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#241832,#150e20 60%,#100a18);color:#f3e6cf;
+  border:1px solid rgba(201,162,83,.65);border-bottom:none;border-radius:18px 18px 0 0;
+  box-shadow:0 -16px 50px rgba(0,0,0,.6);animation:slideup .28s cubic-bezier(.18,.9,.28,1)}
+.mini-hero{position:relative;height:118px;overflow:hidden}
+.mini-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.mini-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,10,24,.05),rgba(21,14,32,.96))}
+.mini-head{position:relative;margin-top:-52px;padding:0 15px 4px;display:flex;align-items:flex-end;gap:10px}
+.mini-head .mh-ico{font-size:34px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.mini-head h2{margin:0;font-family:var(--font-title);font-size:20px;color:#f8ead0;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.mini-head .mh-sub{font-size:11px;color:#d8c49c}
+.mini-close{margin-left:auto;flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(239,215,155,.5);
+  background:rgba(20,13,30,.75);color:#efd79b;font-size:14px}
+.mini-body{padding:10px 15px calc(18px + env(safe-area-inset-bottom))}
+.mini-note{font-size:11.5px;line-height:1.65;color:#cdbb9c;margin:0 0 10px}
+.mini-note b{color:#efd79b}
+.mini-hud{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.mini-hud span{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(243,230,207,.1);
+  border:1px solid rgba(201,162,83,.35);color:#e8d5ae}
+.mini-hud span b{color:#ffe9b8}
+.mini-msg{min-height:22px;text-align:center;font-family:var(--font-title);font-size:14px;color:#ffe9b8;margin:8px 0}
+.mini-big{width:100%;padding:15px;border-radius:13px;border:1px solid rgba(239,215,155,.6);font-size:16px;font-weight:800;
+  background:linear-gradient(180deg,#f0dcab,#c9a253);color:#2c1d10;box-shadow:0 8px 20px rgba(201,162,83,.3)}
+.mini-big:active{transform:translateY(1px)}
+.mini-big[disabled]{opacity:.45}
+.mini-sub-btn{width:100%;padding:11px;margin-top:8px;border-radius:12px;font-size:12.5px;
+  border:1px solid rgba(201,162,83,.45);background:rgba(243,230,207,.07);color:#eddfc6}
+.mini-canvas{width:100%;height:auto;display:block;border-radius:13px;border:1px solid rgba(201,162,83,.45);
+  background:#1a2b1e;touch-action:manipulation}
+.mini-result{text-align:center;padding:8px 0 2px}
+.mini-grade{font-family:var(--font-title);font-size:56px;font-weight:800;line-height:1;color:#efd79b;
+  text-shadow:0 0 26px rgba(201,162,83,.55)}
+.mini-result .mr-t{font-family:var(--font-title);font-size:16px;color:#f8ead0;margin:6px 0 4px}
+.mini-result .mr-s{font-size:11.5px;line-height:1.65;color:#cdbb9c}
+.mini-result .mr-s b{color:#efd79b}
+/* 룬 */
+.rune-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 6px}
+.rune-btn{aspect-ratio:1.25;border-radius:14px;border:1px solid rgba(160,140,220,.45);font-size:34px;
+  background:linear-gradient(180deg,#2c2145,#1d1533);color:#cbbcf5;transition:transform .08s,background .12s,box-shadow .12s}
+.rune-btn small{display:block;font-size:9.5px;color:#9a8ac4;margin-top:1px}
+.rune-btn.lit{background:linear-gradient(180deg,#7b5fc9,#4d3596);color:#fff;box-shadow:0 0 22px rgba(150,115,255,.75);transform:scale(1.05)}
+.rune-btn.good{background:linear-gradient(180deg,#4d7a52,#2f5234);color:#eaffea;box-shadow:0 0 16px rgba(110,200,120,.55)}
+.rune-btn.bad{background:linear-gradient(180deg,#8a3a30,#5c241d);color:#ffe2dc}
+.rune-btn[disabled]{opacity:.85}
+/* 검술 */
+.duel-stage{position:relative;border-radius:13px;border:1px solid rgba(201,162,83,.45);overflow:hidden;
+  background:radial-gradient(90% 80% at 50% 20%,#3a2a4d,#171021 75%);padding:16px 12px 12px;text-align:center}
+.duel-foe{font-size:64px;line-height:1.1;transition:transform .16s ease;display:inline-block}
+.duel-foe.wind-l{transform:translateX(-16px) rotate(-9deg)}
+.duel-foe.wind-r{transform:translateX(16px) rotate(9deg)}
+.duel-foe.wind-u{transform:translateY(-14px) scale(1.08)}
+.duel-foe.hit{animation:duelHit .35s ease}
+.duel-foe.hurt{animation:duelHurt .35s ease}
+@keyframes duelHit{0%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes duelHurt{0%{transform:translateX(-9px)}40%{transform:translateX(8px)}100%{transform:translateX(0)}}
+.duel-tell{min-height:24px;font-family:var(--font-title);font-size:15px;color:#ffe9b8;margin:6px 0 2px}
+.duel-hearts{font-size:15px;letter-spacing:2px}
+.duel-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.duel-btns button{padding:15px 4px;border-radius:12px;font-size:14px;font-weight:800;
+  border:1px solid rgba(239,215,155,.55);background:linear-gradient(180deg,#3a2c50,#241a36);color:#f0dfba}
+.duel-btns button:active{background:linear-gradient(180deg,#c9a253,#a37f36);color:#2c1d10}
+.duel-btns button[disabled]{opacity:.45}
+/* 요리 */
+.cook-recipe{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;min-height:52px}
+.cook-step{width:52px;padding:6px 0 4px;border-radius:11px;text-align:center;font-size:24px;
+  background:rgba(243,230,207,.08);border:1px dashed rgba(201,162,83,.45);color:#8f7f63}
+.cook-step small{display:block;font-size:9px}
+.cook-step.on{background:rgba(201,162,83,.3);border-style:solid;color:#ffe9b8}
+.cook-step.done{background:rgba(94,138,99,.35);border-style:solid;color:#eaffea}
+.cook-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cook-btn{padding:12px 2px 8px;border-radius:12px;font-size:28px;border:1px solid rgba(201,162,83,.45);
+  background:linear-gradient(180deg,#332543,#211830);color:#f3e6cf}
+.cook-btn small{display:block;font-size:10px;color:#cdbb9c;margin-top:2px}
+.cook-btn:active{transform:translateY(1px)}
+.cook-btn.good{background:linear-gradient(180deg,#4d7a52,#2f5234)}
+.cook-btn.bad{background:linear-gradient(180deg,#8a3a30,#5c241d)}
+.heat-wrap{margin:12px 0 4px}
+.heat-bar{position:relative;height:26px;border-radius:99px;overflow:hidden;
+  background:linear-gradient(90deg,#3a5a8a,#5e8a63 38%,#e8c95a 55%,#cf7a4a 72%,#b03a2a)}
+.heat-zone{position:absolute;top:0;bottom:0;border:2px solid #fff;border-radius:6px;box-shadow:0 0 10px rgba(255,255,255,.7)}
+.heat-needle{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2px;background:#fff;border-radius:3px;
+  box-shadow:0 0 8px rgba(0,0,0,.65)}
+/* 흥정 */
+.haggle-face{text-align:center;font-size:58px;line-height:1.15}
+.haggle-line{min-height:44px;text-align:center;font-size:13px;line-height:1.6;color:#f0dfba;margin:4px 8px 8px}
+.haggle-meter{height:10px;border-radius:99px;background:rgba(243,230,207,.13);overflow:hidden;margin:0 0 4px}
+.haggle-meter b{display:block;height:100%;background:linear-gradient(90deg,#b4563f,#e8c95a,#5e8a63);transition:width .35s ease}
+.offer-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.offer-row button{padding:13px 4px;border-radius:12px;border:1px solid rgba(239,215,155,.55);
+  background:linear-gradient(180deg,#3a2c50,#241a36);color:#f0dfba;font-size:13px;font-weight:700}
+.offer-row button small{display:block;font-size:10px;font-weight:400;color:#cdbb9c;margin-top:2px}
+.offer-row button:active{background:linear-gradient(180deg,#c9a253,#a37f36);color:#2c1d10}
+@media (prefers-reduced-motion:reduce){
+  .mini-box{animation:none}.fun-bar b,.haggle-meter b{transition:none}
+  .duel-foe{transition:none}.duel-foe.hit,.duel-foe.hurt{animation:none}
+}
+/* 시장 흥정 블랙잭 — 룬 카드 */
+.bj-table{border-radius:15px;border:1px solid rgba(201,162,83,.55);padding:13px 12px 11px;
+  background:radial-gradient(100% 90% at 50% 0%,#3d5a3a,#24381f 62%,#182613);
+  box-shadow:inset 0 0 0 4px rgba(90,64,40,.55), inset 0 0 34px rgba(0,0,0,.5)}
+.bj-side{margin-bottom:9px}
+.bj-side:last-child{margin-bottom:0}
+.bj-who{display:flex;align-items:center;gap:7px;font-size:12px;color:#e8d5ae;margin-bottom:6px}
+.bj-who b{font-family:var(--font-title);font-size:13.5px;color:#f8ead0}
+.bj-total{margin-left:auto;font-weight:800;font-size:14px;padding:2px 11px;border-radius:999px;
+  background:rgba(20,13,30,.72);border:1px solid rgba(239,215,155,.55);color:#ffe9b8}
+.bj-total.bust{background:rgba(140,45,32,.85);color:#ffe2dc}
+.bj-total.bj{background:linear-gradient(180deg,#f0dcab,#c9a253);color:#2c1d10}
+.bj-hand{display:flex;gap:7px;flex-wrap:wrap;min-height:96px}
+.bj-card{width:64px;height:92px;border-radius:9px;position:relative;flex:0 0 auto;
+  background:linear-gradient(165deg,#fdf6e0,#efdfba 70%,#e2cda0);color:#3a2a16;
+  border:1px solid #a98a52;box-shadow:0 5px 13px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,252,240,.65);
+  animation:bjDeal .34s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes bjDeal{from{transform:translateY(-16px) rotate(-5deg);opacity:0}to{transform:none;opacity:1}}
+.bj-card .bc-rank{position:absolute;top:4px;left:7px;font-family:var(--font-title);font-weight:800;font-size:16px;line-height:1}
+.bj-card .bc-suit-sm{position:absolute;top:23px;left:7px;font-size:13px}
+.bj-card .bc-suit{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.bj-card .bc-rune{position:absolute;bottom:4px;right:7px;font-size:13px;color:#8a6a35}
+.bj-card .bc-name{position:absolute;bottom:4px;left:7px;font-size:8.5px;color:#8a6a35}
+.bj-card.red{color:#9c3527}
+.bj-card.face{background:linear-gradient(165deg,#f7e8c4,#e8cf96 70%,#d9ba76)}
+.bj-card.back{background:
+  repeating-linear-gradient(45deg,rgba(239,215,155,.16) 0 5px,transparent 5px 10px),
+  repeating-linear-gradient(-45deg,rgba(239,215,155,.12) 0 5px,transparent 5px 10px),
+  linear-gradient(165deg,#4a2f52,#2b1a38);border-color:#c9a253}
+.bj-card.back .bc-suit{color:#efd79b;font-size:30px}
+.bj-line{min-height:40px;text-align:center;font-size:12.5px;line-height:1.55;color:#f0dfba;margin:9px 4px 2px}
+.bj-stakes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.bj-stakes button{padding:13px 4px;border-radius:12px;border:1px solid rgba(239,215,155,.55);
+  background:linear-gradient(180deg,#3a2c50,#241a36);color:#f0dfba;font-size:13px;font-weight:800}
+.bj-stakes button small{display:block;font-size:10px;font-weight:400;color:#cdbb9c;margin-top:3px;line-height:1.45}
+.bj-stakes button:active{background:linear-gradient(180deg,#c9a253,#a37f36);color:#2c1d10}
+.bj-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bj-acts button{padding:15px 4px;border-radius:12px;font-size:14.5px;font-weight:800;
+  border:1px solid rgba(239,215,155,.6);background:linear-gradient(180deg,#efd9a4,#c9a253);color:#2c1d10}
+.bj-acts button.alt{background:linear-gradient(180deg,#3a2c50,#241a36);color:#f0dfba}
+.bj-acts button[disabled]{opacity:.4}
+.bj-acts button:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){.bj-card{animation:none}}
+.bj-merchant{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bj-merchant img{width:52px;height:64px;object-fit:cover;object-position:50% 8%;border-radius:10px;
+  border:1px solid rgba(239,215,155,.65)}
+.bj-merchant b{display:block;font-family:var(--font-title);font-size:14px;color:#f8ead0}
+.bj-merchant span{display:block;font-size:11px;color:#cdbb9c;line-height:1.45}
+.bj-betbar{display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 12px;border-radius:12px;
+  background:rgba(20,13,30,.72);border:1px solid rgba(201,162,83,.5);font-size:12px;color:#e8d5ae}
+.bj-betbar b{color:#ffe9b8;font-size:15px}
+.bj-betbar .coins{margin-left:auto;font-size:17px;letter-spacing:1px}
+.bj-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 9px}
+.bj-chips button{padding:13px 2px;border-radius:50%;aspect-ratio:1.35;font-weight:800;font-size:13px;
+  border:3px dashed rgba(255,248,225,.75);color:#fff8e1;box-shadow:0 5px 12px rgba(0,0,0,.4)}
+.bj-chips button:active{transform:translateY(1px) scale(.97)}
+.bj-chips button[disabled]{opacity:.35}
+.bj-chip-10{background:radial-gradient(circle at 35% 30%,#7fae6a,#3f6b34)}
+.bj-chip-50{background:radial-gradient(circle at 35% 30%,#6a93c9,#33507e)}
+.bj-chip-100{background:radial-gradient(circle at 35% 30%,#c95a4a,#7e2f24)}
+.bj-chip-200{background:radial-gradient(circle at 35% 30%,#5a4a7a,#2c2145)}
+.bj-result{margin-top:11px;padding:12px;border-radius:13px;background:rgba(20,13,30,.82);
+  border:1px solid rgba(239,215,155,.6)}
+.bj-result .br-t{text-align:center;font-family:var(--font-title);font-size:19px;font-weight:800;color:#ffe9b8;margin-bottom:8px}
+.bj-result .br-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:#e8d5ae;
+  padding:5px 2px;border-bottom:1px dashed rgba(201,162,83,.3)}
+.bj-result .br-row:last-of-type{border-bottom:none}
+.bj-result .br-row b{color:#ffe9b8}
+.bj-result .br-row .pos{color:#9fd89a}.bj-result .br-row .neg{color:#f0a294}
+
 </style>
 </head>
 <body>
@@ -3261,7 +3476,7 @@ body{line-height:1.5}
       /* --- 2차 확장 --- */
       arms: { weapon: 'none', weaponLv: 0, tent: og.id === 'drifter' ? 1 : 0, elixir: 0 }, prince: 0, princeLetters: 0,
       bond: { lea: 0, kailyn: 0, luna: 0 }, cleared: {}, rumor: 0, nightShifts: 0,
-      dramaSeen: {}, flags: {},
+      dramaSeen: {}, flags: {}, fun: defaultFun(),
       village: { npc: {}, fame: 0, fameTier: 0, quest: null, questDone: {}, fest: {}, bonus: {},
         loot: [], promise: null, celebrate: null, exploreBest: {}, bargainMonth: '', affSlot: {}, actSlot: {} }
     };
@@ -3353,6 +3568,7 @@ body{line-height:1.5}
       s.age = 18;
       if (!s.ended) { s.month = 12; s.slot = 2; }
     }
+    s.fun = normalizeFun(s.fun);
     if (s.v == null) s.v = 1;
     return s;
   }
@@ -3409,6 +3625,7 @@ body{line-height:1.5}
     renderAll();
     playBgm();
     say(label + '을(를) 불러왔습니다. ' + S.name + ' ' + S.age + '세 ' + S.month + '월 ' + SLOTS[S.slot || 0] + '부터 이어갑니다.');
+    funBootstrap(false);
     toast(label + ' 불러오기 완료 · ' + S.name + ' ' + S.age + '세 ' + S.month + '월');
     sfx.ok();
     return true;
@@ -3720,6 +3937,7 @@ body{line-height:1.5}
       return true;
     }
     hideDialog();
+    if (S && !S.ended && fun().pending.length) pumpFunSoon();
     return true;
   }
   function skipSay() { advanceSay(); }
@@ -4332,6 +4550,7 @@ body{line-height:1.5}
   }
 
   function advance() {
+    var prevAge = S.age, prevMonth = S.month;
     markSlotDone();
     var d = DIETS[S.diet];
     if (d && d.cost) {
@@ -4360,8 +4579,13 @@ body{line-height:1.5}
       toast(ev.t + '  (' + fxSummary(fx) + ')');
       floaters(floatList(fx));
     }
-    if (Math.random() < 0.055 && !S.ended && S.age >= 12) rivalEncounter();
-    else if (!S.ended) dramaTick();
+    if (!batch && S.age >= 11 && S.turns - (fun().rivalLast || -99) >= 6 && Math.random() < 0.075 && !S.ended) {
+      fun().rivalLast = S.turns;
+      rivalEncounter();
+    } else if (batch && S.age >= 11 && S.turns - (fun().rivalLast || -99) >= 9 && Math.random() < 0.05 && !S.ended) {
+      fun().rivalLast = S.turns;
+      queueFun({ type: 'rival', key: 'r' + S.turns });
+    } else if (!batch && !S.ended) dramaTick();
 
     S.talkSlot = 0;
     S.turns++;
@@ -4399,6 +4623,7 @@ body{line-height:1.5}
     }
 
     checkBirthday();
+    funOnAdvance(prevAge, prevMonth);
     if (careerDue()) after(900, function () { if (careerDue()) { toast('💬 ' + S.name + '이(가) 진로 이야기를 꺼내고 싶어 합니다'); } });
     save();
   }
@@ -4487,6 +4712,8 @@ body{line-height:1.5}
       '<span>' + r.tier[tierIdx] + '</span><span class="rv-sub">지금 사이 · ' + bondLabel(b) + ' (' + b + ')</span></div></div>';
     h += '<p class="sheet-note">' + esc(r.id ? pick(lines) : '') + '</p>';
     h += rowAct('⚔️', '1:1 대결을 받는다', '실력으로 겨룹니다. 이기면 명성과 골드, 지면 자극을 받습니다.<div style="margin-top:3px">경쟁 루트 · 사이가 조금 멀어집니다</div>', 'rival', r.id + ':duel', { btn: '대결' });
+    h += rowAct('💬', '이야기를 나눈다', '짧은 장면이 펼쳐집니다. 선택에 따라 사이와 능력치가 달라집니다.', 'rival', r.id + ':talk', { btn: '대화' });
+    h += rowAct('🎲', '미니게임으로 겨룬다', (r.id === 'kailyn' ? '검술 대련' : (r.id === 'luna' ? '룬 외우기' : '활쏘기')) + '으로 실력을 겨룹니다. 잘하면 사이가 가까워집니다.', 'rival', r.id + ':mini', { btn: '겨루기' });
     h += rowAct('🤝', '함께 훈련한다', '같이 땀을 흘립니다. 사이가 가까워지고 능력치가 오릅니다.<div style="margin-top:3px">우정 루트 · 절친이 되면 협력 이벤트가 열립니다</div>', 'rival', r.id + ':train', { btn: '훈련' });
     h += rowAct('👋', '웃으며 지나간다', '가볍게 인사하고 헤어집니다. 사이는 그대로입니다.', 'rival', r.id + ':pass', { btn: '지나가기' });
     openSheet(head, h);
@@ -4497,6 +4724,29 @@ body{line-height:1.5}
   function doRival(idstr) {
     var p = String(idstr).split(':'), r = rivalById(p[0]), how = p[1];
     closeSheet();
+    if (how === 'talk') {
+      var scenes = RIVAL_SCENES[r.id];
+      var sc = scenes[(fun().rivalChatSeen[r.id] || 0) % scenes.length];
+      fun().rivalChatSeen[r.id] = (fun().rivalChatSeen[r.id] || 0) + 1;
+      currentFunEvent = { id: 'rival_' + r.id + '_' + sc.title, ico: '💬', title: sc.title, text: sc.text, choices: sc.choices, rival: r.id };
+      var hh = '<div class="rival-note"><img src="' + r.img + '" alt="' + esc(r.n) + '"><div><b>' + esc(r.n) + ' · ' + r.field + ' 라이벌</b>' +
+        '<span>지금 사이 · ' + bondLabel(bondOf(r.id)) + ' (' + bondOf(r.id) + ')</span></div></div>' +
+        '<p class="sheet-note" style="font-size:12.5px;line-height:1.7">' + esc(sc.text) + '</p>';
+      sc.choices.forEach(function (c, i) {
+        hh += '<button class="ev-choice" data-act="fun" data-id="evChoice:' + i + '">' +
+          '<span class="ec-ico">' + (c.mini ? MINI_DEFS[c.mini].ico : '·') + '</span><span><b>' + esc(c.t) + '</b>' +
+          '<span>' + esc(c.sub || '') + '</span></span></button>';
+      });
+      openSheet('💬 ' + sc.title, hh, true);
+      voice('rival');
+      save();
+      return;
+    }
+    if (how === 'mini') {
+      var miniId = r.id === 'kailyn' ? 'sword' : (r.id === 'luna' ? 'rune' : 'archery');
+      after(60, function () { openMini(miniId, { context: 'rival', rival: r.id }); });
+      return;
+    }
     if (how === 'pass') {
       bondAdd(r.id, 1);
       say(r.n + '과 눈인사만 나누고 헤어졌다.\n\n' + r.field + ' 라이벌 · 사이 ' + bondLabel(bondOf(r.id)));
@@ -4702,7 +4952,8 @@ body{line-height:1.5}
     if (!S.bday) return;
     if (S.month === S.bday.m && S.slot === 0 && S.bdayYear !== S.age) {
       S.bdayYear = S.age;
-      after(400, function () { openBirthday(); });
+      if (batch) queueFun({ type: 'birthday', key: 'b' + S.age });
+      else after(400, function () { openBirthday(); });
     }
   }
   function openBirthday() {
@@ -5310,6 +5561,9 @@ body{line-height:1.5}
     var frTier = fr.tier[S.age <= 12 ? 0 : (S.age <= 15 ? 1 : 2)];
     html += '<div class="rival-note"><img src="' + fr.img + '" alt="라이벌 ' + esc(fr.n) + '"><div><b>라이벌 · ' + esc(fr.n) + ' (' + fr.field + ')</b>' +
       '<span>' + frTier + '</span><span class="rv-sub">이번 무대에도 출전합니다. 점수가 겹치면 그녀가 이깁니다.</span></div></div>';
+    html += '<div class="row"><div class="ico">🎲</div><div class="txt"><div class="nm">축제 미니게임으로 몸 풀기</div>' +
+      '<div class="sub">' + (S.month === 4 ? '활쏘기' : '요리 대결') + ' · 출전 전에 손을 풀고 보상도 받을 수 있습니다 (월 1회)</div></div>' +
+      '<button class="go alt" data-act="fun" data-id="mini:' + (S.month === 4 ? 'archery' : 'cooking') + '">놀기</button></div>';
     Object.keys(FEST).forEach(function (k) {
       var f = FEST[k];
       if (f.m !== S.month) return;
@@ -5555,11 +5809,13 @@ body{line-height:1.5}
     renderCmd();
     var introOpen = $('introLayer') && !$('introLayer').hidden;
     var sheetClosed = $('sheetWrap') && $('sheetWrap').hidden;
-    if (!S.ended && !batch && !introOpen && sheetClosed && !sheetLock && !busyLayer() && festivalDue()) {
+    if (!S.ended && !batch && !introOpen && sheetClosed && !sheetLock && !busyLayer() && festivalDue() &&
+        !($('miniLayer') && !$('miniLayer').hidden)) {
       after(420, function () {
         if (S && festivalDue() && !sheetLock && $('sheetWrap').hidden && !busyLayer()) openFestival();
       });
     }
+    if (S && !S.ended && fun().pending.length) pumpFunSoon();
   }
 
   /* ---------------- sheets ---------------- */
@@ -5576,6 +5832,7 @@ body{line-height:1.5}
     $('sheetWrap').hidden = true;
     $('sheetBody').innerHTML = '';
     sheetLock = false;
+    if (S && !S.ended && fun().pending.length) pumpFunSoon();
   }
 
   function rowAct(ico, name, sub, act, id, opts) {
@@ -5674,8 +5931,15 @@ body{line-height:1.5}
   function planOverviewHTML() {
     var rem = planRemain();
     var tot = planTotals();
-    var h = '<p class="sheet-note">' + season().label + ' <b>' + S.month + '월</b> · 한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. ' +
-      '칸을 눌러 활동을 고르고, 아래 <b>한 달 실행</b>을 누르면 세 장면이 이어서 펼쳐집니다.</p>';
+    var h = goalCardHTML(false);
+    if (fun().pending.length) {
+      h += '<div class="fun-card"><div class="fc-t">✉️ 기다리는 일이 있습니다</div>' +
+        '<div class="fc-s">' + esc(funPendingNote()) + ' — 편성 전에 먼저 확인해 보세요.</div>' +
+        '<div class="fun-btns"><button data-act="fun" data-id="pending">지금 확인하기</button></div></div>';
+    }
+    h += presetRowHTML();
+    h += '<p class="sheet-note">' + season().label + ' <b>' + S.month + '월</b> · 한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. ' +
+      '칸을 눌러 활동을 고르고, 아래 <b>한 달 실행</b>을 누르면 세 장면이 이어서 펼쳐집니다. 매달 선택 사건이 하나씩 찾아오니, 같은 달도 매번 다르게 흘러갑니다.</p>';
     h += '<div class="plan-grid">';
     for (var i = 0; i < 3; i++) h += planCardHTML(i);
     h += '</div>';
@@ -5716,7 +5980,10 @@ body{line-height:1.5}
     h += tot.cost > S.gold
       ? '<button class="btn btn-main wide plan-run" data-act="locked" data-lock="골드가 ' + fmt(tot.cost - S.gold) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + fmt(tot.cost) + 'G). 수강료가 낮은 활동으로 바꾸거나 아르바이트를 먼저 넣어 주세요">한 달 실행 · ' + runFrom + '</button>'
       : '<button class="btn btn-main wide plan-run" data-act="planRun">한 달 실행 · ' + runFrom + '</button>';
-    h += '<p class="sheet-note" style="margin-top:8px">무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다.</p>';
+    h += '<div class="plan-quick" style="margin-top:8px">' +
+      '<button class="pq" data-act="fun" data-id="repeatRun">지난달 편성으로 바로 실행</button>' +
+      '<button class="pq" data-act="fun" data-id="runMonths:3">같은 편성 3개월 연속</button></div>';
+    h += '<p class="sheet-note" style="margin-top:8px">무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다. 3개월 연속 실행은 축제·생일·목표 선택에서 잠시 멈추고, 매달 사건은 모아 두었다가 끝나고 한 번에 보여줍니다.</p>';
     return h;
   }
 
@@ -5881,8 +6148,22 @@ body{line-height:1.5}
 
   function finishMonth() {
     var b = batch;
-    batch = null;
     if (!b) return;
+    b.monthsDone = (b.monthsDone || 1);
+    var stopFor = fun().pending.some(function (p) { return p.type === 'birthday' || p.type === 'goalPick'; });
+    if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopFor) {
+      b.monthsLeft--;
+      b.monthsDone++;
+      b.month0 = S.month; b.age0 = S.age;
+      b.log = [];
+      applyLastPlan();
+      save();
+      renderAll();
+      toast('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)');
+      after(settings.sceneMode === 'all' ? 420 : 160, batchStep);
+      return;
+    }
+    batch = null;
     save();
     renderAll();
     if (S.ended) return;
@@ -5921,8 +6202,18 @@ body{line-height:1.5}
     var aggBits = [];
     for (var ak in agg) { if (agg[ak] && ak !== 'stress') aggBits.push((ak === 'gold' ? '골드' : (LABEL[ak] || ak)) + ' ' + (agg[ak] > 0 ? '+' : '') + (ak === 'gold' ? fmt(agg[ak]) : agg[ak])); }
     if (aggBits.length) h += '<p class="sheet-note" style="margin-top:8px">이번 달 능력 변화 합계 · <b>' + aggBits.join(' · ') + '</b></p>';
+    h += goalCardHTML(true);
+    if (fun().pending.length) {
+      h += '<div class="fun-card"><div class="fc-t">✉️ ' + esc(funPendingNote()) + '</div>' +
+        '<div class="fc-s">다음 달로 가기 전에 확인해 보세요. 선택에 따라 능력치와 인연이 달라집니다.</div>' +
+        '<div class="fun-btns"><button data-act="fun" data-id="pending">지금 확인하기</button></div></div>';
+    }
     h += '<p class="sheet-note">장면 진행 · 지금은 <b>' + paceLabel() + '</b></p>' + paceRowHtml();
     h += '<button class="btn btn-main wide" data-act="planOpen">' + S.month + '월 편성하기</button>';
+    h += '<div class="plan-quick" style="margin-top:8px">' +
+      '<button class="pq" data-act="fun" data-id="repeatRun">같은 편성으로 다음 달 실행</button>' +
+      '<button class="pq" data-act="fun" data-id="runMonths:3">같은 편성 3개월 연속</button>' +
+      '<button class="pq" data-act="fun" data-id="hub">🎲 미니게임·목표</button></div>';
     h += '<button class="btn btn-ghost wide" data-act="sumClose" style="margin-top:8px">닫기</button>';
     openSheet(b.month0 + '월 결과 요약', h);
   }
@@ -5941,7 +6232,11 @@ body{line-height:1.5}
     { id: 'rich', n: '금고지기', t: '소지금 5,000G를 모았다', gold: 120, fame: 1, ico: '💰' },
     { id: 'night1', n: '밤의 첫걸음', t: '밤 아르바이트를 처음 나갔다', gold: 90, fame: 1, ico: '🌙' },
     { id: 'scholar', n: '왕립 도서관 열람증', t: '지력 80에 이르렀다', gold: 200, fame: 1, ico: '📚' },
-    { id: 'grace80', n: '궁정의 예법', t: '기품 80에 이르렀다', gold: 200, fame: 2, ico: '⚜️' }
+    { id: 'grace80', n: '궁정의 예법', t: '기품 80에 이르렀다', gold: 200, fame: 2, ico: '⚜️' },
+    { id: 'mini_s', n: '축제의 달인', t: '미니게임에서 S등급을 받았다', gold: 240, fame: 1, ico: '🎲' },
+    { id: 'mini_all', n: '다섯 가지 재주', t: '미니게임 다섯 종을 모두 해 봤다', gold: 300, fame: 2, ico: '🃏' },
+    { id: 'goal_done', n: '목표를 이룬 아이', t: '중반 목표의 최종 고비를 넘었다', gold: 380, fame: 2, ico: '🎯' },
+    { id: 'event12', n: '이야기가 많은 해', t: '매달 사건을 12번 겪었다', gold: 220, fame: 1, ico: '✉️' }
   ];
   function achvState() {
     if (!S.achv || typeof S.achv !== 'object' || Array.isArray(S.achv)) S.achv = {};
@@ -5969,6 +6264,12 @@ body{line-height:1.5}
     if ((S.nightShifts || 0) >= 1) give('night1');
     if ((v.int || 0) >= 80) give('scholar');
     if ((v.grace || 0) >= 80) give('grace80');
+    var fn = fun();
+    if (Object.keys(fn.mini.lastGrade).some(function (k) { return fn.mini.lastGrade[k] === 'S'; }) ||
+        Object.keys(fn.mini.best).some(function (k) { return fn.mini.best[k] >= 88; })) give('mini_s');
+    if (['archery', 'haggle', 'rune', 'sword', 'cooking'].every(function (k) { return (fn.mini.plays[k] || 0) > 0; })) give('mini_all');
+    if (fn.goalHistory.some(function (g) { return g.stage >= 3; }) || (fn.goal && fn.goal.done)) give('goal_done');
+    if ((fn.eventCount || 0) >= 12) give('event12');
     if (fresh.length) {
       save();
       fresh.forEach(function (a, i) {
@@ -6261,6 +6562,7 @@ body{line-height:1.5}
       '<span class="pill">명성 ' + S.fame + '</span><span class="pill">' + S.turns + '순 진행</span>' +
       '<span class="pill">' + z.ico + ' ' + z.n + '</span><span class="pill">' + bloodOf(S.blood).n + '</span>' +
       '<span class="pill">' + round1(S.body.h) + 'cm · ' + round1(S.body.w) + 'kg</span></div>';
+    h += rowAct('🎲', '미니게임 · 중반 목표', '활쏘기·시장 흥정 블랙잭·룬 외우기·검술 대련·요리 대결과 나이대 목표 진행도를 봅니다.', 'fun', 'hub', { btn: '열기' });
     h += rowAct('🎩', '집사에게 조언 듣기', '알프레드가 피로·질병·축제·생일·진로·초반 수입을 짚어 드립니다.', 'menu', 'butler', { btn: '듣기' });
     h += rowAct('💾', '저장 슬롯', '자동 저장과 수동 슬롯 3개를 따로 관리합니다.<br>마지막 자동 저장 · <b>' + saveTimeText(S.savedAt) + '</b> (' + S.age + '세 ' + S.month + '월)', 'menu', 'tab:saves', { btn: '열기' });
     h += rowAct('📖', '기록', '해마다의 기록과 두 축제의 성적, 몸의 성장을 봅니다.', 'menu', 'diary', { btn: '열기' });
@@ -6303,12 +6605,15 @@ body{line-height:1.5}
       ['🌙', '밤일', '17세부터 밤 아르바이트가 열립니다. 보수는 매우 높지만 도덕성과 기품이 깎이고, 단속·소문 같은 위험이 따릅니다.'],
       ['🏘️', '마을 직접 이동', '마을 버튼을 누르면 세라를 직접 움직여 광장·시장·사원·탑·병영·밤 마을을 걸어 다닙니다. D-pad·스와이프·탭 이동이 되고, 건물 앞에서는 들어가기, NPC 앞에서는 말 걸기가 뜹니다. 불편하면 마을 지도 빠른 이동도 쓸 수 있습니다.'],
       ['🧑‍🤝‍🧑', '마을 NPC', '상인·음유시인·왕자·대장장이·사제·마법사 선생·병영 교관 등과 대화하면 친밀도가 오릅니다. 친해지면 선물·할인·전용 이벤트와 능력치 보너스가 생기고 결말 판정에도 더해집니다.'],
-      ['🎪', '계절 축제', '4월 봄 축제, 7월 여름 밤 시장, 10월 가을 수확제, 12월 겨울 눈 축제가 그 달에만 열립니다. 미니게임으로 돈과 명성을 얻고 한정 아이템을 살 수 있습니다.'],
-      ['📈', '시장 가격', '상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도, 시장 흥정으로도 값이 내려갑니다.'],
+      ['🎪', '계절 축제', '4월 봄 축제, 7월 여름 밤 시장, 10월 가을 수확제, 12월 겨울 눈 축제가 그 달에만 열립니다. 축제 종목은 실제 미니게임으로 겨루고, 한정 아이템도 살 수 있습니다.'],
+      ['✉️', '매달 사건', '매달 선택 사건이 하나씩 찾아옵니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라집니다. 가볍게 넘길 수도 있습니다.'],
+      ['🎯', '중반 목표', '10~12세, 13~15세, 16~18세 나이대마다 무술 대회·왕궁 무도회·마법 시험 중 하나를 목표로 고릅니다. 세 고비를 넘을 때마다 보상과 라이벌 장면이 이어집니다.'],
+      ['🎲', '미니게임 5종', '활쏘기(움직이는 과녁+바람), 시장 흥정 블랙잭(베팅금을 걸고 상인과 룬 카드 대결), 룬 외우기(순서 기억), 검술 대련(방향 막기+반격), 요리 대결(레시피 순서+불 조절). 보상은 한 달에 게임마다 한 번, 연습은 언제든 가능합니다. 기록 > 미니게임에서 열 수 있습니다.'],
+      ['📈', '시장 가격', '상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도로 값이 내려가고, 시장 흥정 블랙잭에서 이기면 이번 달 추가 할인이 붙습니다.'],
       ['📜', '소문·의뢰', '광장에서 소문을 듣고 NPC에게 의뢰를 받으세요. 의뢰는 무사수행 지역 해금·보스전과 이어지고, 전리품은 마을 상인에게 팔 수 있습니다. 보스를 잡으면 마을에서 축하 행사가 열립니다.'],
       ['🌌', '밤 마을', '15세부터 야시장·뒷골목이 열리고, 무사수행 탐험을 많이 하면 더 일찍 열립니다. 밤 전용 희귀 물품, 별보기, 비밀 이벤트가 있습니다.'],
       ['💾', '저장 슬롯', '자동 저장과 수동 슬롯 3개가 분리되어 있습니다. 기록 메뉴의 저장 슬롯에서 이름·나이·월·저장 시각을 보고 저장·불러오기·삭제할 수 있습니다.'],
-      ['⏩', '빠른 진행', '기록 > 설정에서 모두 보기·빠른 진행·장면 스킵을 고를 수 있습니다. 장면 오른쪽 위 버튼으로 한 장면만 건너뛸 수도 있고, 월간 결과는 한 장 요약으로 보여줍니다.'],
+      ['⏩', '빠른 진행', '스케줄의 빠른 편성(균형·집중·돈벌이·회복)으로 세 칸을 한 번에 채우고, 같은 편성으로 다음 달 실행이나 3개월 연속 실행도 할 수 있습니다. 기록 > 설정에서 모두 보기·빠른 진행·장면 스킵도 고를 수 있습니다.'],
       ['🏆', '결말', '18세 12월 마지막 날, 능력치와 인맥으로 ' + ENDINGS.length + '가지 결말 중 하나에 닿습니다. 미발견 결말은 도감에서 힌트를 단계별로 열 수 있습니다.']
     ];
     var h = '<p class="sheet-note">처음이시면 이것만 읽어도 충분합니다.</p>';
@@ -6601,13 +6906,14 @@ body{line-height:1.5}
       store.set(K_SET, settings);
       sayIntro('튜토리얼', '한때 왕실의 초대를 받던 가문이었습니다. 지금은 작은 저택, 남은 것은 이름과 규율뿐입니다.<br>' +
         '① <b>스케줄</b>에서 상순·중순·하순 세 칸을 짜고 한 달 실행을 누르세요. ② 피로가 높으면 휴식·병원, 골드가 부족하면 아르바이트를 넣으세요. ' +
-        '③ <b>대화</b>로 마음을 쌓고, <b>상점 &gt; 모험</b>에서는 물약·텐트·영약을 수량만큼 한 번에 살 수 있습니다. ' +
+        '③ <b>대화</b>로 마음을 쌓고, 매달 찾아오는 <b>선택 사건</b>과 나이대 <b>목표</b>를 쫓으세요. 기록 메뉴의 <b>미니게임</b>(활쏘기·흥정 블랙잭·룬·검술·요리)도 즐길 수 있습니다. ' +
         '④ 메인 화면에서는 일러스트·능력치·메뉴를 함께 보고, 전신 감상은 <b>전신 보기</b> 버튼으로 여세요.',
         z.ico + ' ' + z.n + ' · ' + b.n + ' · 이 튜토리얼은 처음 한 번만 나옵니다. 안내 건너뛰기를 누르면 바로 시작합니다');
     } else {
       if (opts.skipTutorial) { settings.tutorialSeen = true; store.set(K_SET, settings); }
       say(S.name + waGwa(S.name) + ' 함께 사는 아홉 해가 시작됩니다. 스케줄에서 이번 달 세 칸을 짜 주세요.');
     }
+    funBootstrap(true);
     after(700, function () { voice('greet'); });
     tone(523, 0.14, 'sine', 0.05);
     after(140, function () { tone(784, 0.22, 'sine', 0.045); });
@@ -6714,6 +7020,7 @@ body{line-height:1.5}
       sheetSchedule(); return;
     }
     if (act === 'planClear') { S.plan = {}; toast('편성을 비웠습니다'); sheetSchedule(); return; }
+    if (act === 'fun') { onFunAct(id); return; }
     if (act === 'planRun') { runMonth(); return; }
     if (act === 'planOpen') { planEditSlot = null; sheetSchedule(); return; }
     if (act === 'sumClose') { closeSheet(); return; }
@@ -6928,6 +7235,17 @@ body{line-height:1.5}
     if (S.gold < 450 && S.st.stress >= 55 && !S.ill) {
       out.push({ ico: '🌿', k: '요양비', t: '온천 요양은 450G·2순이라 지금 소지금 ' + fmt(S.gold) + 'G로는 ' + fmt(450 - S.gold) + 'G가 모자랍니다. 먼저 휴식 한 칸과 대화로 피로를 낮추고, 알바로 요양비를 모으신 뒤 병원에 가시는 편이 안전합니다.' });
     }
+    var gp = goalProgress();
+    if (gp && !gp.g.done) {
+      out.push({ ico: '🎯', k: '중반 목표', t: gp.t.n + ' 목표까지 ' + LABEL[gp.t.stat] + ' +' + Math.max(0, (gp.next || 0) - gp.gained) +
+        '가 남았습니다 (남은 기간 약 ' + gp.monthsLeft + '개월). ' + gp.t.classes.map(function (id) { return (actDef('class', id) || {}).n; }).join('·') +
+        ' 수업과 ' + MINI_DEFS[gp.t.mini].n + ' 연습이 도움이 됩니다.' });
+    } else if (!gp) {
+      out.push({ ico: '🎯', k: '중반 목표', t: '아직 이 나이대의 목표를 정하지 않으셨습니다. 스케줄에서 무술 대회·왕궁 무도회·마법 시험 중 하나를 골라 보십시오. 목표가 있으면 다음 달이 기다려집니다.' });
+    }
+    if (fun().pending.length) {
+      out.push({ ico: '✉️', k: '기다리는 일', t: funPendingNote() + '이(가) 기다리고 있습니다. 편성 전에 먼저 확인하시지요.' });
+    }
     out.push({ ico: '🧭', k: '진로', t: careerLine() });
     if (S.audienceLv < 3 && (v.grace || 0) >= (AUDIENCE[S.audienceLv] ? AUDIENCE[S.audienceLv].req.grace : 999)) {
       out.push({ ico: '👑', k: '알현', t: '기품이 ' + Math.round(v.grace) + '에 이르렀습니다. 다음 단계 알현을 올리실 수 있습니다. 궁정의 문이 하나 열립니다.' });
@@ -6978,6 +7296,1726 @@ body{line-height:1.5}
     if (!dot) return;
     dot.hidden = !butlerAlert();
   }
+
+  /* ================= 재미 확장: 월간 사건 · 중반 목표 · 라이벌 장면 · 미니게임 =================
+     108개월이 반복으로 느껴지지 않도록, 매달 선택 사건이 하나씩 오고,
+     나이대마다 목표를 골라 쫓고, 축제·시장·훈련장에서 실제로 손으로 하는
+     미니게임 다섯 종을 즐길 수 있다. 보상은 한 달에 게임마다 한 번만
+     받을 수 있어 연습은 마음껏, 농사는 못 하게 막았다. */
+  function defaultFun() {
+    return {
+      v: 1, pending: [], seen: {}, log: [], lastEventKey: '', eventCount: 0,
+      goal: null, goalHistory: [], goalPickChapter: -1,
+      mini: { best: {}, plays: {}, rewardMonth: {}, lastGrade: {} },
+      haggleRate: 0, haggleMonth: '', rivalLast: -99, rivalChatSeen: {}
+    };
+  }
+  function normalizeFun(f) {
+    var d = defaultFun();
+    if (!f || typeof f !== 'object' || Array.isArray(f)) return d;
+    for (var k in d) if (f[k] === undefined) f[k] = d[k];
+    if (!Array.isArray(f.pending)) f.pending = [];
+    if (!Array.isArray(f.log)) f.log = [];
+    if (!Array.isArray(f.goalHistory)) f.goalHistory = [];
+    if (!f.seen || typeof f.seen !== 'object') f.seen = {};
+    if (!f.rivalChatSeen || typeof f.rivalChatSeen !== 'object') f.rivalChatSeen = {};
+    if (!f.mini || typeof f.mini !== 'object') f.mini = d.mini;
+    ['best', 'plays', 'rewardMonth', 'lastGrade'].forEach(function (k) {
+      if (!f.mini[k] || typeof f.mini[k] !== 'object') f.mini[k] = {};
+    });
+    return f;
+  }
+  function fun() {
+    if (!S.fun) S.fun = defaultFun();
+    return normalizeFun(S.fun);
+  }
+  function monthKeyOf(age, month) { return age * 12 + month; }
+  function curMonthKey() { return monthKeyOf(S.age, S.month); }
+  function chapterOf(age) { return age <= 12 ? 0 : (age <= 15 ? 1 : 2); }
+  var CHAPTERS = [
+    { n: '첫 무대', ages: '10~12세', desc: '아직은 작지만, 처음 이름을 알리는 시기' },
+    { n: '이름을 알리는 해', ages: '13~15세', desc: '왕국이 그녀를 알아보기 시작하는 시기' },
+    { n: '왕관에 닿는 길', ages: '16~18세', desc: '결말이 가까워지는 마지막 시기' }
+  ];
+  function funLog(title, text) {
+    var f = fun();
+    f.log.unshift({ age: S.age, month: S.month, title: title, text: text });
+    f.log = f.log.slice(0, 40);
+  }
+  function queueFun(item) {
+    var f = fun();
+    for (var i = 0; i < f.pending.length; i++) {
+      if (f.pending[i].type === item.type && f.pending[i].key === item.key) return;
+    }
+    f.pending.push(item);
+  }
+
+  /* ---------------- 중반 목표 ---------------- */
+  var GOAL_TRACKS = {
+    martial: { id: 'martial', n: '무술 대회', ico: '⚔️', stat: 'str', sub: 'hp', mini: 'sword',
+      rival: 'kailyn', classes: ['sword', 'martial'],
+      desc: '검과 몸을 단련해 대회 무대에서 카일린과 어깨를 나란히 한다.',
+      final: '대회 결승 무대에 서는 것' },
+    ball: { id: 'ball', n: '왕궁 무도회', ico: '💃', stat: 'grace', sub: 'charm', mini: 'archery',
+      rival: 'lea', classes: ['etiquette', 'dance'],
+      desc: '예법과 매력을 갈고닦아 무도회의 중심에 서고, 레아를 넘어선다.',
+      final: '무도회 첫 곡의 주인공이 되는 것' },
+    magic: { id: 'magic', n: '마법 시험', ico: '🔮', stat: 'int', sub: 'sense', mini: 'rune',
+      rival: 'luna', classes: ['magic', 'study'],
+      desc: '주문과 학문을 파고들어 탑의 시험을 통과하고, 루나와 겨룬다.',
+      final: '탑의 최종 시험에 합격하는 것' }
+  };
+  function goalTargets(chapter) {
+    /* 나이대가 오를수록 요구 상승폭이 커진다 (수업 단계 상승과 맞춘 값) */
+    return chapter === 0 ? [55, 120, 195] : (chapter === 1 ? [70, 150, 240] : [80, 170, 270]);
+  }
+  function pickGoal(trackId) {
+    var t = GOAL_TRACKS[trackId];
+    if (!t) return;
+    var f = fun(), ch = chapterOf(S.age), v = statView();
+    f.goal = {
+      chapter: ch, track: trackId, startAge: S.age, startMonth: S.month,
+      base: Math.round(v[t.stat] || 0), baseSub: Math.round(v[t.sub] || 0),
+      targets: goalTargets(ch), claimed: [false, false, false], done: false,
+      miniBestAtStart: (f.mini.best[t.mini] || 0)
+    };
+    f.goalPickChapter = ch;
+    f.pending = f.pending.filter(function (x) { return x.type !== 'goalPick'; });
+    funLog('목표 선택', CHAPTERS[ch].n + ' · ' + t.n + '을(를) 목표로 정했다.');
+    save();
+  }
+  function goalProgress() {
+    var f = fun(), g = f.goal;
+    if (!g) return null;
+    var t = GOAL_TRACKS[g.track];
+    var v = statView();
+    var cur = Math.round(v[t.stat] || 0);
+    var gained = cur - g.base;
+    var stage = 0;
+    while (stage < 3 && gained >= g.targets[stage]) stage++;
+    var next = stage < 3 ? g.targets[stage] : null;
+    var pct = next ? clamp(gained / next * 100, 0, 100) : 100;
+    var monthsLeft = Math.max(0, (12 + chEndAge(g.chapter) * 12) - curMonthKey());
+    return { g: g, t: t, cur: cur, gained: gained, stage: stage, next: next, pct: pct, monthsLeft: monthsLeft };
+  }
+  function chEndAge(ch) { return [12, 15, 18][ch]; }
+  function goalReward(stage, chapter) {
+    var mul = 1 + chapter * 0.7;
+    if (stage === 0) return { gold: Math.round(150 * mul), stress: -6 };
+    if (stage === 1) return { gold: Math.round(320 * mul), fame: 1, stress: -8 };
+    return { gold: Math.round(650 * mul), fame: 2, stress: -10 };
+  }
+  function checkGoal() {
+    if (!S || S.ended) return;
+    var f = fun(), g = f.goal;
+    if (!g || g.done) return;
+    if (g.chapter !== chapterOf(S.age)) return;
+    var p = goalProgress();
+    for (var i = 0; i < 3; i++) {
+      if (!g.claimed[i] && p.gained >= g.targets[i]) {
+        g.claimed[i] = true;
+        var rw = goalReward(i, g.chapter);
+        rw[p.t.stat] = 3 + i * 2;
+        applyFx(rw);
+        S.aff = clamp(S.aff + 3 + i * 2, 0, 100);
+        var label = ['첫 고비', '중간 고비', '최종 목표'][i];
+        funLog('목표 달성', p.t.n + ' · ' + label + '를 넘었다. (' + LABEL[p.t.stat] + ' +' + p.gained + ')');
+        toast('🎯 목표 달성 · ' + p.t.n + ' ' + label + ' · ' + fxSummary(rw));
+        sfx.lvl();
+        if (i === 2) {
+          g.done = true;
+          f.goalHistory.push({ chapter: g.chapter, track: g.track, stage: 3, atAge: S.age });
+          queueFun({ type: 'goalDone', key: 'g' + g.chapter + g.track });
+        }
+        save();
+      }
+    }
+  }
+  function finalizeGoal(oldChapter) {
+    var f = fun(), g = f.goal;
+    if (!g || g.chapter !== oldChapter) return;
+    var p = goalProgress();
+    var stage = g.claimed.filter(Boolean).length;
+    if (!g.done) {
+      f.goalHistory.push({ chapter: g.chapter, track: g.track, stage: stage, atAge: S.age });
+      funLog('목표 마감', CHAPTERS[oldChapter].n + ' · ' + p.t.n + '은(는) ' + stage + '/3단계까지 닿았다.');
+      if (stage >= 2) { applyFx({ gold: 200, fame: 1 }); toast('🎯 ' + p.t.n + ' 목표를 훌륭히 마쳤습니다 · +200G · 명성 +1'); }
+      else if (stage === 1) { applyFx({ gold: 90 }); toast('🎯 ' + p.t.n + ' 목표의 첫 고비를 넘긴 채 마쳤습니다 · +90G'); }
+      else toast('🎯 ' + p.t.n + ' 목표는 아쉽게 닿지 못했습니다. 다음 나이대에서 다시 도전하세요');
+    }
+    f.goal = null;
+    save();
+  }
+  function goalCardHTML(compact) {
+    var f = fun();
+    var ch = chapterOf(S.age);
+    var p = goalProgress();
+    var h = '<div class="fun-card">';
+    if (!p || p.g.chapter !== ch) {
+      h += '<div class="fc-k">중반 목표 · ' + CHAPTERS[ch].ages + '</div>' +
+        '<div class="fc-t">🎯 ' + CHAPTERS[ch].n + '의 목표를 정하세요</div>' +
+        '<div class="fc-s">' + CHAPTERS[ch].desc + '. 무술 대회·왕궁 무도회·마법 시험 중 하나를 고르면, ' +
+        '나이대가 끝날 때까지 세 고비를 쫓으며 보상과 라이벌 장면이 이어집니다.</div>' +
+        '<div class="fun-btns"><button data-act="fun" data-id="goalPick">목표 고르기</button></div>';
+    } else {
+      var rival = rivalById(p.t.rival);
+      h += '<div class="fc-k">중반 목표 · ' + CHAPTERS[ch].n + ' (' + CHAPTERS[ch].ages + ')</div>' +
+        '<div class="fc-t">' + p.t.ico + ' ' + p.t.n + (p.g.done ? ' · 달성 완료 🏆' : '') + '</div>' +
+        '<div class="fc-s">' + LABEL[p.t.stat] + ' <b>' + p.cur + '</b> (목표 시작 ' + p.g.base + ' · +' + Math.max(0, p.gained) + ')' +
+        (p.next ? ' · 다음 고비까지 <b>+' + (p.next - p.gained) + '</b>' : ' · 세 고비를 모두 넘었습니다') +
+        '<br>라이벌 ' + esc(rival.n) + ' · 사이 ' + bondLabel(bondOf(p.t.rival)) +
+        (p.g.done ? '' : ' · 남은 기간 약 ' + p.monthsLeft + '개월') + '</div>' +
+        '<div class="fun-bar"><b style="width:' + Math.round(p.pct) + '%"></b></div>' +
+        '<div class="fun-miles">' + p.g.targets.map(function (tg, i) {
+          return '<span class="' + (p.g.claimed[i] ? 'on' : '') + '">' + (p.g.claimed[i] ? '✔ ' : '') +
+            ['첫 고비', '중간 고비', '최종 목표'][i] + ' +' + tg + '</span>';
+        }).join('') + '</div>';
+      if (!compact) {
+        h += '<div class="fun-btns">' +
+          '<button data-act="fun" data-id="mini:' + p.t.mini + '">' + MINI_DEFS[p.t.mini].ico + ' ' + MINI_DEFS[p.t.mini].n + ' 연습</button>' +
+          '<button class="alt" data-act="fun" data-id="hub">미니게임 전체</button></div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+  function openGoalPick() {
+    var ch = chapterOf(S.age), v = statView();
+    var h = '<p class="sheet-note"><b>' + CHAPTERS[ch].n + '</b> (' + CHAPTERS[ch].ages + ') — ' + CHAPTERS[ch].desc + '.' +
+      '<br>목표는 이 나이대가 끝날 때까지 이어지고, 고비를 넘을 때마다 골드·명성·친밀도가 옵니다. ' +
+      '지금 가장 높은 쪽을 고르면 수월하고, 약한 쪽을 고르면 그만큼 크게 자랍니다.</p>';
+    Object.keys(GOAL_TRACKS).forEach(function (id) {
+      var t = GOAL_TRACKS[id], rival = rivalById(t.rival);
+      var tg = goalTargets(ch);
+      h += '<button class="ev-choice" data-act="fun" data-id="goalSet:' + id + '">' +
+        '<span class="ec-ico">' + t.ico + '</span><span><b>' + t.n + ' · ' + LABEL[t.stat] + ' ' + Math.round(v[t.stat] || 0) + '</b>' +
+        '<span>' + t.desc + '<br>고비 · ' + LABEL[t.stat] + ' +' + tg[0] + ' → +' + tg[1] + ' → +' + tg[2] +
+        ' · 라이벌 ' + esc(rival.n) + ' · 관련 미니게임 ' + MINI_DEFS[t.mini].n + '</span></span></button>';
+    });
+    h += '<button class="pq wide back" data-act="fun" data-id="goalLater">나중에 정하기 (스케줄에서 언제든)</button>';
+    openSheet('🎯 ' + CHAPTERS[ch].n + '의 목표', h);
+  }
+  function openGoalDone() {
+    var f = fun();
+    var hist = f.goalHistory[f.goalHistory.length - 1];
+    var t = hist ? GOAL_TRACKS[hist.track] : null;
+    if (!t) return;
+    var rival = rivalById(t.rival);
+    var lines = {
+      martial: '결승 무대에서 검을 거두자 관중이 일어섰다. 카일린이 먼저 손을 내밀었다. "…오늘은 네가 위야. 다음엔 내가 이겨."',
+      ball: '첫 곡이 시작되자 홀의 시선이 한곳으로 모였다. 레아가 부채를 접으며 웃었다. "오늘 밤의 주인공은 당신이네요. 인정할게요."',
+      magic: '탑의 종이 울렸다. 합격자 명단 맨 위에 그녀의 이름이 있었다. 루나가 안경을 고쳐 쓰며 말했다. "…예상보다 빨랐네요. 축하해요."'
+    };
+    var h = '<div class="rival-note"><img src="' + rival.img + '" alt="' + esc(rival.n) + '"><div><b>' + t.ico + ' ' + t.n + ' 최종 목표 달성</b>' +
+      '<span>' + CHAPTERS[hist.chapter].n + '의 목표였던 「' + t.final + '」을(를) 해냈습니다.</span></div></div>' +
+      '<p class="sheet-note" style="font-size:12.5px">' + esc(lines[t.id]) + '</p>' +
+      '<button class="btn btn-main wide" data-act="fun" data-id="goalDoneOk">자랑스럽게 돌아가기</button>';
+    openSheet('🏆 목표 달성', h);
+    voice('win');
+  }
+
+  /* ---------------- 매달 선택 사건 ---------------- */
+  function evChoice(t, sub, fx, line, extra) {
+    var c = { t: t, sub: sub, fx: fx, line: line };
+    if (extra) for (var k in extra) c[k] = extra[k];
+    return c;
+  }
+  var MONTH_EVENTS = [
+    { id: 'guest', ico: '🚪', title: '갑작스러운 손님', minAge: 10,
+      text: '저녁 무렵, 먼 친척이라는 노부인이 저택을 찾아왔다. 옛 가문의 이야기를 아는 듯, 차를 마시며 그녀를 오래 바라보았다.',
+      choices: [
+        evChoice('정중히 맞아 옛이야기를 듣는다', '기품·도덕성↑ · 피로 조금↑', { grace: [3, 5], moral: [2, 3], stress: [2, 4] }, '노부인은 돌아가며 말했다. "이 집의 예법은 아직 살아 있구나."', { aff: 3 }),
+        evChoice('직접 차와 과자를 대접한다', '매력↑ · 친밀도↑', { charm: [3, 4], sense: [1, 2], stress: [1, 3] }, '서툰 손놀림이었지만 노부인은 웃으며 과자를 두 개나 먹었다.', { aff: 5 }),
+        evChoice('피곤하다며 일찍 방으로 보낸다', '피로↓ · 기품 조금↓', { stress: [-7, -4], grace: [-2, -1] }, '조용한 밤을 얻었지만, 문 닫히는 소리가 조금 오래 남았다.', { aff: -1 })
+      ] },
+    { id: 'rumor', ico: '🗣️', title: '마을에 도는 소문', minAge: 10,
+      text: '시장에서 그녀의 이름이 오르내린다는 소문이 들려왔다. 좋은 말 반, 부풀려진 말 반이었다.',
+      choices: [
+        evChoice('광장에 나가 직접 모습을 보인다', '매력·명성 기회 · 피로↑', { charm: [2, 4], stress: [3, 5] }, '사람들이 그녀를 보고 수군거림을 멈췄다. 소문은 얼굴을 보면 힘을 잃는다.', { fameChance: 0.45 }),
+        evChoice('신경 쓰지 않고 할 일을 한다', '도덕성·감수성↑', { moral: [2, 4], sense: [1, 3], stress: [-2, 0] }, '며칠 뒤 소문은 다른 이야기에 밀려 사라졌다.'),
+        evChoice('소문의 출처를 캐묻는다', '지력↑ · 피로↑', { int: [2, 4], stress: [4, 6] }, '출처는 질투 많은 상인의 입이었다. 알고 나니 허무했다.')
+      ] },
+    { id: 'rain', ico: '🌧️', title: '비 오는 오후', minAge: 10, months: [3, 4, 5, 6, 7, 8, 9],
+      text: '갑자기 비가 쏟아져 마당의 빨래와 장작이 젖기 시작했다. 하인은 한 명뿐이고, 비는 점점 거세졌다.',
+      choices: [
+        evChoice('직접 뛰어나가 함께 걷는다', '체력·도덕성↑ · 피로↑', { hp: [2, 4], moral: [2, 3], stress: [4, 6] }, '흠뻑 젖었지만 장작은 지켰다. 아빠가 수건을 들고 현관에서 기다리고 있었다.', { aff: 5 }),
+        evChoice('창가에서 비 구경을 하며 시를 쓴다', '감수성·예술성↑ · 피로↓', { sense: [3, 5], art: [2, 3], stress: [-6, -3] }, '빗소리를 옮긴 시 한 편이 남았다. 빨래는 내일 다시 널면 된다.'),
+        evChoice('따뜻한 차를 끓여 하인에게 건넨다', '신앙·친밀도↑', { faith: [2, 3], moral: [1, 2], stress: [-3, -1] }, '하인이 젖은 손으로 찻잔을 받았다. "아가씨도 참…"', { aff: 3 })
+      ] },
+    { id: 'letter_friend', ico: '✉️', title: '이름 없는 편지', minAge: 11,
+      text: '문틈에 편지 한 통이 끼워져 있었다. 보낸 이는 없고, 안에는 짧은 응원 한 줄과 말린 꽃이 들어 있었다.',
+      choices: [
+        evChoice('꽃을 책갈피에 끼워 둔다', '감수성↑ · 피로↓', { sense: [2, 4], stress: [-6, -3] }, '누군지 몰라도, 응원받는 기분은 오래 남았다.', { aff: 2 }),
+        evChoice('답장을 써서 문 앞에 둔다', '예술성·매력↑', { art: [2, 3], charm: [1, 3], stress: [1, 2] }, '다음 날 답장은 사라져 있었다. 대신 작은 조약돌이 놓여 있었다.'),
+        evChoice('장난이라 여기고 버린다', '지력 조금↑', { int: [1, 2] }, '편지는 사라졌지만, 그 한 줄은 며칠 동안 머릿속에 남았다.')
+      ] },
+    { id: 'market_day', ico: '🧺', title: '시장 장날', minAge: 10,
+      text: '오늘은 한 달에 한 번 서는 큰 장날. 골목마다 노점이 늘어서고, 흥정 소리가 저택까지 들려왔다.',
+      choices: [
+        evChoice('상인과 블랙잭으로 흥정한다', '룬 카드 블랙잭 · 베팅금을 걸고 흥정', {}, '상인이 룬 카드를 섞으며 자리를 권했다.', { mini: 'haggle' }),
+        evChoice('장바구니를 들고 알뜰히 장을 본다', '감수성↑ · 골드 조금 절약', { sense: [2, 3], gold: [30, 70], stress: [2, 3] }, '값을 비교해 가며 산 덕에 동전이 남았다.'),
+        evChoice('구경만 하며 거리를 걷는다', '매력↑ · 피로↓', { charm: [1, 3], stress: [-5, -2] }, '사지는 않았지만 눈이 즐거운 오후였다.')
+      ] },
+    { id: 'stray', ico: '🐈', title: '길 잃은 고양이', minAge: 10,
+      text: '저택 담장 아래에서 새끼 고양이가 울고 있었다. 목에는 낡은 방울이 달려 있어 주인이 있는 듯했다.',
+      choices: [
+        evChoice('주인을 찾아 마을을 돈다', '도덕성↑ · 마을 명성↑ · 피로↑', { moral: [3, 5], stress: [4, 6] }, '해 질 무렵 주인을 찾았다. 할머니는 눈물을 글썽이며 과일 바구니를 안겼다.', { villageFame: 4, gold: [0, 40] }),
+        evChoice('하룻밤 재우고 먹이를 준다', '감수성·신앙↑ · 피로↓', { sense: [2, 4], faith: [1, 2], stress: [-4, -2] }, '고양이는 무릎 위에서 잠들었다. 다음 날 아침, 스스로 담을 넘어갔다.', { aff: 3 }),
+        evChoice('모른 척 지나간다', '피로↓ · 도덕성 조금↓', { stress: [-3, -1], moral: [-2, -1] }, '울음소리가 한참 따라왔다. 그날 밤 꿈에도 나왔다.')
+      ] },
+    { id: 'exam', ico: '📝', title: '스승의 쪽지 시험', minAge: 10,
+      text: '스승이 예고 없이 쪽지 시험을 냈다. 요즘 배운 것들이 머릿속에서 뒤엉켜 있었다.',
+      choices: [
+        evChoice('침착하게 아는 것부터 쓴다', '지력↑ · 피로↑', { int: [4, 6], stress: [3, 5] }, '다 쓰지는 못했지만 스승이 고개를 끄덕였다. "생각하는 순서가 좋아졌구나."'),
+        evChoice('솔직히 모른다고 말한다', '도덕성↑ · 친밀도↑', { moral: [3, 4], int: [1, 2] }, '스승은 화내지 않았다. 대신 그 부분을 처음부터 다시 가르쳐 주었다.', { aff: 3 }),
+        evChoice('옆자리 답을 슬쩍 본다', '지력 조금↑ · 도덕성↓', { int: [2, 3], moral: [-4, -2], stress: [2, 4] }, '점수는 나왔지만 마음이 찜찜했다. 아빠에게는 말하지 못했다.', { aff: -2 })
+      ] },
+    { id: 'festival_prep', ico: '🎪', title: '축제 준비 소동', minAge: 10, months: [3, 9],
+      text: '다음 달 축제를 앞두고 마을이 분주했다. 광장 무대를 꾸미는 일손이 부족하다는 소식이 왔다.',
+      choices: [
+        evChoice('무대 꾸미기를 돕는다', '예술성·마을 명성↑ · 피로↑', { art: [3, 5], stress: [4, 6] }, '꽃과 천으로 꾸민 무대가 완성됐다. 축제 날, 그 무대를 보면 뿌듯할 것이다.', { villageFame: 5 }),
+        evChoice('출전 종목을 정해 연습한다', '목표 능력치 연습 · 피로↑', { stress: [3, 5] }, '축제까지 남은 시간을 세어 보며 연습 계획을 세웠다.', { goalTrain: true }),
+        evChoice('집에서 조용히 쉰다', '피로 크게↓', { stress: [-12, -8], hp: [1, 2] }, '축제 전의 휴식도 준비의 일부다.')
+      ] },
+    { id: 'snow', ico: '❄️', title: '첫눈 내리는 날', minAge: 10, months: [12, 1, 2],
+      text: '아침에 일어나니 세상이 하얗게 덮여 있었다. 마당의 발자국은 아직 그녀의 것뿐이었다.',
+      choices: [
+        evChoice('눈사람을 크게 만든다', '체력·감수성↑ · 피로↑', { hp: [2, 4], sense: [2, 3], stress: [3, 5] }, '아빠의 낡은 목도리를 둘러 준 눈사람이 현관을 지켰다.', { aff: 4 }),
+        evChoice('창가에서 눈 내리는 풍경을 그린다', '예술성↑ · 피로↓', { art: [3, 5], stress: [-5, -2] }, '흰 종이에 흰 눈을 그리는 법을 배운 날이었다.'),
+        evChoice('따뜻한 방에서 책을 읽는다', '지력↑ · 피로↓', { int: [3, 4], stress: [-6, -3] }, '눈 오는 날의 독서는 유난히 깊이 남았다.')
+      ] },
+    { id: 'heat', ico: '☀️', title: '무더운 한낮', minAge: 10, months: [6, 7, 8],
+      text: '한낮의 더위가 저택을 눌렀다. 우물물은 미지근하고, 부채질도 소용이 없었다.',
+      choices: [
+        evChoice('시냇가에 발을 담근다', '체력·감수성↑ · 피로↓', { hp: [1, 3], sense: [2, 3], stress: [-8, -5] }, '차가운 물에 발을 담그자 더위가 한결 물러갔다.'),
+        evChoice('그늘에서 낮잠을 잔다', '피로 크게↓', { stress: [-14, -10] }, '매미 소리를 자장가 삼아 푹 잤다.'),
+        evChoice('더위를 이기며 훈련을 이어 간다', '근력·체력↑ · 피로↑↑', { str: [3, 5], hp: [2, 3], stress: [8, 11] }, '땀으로 흠뻑 젖었지만, 이런 날의 훈련은 몸에 남는다.')
+      ] },
+    { id: 'harvest', ico: '🌾', title: '수확의 계절', minAge: 10, months: [9, 10, 11],
+      text: '마을 농가에서 일손을 구한다는 소식이 왔다. 곡식 자루를 나르는 일이라 보수는 넉넉했다.',
+      choices: [
+        evChoice('하루 일손을 돕는다', '근력↑ · 골드↑ · 피로↑', { str: [2, 4], gold: [90, 150], stress: [6, 8] }, '해 질 무렵, 농부가 곡식 한 자루와 동전을 함께 건넸다.', { villageFame: 3 }),
+        evChoice('수확한 곡식으로 요리를 배운다', '요리 미니게임 · 감수성↑', {}, '농가의 부엌에서 제철 요리를 배우기로 했다.', { mini: 'cooking' }),
+        evChoice('단풍길을 산책한다', '감수성·예술성↑ · 피로↓', { sense: [2, 4], art: [1, 3], stress: [-6, -3] }, '낙엽 밟는 소리가 하루 종일 따라왔다.')
+      ] },
+    { id: 'blossom', ico: '🌸', title: '꽃피는 봄날', minAge: 10, months: [3, 4, 5],
+      text: '저택 뒤 언덕에 꽃이 만발했다. 바람이 불 때마다 꽃잎이 방 안까지 날아들었다.',
+      choices: [
+        evChoice('활쏘기 연습을 한다', '활쏘기 미니게임 · 체력·명성', {}, '꽃잎 흩날리는 언덕에 과녁을 세웠다.', { mini: 'archery' }),
+        evChoice('꽃다발을 만들어 아빠에게 준다', '매력↑ · 친밀도↑↑', { charm: [2, 4], stress: [-4, -2] }, '아빠는 꽃다발을 식탁 한가운데 꽂아 두었다. 며칠 동안 그 자리에 있었다.', { aff: 7 }),
+        evChoice('꽃잎을 모아 향낭을 만든다', '예술성·감수성↑', { art: [2, 4], sense: [1, 3], stress: [-3, -1] }, '말린 꽃잎 향이 서랍 속에 오래 남았다.')
+      ] },
+    { id: 'old_book', ico: '📚', title: '서고의 낡은 책', minAge: 12,
+      text: '서고 구석에서 표지가 떨어진 책을 발견했다. 왕국의 옛 지도와 지워진 이름들이 빼곡했다.',
+      choices: [
+        evChoice('밤새 읽어 본다', '지력·감수성↑ · 피로↑', { int: [4, 6], sense: [2, 3], stress: [4, 6] }, '지워진 이름 중 하나가 가문의 성이었다. 심장이 뛰었다.'),
+        evChoice('아빠에게 보여 주고 묻는다', '기품·도덕성↑ · 친밀도↑', { grace: [2, 4], moral: [2, 3] }, '아빠는 오래 침묵하다가 옛이야기를 조금 들려주었다.', { aff: 6 }),
+        evChoice('제자리에 돌려놓는다', '피로↓', { stress: [-4, -2] }, '아직은 알 때가 아닌 것 같았다. 책은 그 자리에 남았다.')
+      ] },
+    { id: 'injured', ico: '🩹', title: '다친 여행자', minAge: 11,
+      text: '저택 앞길에서 발목을 다친 여행자가 주저앉아 있었다. 다음 마을까지는 한참이었다.',
+      choices: [
+        evChoice('부축해 저택에서 쉬게 한다', '도덕성·신앙↑ · 피로↑', { moral: [4, 6], faith: [2, 3], stress: [3, 5] }, '여행자는 떠나며 작은 부적을 건넸다. "은혜는 갚는 법입니다."', { villageFame: 4 }),
+        evChoice('물과 빵만 건네고 길을 알려 준다', '도덕성↑', { moral: [2, 3], stress: [1, 2] }, '여행자는 고맙다며 절뚝이며 길을 떠났다.'),
+        evChoice('바쁘다며 지나친다', '도덕성↓ · 피로↓', { moral: [-4, -2], stress: [-3, -1] }, '뒤돌아보지 않으려 했지만, 그 모습이 자꾸 떠올랐다.')
+      ] },
+    { id: 'dream', ico: '🌙', title: '이상한 꿈', minAge: 10,
+      text: '왕관 쓴 여인이 거울 속에서 그녀를 바라보는 꿈을 꿨다. 여인의 얼굴은 그녀와 닮아 있었다.',
+      choices: [
+        evChoice('꿈을 일기에 적어 둔다', '감수성·예술성↑', { sense: [3, 4], art: [1, 3], stress: [-2, 0] }, '적어 두니 꿈이 조금 덜 무섭고, 조금 더 선명해졌다.'),
+        evChoice('아빠에게 꿈 이야기를 한다', '친밀도↑ · 피로↓', { stress: [-6, -3], faith: [1, 2] }, '아빠는 웃으며 말했다. "그 여인은 미래의 너란다."', { aff: 5 }),
+        evChoice('잊으려 애쓰며 일찍 일어난다', '체력↑ · 피로↑', { hp: [1, 3], stress: [3, 5] }, '새벽 마당을 돌며 꿈을 털어 냈다.')
+      ] },
+    { id: 'contest_notice', ico: '📜', title: '대회 공고문', minAge: 12,
+      text: '광장 게시판에 각종 대회 공고가 붙었다. 검술제, 백일장, 무도회… 이름이 실린 공고문을 한참 바라보았다.',
+      choices: [
+        evChoice('검술 대련으로 몸을 푼다', '검술 대련 미니게임 · 근력↑', {}, '연병장으로 향해 목검을 들었다.', { mini: 'sword' }),
+        evChoice('룬 주문을 복습한다', '룬 외우기 미니게임 · 지력↑', {}, '탑의 시험을 떠올리며 룬을 외우기 시작했다.', { mini: 'rune' }),
+        evChoice('공고문을 베껴 와 계획을 세운다', '지력·기품↑', { int: [2, 3], grace: [2, 3], stress: [1, 3] }, '달력에 대회 날짜를 표시했다. 목표가 눈에 보이니 마음이 단단해졌다.')
+      ] },
+    { id: 'merchant_offer', ico: '🪙', title: '상인의 제안', minAge: 12,
+      text: '상단주가 찾아와 제안했다. "아가씨의 이름으로 작은 가게를 열어 보지 않겠습니까? 이익은 나누지요."',
+      choices: [
+        evChoice('장부를 살펴보고 투자한다 (150G)', '골드 변동 · 지력↑', { int: [3, 5], stress: [2, 4] }, '장부는 꼼꼼했다. 몇 달 뒤, 작은 이익이 돌아올지도 모른다.', { cost: 150, invest: true }),
+        evChoice('정중히 거절한다', '기품·도덕성↑', { grace: [2, 4], moral: [1, 3] }, '"아직은 배울 때입니다." 상단주는 고개를 끄덕였다.'),
+        evChoice('블랙잭 한 판으로 조건을 정한다', '룬 카드 블랙잭 · 베팅금을 걸고 흥정', {}, '상단주가 룬 카드를 꺼냈다. "값은 카드로 정합시다."', { mini: 'haggle' })
+      ] },
+    { id: 'temple_bell', ico: '🔔', title: '신전의 종소리', minAge: 10,
+      text: '새벽, 신전의 종이 평소보다 길게 울렸다. 마을 사람들이 하나둘 신전으로 향했다.',
+      choices: [
+        evChoice('함께 기도하러 간다', '신앙·도덕성↑ · 피로↓', { faith: [4, 6], moral: [1, 3], stress: [-6, -3] }, '종소리 아래에서 마음이 고요해졌다.', { villageFame: 2 }),
+        evChoice('종소리를 들으며 노래를 만든다', '예술성·감수성↑', { art: [3, 5], sense: [2, 3], stress: [-3, -1] }, '종소리의 음을 악보에 옮겼다.'),
+        evChoice('이불 속에서 더 잔다', '피로 크게↓', { stress: [-12, -8] }, '종소리는 자장가가 되었다.')
+      ] },
+    { id: 'lost_child', ico: '🧒', title: '길 잃은 아이', minAge: 13,
+      text: '시장 한복판에서 아이가 울며 엄마를 찾고 있었다. 사람들은 바쁘게 지나칠 뿐이었다.',
+      choices: [
+        evChoice('손을 잡고 엄마를 찾아 준다', '도덕성·매력↑ · 마을 명성↑', { moral: [3, 5], charm: [2, 3], stress: [3, 5] }, '엄마를 찾은 아이가 그녀의 치맛자락을 꼭 쥐었다가 놓았다.', { villageFame: 5, aff: 2 }),
+        evChoice('상인에게 맡기고 간다', '도덕성 조금↑', { moral: [1, 2] }, '상인이 아이를 안아 달랬다. 뒤돌아보니 울음은 그쳐 있었다.'),
+        evChoice('모른 척 지나간다', '도덕성↓', { moral: [-3, -2], stress: [-2, 0] }, '그날 저녁, 괜히 마음이 무거웠다.')
+      ] },
+    { id: 'star_fall', ico: '🌠', title: '별똥별', minAge: 10,
+      text: '밤하늘에 별똥별이 길게 떨어졌다. 소원을 빌 시간은 아주 짧았다.',
+      choices: [
+        evChoice('눈을 감고 소원을 빈다', '감수성·신앙↑ · 피로↓', { sense: [3, 5], faith: [1, 3], stress: [-6, -3] }, '무슨 소원을 빌었는지는 비밀이었다. 아빠에게도 말하지 않았다.', { aff: 2 }),
+        evChoice('별자리 책을 꺼내 찾아본다', '지력↑ · 피로↑', { int: [3, 5], stress: [2, 4] }, '떨어진 별의 이름을 찾아냈다. 루나에게 자랑할 수 있겠다.', { bond: { luna: 3 } }),
+        evChoice('아빠를 깨워 함께 본다', '친밀도↑↑ · 피로↑', { sense: [2, 3], stress: [2, 3] }, '졸린 눈의 아빠와 나란히 앉아 밤하늘을 보았다.', { aff: 7 })
+      ] }
+  ];
+  /* 라이벌과의 짧은 장면 — 월간 사건으로도, 조우에서도 만난다 */
+  var RIVAL_SCENES = {
+    lea: [
+      { title: '레아의 부채', text: '무도회장 복도에서 레아가 부채를 접으며 말을 걸었다. "다음 무대, 기대하고 있어요. …그 드레스, 잘 어울리네요."',
+        choices: [
+          evChoice('웃으며 칭찬을 돌려준다', '매력·기품↑ · 레아와 가까워짐', { charm: [2, 4], grace: [1, 3] }, '레아의 눈이 잠시 동그래졌다. "…흥, 말은 잘하네요." 귀가 조금 붉었다.', { bond: { lea: 8 } }),
+          evChoice('"다음 무대에서 봐요"라고 맞선다', '기품↑ · 경쟁심↑', { grace: [3, 5], stress: [2, 3] }, '레아가 미소 지었다. "좋아요. 그 말, 후회하게 해 드릴게요."', { bond: { lea: -3 } }),
+          evChoice('예법대로 인사하고 지나간다', '기품↑', { grace: [2, 3] }, '흠잡을 데 없는 인사였다. 레아가 부채 너머로 오래 바라보았다.', { bond: { lea: 2 } })
+        ] },
+      { title: '레아의 고민', text: '정원 벤치에 레아가 혼자 앉아 있었다. 늘 당당하던 어깨가 오늘은 조금 처져 있었다. "…아무것도 아니에요."',
+        choices: [
+          evChoice('옆에 앉아 조용히 함께 있는다', '감수성↑ · 레아와 가까워짐', { sense: [2, 4], stress: [-3, -1] }, '한참 뒤 레아가 작게 말했다. "…고마워요. 이런 건 처음이라."', { bond: { lea: 12 }, aff: 2 }),
+          evChoice('차 한 잔을 건넨다', '매력↑ · 레아와 가까워짐', { charm: [2, 3] }, '레아는 찻잔을 두 손으로 감쌌다. "공작가에서는 이런 거, 아무도 안 해 줘요."', { bond: { lea: 9 } }),
+          evChoice('못 본 척 지나간다', '피로↓', { stress: [-4, -2] }, '자존심 강한 그녀에게는 그게 배려일지도 모른다.', { bond: { lea: 1 } })
+        ] }
+    ],
+    kailyn: [
+      { title: '카일린의 목검', text: '훈련장에서 카일린이 목검을 던져 주었다. "받아. 오늘은 봐주는 거 없이 간다."',
+        choices: [
+          evChoice('검술 대련을 받아들인다', '검술 대련 미니게임 · 카일린과 겨룸', {}, '목검을 쥐고 마주 섰다. 카일린의 눈이 빛났다.', { mini: 'sword', rival: 'kailyn' }),
+          evChoice('함께 기초 자세를 연습한다', '근력·체력↑ · 가까워짐', { str: [3, 4], hp: [1, 3], stress: [3, 5] }, '"자세는 나쁘지 않네." 카일린의 칭찬은 늘 짧았다.', { bond: { kailyn: 9 } }),
+          evChoice('다음에 하자며 물러난다', '피로↓', { stress: [-4, -2] }, '"겁먹었어?" 카일린이 웃으며 목검을 거뒀다.', { bond: { kailyn: -2 } })
+        ] },
+      { title: '카일린의 상처', text: '카일린의 손등에 긁힌 상처가 있었다. 본인은 대수롭지 않다는 듯 손을 흔들었다. "이 정도는 매일 생겨."',
+        choices: [
+          evChoice('손수건으로 감아 준다', '도덕성↑ · 가까워짐', { moral: [2, 3], sense: [1, 2] }, '카일린이 손을 빼려다 멈췄다. "…이런 거, 익숙하지 않은데."', { bond: { kailyn: 11 } }),
+          evChoice('"다음엔 지지 마"라고 농담한다', '매력↑ · 가까워짐', { charm: [2, 3] }, '카일린이 크게 웃었다. "좋아, 그 말 기억해 둘게."', { bond: { kailyn: 7 } }),
+          evChoice('훈련법을 물어본다', '근력↑', { str: [2, 4], stress: [2, 3] }, '카일린은 신이 나서 자세를 하나하나 보여 주었다.', { bond: { kailyn: 4 } })
+        ] }
+    ],
+    luna: [
+      { title: '루나의 문제', text: '서고에서 루나가 책을 밀어 냈다. "이 문제, 풀 수 있어요? 탑 시험에 나왔던 거예요."',
+        choices: [
+          evChoice('룬 외우기로 실력을 보인다', '룬 외우기 미니게임 · 루나와 겨룸', {}, '루나가 안경을 고쳐 썼다. "좋아요. 시작하죠."', { mini: 'rune', rival: 'luna' }),
+          evChoice('함께 머리를 맞대고 푼다', '지력·감수성↑ · 가까워짐', { int: [3, 5], sense: [1, 2], stress: [2, 4] }, '답이 나오자 루나가 작게 끄덕였다. "…혼자보다 빨랐네요."', { bond: { luna: 10 } }),
+          evChoice('솔직히 어렵다고 말한다', '도덕성↑ · 가까워짐', { moral: [2, 3], int: [1, 2] }, '루나는 의외로 친절하게 풀이를 설명해 주었다.', { bond: { luna: 6 } })
+        ] },
+      { title: '루나의 별', text: '밤하늘 아래 루나가 손끝으로 별을 짚었다. "저 별, 이름 알아요? …모르면 가르쳐 줄게요."',
+        choices: [
+          evChoice('별 이름을 배운다', '지력·감수성↑ · 가까워짐', { int: [2, 4], sense: [2, 3], stress: [-3, -1] }, '루나의 목소리는 별 이야기할 때만 조금 빨라졌다.', { bond: { luna: 11 } }),
+          evChoice('별에 얽힌 이야기를 들려준다', '예술성·매력↑ · 가까워짐', { art: [2, 3], charm: [1, 3] }, '루나가 책을 덮었다. "…그 이야기는 처음 들어요. 계속해 봐요."', { bond: { luna: 8 } }),
+          evChoice('춥다며 먼저 들어간다', '피로↓', { stress: [-5, -3] }, '루나는 혼자 남아 별을 마저 셌다.', { bond: { luna: -1 } })
+        ] }
+      ]
+  };
+  var currentFunEvent = null;
+  function pickMonthEvent() {
+    var f = fun();
+    var pool = MONTH_EVENTS.filter(function (e) {
+      if (e.minAge && S.age < e.minAge) return false;
+      if (e.months && e.months.indexOf(S.month) < 0) return false;
+      return true;
+    });
+    /* 세 달에 한 번쯤은 라이벌 장면이 끼어든다 */
+    if (S.age >= 11 && f.eventCount % 3 === 2) {
+      var rid = pick(['lea', 'kailyn', 'luna']);
+      var scenes = RIVAL_SCENES[rid];
+      var sc = scenes[(f.rivalChatSeen[rid] || 0) % scenes.length];
+      return { id: 'rival_' + rid + '_' + sc.title, ico: '💬', title: sc.title, text: sc.text, choices: sc.choices, rival: rid };
+    }
+    pool.sort(function (a, b) { return (f.seen[a.id] || 0) - (f.seen[b.id] || 0); });
+    var least = f.seen[pool[0].id] || 0;
+    var cand = pool.filter(function (e) { return (f.seen[e.id] || 0) <= least; });
+    return pick(cand);
+  }
+  function openMonthEvent() {
+    var ev = pickMonthEvent();
+    currentFunEvent = ev;
+    var h = '<p class="sheet-note" style="font-size:12.5px;line-height:1.7">' + esc(ev.text) + '</p>';
+    ev.choices.forEach(function (c, i) {
+      var dis = c.cost && S.gold < c.cost;
+      h += '<button class="ev-choice" data-act="fun" data-id="evChoice:' + i + '"' + (dis ? ' disabled' : '') + '>' +
+        '<span class="ec-ico">' + (c.mini ? MINI_DEFS[c.mini].ico : '·') + '</span><span><b>' + esc(c.t) + '</b>' +
+        '<span>' + esc(c.sub || '') + (dis ? ' · 골드가 ' + fmt(c.cost - S.gold) + 'G 모자랍니다' : '') + '</span></span></button>';
+    });
+    h += '<button class="pq wide back" data-act="fun" data-id="evSkip">가볍게 넘기기 (피로 -3)</button>';
+    openSheet(ev.ico + ' ' + S.month + '월의 사건 · ' + ev.title, h, true);
+  }
+  function resolveMonthEvent(choiceIdx) {
+    var ev = currentFunEvent;
+    if (!ev) { closeSheet(); return; }
+    var f = fun();
+    f.pending = f.pending.filter(function (p) { return p.type !== 'event'; });
+    f.seen[ev.id] = (f.seen[ev.id] || 0) + 1;
+    f.eventCount++;
+    currentFunEvent = null;
+    closeSheet();
+    if (choiceIdx < 0) {
+      applyFx({ stress: -3 });
+      funLog(S.month + '월의 사건', ev.title + ' — 가볍게 넘겼다.');
+      say(ev.title + '.\n\n오늘은 조용히 지나가기로 했다. 피로 -3');
+      save(); renderAll(); pumpFunSoon();
+      return;
+    }
+    var c = ev.choices[choiceIdx];
+    if (c.mini) {
+      funLog(S.month + '월의 사건', ev.title + ' — ' + c.t);
+      save();
+      openMini(c.mini, { context: 'event', rival: c.rival || ev.rival || null, eventTitle: ev.title });
+      return;
+    }
+    var fx = roll(c.fx || {});
+    if (c.cost) fx.gold = (fx.gold || 0) - c.cost;
+    if (c.invest) fx.gold = (fx.gold || 0) + (Math.random() < 0.65 ? rnd(220, 380) : rnd(40, 110));
+    if (c.goalTrain) {
+      var p = goalProgress();
+      if (p) fx[p.t.stat] = (fx[p.t.stat] || 0) + rnd(3, 5);
+      else fx.grace = (fx.grace || 0) + 2;
+    }
+    if (c.fameChance && Math.random() < c.fameChance) fx.fame = (fx.fame || 0) + 1;
+    applyFx(fx);
+    if (c.aff) S.aff = clamp(S.aff + c.aff, 0, 100);
+    if (c.bond) Object.keys(c.bond).forEach(function (id) { bondAdd(id, c.bond[id]); });
+    if (c.villageFame && S.village) S.village.fame = (S.village.fame || 0) + c.villageFame;
+    funLog(S.month + '월의 사건', ev.title + ' — ' + c.t);
+    checkGoal(); checkAchv();
+    say(ev.title + '.\n\n' + c.line + (fxSummary(fx) ? '\n\n' + fxSummary(fx) : '') +
+      (c.aff ? ' · 친밀도 ' + (c.aff > 0 ? '+' : '') + c.aff : ''));
+    save(); renderAll(); pumpFunSoon();
+  }
+
+  /* ---------------- 미니게임 ---------------- */
+  var MINI_DEFS = {
+    archery: { id: 'archery', n: '활쏘기', ico: '🏹', bg: 'event_training.webp', stat: 'hp',
+      desc: '움직이는 과녁과 바람을 읽고 타이밍 맞춰 쏜다. 화살 5발.',
+      how: '과녁이 좌우로 움직입니다. <b>쏘기</b>를 누른 순간 화살이 날아가고, 바람 표시만큼 옆으로 밀립니다. 가운데에 가까울수록 높은 점수예요. 체력이 높으면 과녁이 조금 느려집니다.',
+      reward: { hp: 3, str: 2 } },
+    haggle: { id: 'haggle', n: '시장 흥정 블랙잭', ico: '🃏', bg: 'village_market.webp', stat: 'sense',
+      desc: '상인과 룬 카드 블랙잭 한 판. 베팅금을 걸고, 이기면 할인+회수, 지면 베팅금을 잃고 정가.',
+      how: '베팅금(G)을 걸고 검·잔·동전·지팡이 룬 카드로 <b>21에 가깝게</b> 만드세요. 21을 넘으면 버스트 패배, 상인은 17 이상에서 멈춥니다. 히트·스탠드·더블 다운·항복을 고를 수 있고, 처음 두 장이 21인 블랙잭이면 큰 할인이 붙어요. 이기면 할인에 베팅금 회수+상금, 지면 베팅금을 잃고 정가, 비기면 베팅금만 돌려받습니다. 상인 아빠면 할인율 +3% 보너스!',
+      reward: { sense: 2, charm: 2 } },
+    rune: { id: 'rune', n: '룬 주문 외우기', ico: '🔮', bg: 'scene_magic.webp', stat: 'int',
+      desc: '빛나는 룬의 순서를 외워 그대로 누른다. 세 라운드, 점점 길어진다.',
+      how: '룬이 하나씩 빛나는 순서를 잘 보세요. 끝나면 같은 순서로 눌러야 합니다. 틀리면 그 라운드는 거기서 끝나요. 지력이 높으면 빛나는 속도가 조금 느려집니다.',
+      reward: { int: 3, sense: 2 } },
+    sword: { id: 'sword', n: '검술 대련', ico: '⚔️', bg: 'village_barracks.webp', stat: 'str',
+      desc: '상대의 공격 방향을 읽고 막아 낸 뒤 반격한다. 여덟 번의 공방.',
+      how: '상대가 몸을 기울이는 방향을 보고 <b>같은 방향 막기</b>를 누르세요. 막으면 바로 <b>반격</b> 버튼이 빛납니다. 빨리 반격할수록 점수가 높아요. 근력이 높으면 반응 시간이 길어집니다.',
+      reward: { str: 3, hp: 2 } },
+    cooking: { id: 'cooking', n: '요리 대결', ico: '🍳', bg: 'event_festival.webp', stat: 'sense',
+      desc: '레시피 순서를 외워 재료를 넣고, 마지막 불 조절까지 맞힌다.',
+      how: '레시피가 잠깐 보였다가 가려집니다. 재료를 <b>순서대로</b> 누르고, 마지막에는 움직이는 불 바늘이 초록 구간에 올 때 멈추세요. 감수성이 높으면 레시피를 더 오래 볼 수 있어요.',
+      reward: { sense: 3, moral: 1 } }
+  };
+  var MINI_ORDER = ['archery', 'haggle', 'rune', 'sword', 'cooking'];
+  function miniRewardAvail(id) {
+    return fun().mini.rewardMonth[id] !== curMonthKey();
+  }
+  function miniGrade(score) {
+    return score >= 88 ? 'S' : (score >= 72 ? 'A' : (score >= 52 ? 'B' : (score >= 32 ? 'C' : 'D')));
+  }
+  function sheetMiniHub() {
+    var f = fun();
+    var h = goalCardHTML(true);
+    h += '<p class="sheet-note">축제·시장·훈련장에서 즐기는 짧은 게임입니다. <b>보상은 한 달에 게임마다 한 번</b>만 받을 수 있고, 연습은 언제든 할 수 있어요. 능력치가 높으면 게임이 조금 쉬워집니다.</p>';
+    h += '<div class="mini-grid">';
+    MINI_ORDER.forEach(function (id) {
+      var d = MINI_DEFS[id];
+      var best = f.mini.best[id];
+      var avail = miniRewardAvail(id);
+      h += '<button class="mini-card' + (id === 'cooking' ? ' wide' : '') + '" data-act="fun" data-id="mini:' + id + '">' +
+        '<span class="mc-ico">' + d.ico + '</span><b>' + d.n + '</b><span>' + d.desc + '</span>' +
+        '<span class="mc-best">' + (best !== undefined && best !== null ? '최고 ' + best + '점 · ' + (f.mini.lastGrade[id] || '') + '등급' : '아직 기록 없음') +
+        ' · ' + (avail ? '이번 달 보상 가능' : '이번 달 보상 받음 · 연습 가능') + '</span></button>';
+    });
+    h += '</div>';
+    if (f.log.length) {
+      h += '<p class="sheet-note" style="margin-top:4px"><b>최근 기록</b></p><ul class="fun-log">';
+      f.log.slice(0, 6).forEach(function (l) {
+        h += '<li><b>' + l.age + '세 ' + l.month + '월 · ' + esc(l.title) + '</b><br>' + esc(l.text) + '</li>';
+      });
+      h += '</ul>';
+    }
+    openSheet('🎲 미니게임 · 목표', h);
+  }
+
+  var MG = null; /* 진행 중인 미니게임 */
+  function miniLayer() {
+    var el = $('miniLayer');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'miniLayer';
+      el.className = 'mini-layer';
+      el.hidden = true;
+      el.innerHTML = '<div class="mini-box" role="dialog" aria-modal="true"><div id="miniInner"></div></div>';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function mgTimer(ms, fn) {
+    var id = setTimeout(fn, ms);
+    if (MG) MG.timers.push(id);
+    return id;
+  }
+  function mgClearTimers() {
+    if (!MG) return;
+    MG.timers.forEach(function (id) { clearTimeout(id); clearInterval(id); });
+    MG.timers = [];
+    if (MG.raf) cancelAnimationFrame(MG.raf);
+    MG.raf = 0;
+  }
+  function openMini(id, ctx) {
+    if (!S || S.ended || !MINI_DEFS[id]) return;
+    ctx = ctx || {};
+    mgClearTimers();
+    MG = { id: id, ctx: ctx, timers: [], raf: 0, score: 0, done: false, started: false };
+    var d = MINI_DEFS[id];
+    var avail = miniRewardAvail(id);
+    var ctxNote = ctx.context === 'festival' ? '축제 종목으로 참가합니다. 점수에 따라 축제 보상이 정해져요.'
+      : ctx.context === 'event' ? '이번 달 사건으로 이어진 도전입니다.'
+      : ctx.rival ? rivalById(ctx.rival).n + '과(와)의 대결입니다. 잘하면 사이가 가까워져요.'
+      : avail ? '이번 달 보상을 받을 수 있습니다.' : '이번 달 보상은 이미 받았어요. 연습으로 기록을 노려 보세요.';
+    var layer = miniLayer();
+    $('miniInner').innerHTML =
+      '<div class="mini-hero"><img src="' + A(d.bg) + '" alt=""></div>' +
+      '<div class="mini-head"><span class="mh-ico">' + d.ico + '</span><div><h2>' + d.n + '</h2>' +
+      '<div class="mh-sub">' + esc(S.name) + ' · ' + S.age + '세 ' + S.month + '월 · ' + LABEL[d.stat] + ' ' + Math.round(statView()[d.stat] || 0) + '</div></div>' +
+      '<button class="mini-close" id="miniClose" aria-label="닫기">✕</button></div>' +
+      '<div class="mini-body"><p class="mini-note">' + d.how + '<br><b>' + ctxNote + '</b></p>' +
+      '<div id="miniStage"></div></div>';
+    layer.hidden = false;
+    $('miniClose').addEventListener('click', function () { closeMini(false); });
+    renderMiniIntro();
+  }
+  function renderMiniIntro() {
+    var d = MINI_DEFS[MG.id];
+    $('miniStage').innerHTML =
+      '<button class="mini-big" id="miniStart">' + d.ico + ' 시작하기</button>' +
+      '<button class="mini-sub-btn" id="miniQuit">그만두기</button>';
+    $('miniStart').addEventListener('click', function () {
+      sfx.click();
+      MG.started = true;
+      ({ archery: startArchery, haggle: startHaggle, rune: startRune, sword: startSword, cooking: startCooking })[MG.id]();
+    });
+    $('miniQuit').addEventListener('click', function () { closeMini(false); });
+  }
+  function closeMini(finished) {
+    if (!finished) bjForfeitIfNeeded();
+    mgClearTimers();
+    var ctx = MG ? MG.ctx : {};
+    MG = null;
+    var el = $('miniLayer');
+    if (el) el.hidden = true;
+    if (!finished && ctx.context === 'event') {
+      say('오늘은 여기까지 하기로 했다. 다음 기회에 다시 도전하면 된다.');
+    }
+    save(); renderAll(); pumpFunSoon();
+  }
+  function finishMini(score, detail) {
+    if (!MG || MG.done) return;
+    MG.done = true;
+    mgClearTimers();
+    score = clamp(Math.round(score), 0, 100);
+    var d = MINI_DEFS[MG.id], f = fun(), ctx = MG.ctx;
+    var grade = miniGrade(score);
+    f.mini.plays[MG.id] = (f.mini.plays[MG.id] || 0) + 1;
+    if (f.mini.best[MG.id] == null || score > f.mini.best[MG.id]) f.mini.best[MG.id] = score;
+    f.mini.lastGrade[MG.id] = grade;
+    var rewardText = '';
+    var fx = {};
+    if (ctx.context === 'festival' && ctx.onDone) {
+      rewardText = ctx.onDone(score, grade) || '';
+    } else if (miniRewardAvail(MG.id)) {
+      f.mini.rewardMonth[MG.id] = curMonthKey();
+      var mul = grade === 'S' ? 1.6 : (grade === 'A' ? 1.25 : (grade === 'B' ? 1 : (grade === 'C' ? 0.6 : 0.3)));
+      Object.keys(d.reward).forEach(function (k) { fx[k] = Math.max(1, Math.round(d.reward[k] * mul)); });
+      fx.gold = MG.id === 'haggle' ? 0 : Math.round((30 + score * 1.1) * (1 + (S.age - 10) * 0.12));
+      if (!fx.gold) delete fx.gold;
+      fx.stress = 2;
+      if (grade === 'S' || grade === 'A') fx.fame = grade === 'S' ? 1 : 0;
+      if (!fx.fame) delete fx.fame;
+      if (MG.id === 'haggle') {
+        f.haggleRate = MG.haggleRate || 0;
+        f.haggleMonth = curMonthKey();
+        if (S.village) S.village.bargainMonth = 'y' + S.age + 'm' + S.month;
+        rewardText = MG.haggleRate > 0 ? '이번 달 상점 가격 -' + Math.round(MG.haggleRate * 100) + '% 할인!'
+          : '이번 달 상점은 정가입니다 · 남은 돈 ' + fmt(S.gold) + 'G';
+      }
+      if (MG.id === 'cooking' && S.village) {
+        S.village.fame = (S.village.fame || 0) + (grade === 'S' ? 6 : (grade === 'A' ? 4 : 2));
+        rewardText = '마을 명성 +' + (grade === 'S' ? 6 : (grade === 'A' ? 4 : 2));
+      }
+      applyFx(fx);
+      if (ctx.rival) {
+        var bondGain = grade === 'S' || grade === 'A' ? 9 : (grade === 'B' ? 6 : 3);
+        bondAdd(ctx.rival, bondGain);
+        rewardText = (rewardText ? rewardText + ' · ' : '') + rivalById(ctx.rival).n + '와(과) 사이 +' + bondGain;
+      }
+      if (!rewardText) rewardText = fxSummary(fx);
+      else if (fxSummary(fx)) rewardText += ' · ' + fxSummary(fx);
+    } else {
+      rewardText = '연습 기록으로 남겼습니다. 보상은 다음 달에 다시 받을 수 있어요.';
+    }
+    funLog('미니게임', d.n + ' ' + score + '점 (' + grade + '등급)' + (detail ? ' · ' + detail : ''));
+    checkGoal(); checkAchv();
+    if (ctx.onDone && ctx.context !== 'festival') { try { ctx.onDone(score, grade); } catch (e) {} }
+    if (grade === 'S' || grade === 'A') { sfx.fanfare(); voice('win'); }
+    else if (grade === 'D') sfx.hurt(); else sfx.ok();
+    var title = grade === 'S' ? '완벽한 솜씨!' : (grade === 'A' ? '훌륭합니다!' : (grade === 'B' ? '잘했습니다' : (grade === 'C' ? '아쉬운 결과' : '다음엔 더 잘할 수 있어요')));
+    $('miniStage').innerHTML =
+      '<div class="mini-result"><div class="mini-grade">' + grade + '</div>' +
+      '<div class="mr-t">' + d.ico + ' ' + d.n + ' · ' + score + '점 — ' + title + '</div>' +
+      '<p class="mr-s">' + esc(detail || '') + '<br><b>' + esc(rewardText) + '</b>' +
+      '<br>최고 기록 ' + f.mini.best[MG.id] + '점 · 누적 ' + f.mini.plays[MG.id] + '회</p></div>' +
+      '<button class="mini-big" id="miniRetry">한 번 더 (연습)</button>' +
+      '<button class="mini-sub-btn" id="miniDone">마치기</button>';
+    var id = MG.id, ctx2 = ctx;
+    $('miniRetry').addEventListener('click', function () { openMini(id, { context: 'practice', rival: ctx2.rival || null }); });
+    $('miniDone').addEventListener('click', function () {
+      closeMini(true);
+      if (ctx2.returnTo === 'hub') sheetMiniHub();
+      else if (ctx2.returnTo === 'shop' && window.RG_SHOP) RG_SHOP.open();
+      else if (ctx2.returnTo === 'village' && window.RG && RG.village) RG.village.open();
+      else if (ctx2.returnTo === 'festival' && window.RG && RG.village && RG.village.openFestival) RG.village.openFestival();
+    });
+    save(); renderAll();
+  }
+  function miniHud(items) {
+    return '<div class="mini-hud">' + items.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>';
+  }
+
+  /* ---- 활쏘기: 움직이는 과녁 + 바람 ---- */
+  function startArchery() {
+    var hp = statView().hp || 0;
+    var speedBase = (0.55 + (S.age - 10) * 0.045) * clamp(1.15 - hp / 900, 0.72, 1.15);
+    MG.ar = { arrow: 0, total: 5, scores: [], wind: 0, phase: 0, dir: 1, pos: 0.5, speed: speedBase, flying: null, last: 0 };
+    $('miniStage').innerHTML =
+      '<div id="arHud"></div>' +
+      '<canvas class="mini-canvas" id="arCanvas" width="640" height="360" aria-label="활쏘기 과녁"></canvas>' +
+      '<div class="mini-msg" id="arMsg">바람을 읽고, 과녁이 가운데 올 때 쏘세요</div>' +
+      '<button class="mini-big" id="arShoot">🏹 쏘기</button>';
+    newArrow();
+    $('arShoot').addEventListener('click', shootArrow);
+    $('arCanvas').addEventListener('pointerdown', shootArrow);
+    MG.ar.last = performance.now();
+    var loop = function (now) {
+      if (!MG || MG.id !== 'archery' || MG.done) return;
+      var dt = Math.min(0.05, (now - MG.ar.last) / 1000 || 0.016);
+      MG.ar.last = now;
+      var a = MG.ar;
+      if (!a.flying) {
+        a.phase += dt * a.speed * Math.PI * 2 * 0.42;
+        a.pos = 0.5 + Math.sin(a.phase) * 0.36;
+      } else {
+        a.flying.t += dt * 2.6;
+        if (a.flying.t >= 1) landArrow();
+      }
+      drawArchery();
+      if (MG && !MG.done) MG.raf = requestAnimationFrame(loop);
+    };
+    MG.raf = requestAnimationFrame(loop);
+  }
+  function newArrow() {
+    var a = MG.ar;
+    a.wind = rnd(-3, 3);
+    a.speed = a.speed * (0.92 + Math.random() * 0.2);
+    a.phase = Math.random() * Math.PI * 2;
+    updateArcheryHud();
+  }
+  function updateArcheryHud() {
+    var a = MG.ar;
+    var windTxt = a.wind === 0 ? '바람 없음' : (a.wind > 0 ? '바람 → ' + a.wind : '바람 ← ' + Math.abs(a.wind));
+    $('arHud').innerHTML = miniHud([
+      '화살 <b>' + Math.min(a.arrow + 1, a.total) + ' / ' + a.total + '</b>',
+      windTxt,
+      '점수 <b>' + a.scores.reduce(function (x, y) { return x + y; }, 0) + '</b>',
+      a.scores.length ? '기록 ' + a.scores.join(' · ') : '첫 발을 노려 보세요'
+    ]);
+  }
+  function drawArchery() {
+    var cv = $('arCanvas');
+    if (!cv) return;
+    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height, a = MG.ar;
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#7fb2d9'); sky.addColorStop(0.62, '#cfe3ee'); sky.addColorStop(0.63, '#6f9a55'); sky.addColorStop(1, '#4d7340');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    [90, 300, 520].forEach(function (x, i) {
+      ctx.beginPath(); ctx.ellipse(x + Math.sin(a.phase * 0.4 + i) * 8, 44 + i * 16, 44, 13, 0, 0, 7); ctx.fill();
+    });
+    /* 과녁 받침 */
+    var tx = a.pos * W, ty = H * 0.46, R = 74;
+    ctx.strokeStyle = '#5a4028'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(tx - 34, ty + R + 62); ctx.lineTo(tx, ty + 18); ctx.lineTo(tx + 34, ty + R + 62); ctx.stroke();
+    var rings = [['#f5efe0', 1], ['#2b2b33', 0.8], ['#4d80b8', 0.62], ['#c0392b', 0.44], ['#e8c95a', 0.26], ['#c0392b', 0.1]];
+    rings.forEach(function (r) {
+      ctx.fillStyle = r[0];
+      ctx.beginPath(); ctx.arc(tx, ty, R * r[1], 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(60,40,20,.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+    /* 조준선 */
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.setLineDash([6, 7]);
+    ctx.beginPath(); ctx.moveTo(W / 2, 18); ctx.lineTo(W / 2, H - 26); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(30,20,10,.75)';
+    ctx.font = '700 17px "Hahmlet",serif'; ctx.textAlign = 'center';
+    ctx.fillText('조준', W / 2, H - 8);
+    /* 날아가는 화살 / 꽂힌 화살 */
+    if (a.flying) {
+      var t = a.flying.t;
+      var ax = W / 2 + (a.flying.hitX - W / 2) * t;
+      var ay = H - 18 + (ty + a.flying.hitY - (H - 18)) * t - Math.sin(t * Math.PI) * 46;
+      ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ax - 26, ay + 14); ctx.lineTo(ax, ay); ctx.stroke();
+      ctx.fillStyle = '#c0392b';
+      ctx.beginPath(); ctx.moveTo(ax - 26, ay + 14); ctx.lineTo(ax - 38, ay + 6); ctx.lineTo(ax - 34, ay + 20); ctx.fill();
+    }
+    if (a.stuck) {
+      ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(a.stuck.x - 30, a.stuck.y + 16); ctx.lineTo(a.stuck.x, a.stuck.y); ctx.stroke();
+      ctx.fillStyle = '#c0392b';
+      ctx.beginPath(); ctx.moveTo(a.stuck.x - 30, a.stuck.y + 16); ctx.lineTo(a.stuck.x - 43, a.stuck.y + 8); ctx.lineTo(a.stuck.x - 39, a.stuck.y + 23); ctx.fill();
+    }
+  }
+  function shootArrow() {
+    if (!MG || MG.id !== 'archery' || MG.done) return;
+    var a = MG.ar;
+    if (a.flying || a.arrow >= a.total) return;
+    var cv = $('arCanvas'), W = cv.width, H = cv.height;
+    var targetX = a.pos * W;
+    var hitX = W / 2 + a.wind * 13 + rnd(-7, 7);
+    a.flying = { t: 0, hitX: hitX, hitY: rnd(-16, 16), targetX: targetX, targetY: H * 0.46 };
+    sfx.click();
+    $('arShoot').disabled = true;
+  }
+  function landArrow() {
+    var a = MG.ar, f = a.flying;
+    a.flying = null;
+    var dx = f.hitX - f.targetX, dy = f.hitY;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var pts = dist <= 9 ? 20 : (dist <= 22 ? 16 : (dist <= 36 ? 12 : (dist <= 52 ? 8 : (dist <= 74 ? 4 : 0))));
+    a.scores.push(pts);
+    a.arrow++;
+    a.stuck = { x: f.hitX, y: f.targetY + f.hitY };
+    var msg = pts === 20 ? '🎯 정중앙! 완벽한 한 발!' : (pts >= 16 ? '훌륭합니다! 중심 가까이 꽂혔어요' :
+      (pts >= 12 ? '좋은 한 발입니다' : (pts >= 8 ? '과녁에 맞혔어요' : (pts > 0 ? '겨우 맞혔어요' : '빗나갔습니다… 바람을 보세요'))));
+    $('arMsg').textContent = msg + ' (+' + pts + '점)';
+    if (pts >= 16) sfx.ok(); else if (pts === 0) sfx.hurt(); else sfx.click();
+    updateArcheryHud();
+    if (a.arrow >= a.total) {
+      var total = a.scores.reduce(function (x, y) { return x + y; }, 0);
+      mgTimer(950, function () {
+        finishMini(total, '화살 기록 ' + a.scores.join(' · ') + ' — 바람을 읽는 눈이 늘었습니다.');
+      });
+    } else {
+      mgTimer(780, function () {
+        if (!MG || MG.done) return;
+        a.stuck = null;
+        newArrow();
+        $('arShoot').disabled = false;
+        $('arMsg').textContent = '다음 화살입니다. 바람이 바뀌었어요';
+      });
+    }
+  }
+
+  /* ---- 시장 흥정: 상인과 룬 카드 블랙잭 ----
+     중세 시장의 흥정은 카드 한 판으로 정한다. 검·잔·동전·지팡이 문양의
+     룬 카드로 21에 가깝게 만들면 물건값이 깎이고 베팅금을 회수한다.
+     지면 베팅금을 잃고 정가, 비기면 베팅금만 돌려받는다.
+     상인은 17 이상에서 멈추고, 에이스는 1 또는 11, 그림 카드는 10이다. */
+  var BJ_SUITS = [
+    { id: 'sword', ico: '⚔️', n: '검', red: false },
+    { id: 'cup', ico: '🍷', n: '잔', red: true },
+    { id: 'coin', ico: '🪙', n: '동전', red: true },
+    { id: 'wand', ico: '🪄', n: '지팡이', red: false }
+  ];
+  var BJ_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var BJ_RUNES = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ'];
+  var BJ_MAX_BET = 400;
+  function bjDeck() {
+    var deck = [];
+    BJ_SUITS.forEach(function (s) {
+      BJ_RANKS.forEach(function (r, i) {
+        deck.push({ suit: s, rank: r, rune: BJ_RUNES[i],
+          val: r === 'A' ? 11 : (i >= 10 ? 10 : i + 1), ace: r === 'A', face: i >= 10 });
+      });
+    });
+    for (var i = deck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    return deck;
+  }
+  function bjTotal(hand) {
+    var sum = 0, aces = 0;
+    hand.forEach(function (c) { sum += c.val; if (c.ace) aces++; });
+    while (sum > 21 && aces > 0) { sum -= 10; aces--; }
+    return { total: sum, soft: aces > 0 && sum <= 21, bust: sum > 21, bj: hand.length === 2 && sum === 21 };
+  }
+  function bjCardHTML(c, hidden) {
+    if (hidden) return '<div class="bj-card back"><span class="bc-suit">ᛟ</span></div>';
+    var rankName = c.rank === 'J' ? '시종' : (c.rank === 'Q' ? '기사' : (c.rank === 'K' ? '왕' : (c.rank === 'A' ? '에이스' : '')));
+    return '<div class="bj-card' + (c.suit.red ? ' red' : '') + (c.face ? ' face' : '') + '">' +
+      '<span class="bc-rank">' + c.rank + '</span><span class="bc-suit-sm">' + c.suit.ico + '</span>' +
+      '<span class="bc-suit">' + (c.face ? c.rune : c.suit.ico) + '</span>' +
+      '<span class="bc-name">' + c.suit.n + (rankName ? ' ' + rankName : '') + '</span>' +
+      '<span class="bc-rune">' + c.rune + '</span></div>';
+  }
+  function bjDiscountFor(bet, blackjack) {
+    var rate = bet >= 320 ? 0.2 : (bet >= 200 ? 0.16 : (bet >= 100 ? 0.12 : (bet >= 50 ? 0.08 : 0.05)));
+    if (blackjack) rate = rate * 1.5;
+    if (S.origin === 'merchant') rate += 0.03; /* 상인 아빠 흥정 보너스 */
+    return Math.min(0.3, Math.round(rate * 100) / 100);
+  }
+  function bjPractice() {
+    return MG.ctx.context === 'practice' || !miniRewardAvail('haggle');
+  }
+  function startHaggle() {
+    MG.haggleRate = 0;
+    MG.bj = { bet: 0, deck: [], player: [], dealer: [], phase: 'bet', doubled: false, settled: false };
+    renderBjBet();
+  }
+  function renderBjBet() {
+    var g = MG.bj, practice = bjPractice();
+    var sense = statView().sense || 0;
+    var maxBet = practice ? BJ_MAX_BET : Math.min(BJ_MAX_BET, S.gold);
+    var coins = g.bet ? '🪙'.repeat(clamp(Math.ceil(g.bet / 100), 1, 5)) : '·';
+    $('miniStage').innerHTML =
+      '<div class="bj-table"><div class="bj-merchant"><img src="' + A('npc_merchant.webp') + '" alt="상인">' +
+      '<div><b>시장 상인과의 흥정</b><span>“아가씨, 값은 룬 카드로 정합시다. 21에 가깝게 만들면 싸게 드리고 베팅금도 돌려드리지요. 지면 베팅금은 제 몫, 값은 정가입니다.”</span></div></div>' +
+      '<div class="bj-line" style="margin:2px 0 0">에이스는 1 또는 11 · 그림 카드는 10 · 상인은 17 이상에서 멈춥니다<br>' +
+      '처음 두 장이 21이면 <b>블랙잭</b> — 할인이 1.5배가 됩니다</div></div>' +
+      '<div class="bj-betbar"><span>' + (practice ? '연습 동전' : '베팅금') + ' <b>' + fmt(g.bet) + 'G</b></span>' +
+      '<span>이기면 할인 <b>-' + Math.round(bjDiscountFor(Math.max(g.bet, 1), false) * 100) + '%</b>' +
+      (S.origin === 'merchant' ? ' (상인 아빠 +3%)' : '') + '</span>' +
+      '<span class="coins">' + coins + '</span></div>' +
+      '<p class="mini-note">' + (practice
+        ? '이번 달 보상은 이미 받았어요. 연습 판이라 돈과 할인은 변하지 않습니다.'
+        : '소지금 <b>' + fmt(S.gold) + 'G</b> · 베팅은 최대 ' + BJ_MAX_BET + 'G까지. 이기면 베팅금 회수 + 같은 금액을 벌고, 비기면 베팅금만 돌려받습니다.') +
+      (sense >= 150 ? '<br><b>감수성의 힌트</b> — 남은 카드 중 높은 카드 비율을 알려 드립니다.' : '') + '</p>' +
+      '<div class="bj-chips">' + [10, 50, 100, 200].map(function (v) {
+        return '<button class="bj-chip-' + v + '" data-chip="' + v + '"' +
+          (g.bet + v > maxBet ? ' disabled' : '') + '>+' + v + 'G</button>';
+      }).join('') + '</div>' +
+      '<button class="mini-big" id="bjDeal"' + (g.bet > 0 ? '' : ' disabled') + '>🃏 ' + fmt(g.bet) + 'G 걸고 카드 받기</button>' +
+      '<button class="mini-sub-btn" id="bjClear">베팅 초기화</button>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-chip]'), function (btn) {
+      btn.addEventListener('click', function () {
+        g.bet += +btn.getAttribute('data-chip');
+        sfx.coin();
+        renderBjBet();
+      });
+    });
+    $('bjClear').addEventListener('click', function () { g.bet = 0; renderBjBet(); });
+    if (g.bet > 0) $('bjDeal').addEventListener('click', bjDeal);
+  }
+  function bjDeal() {
+    var g = MG.bj;
+    if (g.bet <= 0) return;
+    if (!bjPractice()) {
+      if (S.gold < g.bet) { toast('소지금이 부족합니다'); return; }
+      S.gold -= g.bet;
+      save(); renderAll();
+    }
+    g.deck = bjDeck();
+    g.player = [g.deck.pop(), g.deck.pop()];
+    g.dealer = [g.deck.pop(), g.deck.pop()];
+    g.phase = 'player';
+    sfx.click();
+    var p = bjTotal(g.player), d = bjTotal(g.dealer);
+    if (p.bj || d.bj) {
+      renderBj(p.bj && d.bj ? '둘 다 블랙잭…!' : (p.bj ? '블랙잭! 처음 두 장이 21입니다!' : '상인의 블랙잭…!'), true);
+      mgTimer(1250, function () { bjSettle(); });
+      return;
+    }
+    renderBj('상인의 첫 카드는 ' + g.dealer[0].suit.n + ' ' + g.dealer[0].rank + '입니다. 히트할까요, 스탠드할까요?');
+  }
+  function bjHint() {
+    if ((statView().sense || 0) < 150) return '';
+    var g = MG.bj;
+    var high = g.deck.filter(function (c) { return c.val >= 10; }).length;
+    return '남은 10짜리 카드 약 ' + Math.round(high / Math.max(1, g.deck.length) * 100) + '%';
+  }
+  function renderBj(line, reveal) {
+    var g = MG.bj;
+    var p = bjTotal(g.player);
+    var dAll = bjTotal(g.dealer);
+    var pCls = p.bust ? ' bust' : (p.bj ? ' bj' : '');
+    var dCls = reveal && dAll.bust ? ' bust' : (reveal && dAll.bj ? ' bj' : '');
+    var pTxt = p.bj ? '블랙잭 21' : (p.bust ? p.total + ' 버스트' : (p.soft ? p.total + ' (소프트)' : String(p.total)));
+    var dTxt = reveal ? (dAll.bj ? '블랙잭 21' : (dAll.bust ? dAll.total + ' 버스트' : String(dAll.total)))
+      : bjTotal([g.dealer[0]]).total + ' + ?';
+    var canAct = g.phase === 'player';
+    var canDouble = canAct && g.player.length === 2 && !g.doubled &&
+      (bjPractice() || S.gold >= g.bet);
+    var canSurrender = canAct && g.player.length === 2;
+    $('miniStage').innerHTML =
+      miniHud(['베팅금 <b>' + fmt(g.bet) + 'G</b>' + (g.doubled ? ' (두 배)' : ''),
+        '이기면 할인 <b>-' + Math.round(bjDiscountFor(g.bet, false) * 100) + '%</b>',
+        bjPractice() ? '연습 판' : '소지금 <b>' + fmt(S.gold) + 'G</b>',
+        bjHint() || '21 넘으면 버스트 패배']) +
+      '<div class="bj-table">' +
+      '<div class="bj-side"><div class="bj-who">🧔 <b>상인 (딜러)</b><span class="bj-total' + dCls + '">' + dTxt + '</span></div>' +
+      '<div class="bj-hand">' + g.dealer.map(function (c, i) { return bjCardHTML(c, !reveal && i === 1); }).join('') + '</div></div>' +
+      '<div class="bj-side"><div class="bj-who">👧 <b>' + esc(S.name) + '</b><span class="bj-total' + pCls + '">' + pTxt + '</span></div>' +
+      '<div class="bj-hand">' + g.player.map(function (c) { return bjCardHTML(c, false); }).join('') + '</div></div>' +
+      '<div class="bj-line">' + esc(line || '') + '</div></div>' +
+      (canAct
+        ? '<div class="bj-acts">' +
+          '<button id="bjHit">🂡 히트 (카드 받기)</button>' +
+          '<button id="bjStand" class="alt">✋ 스탠드 (멈추기)</button>' +
+          '<button id="bjDouble" class="alt"' + (canDouble ? '' : ' disabled') + '>⚖️ 더블 다운<small style="display:block;font-size:10px;font-weight:400">베팅 2배 · 한 장만 받기</small></button>' +
+          '<button id="bjSurrender" class="alt"' + (canSurrender ? '' : ' disabled') + '>🏳️ 항복<small style="display:block;font-size:10px;font-weight:400">베팅금 절반 돌려받기</small></button></div>'
+        : '');
+    if (canAct) {
+      $('bjHit').addEventListener('click', bjHit);
+      $('bjStand').addEventListener('click', bjStand);
+      if (canDouble) $('bjDouble').addEventListener('click', bjDouble);
+      if (canSurrender) $('bjSurrender').addEventListener('click', bjSurrender);
+    }
+  }
+  function bjHit() {
+    var g = MG.bj;
+    if (g.phase !== 'player') return;
+    g.player.push(g.deck.pop());
+    sfx.click();
+    var p = bjTotal(g.player);
+    if (p.bust) {
+      g.phase = 'done';
+      renderBj('21을 넘었습니다. 버스트 패배…', true);
+      mgTimer(1250, function () { bjSettle('bust'); });
+    } else if (p.total === 21) {
+      renderBj('21! 상인의 차례입니다.');
+      mgTimer(850, bjDealerTurn);
+    } else {
+      renderBj(p.total + '입니다. 히트할까요, 스탠드할까요?');
+    }
+  }
+  function bjStand() {
+    if (MG.bj.phase !== 'player') return;
+    sfx.click();
+    bjDealerTurn();
+  }
+  function bjDouble() {
+    var g = MG.bj;
+    if (g.phase !== 'player' || g.player.length !== 2) return;
+    if (!bjPractice()) {
+      if (S.gold < g.bet) { toast('더블 다운할 소지금이 부족합니다'); return; }
+      S.gold -= g.bet;
+      save(); renderAll();
+    }
+    g.bet *= 2;
+    g.doubled = true;
+    g.player.push(g.deck.pop());
+    sfx.coin();
+    var p = bjTotal(g.player);
+    if (p.bust) {
+      g.phase = 'done';
+      renderBj('더블 다운 후 21을 넘었습니다…!', true);
+      mgTimer(1250, function () { bjSettle('bust'); });
+    } else {
+      renderBj('더블 다운! 베팅금 ' + fmt(g.bet) + 'G, ' + p.total + '에서 상인의 차례입니다.');
+      mgTimer(900, bjDealerTurn);
+    }
+  }
+  function bjSurrender() {
+    var g = MG.bj;
+    if (g.phase !== 'player' || g.player.length !== 2) return;
+    g.phase = 'done';
+    renderBj('상인이 어깨를 으쓱했다. "현명한 물러섬입니다."', true);
+    mgTimer(1100, function () { bjSettle('surrender'); });
+  }
+  function bjDealerTurn() {
+    var g = MG.bj;
+    if (g.phase === 'done' || g.phase === 'settled') return;
+    g.phase = 'dealer';
+    renderBj('상인이 뒤집힌 카드를 공개했다. 17 이상이면 멈춥니다.', true);
+    var step = function () {
+      if (!MG || MG.done) return;
+      var d = bjTotal(g.dealer);
+      if (d.total < 17) {
+        g.dealer.push(g.deck.pop());
+        sfx.click();
+        renderBj('상인이 ' + d.total + '에서 카드를 한 장 더 받았다.', true);
+        mgTimer(800, step);
+      } else {
+        renderBj('상인이 ' + d.total + '에서 멈췄습니다.', true);
+        mgTimer(750, function () { bjSettle(); });
+      }
+    };
+    mgTimer(850, step);
+  }
+  function bjSettle(force) {
+    var g = MG.bj;
+    if (!g || g.settled) return;
+    g.settled = true;
+    g.phase = 'settled';
+    var p = bjTotal(g.player), d = bjTotal(g.dealer);
+    var practice = bjPractice();
+    var outcome, title, score, payout, rate = 0, detail;
+    if (force === 'surrender') {
+      outcome = 'surrender'; title = '항복';
+      payout = Math.floor(g.bet / 2);
+      score = 38;
+      detail = '항복해 베팅금 절반을 돌려받았습니다. 값은 정가입니다.';
+    } else if (p.bj && d.bj) {
+      outcome = 'push'; title = '무승부';
+      payout = g.bet; score = 62;
+      detail = '둘 다 블랙잭이라 비겼습니다. 베팅금만 돌려받습니다.';
+    } else if (p.bj) {
+      outcome = 'blackjack'; title = '블랙잭 승리!';
+      payout = g.bet + Math.round(g.bet * 1.5);
+      rate = bjDiscountFor(g.bet, true);
+      score = 96;
+      detail = '처음 두 장이 21, 블랙잭입니다! 상인이 혀를 내둘렀다.';
+    } else if (d.bj) {
+      outcome = 'lose'; title = '패배';
+      payout = 0; score = 24;
+      detail = '상인의 블랙잭에 졌습니다. 베팅금을 잃고 값은 정가입니다.';
+    } else if (p.bust) {
+      outcome = 'bust'; title = '버스트 패배';
+      payout = 0; score = 18;
+      detail = '21을 넘어 버스트로 졌습니다. 베팅금을 잃고 값은 정가입니다.';
+    } else if (d.bust) {
+      outcome = 'win'; title = '승리!';
+      payout = g.bet * 2;
+      rate = bjDiscountFor(g.bet, false);
+      score = 84;
+      detail = '상인이 21을 넘었습니다. 흥정 승리!';
+    } else if (p.total > d.total) {
+      outcome = 'win'; title = '승리!';
+      payout = g.bet * 2;
+      rate = bjDiscountFor(g.bet, false);
+      score = clamp(78 + (p.total - d.total) * 2, 0, 94);
+      detail = p.total + ' 대 ' + d.total + '으로 이겼습니다. 흥정 승리!';
+    } else if (p.total < d.total) {
+      outcome = 'lose'; title = '패배';
+      payout = 0; score = 30;
+      detail = p.total + ' 대 ' + d.total + '으로 졌습니다. 베팅금을 잃고 값은 정가입니다.';
+    } else {
+      outcome = 'push'; title = '무승부';
+      payout = g.bet; score = 56;
+      detail = p.total + ' 대 ' + d.total + '으로 비겼습니다. 베팅금만 돌려받고 값은 정가입니다.';
+    }
+    var net = payout - g.bet;
+    if (!practice) {
+      S.gold += payout;
+      MG.haggleRate = rate;
+      save(); renderAll();
+    } else {
+      MG.haggleRate = 0;
+    }
+    MG.haggleOutcome = outcome;
+    var rateTxt = practice ? '연습 판 (할인 변동 없음)'
+      : (rate > 0 ? '-' + Math.round(rate * 100) + '% 할인' : '정가 (할인 없음)');
+    var resultHTML =
+      '<div class="bj-result"><div class="br-t">' + (outcome === 'win' || outcome === 'blackjack' ? '🏆 ' : '') + title + '</div>' +
+      '<div class="br-row"><span>내 패 / 상인 패</span><b>' + p.total + (p.bj ? ' (블랙잭)' : '') + ' / ' + d.total + (d.bj ? ' (블랙잭)' : '') + '</b></div>' +
+      '<div class="br-row"><span>베팅금</span><b>' + fmt(g.bet) + 'G</b></div>' +
+      '<div class="br-row"><span>돌려받은 돈</span><b>' + fmt(payout) + 'G</b></div>' +
+      '<div class="br-row"><span>순이익 / 손실</span><b class="' + (net > 0 ? 'pos' : (net < 0 ? 'neg' : '')) + '">' +
+      (net > 0 ? '+' : '') + fmt(net) + 'G</b></div>' +
+      '<div class="br-row"><span>이번 달 상점 할인율</span><b>' + rateTxt + '</b></div>' +
+      (S.origin === 'merchant' && rate > 0 ? '<div class="br-row"><span>상인 아빠 흥정 보너스</span><b>+3% 포함</b></div>' : '') +
+      '<div class="br-row"><span>남은 돈</span><b>' + fmt(S.gold) + 'G</b></div></div>' +
+      '<button class="mini-big" id="bjResultOk" style="margin-top:11px">결과 확인</button>';
+    renderBj(detail, true);
+    var stage = $('miniStage');
+    stage.innerHTML += resultHTML;
+    if (outcome === 'win' || outcome === 'blackjack') sfx.coin();
+    else if (outcome === 'lose' || outcome === 'bust') sfx.hurt();
+    else sfx.ok();
+    $('bjResultOk').addEventListener('click', function () {
+      finishMini(score, '룬 카드 블랙잭 ' + title + ' · ' + detail +
+        ' 베팅 ' + fmt(g.bet) + 'G, 회수 ' + fmt(payout) + 'G, 할인율 ' + rateTxt + ', 남은 돈 ' + fmt(S.gold) + 'G.');
+    });
+  }
+  /* 판 도중 닫으면 항복으로 처리해 베팅금 절반을 돌려준다 (카드 보고 도망 방지) */
+  function bjForfeitIfNeeded() {
+    if (!MG || MG.id !== 'haggle' || !MG.bj) return;
+    var g = MG.bj;
+    if (g.settled || g.phase === 'bet' || !g.bet) return;
+    if (!bjPractice()) {
+      var back = Math.floor(g.bet / 2);
+      S.gold += back;
+      fun().mini.rewardMonth.haggle = curMonthKey();
+      funLog('미니게임', '시장 흥정 블랙잭을 도중에 그만둬 항복 처리됐다. 베팅금 절반 ' + fmt(back) + 'G 회수.');
+      toast('항복 처리 · 베팅금 절반 ' + fmt(back) + 'G를 돌려받았습니다');
+      save();
+    }
+    g.settled = true;
+  }
+
+  /* ---- 룬 외우기: 순서 기억 ---- */
+  var RUNES = [
+    { s: 'ᚠ', n: '불' }, { s: 'ᚢ', n: '물' }, { s: 'ᚦ', n: '바람' },
+    { s: 'ᚨ', n: '별' }, { s: 'ᚱ', n: '달' }, { s: 'ᚲ', n: '꽃' }
+  ];
+  function startRune() {
+    MG.rn = { round: 0, rounds: 3, score: 0, seq: [], idx: 0, showing: false };
+    renderRune();
+    mgTimer(650, runeRound);
+  }
+  function renderRune(msg) {
+    var g = MG.rn;
+    $('miniStage').innerHTML =
+      miniHud(['라운드 <b>' + Math.min(g.round + 1, g.rounds) + ' / ' + g.rounds + '</b>',
+        '점수 <b>' + g.score + '</b>', g.showing ? '잘 보세요…' : '순서대로 누르세요']) +
+      '<div class="rune-grid">' + RUNES.map(function (r, i) {
+        return '<button class="rune-btn" data-rune="' + i + '">' + r.s + '<small>' + r.n + '</small></button>';
+      }).join('') + '</div>' +
+      '<div class="mini-msg" id="rnMsg">' + esc(msg || '룬이 빛나는 순서를 외우세요') + '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rune]'), function (btn) {
+      btn.addEventListener('click', function () { runeTap(+btn.getAttribute('data-rune'), btn); });
+    });
+  }
+  function runeBtn(i) { return document.querySelector('[data-rune="' + i + '"]'); }
+  function runeRound() {
+    if (!MG || MG.done) return;
+    var g = MG.rn;
+    var len = 3 + g.round + (S.age >= 16 ? 2 : (S.age >= 13 ? 1 : 0));
+    g.seq = [];
+    for (var i = 0; i < len; i++) {
+      var n = rnd(0, 5);
+      if (i > 0 && n === g.seq[i - 1]) n = (n + rnd(1, 5)) % 6;
+      g.seq.push(n);
+    }
+    g.idx = 0;
+    g.showing = true;
+    renderRune('라운드 ' + (g.round + 1) + ' · 룬 ' + len + '개를 외우세요');
+    var gap = clamp(720 - (statView().int || 0) * 0.55, 430, 720);
+    g.seq.forEach(function (n, i) {
+      mgTimer(420 + i * gap, function () {
+        var b = runeBtn(n);
+        if (b) { b.classList.add('lit'); sfx.click(); }
+        mgTimer(gap * 0.62, function () { if (b) b.classList.remove('lit'); });
+      });
+    });
+    mgTimer(420 + len * gap + 160, function () {
+      if (!MG || MG.done) return;
+      g.showing = false;
+      renderRune('이제 같은 순서로 눌러 보세요 (' + len + '개)');
+    });
+  }
+  function runeTap(n, btn) {
+    var g = MG.rn;
+    if (g.showing || MG.done) return;
+    if (n === g.seq[g.idx]) {
+      btn.classList.add('good');
+      sfx.ok();
+      g.idx++;
+      g.score += 6;
+      mgTimer(240, function () { btn.classList.remove('good'); });
+      if (g.idx >= g.seq.length) {
+        g.score += 12;
+        g.round++;
+        if (g.round >= g.rounds) {
+          mgTimer(650, function () {
+            finishMini(clamp(g.score, 0, 100), '세 라운드를 모두 외워 냈습니다. 주문의 흐름이 손에 익었어요.');
+          });
+          $('rnMsg').textContent = '전부 맞혔습니다!';
+        } else {
+          $('rnMsg').textContent = '맞혔습니다! 다음 라운드는 더 길어져요';
+          mgTimer(950, runeRound);
+        }
+      } else {
+        $('rnMsg').textContent = g.idx + ' / ' + g.seq.length + ' …좋아요, 계속하세요';
+      }
+    } else {
+      btn.classList.add('bad');
+      sfx.hurt();
+      g.round++;
+      $('rnMsg').textContent = '틀렸습니다… 이 라운드는 여기까지예요';
+      if (g.round >= g.rounds) {
+        mgTimer(900, function () {
+          finishMini(clamp(g.score, 0, 100), '룬의 순서를 끝까지 외우지는 못했지만, 감각은 늘었습니다.');
+        });
+      } else {
+        mgTimer(1100, runeRound);
+      }
+    }
+  }
+
+  /* ---- 검술 대련: 방향 막기 + 반격 타이밍 ---- */
+  function startSword() {
+    var str = statView().str || 0;
+    MG.sw = {
+      turn: 0, turns: 8, score: 0, hearts: 3, combo: 0, state: 'wait',
+      windowMs: clamp(1500 - (S.age - 10) * 55 + str * 0.9, 780, 1750), dir: null, t0: 0
+    };
+    renderSword('상대가 자세를 잡습니다…');
+    mgTimer(900, swordAttack);
+  }
+  function swordFoe() {
+    if (MG.ctx.rival === 'kailyn') return { ico: '🗡️', n: '카일린' };
+    if (MG.ctx.rival === 'lea') return { ico: '🌹', n: '레아' };
+    if (MG.ctx.rival === 'luna') return { ico: '🔮', n: '루나' };
+    return { ico: '🥋', n: '병영 교관' };
+  }
+  function renderSword(msg) {
+    var g = MG.sw, foe = swordFoe();
+    $('miniStage').innerHTML =
+      miniHud(['공방 <b>' + Math.min(g.turn + 1, g.turns) + ' / ' + g.turns + '</b>',
+        '점수 <b>' + g.score + '</b>', '콤보 <b>' + g.combo + '</b>']) +
+      '<div class="duel-stage"><div class="duel-hearts">' + '❤️'.repeat(Math.max(0, g.hearts)) + '🤍'.repeat(Math.max(0, 3 - g.hearts)) + '</div>' +
+      '<div class="duel-foe" id="swFoe">' + foe.ico + '</div>' +
+      '<div class="duel-tell" id="swTell">' + esc(msg || '') + '</div>' +
+      '<div style="font-size:11px;color:#cdbb9c">' + foe.n + '의 공격을 읽으세요</div></div>' +
+      '<div class="duel-btns">' +
+      '<button data-block="l">◀ 왼쪽 막기</button>' +
+      '<button data-block="u">▲ 위 막기</button>' +
+      '<button data-block="r">오른쪽 막기 ▶</button></div>' +
+      '<button class="mini-big" id="swCounter" style="margin-top:9px" disabled>⚔️ 반격!</button>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-block]'), function (btn) {
+      btn.addEventListener('click', function () { swordBlock(btn.getAttribute('data-block')); });
+    });
+    $('swCounter').addEventListener('click', swordCounter);
+  }
+  function swordAttack() {
+    if (!MG || MG.done) return;
+    var g = MG.sw;
+    if (g.turn >= g.turns || g.hearts <= 0) { swordEnd(); return; }
+    g.state = 'windup';
+    g.dir = pick(['l', 'u', 'r']);
+    var foe = $('swFoe'), tell = $('swTell');
+    var names = { l: '왼쪽으로 몸을 기울입니다!', u: '검을 높이 듭니다!', r: '오른쪽으로 파고듭니다!' };
+    if (foe) foe.className = 'duel-foe wind-' + g.dir;
+    if (tell) tell.textContent = names[g.dir];
+    g.t0 = Date.now();
+    g.deadline = setTimeout(function () {
+      if (!MG || MG.done || g.state !== 'windup') return;
+      swordHit('늦었습니다! 공격을 맞았어요');
+    }, g.windowMs);
+    MG.timers.push(g.deadline);
+  }
+  function swordBlock(dir) {
+    var g = MG.sw;
+    if (!MG || MG.done || g.state !== 'windup') return;
+    clearTimeout(g.deadline);
+    if (dir === g.dir) {
+      var react = Date.now() - g.t0;
+      g.state = 'counter';
+      g.combo++;
+      var pts = react < g.windowMs * 0.4 ? 9 : (react < g.windowMs * 0.7 ? 7 : 5);
+      g.score += pts;
+      var foe = $('swFoe'), tell = $('swTell');
+      if (foe) foe.className = 'duel-foe';
+      if (tell) tell.textContent = '막았습니다! 지금 반격하세요!';
+      var btn = $('swCounter');
+      if (btn) btn.disabled = false;
+      sfx.ok();
+      g.counterT0 = Date.now();
+      g.deadline = setTimeout(function () {
+        if (!MG || MG.done || g.state !== 'counter') return;
+        swordNext('반격 기회를 놓쳤습니다');
+      }, 950);
+      MG.timers.push(g.deadline);
+    } else {
+      swordHit('방향이 틀렸습니다!');
+    }
+  }
+  function swordCounter() {
+    var g = MG.sw;
+    if (!MG || MG.done || g.state !== 'counter') return;
+    clearTimeout(g.deadline);
+    var dt = Date.now() - g.counterT0;
+    var pts = dt < 320 ? 6 : (dt < 620 ? 4 : 2);
+    g.score += pts + Math.min(3, g.combo - 1);
+    var foe = $('swFoe');
+    if (foe) foe.className = 'duel-foe hurt';
+    sfx.fanfare();
+    swordNext('반격 성공! +' + pts + '점');
+  }
+  function swordHit(msg) {
+    var g = MG.sw;
+    g.hearts--;
+    g.combo = 0;
+    var foe = $('swFoe');
+    if (foe) foe.className = 'duel-foe hit';
+    sfx.hurt();
+    swordNext(msg + ' (남은 체력 ' + Math.max(0, g.hearts) + ')');
+  }
+  function swordNext(msg) {
+    var g = MG.sw;
+    g.state = 'wait';
+    g.turn++;
+    var tell = $('swTell');
+    if (tell) tell.textContent = msg;
+    var btn = $('swCounter');
+    if (btn) btn.disabled = true;
+    /* HUD 갱신 */
+    mgTimer(820, function () {
+      if (!MG || MG.done) return;
+      renderSword(g.turn >= g.turns || g.hearts <= 0 ? '대련이 끝났습니다' : '다음 공격이 옵니다…');
+      mgTimer(620, swordAttack);
+    });
+  }
+  function swordEnd() {
+    var g = MG.sw;
+    var bonus = g.hearts * 6;
+    var total = clamp(g.score + bonus, 0, 100);
+    finishMini(total, g.hearts > 0
+      ? '여덟 번의 공방을 버텨 냈습니다. 남은 체력 보너스 +' + bonus + '점.'
+      : '쓰러졌지만 끝까지 검을 놓지 않았습니다.');
+  }
+
+  /* ---- 요리 대결: 순서 기억 + 불 조절 ---- */
+  var INGREDIENTS = [
+    { id: 'egg', ico: '🥚', n: '달걀' }, { id: 'milk', ico: '🥛', n: '우유' },
+    { id: 'flour', ico: '🌾', n: '밀가루' }, { id: 'berry', ico: '🍓', n: '딸기' },
+    { id: 'honey', ico: '🍯', n: '꿀' }, { id: 'butter', ico: '🧈', n: '버터' },
+    { id: 'herb', ico: '🌿', n: '허브' }, { id: 'cheese', ico: '🧀', n: '치즈' }
+  ];
+  var RECIPES = [
+    { n: '딸기 케이크', seq: ['flour', 'egg', 'milk', 'butter', 'berry'] },
+    { n: '꿀 허브 빵', seq: ['flour', 'milk', 'honey', 'herb', 'butter'] },
+    { n: '치즈 오믈렛', seq: ['egg', 'milk', 'cheese', 'herb', 'butter'] },
+    { n: '베리 푸딩', seq: ['milk', 'egg', 'honey', 'berry', 'flour'] }
+  ];
+  function ingOf(id) { return INGREDIENTS.filter(function (x) { return x.id === id; })[0]; }
+  function startCooking() {
+    var recipe = pick(RECIPES);
+    var sense = statView().sense || 0;
+    MG.ck = { recipe: recipe, idx: 0, mistakes: 0, score: 0, phase: 'show',
+      showMs: clamp(3400 + sense * 6, 3400, 5600), heatPos: 0, heatDir: 1, heatZone: [0.42, 0.62] };
+    renderCooking(true);
+    mgTimer(MG.ck.showMs, function () {
+      if (!MG || MG.done) return;
+      MG.ck.phase = 'pick';
+      renderCooking(false);
+    });
+  }
+  function renderCooking(showRecipe) {
+    var g = MG.ck;
+    var shuffled = INGREDIENTS.slice();
+    for (var i = shuffled.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+    }
+    if (!showRecipe && g.shuffled) shuffled = g.shuffled;
+    if (showRecipe) g.shuffled = shuffled;
+    $('miniStage').innerHTML =
+      miniHud(['요리 <b>' + g.recipe.n + '</b>', '넣은 재료 <b>' + g.idx + ' / ' + g.recipe.seq.length + '</b>',
+        '실수 <b>' + g.mistakes + '</b>']) +
+      '<div class="cook-recipe">' + g.recipe.seq.map(function (id, i) {
+        var ing = ingOf(id);
+        var cls = i < g.idx ? 'done' : (showRecipe ? 'on' : '');
+        return '<div class="cook-step ' + cls + '">' + (showRecipe || i < g.idx ? ing.ico : '？') +
+          '<small>' + (showRecipe || i < g.idx ? ing.n : (i + 1) + '번째') + '</small></div>';
+      }).join('') + '</div>' +
+      '<div class="mini-msg" id="ckMsg">' + (showRecipe ? '레시피 순서를 외우세요!' : '재료를 순서대로 눌러 넣으세요') + '</div>' +
+      '<div class="cook-grid">' + shuffled.map(function (ing) {
+        return '<button class="cook-btn" data-ing="' + ing.id + '"' + (showRecipe ? ' disabled' : '') + '>' +
+          ing.ico + '<small>' + ing.n + '</small></button>';
+      }).join('') + '</div>' +
+      '<div id="ckHeat"></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ing]'), function (btn) {
+      btn.addEventListener('click', function () { cookPick(btn.getAttribute('data-ing'), btn); });
+    });
+  }
+  function cookPick(id, btn) {
+    var g = MG.ck;
+    if (g.phase !== 'pick' || MG.done) return;
+    if (id === g.recipe.seq[g.idx]) {
+      btn.classList.add('good');
+      sfx.ok();
+      g.idx++;
+      g.score += 13;
+      renderCooking(false);
+      if (g.idx >= g.recipe.seq.length) {
+        g.phase = 'heat';
+        cookHeat();
+      } else {
+        $('ckMsg').textContent = '좋아요! 다음 재료는 무엇이었죠?';
+      }
+    } else {
+      btn.classList.add('bad');
+      sfx.hurt();
+      g.mistakes++;
+      g.score = Math.max(0, g.score - 5);
+      $('ckMsg').textContent = '앗, 순서가 틀렸어요. 다시 떠올려 보세요 (실수 ' + g.mistakes + ')';
+      mgTimer(450, function () { btn.classList.remove('bad'); });
+    }
+  }
+  function cookHeat() {
+    var g = MG.ck;
+    var zoneW = clamp(0.24 - (S.age - 10) * 0.008, 0.15, 0.24);
+    var zoneStart = 0.34 + Math.random() * 0.3;
+    g.heatZone = [zoneStart, zoneStart + zoneW];
+    g.heatPos = 0;
+    g.heatDir = 1;
+    g.heatSpeed = 0.55 + (S.age - 10) * 0.035;
+    $('ckMsg').textContent = '마지막 불 조절! 초록 구간에서 멈추세요';
+    $('ckHeat').innerHTML =
+      '<div class="heat-wrap"><div class="heat-bar">' +
+      '<div class="heat-zone" style="left:' + (g.heatZone[0] * 100) + '%;width:' + (zoneW * 100) + '%"></div>' +
+      '<div class="heat-needle" id="ckNeedle" style="left:0%"></div></div></div>' +
+      '<button class="mini-big" id="ckStop" style="margin-top:10px">🔥 지금 불을 줄이기</button>';
+    var last = performance.now();
+    var loop = function (now) {
+      if (!MG || MG.done || g.phase !== 'heat') return;
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      last = now;
+      g.heatPos += g.heatDir * g.heatSpeed * dt;
+      if (g.heatPos >= 1) { g.heatPos = 1; g.heatDir = -1; }
+      if (g.heatPos <= 0) { g.heatPos = 0; g.heatDir = 1; }
+      var nd = $('ckNeedle');
+      if (nd) nd.style.left = (g.heatPos * 100) + '%';
+      MG.raf = requestAnimationFrame(loop);
+    };
+    MG.raf = requestAnimationFrame(loop);
+    $('ckStop').addEventListener('click', function () {
+      if (g.phase !== 'heat') return;
+      g.phase = 'done';
+      if (MG.raf) cancelAnimationFrame(MG.raf);
+      var center = (g.heatZone[0] + g.heatZone[1]) / 2;
+      var dist = Math.abs(g.heatPos - center);
+      var pts = dist <= zoneW * 0.22 ? 35 : (g.heatPos >= g.heatZone[0] && g.heatPos <= g.heatZone[1] ? 26 :
+        (dist <= zoneW ? 14 : 5));
+      g.score += pts;
+      var msg = pts === 35 ? '완벽한 불 조절! 황금빛으로 익었습니다' :
+        (pts === 26 ? '좋은 불 조절입니다' : (pts === 14 ? '조금 아쉬운 불 조절' : '타거나 설익었습니다…'));
+      $('ckMsg').textContent = msg + ' (+' + pts + '점)';
+      if (pts >= 26) sfx.fanfare(); else sfx.hurt();
+      mgTimer(1000, function () {
+        finishMini(clamp(g.score, 0, 100),
+          g.recipe.n + ' 완성 · 재료 실수 ' + g.mistakes + '회. 심사위원들이 접시를 비웠습니다.');
+      });
+    });
+  }
+
+  /* ---------------- 사건 큐 · 진행 연결 ---------------- */
+  var funPumpTimer = 0;
+  function funBlocked() {
+    if (!S || S.ended) return true;
+    if (batch) return true;
+    var ids = ['sheetWrap', 'sceneLayer', 'mapLayer', 'townLayer', 'outLayer', 'battleLayer',
+      'titleLayer', 'introLayer', 'endingLayer', 'chatLayer', 'miniLayer', 'campLayer'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (el && !el.hidden) return true;
+    }
+    var dlg = $('dialog');
+    if (dlg && !dlg.hidden) return true;
+    if (festivalDue()) return true;
+    return false;
+  }
+  function pumpFun() {
+    if (funBlocked()) return;
+    var f = fun();
+    if (!f.pending.length) return;
+    var item = f.pending[0];
+    if (item.type === 'event') { openMonthEvent(); return; }
+    if (item.type === 'goalPick') {
+      f.pending.shift();
+      openGoalPick();
+      return;
+    }
+    if (item.type === 'goalDone') {
+      f.pending.shift();
+      openGoalDone();
+      return;
+    }
+    if (item.type === 'rival') {
+      f.pending.shift();
+      rivalEncounter();
+      return;
+    }
+    if (item.type === 'birthday') {
+      f.pending.shift();
+      openBirthday();
+      return;
+    }
+    f.pending.shift();
+  }
+  function pumpFunSoon() {
+    if (funPumpTimer) clearTimeout(funPumpTimer);
+    funPumpTimer = setTimeout(function () { funPumpTimer = 0; pumpFun(); }, 650);
+  }
+  function funBootstrap(isNew) {
+    if (!S || S.ended) return;
+    var f = fun();
+    var ch = chapterOf(S.age);
+    if (!f.goal && f.goalPickChapter !== ch) {
+      queueFun({ type: 'goalPick', key: 'ch' + ch });
+    }
+    if (isNew) {
+      f.lastEventKey = curMonthKey();
+    } else if (!f.lastEventKey && S.slot === 0 && S.turns > 0) {
+      /* 기존 세이브로 돌아온 경우, 이번 달 사건부터 바로 만난다 */
+      f.lastEventKey = curMonthKey();
+      queueFun({ type: 'event', key: 'm' + curMonthKey() });
+    }
+    save();
+    pumpFunSoon();
+  }
+  /* advance() 끝에서 호출: 달이 바뀌면 사건을 예약하고 목표를 점검한다 */
+  function funOnAdvance(prevAge, prevMonth) {
+    if (!S || S.ended) return;
+    var f = fun();
+    checkGoal();
+    var monthChanged = (S.age !== prevAge || S.month !== prevMonth);
+    if (!monthChanged) return;
+    if (S.age !== prevAge && (S.age === 13 || S.age === 16)) {
+      finalizeGoal(S.age === 13 ? 0 : 1);
+      queueFun({ type: 'goalPick', key: 'ch' + chapterOf(S.age) });
+    }
+    if (f.lastEventKey !== curMonthKey()) {
+      f.lastEventKey = curMonthKey();
+      queueFun({ type: 'event', key: 'm' + curMonthKey() });
+    }
+    save();
+    pumpFunSoon();
+  }
+  function funPendingNote() {
+    var f = fun();
+    if (!f.pending.length) return '';
+    var kinds = f.pending.map(function (p) {
+      return p.type === 'event' ? '이번 달 사건' : (p.type === 'goalPick' ? '목표 선택' :
+        (p.type === 'rival' ? '라이벌 조우' : (p.type === 'birthday' ? '생일' : '목표 달성 소식')));
+    });
+    return kinds.join(' · ');
+  }
+
+  /* ---------------- 빠른 진행: 편성 프리셋 ---------------- */
+  function bestJobSpec() {
+    var best = null;
+    JOBS.forEach(function (j) {
+      if (j.night || reqProblem('job', j)) return;
+      if (!best || j.pay[1] > best.pay[1]) best = j;
+    });
+    return best ? specOf('job', best.id) : specOf('rest', 'rest');
+  }
+  function goalClassSpec() {
+    var p = goalProgress();
+    if (p) {
+      for (var i = 0; i < p.t.classes.length; i++) {
+        var c = actDef('class', p.t.classes[i]);
+        if (c && !reqProblem('class', c)) return specOf('class', c.id);
+      }
+    }
+    var v = statView();
+    var order = [['grace', 'etiquette'], ['int', 'magic'], ['str', 'sword'], ['art', 'art'], ['charm', 'dance']];
+    order.sort(function (a, b) { return (v[b[0]] || 0) - (v[a[0]] || 0); });
+    return specOf('class', order[0][1]);
+  }
+  function applyPreset(kind) {
+    var rem = planRemain();
+    if (!rem.length) { toast('남은 칸이 없습니다'); return; }
+    var cls = goalClassSpec(), job = bestJobSpec(), rest = specOf('rest', 'rest');
+    var plan = [];
+    if (kind === 'balance') plan = [cls, job, rest];
+    else if (kind === 'focus') plan = [cls, cls, rest];
+    else if (kind === 'money') plan = [job, job, rest];
+    else if (kind === 'recover') plan = [rest, rest, rest];
+    else plan = [cls, job, rest];
+    /* 피로가 높으면 마지막 칸은 무조건 휴식, 골드가 부족하면 수업 대신 알바 */
+    if (S.st.stress >= 62) plan[2] = rest;
+    if (S.gold < 60 && plan[0].k === 'class') plan[0] = job;
+    rem.forEach(function (slot, i) {
+      var sp = plan[Math.min(i + (3 - rem.length), 2)] || rest;
+      planSet(slot, sp.k, sp.id);
+    });
+    var names = { balance: '균형 편성', focus: '목표 집중 편성', money: '돈벌이 편성', recover: '회복 편성' };
+    toast('📜 ' + names[kind] + '을(를) 채웠습니다. 확인 후 한 달 실행을 누르세요');
+    save();
+    sheetSchedule();
+  }
+  function presetRowHTML() {
+    var p = goalProgress();
+    var clsName = (planItem(goalClassSpec()) || {}).n || '수업';
+    var jobName = (planItem(bestJobSpec()) || {}).n || '아르바이트';
+    return '<p class="sheet-note" style="margin-bottom:6px"><b>빠른 편성</b> · 한 번 눌러 세 칸을 채웁니다' +
+      (p ? ' (목표 ' + p.t.n + ' 기준)' : '') + '</p>' +
+      '<div class="preset-row">' +
+      '<button data-act="fun" data-id="preset:balance"><b>⚖️ 균형</b>' + esc(clsName) + '·알바·휴식</button>' +
+      '<button data-act="fun" data-id="preset:focus"><b>🎯 집중</b>' + esc(clsName) + '×2·휴식</button>' +
+      '<button data-act="fun" data-id="preset:money"><b>🪙 돈벌이</b>' + esc(jobName) + '×2·휴식</button>' +
+      '<button data-act="fun" data-id="preset:recover"><b>🌙 회복</b>휴식×3</button></div>';
+  }
+  /* 지난달 편성을 그대로 불러와 실행 (여러 달 연속 실행의 기본 단위) */
+  function applyLastPlan() {
+    if (!Array.isArray(S.lastPlan)) return 0;
+    var ok = 0;
+    planRemain().forEach(function (i) {
+      var e = S.lastPlan[i];
+      if (!e || !e.k || e.k === 'other') return;
+      var it = actDef(e.k, e.id);
+      if (!it) return;
+      if (e.k !== 'rest' && reqProblem(e.k, it)) return;
+      planSet(i, e.k, e.id);
+      ok++;
+    });
+    return ok;
+  }
+  function runMonths(n) {
+    if (!S || S.ended || batch) return;
+    if (S.ill > 0) { toast('몸져누워 있습니다. 회복한 뒤에 진행해 주세요'); return; }
+    if (n > 1 && !applyLastPlan()) {
+      toast('먼저 이번 달 편성을 정해 한 달 실행해 주세요. 그 편성으로 이어서 돌립니다');
+      sheetSchedule();
+      return;
+    }
+    closeSheet();
+    runMonth();
+    if (batch) batch.monthsLeft = n - 1;
+  }
+
+  /* ---------------- fun 액션 라우터 ---------------- */
+  function onFunAct(id) {
+    var p = String(id).split(':');
+    if (p[0] === 'hub') { sheetMiniHub(); return; }
+    if (p[0] === 'miniShop') {
+      closeSheet();
+      after(60, function () { openMini(p[1], { returnTo: 'shop' }); });
+      return;
+    }
+    if (p[0] === 'mini') {
+      var locked = sheetLock;
+      if (!locked) closeSheet();
+      after(60, function () { openMini(p[1], { returnTo: locked ? null : 'hub' }); });
+      return;
+    }
+    if (p[0] === 'goalPick') { openGoalPick(); return; }
+    if (p[0] === 'goalSet') {
+      pickGoal(p[1]);
+      var t = GOAL_TRACKS[p[1]];
+      closeSheet();
+      say('🎯 ' + CHAPTERS[chapterOf(S.age)].n + '의 목표는 「' + t.n + '」입니다.\n\n' +
+        LABEL[t.stat] + '을(를) 세 고비까지 끌어올리면 보상과 라이벌 ' + rivalById(t.rival).n + '과의 장면이 이어집니다. 스케줄에서 진행도를 볼 수 있어요.');
+      renderAll(); pumpFunSoon();
+      return;
+    }
+    if (p[0] === 'goalLater') {
+      fun().pending = fun().pending.filter(function (x) { return x.type !== 'goalPick'; });
+      save(); closeSheet(); pumpFunSoon(); return;
+    }
+    if (p[0] === 'goalDoneOk') { closeSheet(); renderAll(); pumpFunSoon(); return; }
+    if (p[0] === 'evChoice') { resolveMonthEvent(+p[1]); return; }
+    if (p[0] === 'evSkip') { resolveMonthEvent(-1); return; }
+    if (p[0] === 'preset') { applyPreset(p[1]); return; }
+    if (p[0] === 'runMonths') { runMonths(+p[1] || 1); return; }
+    if (p[0] === 'repeatRun') {
+      if (!applyLastPlan()) { toast('지난달 편성이 없습니다'); return; }
+      closeSheet();
+      runMonth();
+      return;
+    }
+    if (p[0] === 'pending') {
+      closeSheet();
+      after(80, pumpFun);
+      return;
+    }
+  }
+  var FUN_API = {
+    openMini: openMini, hub: sheetMiniHub, goalCardHTML: goalCardHTML,
+    presetRowHTML: presetRowHTML, pendingNote: funPendingNote,
+    pump: pumpFun, pumpSoon: pumpFunSoon, bootstrap: funBootstrap,
+    miniDefs: MINI_DEFS, goalProgress: goalProgress, onAct: onFunAct,
+    haggleRate: function () {
+      var f = fun();
+      return f.haggleMonth === curMonthKey() ? (f.haggleRate || 0) : 0;
+    }
+  };
+
 
   /* module registry */
   var RG_CMDS = {}, RG_ACTS = {};
@@ -7104,6 +9142,7 @@ body{line-height:1.5}
       renderAll();
       playBgm();
       say(s.name + '의 기록을 불러왔습니다. ' + s.age + '세 ' + s.month + '월 ' + SLOTS[s.slot || 0] + '부터 이어갑니다.');
+      funBootstrap(false);
       sfx.ok();
     });
     if ($('btnEndDex')) $('btnEndDex').addEventListener('click', function () { S = S || freshState('세라'); sheetDex(); });
@@ -7206,6 +9245,7 @@ body{line-height:1.5}
     season: season, cmds: RG_CMDS, acts: RG_ACTS,
     areaUnlocked: areaUnlocked, areaCleared: areaCleared, areaById: areaById, nextAreaOf: nextAreaOf,
     checkAchv: checkAchv, achvList: achvList, ACHV: ACHV, openCareer: openCareer, careerDue: careerDue, bondStage: bondStage,
+    fun: FUN_API,
     measure: function () { return { busy: busyLayer(), sl: sheetLock }; }
   };
   window.RG = RG;
@@ -7915,6 +9955,11 @@ body{line-height:1.5}
 
     var pn = priceNote();
     if (pn) h += '<p class="sheet-note">' + pn + '</p>';
+    var hr = (RG.fun && RG.fun.haggleRate) ? RG.fun.haggleRate() : 0;
+    h += '<div class="row"><div class="ico">🃏</div><div class="txt"><div class="nm">시장 흥정 블랙잭</div>' +
+      '<div class="sub">' + (hr > 0 ? '이번 달 흥정 승리로 <b>-' + Math.round(hr * 100) + '% 할인</b> 적용 중입니다. 연습은 언제든 가능해요.'
+        : '베팅금을 걸고 상인과 룬 카드 대결. 이기면 이번 달 상점 할인, 지면 베팅금을 잃고 정가입니다.') + '</div></div>' +
+      '<button class="go" data-act="fun" data-id="miniShop:haggle">흥정</button></div>';
     h += '<div class="tabs tabs-3">' +
       '<button class="tab' + (tab === 'outfit' ? ' on' : '') + '" data-act="shop" data-id="tab:outfit">의상</button>' +
       '<button class="tab' + (tab === 'acc' ? ' on' : '') + '" data-act="shop" data-id="tab:acc">장신구</button>' +
@@ -12665,7 +14710,10 @@ body{line-height:1.5}
     if (v && v.fame >= 100) { f *= 0.90; why.push('마을 명성 -10%'); }
     else if (v && v.fame >= 50) { f *= 0.94; why.push('마을 명성 -6%'); }
     else if (v && v.fame >= 20) { f *= 0.97; why.push('마을 명성 -3%'); }
-    if (v && v.bargainMonth === monthKey(0)) { f *= 0.92; why.push('흥정 성공 -8%'); }
+    if (v && v.bargainMonth === monthKey(0)) {
+      var hr = (RG.fun && RG.fun.haggleRate) ? RG.fun.haggleRate() : 0.08;
+      if (hr > 0) { f *= (1 - hr); why.push('블랙잭 흥정 승리 -' + Math.round(hr * 100) + '%'); }
+    }
     return { f: Math.max(0.68, f), why: why };
   }
   function priceFactor(cat) { return marketFactor(cat, 0) * discountFactor().f; }
@@ -12718,16 +14766,24 @@ body{line-height:1.5}
     var v = ensureVillage(); if (!v) return false;
     return Object.keys(v.fest).some(function (k) { return v.fest[k] === id; });
   }
+  var FEST_MINI = {
+    spring: ['cooking', 'rune', 'rune'],
+    summer: ['archery', 'sword', 'cooking'],
+    autumn: ['sword', 'cooking', 'archery'],
+    winter: ['rune', 'archery', 'rune']
+  };
   function openFestival() {
     var f = festivalNow();
     if (!f) { RG.toast('지금은 축제 달이 아닙니다 (4월·7월·10월·12월)'); return; }
     var S = RG.S;
     var h = '<p class="sheet-note">' + f.ico + ' <b>' + f.n + '</b> — ' + f.desc +
-      '<br>미니게임은 이번 달 한 번만 참가할 수 있습니다. 한정 아이템은 축제 달에만 팝니다.</p>';
+      '<br>축제 종목은 실제 미니게임으로 겨룹니다. 이번 달 한 번만 참가할 수 있고, 능력치가 점수에 조금 더해집니다. 한정 아이템은 축제 달에만 팝니다.</p>';
     f.games.forEach(function (g, i) {
       var st = RG.statView()[g.stat] || 0;
+      var miniId = (FEST_MINI[f.id] || [])[i];
+      var miniName = (RG.fun && RG.fun.miniDefs[miniId]) ? RG.fun.miniDefs[miniId].n : '미니게임';
       h += '<div class="row"><div class="ico">' + g.ico + '</div>' +
-        '<div class="txt"><div class="nm">' + g.n + '</div><div class="sub">' + g.statN + ' ' + Math.round(st) + '으로 겨룹니다. 잘하면 골드·명성·마을 명성!</div></div>' +
+        '<div class="txt"><div class="nm">' + g.n + '</div><div class="sub">' + miniName + '으로 겨룹니다 · ' + g.statN + ' ' + Math.round(st) + ' 보정. 잘하면 골드·명성·마을 명성!</div></div>' +
         (festPlayed() ? '<button class="go off" data-act="vboard" data-id="noop">참가 완료</button>'
                       : '<button class="go" data-act="vboard" data-id="festgame:' + i + '">참가</button>') + '</div>';
     });
@@ -12740,21 +14796,35 @@ body{line-height:1.5}
   }
   function playFestival(i) {
     var f = festivalNow(); if (!f || festPlayed()) return;
-    var v = ensureVillage();
-    v.fest[festKey()] = f.id;
     var g = f.games[i];
-    var score = (RG.statView()[g.stat] || 0) + Math.random() * 120;
-    var need = 90 + (RG.S.age - 10) * 55;
-    var fx, msg;
-    if (score >= need * 1.6) { fx = { gold: 320, fame: 1, stress: -6 }; msg = '🏆 우승! ' + g.n + '에서 압도적인 실력을 보였습니다.'; }
-    else if (score >= need) { fx = { gold: 170, stress: -4 }; msg = '🥈 입상! ' + g.n + '에서 박수를 받았습니다.'; }
-    else { fx = { gold: 60, stress: -2 }; msg = g.n + '에 참가해 즐겁게 놀았습니다.'; }
-    RG.applyFx(fx);
-    var vf = addVillageFame(score >= need ? 6 : 3);
-    questProgress('fest', f.id);
-    RG.toast(msg + ' ' + RG.fxSummary(fx) + (vf ? ' · ' + vf : ''));
-    RG.save(); RG.renderAll();
-    openFestival();
+    var miniId = (FEST_MINI[f.id] || [])[i] || 'archery';
+    if (RG.fun && RG.fun.openMini) {
+      RG.closeSheet();
+      setTimeout(function () {
+        RG.fun.openMini(miniId, {
+          context: 'festival', returnTo: 'festival',
+          onDone: function (score, grade) {
+            var v = ensureVillage();
+            v.fest[festKey()] = f.id;
+            var statBonus = Math.round(Math.min(18, (RG.statView()[g.stat] || 0) / 14));
+            var eff = score + statBonus;
+            var fx, msg;
+            if (eff >= 92) { fx = { gold: 320 + (RG.S.age - 10) * 35, fame: 1, stress: -6 }; msg = '🏆 우승! ' + g.n + '에서 압도적인 실력을 보였습니다.'; }
+            else if (eff >= 68) { fx = { gold: 180 + (RG.S.age - 10) * 20, stress: -4 }; msg = '🥈 입상! ' + g.n + '에서 박수를 받았습니다.'; }
+            else if (eff >= 42) { fx = { gold: 90, stress: -3 }; msg = g.n + '에서 좋은 모습을 보였습니다.'; }
+            else { fx = { gold: 45, stress: -2 }; msg = g.n + '에 참가해 즐겁게 놀았습니다.'; }
+            RG.applyFx(fx);
+            var vf = addVillageFame(eff >= 68 ? 6 : 3);
+            questProgress('fest', f.id);
+            RG.save(); RG.renderAll();
+            return msg + ' (미니게임 ' + score + '점 + ' + g.statN + ' 보정 ' + statBonus + ') · ' +
+              RG.fxSummary(fx) + (vf ? ' · ' + vf : '');
+          }
+        });
+      }, 60);
+      return;
+    }
+    RG.toast('미니게임을 불러오지 못했습니다');
   }
   function buyFestItem() {
     var f = festivalNow(); if (!f) return;
@@ -12993,7 +15063,7 @@ body{line-height:1.5}
       { id: 'rumor', n: '소문 듣기', ico: '👂', desc: '시장·축제·의뢰 정보 + 감수성' }
     ],
     mart: [
-      { id: 'bargain', n: '시장 흥정', ico: '🤝', desc: '성공하면 이번 달 상점 -8%' },
+      { id: 'bargain', n: '시장 흥정 블랙잭', ico: '🃏', desc: '베팅금을 걸고 상인과 룬 카드 대결 · 이기면 할인' },
       { id: 'sell', n: '전리품 팔기', ico: '🧳', desc: '무사수행 전리품을 상인에게 판매' }
     ],
     temple: [
@@ -13033,14 +15103,17 @@ body{line-height:1.5}
       msg = '⚔️ 무술 훈련 완료 · 근력 +3 · 체력 +1';
       var a3 = addNpcAff('instructor', 2, 'act'); if (a3) msg += ' · ' + a3;
     } else if (actId === 'bargain') {
-      var score = (RG.statView().charm || 0) + (RG.statView().sense || 0) * 0.5 + Math.random() * 80;
-      if (score >= 90 + (S.age - 10) * 30) {
-        v.bargainMonth = monthKey(0);
-        msg = '🤝 흥정 성공! 이번 달 상점 가격이 추가로 8% 내려갑니다';
-        var a4 = addNpcAff('merchant', 2, 'act'); if (a4) msg += ' · ' + a4;
+      v.actSlot[key] = 1;
+      RG.save();
+      if (RG.fun && RG.fun.openMini) {
+        RG.fun.openMini('haggle', {
+          context: 'village',
+          onDone: function () { addNpcAff('merchant', 2, 'act'); refreshTownInfo(); }
+        });
       } else {
-        msg = '🤝 흥정 실패… 상인이 고개를 저었습니다. 매력과 감수성을 키워 보세요';
+        RG.toast('미니게임을 불러오지 못했습니다');
       }
+      return;
     } else if (actId === 'perform') {
       var sc = (RG.statView().charm || 0) + (RG.statView().art || 0) * 0.6 + Math.random() * 90;
       var gold = Math.round(30 + sc * 0.35);
@@ -13095,6 +15168,9 @@ body{line-height:1.5}
        v.fame >= 50 ? ' (마을의 자랑 · 알현 보정 +2 · 상점 -6%)' :
        v.fame >= 20 ? ' (익숙한 얼굴 · 알현 보정 +1 · 상점 -3%)' : ' (20부터 할인·알현 보정)') +
       '<br>' + priceNote() + '</p>';
+    h += '<div class="row"><div class="ico">🎲</div><div class="txt"><div class="nm">미니게임 · 중반 목표</div>' +
+      '<div class="sub">활쏘기 · 시장 흥정 블랙잭 · 룬 외우기 · 검술 대련 · 요리 대결</div></div>' +
+      '<button class="go" data-act="fun" data-id="hub">열기</button></div>';
     var f = festivalNow();
     if (f) {
       h += '<div class="row"><div class="ico">' + f.ico + '</div><div class="txt"><div class="nm">' + f.n + ' 개최 중!</div>' +
@@ -13739,7 +15815,7 @@ body{line-height:1.5}
   RG.village = { open: openVillage, openTown: openTown, visit: visit, visitEvent: visitEvent, townAction: townAction,
     npcs: NPCS, townNpcs: TOWN_NPCS, districts: DISTRICTS, outLeft: outLeft,
     tradeStock: tradeStock, npcAff: npcAff, priceFactor: priceFactor, questOffer: questOffer,
-    buildingAction: buildingAction, festivalNow: festivalNow, nightUnlocked: nightUnlocked };
+    buildingAction: buildingAction, festivalNow: festivalNow, nightUnlocked: nightUnlocked, openFestival: openFestival };
   window.RG_VILLAGE = {
     priceFactor: priceFactor, priceNote: priceNote,
     questArea: questArea, areaUnlockedByVillage: areaUnlockedByVillage,

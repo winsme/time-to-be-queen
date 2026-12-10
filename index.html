@@ -2084,6 +2084,145 @@ body{line-height:1.5}
 .bj-result .br-row b{color:#ffe9b8}
 .bj-result .br-row .pos{color:#9fd89a}.bj-result .br-row .neg{color:#f0a294}
 
+/* ===== 사설 도박장 (밤 마을 뒷골목 · 블랙잭 전용) ===== */
+.den-layer{position:fixed;inset:0;z-index:86;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(120% 60% at 50% -10%,#2c1c3a 0%,#150d20 55%,#0a0612 100%);color:#f3e6cf;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.den-layer[hidden]{display:none}
+.den-wrap{max-width:560px;margin:0 auto;padding:12px 14px 26px}
+.den-hero{position:relative;height:216px;border-radius:18px;overflow:hidden;
+  border:1px solid rgba(201,162,83,.6);box-shadow:0 14px 38px rgba(0,0,0,.6)}
+.den-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;
+  filter:brightness(.72) saturate(1.08);transform:scale(1.05);animation:outDrift 30s ease-in-out infinite alternate}
+.den-hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,4,14,.42) 0%,rgba(8,4,14,.04) 34%,rgba(8,4,14,.55) 72%,rgba(8,4,14,.94) 100%)}
+.den-lantern{position:absolute;top:14px;width:11px;height:15px;border-radius:4px;z-index:2;
+  background:radial-gradient(circle at 50% 42%,#fff3c4,#f0a13c 70%);box-shadow:0 0 22px 7px rgba(255,186,84,.5);
+  animation:denFlicker 2.6s ease-in-out infinite}
+.den-lantern.l1{left:12%}.den-lantern.l2{left:48%;animation-delay:.8s}.den-lantern.l3{right:12%;animation-delay:1.5s}
+@keyframes denFlicker{0%,100%{opacity:1}42%{opacity:.78}58%{opacity:.95}74%{opacity:.84}}
+.den-hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 16px 13px;text-align:center}
+.den-hero-txt .dh-k{font-size:10.5px;letter-spacing:.34em;color:#e8c98a}
+.den-hero-txt h2{margin:3px 0 4px;font-family:var(--font-title);font-size:27px;letter-spacing:.06em;color:#ffeec8;
+  text-shadow:0 3px 14px rgba(0,0,0,.85)}
+.den-hero-txt p{margin:0;font-size:11.5px;line-height:1.55;color:#e2d2ae;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.den-host{display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:10px 12px;border-radius:14px;
+  background:rgba(24,15,36,.78);border:1px solid rgba(201,162,83,.42)}
+.den-host img{width:46px;height:56px;object-fit:cover;object-position:50% 8%;border-radius:9px;
+  border:1px solid rgba(239,215,155,.6);flex:0 0 auto}
+.den-host b{display:block;font-family:var(--font-title);font-size:13.5px;color:#f8ead0}
+.den-host span{display:block;font-size:11.5px;line-height:1.55;color:#d8c49c}
+.den-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:11px 0 0}
+.den-stat{padding:9px 4px 8px;border-radius:12px;text-align:center;background:rgba(24,15,36,.78);
+  border:1px solid rgba(201,162,83,.38)}
+.den-stat small{display:block;font-size:9.5px;color:#b7a37e;letter-spacing:.08em}
+.den-stat b{display:block;margin-top:2px;font-size:15px;color:#ffe9b8}
+.den-stat b.neg{color:#f0a294}.den-stat b.pos{color:#9fd89a}
+.den-panel{margin:12px 0 0;padding:13px 13px 12px;border-radius:15px;
+  background:linear-gradient(165deg,rgba(42,29,58,.92),rgba(22,14,34,.94));
+  border:1px solid rgba(201,162,83,.45);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.den-panel h3{margin:0 0 4px;font-family:var(--font-title);font-size:15.5px;color:#f8ead0}
+.den-panel .dp-sub{margin:0 0 10px;font-size:11px;line-height:1.6;color:#cdbb9c}
+.den-panel .dp-sub b{color:#efd79b}
+.den-repbar{height:10px;border-radius:99px;background:rgba(243,230,207,.13);overflow:hidden;margin:7px 0 5px}
+.den-repbar b{display:block;height:100%;background:linear-gradient(90deg,#8a6428,#e8c95a,#ffe9b8);
+  transition:width .45s ease}
+.den-rep-note{font-size:10.5px;color:#b7a37e;line-height:1.55}
+.den-btnrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.den-btnrow button,.den-exbtn{padding:11px 3px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;
+  border:1px solid rgba(239,215,155,.5);background:linear-gradient(180deg,#3a2c50,#241a36);color:#f0dfba}
+.den-btnrow button small{display:block;font-size:9.5px;font-weight:400;color:#cdbb9c;margin-top:2px}
+.den-btnrow button:active,.den-exbtn:active{background:linear-gradient(180deg,#c9a253,#a37f36);color:#2c1d10}
+.den-btnrow button[disabled],.den-exbtn[disabled]{opacity:.38}
+.den-tables{display:grid;gap:12px;margin-top:12px}
+.den-tcard{border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,83,.55);
+  background:linear-gradient(170deg,#2a1d3d,#180f26);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.den-tcard.locked{filter:saturate(.45)}
+.den-thead{display:flex;align-items:baseline;gap:8px;padding:11px 13px 0}
+.den-thead b{font-family:var(--font-title);font-size:16px;color:#f8ead0}
+.den-thead span{margin-left:auto;font-size:11px;color:#e8c98a;white-space:nowrap}
+.den-felt{position:relative;height:132px;margin:9px 11px 0;border-radius:50%/46%;
+  background:radial-gradient(75% 90% at 50% 38%,#4a7a48 0%,#2f552e 55%,#1d3a1f 100%);
+  border:7px solid #4a3320;box-shadow:inset 0 0 0 2px rgba(239,215,155,.35),inset 0 0 42px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.5)}
+.den-felt::before{content:"🂡";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+  font-size:34px;color:rgba(255,240,200,.20)}
+.den-seat{position:absolute;width:54px;text-align:center;transform:translate(-50%,-50%)}
+.den-seat img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 10%;
+  border:2px solid rgba(246,232,200,.9);box-shadow:0 4px 12px rgba(0,0,0,.55);display:block;margin:0 auto;background:#2c1f12}
+.den-seat small{display:block;margin-top:2px;font-size:9px;color:#f6e8c8;text-shadow:0 1px 5px #000;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.den-seat.dealer{left:50%;top:6%}
+.den-seat.dealer img{width:50px;height:50px;border-color:#e8c95a}
+.den-seat.g1{left:13%;top:44%}.den-seat.g2{right:13%;top:44%;transform:translate(50%,-50%)}
+.den-seat.g3{left:50%;top:94%}
+.den-seat .den-minicards{font-size:13px;letter-spacing:2px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.den-chipstack{position:absolute;font-size:15px;letter-spacing:-3px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+.den-chipstack.c1{left:31%;top:58%}.den-chipstack.c2{right:29%;top:58%}
+.den-tline{padding:9px 14px 0;font-size:11.5px;line-height:1.6;color:#d8c49c;text-align:center;min-height:34px}
+.den-tline b{color:#efd79b}
+.den-enter{display:block;width:calc(100% - 22px);margin:9px 11px 12px;padding:13px;border-radius:12px;cursor:pointer;
+  border:1px solid rgba(239,215,155,.65);background:linear-gradient(180deg,#efd9a4,#c9a253);
+  color:#2c1d10;font-size:14.5px;font-weight:800}
+.den-enter:active{transform:translateY(1px)}
+.den-enter[disabled]{opacity:.45}
+.den-records{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.den-rec{padding:8px 3px;border-radius:11px;text-align:center;background:rgba(243,230,207,.06);
+  border:1px solid rgba(201,162,83,.3)}
+.den-rec small{display:block;font-size:9.5px;color:#b7a37e}
+.den-rec b{display:block;margin-top:2px;font-size:14px;color:#ffe9b8}
+.den-rec b.neg{color:#f0a294}.den-rec b.pos{color:#9fd89a}
+.den-topbar{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.den-back{border:1px solid rgba(201,162,83,.55);background:rgba(20,14,30,.8);color:#f0dfba;
+  border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.den-topbar b{font-family:var(--font-title);font-size:17px;color:#f8ead0}
+.den-topbar span{display:block;font-size:10.5px;color:#cdb896}
+.den-crowd{display:flex;gap:8px;margin:0 0 10px}
+.den-crowd .dc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;
+  border-radius:12px;background:rgba(24,15,36,.7);border:1px solid rgba(201,162,83,.32);min-width:0}
+.den-crowd .dc img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 10%;
+  border:2px solid rgba(246,232,200,.85)}
+.den-crowd .dc small{font-size:9.5px;color:#e2d2ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.den-crowd .dc i{font-style:normal;font-size:12px}
+.den-say{position:relative;margin:0 0 10px;padding:10px 13px;border-radius:13px;font-size:12.5px;line-height:1.6;
+  color:#f0dfba;background:rgba(24,15,36,.82);border:1px solid rgba(201,162,83,.42)}
+.den-say b{color:#ffe9b8}
+.den-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 9px}
+.den-chips button{padding:13px 2px;border-radius:50%;aspect-ratio:1.35;font-weight:800;font-size:12.5px;cursor:pointer;
+  border:3px dashed rgba(255,248,225,.75);color:#fff8e1;box-shadow:0 5px 12px rgba(0,0,0,.4)}
+.den-chips button:active{transform:translateY(1px) scale(.97)}
+.den-chips button[disabled]{opacity:.35}
+.den-chip-a{background:radial-gradient(circle at 35% 30%,#7fae6a,#3f6b34)}
+.den-chip-b{background:radial-gradient(circle at 35% 30%,#6a93c9,#33507e)}
+.den-chip-c{background:radial-gradient(circle at 35% 30%,#c95a4a,#7e2f24)}
+.den-chip-d{background:radial-gradient(circle at 35% 30%,#8a6ac9,#3d2a63)}
+.den-big{width:100%;padding:15px;border-radius:13px;border:1px solid rgba(239,215,155,.65);cursor:pointer;
+  font-size:15.5px;font-weight:800;background:linear-gradient(180deg,#f0dcab,#c9a253);color:#2c1d10;
+  box-shadow:0 8px 20px rgba(201,162,83,.28)}
+.den-big:active{transform:translateY(1px)}
+.den-big[disabled]{opacity:.45}
+.den-sub{width:100%;padding:11px;margin-top:8px;border-radius:12px;font-size:12.5px;cursor:pointer;
+  border:1px solid rgba(201,162,83,.45);background:rgba(243,230,207,.07);color:#eddfc6}
+.den-leave{width:100%;padding:13px;margin-top:14px;border-radius:12px;font-size:13px;cursor:pointer;
+  border:1px solid rgba(201,162,83,.5);background:rgba(20,14,30,.85);color:#f0dfba}
+.den-gametabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.den-gametabs button{padding:12px 3px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;
+  border:1px solid rgba(239,215,155,.45);background:rgba(243,230,207,.06);color:#d8c49c}
+.den-gametabs button small{display:block;font-size:9.5px;font-weight:400;color:#b7a37e;margin-top:3px}
+.den-gametabs button.on{background:linear-gradient(180deg,#efd9a4,#c9a253);color:#2c1d10;border-color:#ffe9b8}
+.den-gametabs button.on small{color:#5a4020}
+.den-sides{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.den-side{padding:13px 3px 11px;border-radius:13px;font-size:14px;font-weight:800;cursor:pointer;color:#f6e8c8;
+  border:2px solid rgba(246,232,200,.35)}
+.den-side b{display:block;font-size:16px;margin-top:3px;color:#ffe9b8}
+.den-side small{display:block;font-size:9.5px;font-weight:400;color:#d8c49c;margin-top:3px;line-height:1.4}
+.den-side.side-player{background:linear-gradient(170deg,#2c4a7a,#1a2c4d)}
+.den-side.side-banker{background:linear-gradient(170deg,#7a2c2c,#4d1a1a)}
+.den-side.side-tie{background:linear-gradient(170deg,#2c6a44,#17402a)}
+.den-side.on{border-color:#ffe9b8;box-shadow:0 0 0 2px rgba(255,233,184,.45),0 8px 20px rgba(0,0,0,.45)}
+@media (max-width:420px){.den-stats,.den-records{grid-template-columns:repeat(2,1fr)}
+  .den-hero{height:190px}.den-hero-txt h2{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.den-hero img,.den-lantern{animation:none}.den-repbar b{transition:none}}
+
 </style>
 </head>
 <body>
@@ -6611,7 +6750,7 @@ body{line-height:1.5}
       ['🎲', '미니게임 5종', '활쏘기(움직이는 과녁+바람), 시장 흥정 블랙잭(베팅금을 걸고 상인과 룬 카드 대결), 룬 외우기(순서 기억), 검술 대련(방향 막기+반격), 요리 대결(레시피 순서+불 조절). 보상은 한 달에 게임마다 한 번, 연습은 언제든 가능합니다. 기록 > 미니게임에서 열 수 있습니다.'],
       ['📈', '시장 가격', '상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도로 값이 내려가고, 시장 흥정 블랙잭에서 이기면 이번 달 추가 할인이 붙습니다.'],
       ['📜', '소문·의뢰', '광장에서 소문을 듣고 NPC에게 의뢰를 받으세요. 의뢰는 무사수행 지역 해금·보스전과 이어지고, 전리품은 마을 상인에게 팔 수 있습니다. 보스를 잡으면 마을에서 축하 행사가 열립니다.'],
-      ['🌌', '밤 마을', '15세부터 야시장·뒷골목이 열리고, 무사수행 탐험을 많이 하면 더 일찍 열립니다. 밤 전용 희귀 물품, 별보기, 비밀 이벤트가 있습니다.'],
+      ['🌌', '밤 마을', '15세부터 야시장·뒷골목이 열리고, 무사수행 탐험을 많이 하면 더 일찍 열립니다. 밤 전용 희귀 물품, 별보기, 비밀 이벤트가 있습니다. 뒷골목 지하에는 간판 없는 사설 도박장이 숨어 있는데, 블랙잭·포커(족보 대결·블러핑·표정 읽기)·바카라(플레이어/뱅커/타이, 타이 8:1)를 합니다. 칩 교환소에서 게임 돈(G)을 칩으로 바꿔 소액·중액·고액 테이블에서 겨루고, 연승 기록과 도박장 평판이 쌓입니다. 실제 돈은 들어가지 않습니다.'],
       ['💾', '저장 슬롯', '자동 저장과 수동 슬롯 3개가 분리되어 있습니다. 기록 메뉴의 저장 슬롯에서 이름·나이·월·저장 시각을 보고 저장·불러오기·삭제할 수 있습니다.'],
       ['⏩', '빠른 진행', '스케줄의 빠른 편성(균형·집중·돈벌이·회복)으로 세 칸을 한 번에 채우고, 같은 편성으로 다음 달 실행이나 3개월 연속 실행도 할 수 있습니다. 기록 > 설정에서 모두 보기·빠른 진행·장면 스킵도 고를 수 있습니다.'],
       ['🏆', '결말', '18세 12월 마지막 날, 능력치와 인맥으로 ' + ENDINGS.length + '가지 결말 중 하나에 닿습니다. 미발견 결말은 도감에서 힌트를 단계별로 열 수 있습니다.']
@@ -13702,9 +13841,9 @@ body{line-height:1.5}
     },
     {
       id: 'night', n: '야시장 · 뒷골목', ico: '🌙', bg: 'village_night.webp',
-      mood: '등불 아래 웃음소리와 낮은 목소리. 낮에는 없는 물건이 놓인다.',
-      who: ['밤의 상인', '야간 바텐더', '정보꾼'],
-      gain: '야시장 · 별보기 · 비밀 이벤트',
+      mood: '등불 아래 웃음소리와 낮은 목소리. 낮에는 없는 물건이 놓이고, 지하에서는 카드 섞는 소리가 난다.',
+      who: ['밤의 상인', '야간 바텐더', '정보꾼', '검은 장갑 딜러'],
+      gain: '야시장 · 별보기 · 숨은 도박장 (블랙잭·포커·바카라)',
       unlockAge: 15, minAge: 15
     }
   ];
@@ -14618,6 +14757,19 @@ body{line-height:1.5}
     if (!v.affSlot || typeof v.affSlot !== 'object') v.affSlot = {};
     if (!v.actSlot || typeof v.actSlot !== 'object') v.actSlot = {};
     if (!v.mile || typeof v.mile !== 'object') v.mile = {};
+    if (!v.den || typeof v.den !== 'object') v.den = {};
+    var dn = v.den;
+    ['chips', 'rep', 'hands', 'wins', 'losses', 'pushes', 'bjs', 'streak', 'bestStreak', 'biggestWin', 'net'].forEach(function (k) {
+      if (typeof dn[k] !== 'number' || !isFinite(dn[k])) dn[k] = 0;
+    });
+    if (typeof dn.visited !== 'boolean') dn.visited = false;
+    if (!dn.games || typeof dn.games !== 'object') dn.games = {};
+    ['bj', 'poker', 'baccarat'].forEach(function (gk) {
+      if (!dn.games[gk] || typeof dn.games[gk] !== 'object') dn.games[gk] = {};
+      ['hands', 'wins', 'losses', 'pushes'].forEach(function (k) {
+        if (typeof dn.games[gk][k] !== 'number' || !isFinite(dn.games[gk][k])) dn.games[gk][k] = 0;
+      });
+    });
     return v;
   }
   function slotKey() { var S = RG.S; return 'y' + S.age + 'm' + S.month + 's' + S.slot; }
@@ -15050,7 +15202,10 @@ body{line-height:1.5}
     if (f) pool.push('지금은 ' + f.n + ' 기간이에요! 미니게임과 한정 아이템을 놓치지 마세요.');
     else pool.push('다음 축제는 ' + ([4, 7, 10, 12].filter(function (m) { return m > S.month; })[0] || 4) + '월에 열린대요.');
     if (!nightUnlocked()) pool.push('밤 마을은 15세부터, 무사수행 탐험을 많이 하면 더 일찍 열린대요.');
-    else pool.push('밤 마을 별보기는 감수성이 오르고 피로가 풀린대요. 가끔 비밀 이벤트도 있대요.');
+    else {
+      pool.push('밤 마을 별보기는 감수성이 오르고 피로가 풀린대요. 가끔 비밀 이벤트도 있대요.');
+      pool.push('뒷골목 지하에서 카드 섞는 소리가 난대요. 간판은 없는데, 등불 옆 지하 문이 사설 도박장이라더라구요. 블랙잭이랑 포커, 바카라를 한대요.');
+    }
     if (v && v.celebrate) pool.push('보스 돌파 축하 행사가 광장에서 열릴 거래요!');
     if (v && v.loot.length) pool.push('전리품은 상인 친밀도가 높을수록 비싸게 쳐 준대요.');
     return pool[Math.floor(Math.random() * pool.length)];
@@ -15077,6 +15232,7 @@ body{line-height:1.5}
       { id: 'duel', n: '라이벌 대련', ico: '🏟️', desc: '카일린과 대련 약속 잡기' }
     ],
     night: [
+      { id: 'den', n: '사설 도박장', ico: '🂡', desc: '뒷골목 지하 · 블랙잭·포커·바카라 · 칩 교환소와 한도별 테이블' },
       { id: 'stargaze', n: '별보기', ico: '🌌', desc: '감수성 +3 · 피로 -8 · 비밀 이벤트' },
       { id: 'nightshop', n: '뒷골목 상점', ico: '🦇', desc: '밤 전용 희귀 물품 거래' }
     ]
@@ -15084,7 +15240,7 @@ body{line-height:1.5}
   function buildingAction(districtId, actId) {
     var S = RG.S, v = ensureVillage();
     var key = slotKey() + ':' + actId;
-    if (actId !== 'sell' && actId !== 'nightshop' && actId !== 'duel' && v.actSlot[key]) {
+    if (actId !== 'sell' && actId !== 'nightshop' && actId !== 'duel' && actId !== 'den' && v.actSlot[key]) {
       RG.toast('이번 순에는 이미 했습니다. 다음 순에 다시 해 보세요');
       return;
     }
@@ -15135,6 +15291,8 @@ body{line-height:1.5}
       var a6 = addNpcAff('informant', 2, 'act'); if (a6) msg += ' · ' + a6;
     } else if (actId === 'sell') {
       sellLoot(); return;
+    } else if (actId === 'den') {
+      openDen(); return;
     } else if (actId === 'nightshop') {
       visit('night', { free: townSession }); return;
     } else if (actId === 'duel') {
@@ -15160,6 +15318,1033 @@ body{line-height:1.5}
     RG.save();
   }
 
+  /* ================= 사설 도박장: 블랙잭 · 포커 · 바카라 =================
+     밤 마을 뒷골목 지하. 게임 돈(G)을 칩으로 바꿔 베팅하고, 칩은 언제든
+     다시 G로 환전한다. 실제 돈은 들어가지 않는다. 소액/중액/고액 테이블,
+     연승·최고 기록, 도박장 평판(고액 해금·항복 반환·블랙잭 배당 보너스). */
+  var DEN_GAMES = {
+    bj: { id: 'bj', n: '블랙잭', ico: '🂡',
+      desc: '룬 카드로 <b>21에 가깝게</b>. 히트·스탠드·더블 다운·항복, 딜러는 17 이상에서 멈춥니다. 처음 두 장이 21인 <b>블랙잭은 3:2 큰 보상</b> (평판 최고 단계에서는 2:1).' },
+    poker: { id: 'poker', n: '포커', ico: '♠️',
+      desc: '<b>5장 카드 족보 대결</b>. 원페어부터 로열 스트레이트 플러시까지. 상대 NPC의 <b>표정을 읽고</b> 콜·레이즈·폴드를 고르세요. 상대는 약한 패로도 <b>블러핑</b>을 겁니다. 이기면 판돈을 모두 가져갑니다.' },
+    baccarat: { id: 'baccarat', n: '바카라', ico: '🎴',
+      desc: '<b>플레이어 / 뱅커 / 타이</b> 중 9에 가까운 쪽을 맞추세요. 카드 합이 10을 넘으면 10을 빼고, 세 번째 카드 규칙이 자동으로 적용됩니다. 플레이어 1:1 · 뱅커 0.95:1 (수수료 5%) · <b>타이 8:1 고배당</b>.' }
+  };
+  var DEN_TABLES = [
+    { id: 'low', n: '소액 테이블 · 촛불 자리', min: 10, max: 100, chips: [10, 25, 50, 100], repGain: 1, bluff: 0.22,
+      dealer: { n: '상인 딜러 보리스', img: 'npc_merchant.webp' },
+      opponent: { n: '대장장이 브람', img: 'npc_smith.webp' },
+      gamblers: [
+        { n: '대장장이 브람', img: 'npc_smith.webp' },
+        { n: '음유시인', img: 'npc_bard.webp' },
+        { n: '순례자 노파', img: 'npc_nun.webp' } ],
+      mood: '촛불 아래 웃음소리가 가볍다. 처음 온 손님도 부담 없이 앉는 자리.',
+      greet: '어서 오세요. 촛불 자리는 가볍게 즐기는 곳입니다. 칩은 교환소에서 바꿔 오셨지요?' },
+    { id: 'mid', n: '중액 테이블 · 등불 자리', min: 50, max: 500, chips: [50, 100, 250, 500], repGain: 2, bluff: 0.34,
+      dealer: { n: '정보꾼 딜러 실라스', img: 'npc_informant.webp' },
+      opponent: { n: '밤의 상인', img: 'npc_merchant.webp' },
+      gamblers: [
+        { n: '밤의 상인', img: 'npc_merchant.webp' },
+        { n: '사서', img: 'npc_librarian.webp' },
+        { n: '마법사 선생', img: 'npc_mage.webp' } ],
+      mood: '등불이 흔들릴 때마다 칩 더미 그림자가 길어진다. 말수가 적은 승부사들.',
+      greet: '등불 자리에 앉으셨군요. 여기서는 표정 하나가 칩 수백 개 값입니다.' },
+    { id: 'high', n: '고액 테이블 · 검은 장갑 자리', min: 200, max: 2000, chips: [200, 500, 1000, 2000], repGain: 4, bluff: 0.46, reqRep: 30,
+      dealer: { n: '검은 장갑 루시안', img: 'npc_barkeep.webp' },
+      opponent: { n: '가면 쓴 귀족', img: 'npc_prince.webp' },
+      gamblers: [
+        { n: '가면 쓴 귀족', img: 'npc_prince.webp' },
+        { n: '병영 교관', img: 'npc_instructor.webp' },
+        { n: '마법사 선생', img: 'npc_mage.webp' } ],
+      mood: '검은 장갑의 딜러가 말없이 카드를 섞는다. 칩 하나가 한 달 생활비인 자리.',
+      greet: '검은 장갑 자리에 오신 것을 환영합니다. 평판이 닿는 분만 앉을 수 있는 테이블입니다.' }
+  ];
+  var DEN_TIERS = [
+    { at: 0, n: '낯선 손님' }, { at: 15, n: '단골' }, { at: 30, n: '카드꾼' },
+    { at: 60, n: '테이블의 귀빈' }, { at: 110, n: '전설의 승부사' }
+  ];
+  var DEN_SUITS = [
+    { id: 'sword', ico: '⚔️', n: '검', red: false },
+    { id: 'cup', ico: '🍷', n: '잔', red: true },
+    { id: 'coin', ico: '🪙', n: '동전', red: true },
+    { id: 'wand', ico: '🪄', n: '지팡이', red: false }
+  ];
+  var DEN_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  var DEN_RUNES = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ'];
+  var DEN = null;
+  var denTimers = [];
+  function denTimer(ms, fn) { var id = setTimeout(fn, ms); denTimers.push(id); return id; }
+  function denClearTimers() { denTimers.forEach(function (id) { clearTimeout(id); }); denTimers = []; }
+  function denState() { var v = ensureVillage(); return v ? v.den : null; }
+  function denTier(rep) {
+    var t = DEN_TIERS[0];
+    DEN_TIERS.forEach(function (x) { if (rep >= x.at) t = x; });
+    return t;
+  }
+  function denNextTier(rep) {
+    for (var i = 0; i < DEN_TIERS.length; i++) if (rep < DEN_TIERS[i].at) return DEN_TIERS[i];
+    return null;
+  }
+  function denSurrenderRate() { var r = denState().rep; return r >= 60 ? 0.6 : (r >= 15 ? 0.55 : 0.5); }
+  function denBjRate() { return denState().rep >= 110 ? 2 : 1.5; }
+  function denDeck() {
+    var deck = [];
+    DEN_SUITS.forEach(function (s) {
+      DEN_RANKS.forEach(function (r, i) {
+        deck.push({ suit: s, rank: r, rune: DEN_RUNES[i], idx: i,
+          val: r === 'A' ? 11 : (i >= 10 ? 10 : i + 1),
+          pval: r === 'A' ? 14 : i + 1,
+          bval: i >= 10 ? 0 : (r === 'A' ? 1 : i + 1),
+          ace: r === 'A', face: i >= 10 });
+      });
+    });
+    for (var i = deck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    return deck;
+  }
+  function denCardHTML(c, hidden) {
+    if (hidden) return '<div class="bj-card back"><span class="bc-suit">ᛟ</span></div>';
+    var rankName = c.rank === 'J' ? '시종' : (c.rank === 'Q' ? '기사' : (c.rank === 'K' ? '왕' : (c.rank === 'A' ? '에이스' : '')));
+    return '<div class="bj-card' + (c.suit.red ? ' red' : '') + (c.face ? ' face' : '') + '">' +
+      '<span class="bc-rank">' + c.rank + '</span><span class="bc-suit-sm">' + c.suit.ico + '</span>' +
+      '<span class="bc-suit">' + (c.face ? c.rune : c.suit.ico) + '</span>' +
+      '<span class="bc-name">' + c.suit.n + (rankName ? ' ' + rankName : '') + '</span>' +
+      '<span class="bc-rune">' + c.rune + '</span></div>';
+  }
+  function denBjTotal(hand) {
+    var sum = 0, aces = 0;
+    hand.forEach(function (c) { sum += c.val; if (c.ace) aces++; });
+    while (sum > 21 && aces > 0) { sum -= 10; aces--; }
+    return { total: sum, soft: aces > 0 && sum <= 21, bust: sum > 21, bj: hand.length === 2 && sum === 21 };
+  }
+  /* 포커 족보 판정: 0 하이카드 ~ 9 로열 스트레이트 플러시 */
+  var POKER_NAMES = ['하이카드', '원페어', '투페어', '트리플', '스트레이트', '플러시',
+    '풀하우스', '포카드', '스트레이트 플러시', '로열 스트레이트 플러시'];
+  function pokerEval(hand) {
+    var vals = hand.map(function (c) { return c.pval; }).sort(function (a, b) { return b - a; });
+    var flush = hand.every(function (c) { return c.suit.id === hand[0].suit.id; });
+    var uniq = [];
+    vals.forEach(function (v) { if (uniq.indexOf(v) < 0) uniq.push(v); });
+    var straightHigh = 0;
+    if (uniq.length === 5) {
+      if (uniq[0] - uniq[4] === 4) straightHigh = uniq[0];
+      else if (uniq.join(',') === '14,5,4,3,2') straightHigh = 5;
+    }
+    var counts = {};
+    vals.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+    var groups = Object.keys(counts).map(function (k) { return { v: +k, n: counts[k] }; })
+      .sort(function (a, b) { return b.n - a.n || b.v - a.v; });
+    var cat, tie;
+    if (straightHigh && flush) { cat = straightHigh === 14 ? 9 : 8; tie = [straightHigh]; }
+    else if (groups[0].n === 4) { cat = 7; tie = [groups[0].v, groups[1].v]; }
+    else if (groups[0].n === 3 && groups[1].n === 2) { cat = 6; tie = [groups[0].v, groups[1].v]; }
+    else if (flush) { cat = 5; tie = vals.slice(); }
+    else if (straightHigh) { cat = 4; tie = [straightHigh]; }
+    else if (groups[0].n === 3) { cat = 3; tie = groups.map(function (g) { return g.v; }); }
+    else if (groups[0].n === 2 && groups[1].n === 2) { cat = 2; tie = groups.map(function (g) { return g.v; }); }
+    else if (groups[0].n === 2) { cat = 1; tie = groups.map(function (g) { return g.v; }); }
+    else { cat = 0; tie = vals.slice(); }
+    var score = cat;
+    tie.forEach(function (v, i) { score += v / Math.pow(20, i + 1); });
+    return { cat: cat, name: POKER_NAMES[cat], tie: tie, score: score,
+      strength: clamp(cat / 6 + (tie[0] || 0) / 90, 0, 1) };
+  }
+  function pokerCompare(a, b) {
+    if (a.cat !== b.cat) return a.cat - b.cat;
+    for (var i = 0; i < Math.max(a.tie.length, b.tie.length); i++) {
+      var d = (a.tie[i] || 0) - (b.tie[i] || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+  /* 바카라: 합 % 10, 세 번째 카드 규칙 */
+  function bacTotal(hand) {
+    return hand.reduce(function (a, c) { return a + c.bval; }, 0) % 10;
+  }
+  function bacBankerDraws(bTotal, playerThird) {
+    if (playerThird === null || playerThird === undefined) return bTotal <= 5;
+    if (bTotal <= 2) return true;
+    if (bTotal === 3) return playerThird !== 8;
+    if (bTotal === 4) return playerThird >= 2 && playerThird <= 7;
+    if (bTotal === 5) return playerThird >= 4 && playerThird <= 7;
+    if (bTotal === 6) return playerThird === 6 || playerThird === 7;
+    return false;
+  }
+
+  function denLayer() {
+    var el = $('denLayer');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'denLayer';
+      el.className = 'den-layer';
+      el.hidden = true;
+      el.innerHTML = '<div class="den-wrap" id="denWrap" role="dialog" aria-modal="true" aria-label="사설 도박장"></div>';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function openDen() {
+    if (!RG.S || RG.S.ended) return;
+    if (!nightUnlocked()) {
+      RG.toast('🔒 굳게 닫힌 지하 문입니다. 밤 마을이 열리는 15세부터, 또는 무사수행 탐험을 많이 하면 들어갈 수 있습니다');
+      return;
+    }
+    var dn = denState();
+    var first = !dn.visited;
+    dn.visited = true;
+    denClearTimers();
+    DEN = { view: 'lobby', game: (DEN && DEN.game) || 'bj', table: null, phase: 'bet', bet: 0 };
+    try { RG.closeSheet(); } catch (e) {}
+    denLayer().hidden = false;
+    renderDenLobby(first);
+    try { if (RG.bgmScene) RG.bgmScene('night'); } catch (e) {}
+    RG.save();
+  }
+  function denActiveHand() {
+    return DEN && DEN.view === 'table' && DEN.phase !== 'bet' && DEN.phase !== 'settled';
+  }
+  function closeDen() {
+    if (denActiveHand()) {
+      if (DEN.game === 'baccarat') { RG.toast('판이 끝나기 전에는 자리를 뜰 수 없습니다'); return; }
+      denForfeit();
+    }
+    denClearTimers();
+    var el = $('denLayer');
+    if (el) el.hidden = true;
+    DEN = null;
+    try { RG.save(); RG.renderAll(); } catch (e) {}
+    if (townSession) { showTown(); refreshTownInfo(); }
+    else RG.toast('뒷골목으로 나왔습니다');
+  }
+  function denForfeit() {
+    var dn = denState(), t = DEN.table;
+    if (DEN.game === 'bj') {
+      var back = Math.floor(DEN.bet * denSurrenderRate());
+      dn.chips += back;
+      denRecord('bj', 'lose', DEN.bet, back, t.repGain);
+      RG.toast('항복 처리 · 베팅 칩 ' + num(back) + '개를 돌려받았습니다');
+    } else if (DEN.game === 'poker') {
+      denRecord('poker', 'lose', DEN.paid, 0, t.repGain);
+      RG.toast('폴드 처리 · 판돈은 상대의 몫이 됐습니다');
+    }
+    DEN.phase = 'settled';
+    RG.save(); RG.renderAll();
+  }
+  /* 승패 기록 · 연승 · 평판 공통 정산 (칩 지급은 호출 쪽에서) */
+  function denRecord(game, outcome, totalBet, payout, repGain) {
+    var dn = denState();
+    var beforeTier = denTier(dn.rep).n;
+    dn.hands++;
+    var g = dn.games[game];
+    g.hands++;
+    if (outcome === 'win') {
+      dn.wins++; g.wins++;
+      dn.streak++;
+      if (dn.streak > dn.bestStreak) dn.bestStreak = dn.streak;
+    } else if (outcome === 'lose') {
+      dn.losses++; g.losses++;
+      dn.streak = 0;
+    } else {
+      dn.pushes++; g.pushes++;
+    }
+    var net = payout - totalBet;
+    dn.net += net;
+    if (net > dn.biggestWin) dn.biggestWin = net;
+    dn.rep += repGain + (outcome === 'win' ? repGain : 0) + (dn.streak > 0 && dn.streak % 5 === 0 ? 5 : 0);
+    var afterTier = denTier(dn.rep).n;
+    if (afterTier !== beforeTier) {
+      denTimer(600, function () { RG.toast('🂡 도박장 평판 상승! 이제 「' + afterTier + '」입니다'); });
+    }
+    return net;
+  }
+  function denCrowdLine(outcome) {
+    var lines = {
+      win: ['“오, 손이 빠르네!” 옆자리에서 감탄이 터졌다.', '칩이 쓸려 오는 소리에 테이블이 술렁였다.', '“오늘 운이 붙었구먼.” 노파가 고개를 끄덕였다.'],
+      lose: ['“아이고…” 옆자리에서 짧은 탄식이 새어 나왔다.', '딜러가 말없이 칩을 거둬 갔다.', '“다음 판이 있지.” 누군가 낮게 중얼거렸다.'],
+      push: ['“비겼네, 비겼어.” 테이블이 김빠진 웃음을 흘렸다.', '칩이 그대로 돌아왔다. 숨을 고를 시간이다.'],
+      bj: ['“블랙잭!” 테이블 전체가 들썩였다.', '검은 장갑 딜러조차 눈썹을 올렸다.']
+    };
+    var pool = lines[outcome] || lines.push;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function denStatsHTML() {
+    var dn = denState(), tier = denTier(dn.rep), next = denNextTier(dn.rep);
+    var pct = next ? clamp(Math.round((dn.rep - tier.at) / (next.at - tier.at) * 100), 0, 100) : 100;
+    var h = '<div class="den-stats">' +
+      '<div class="den-stat"><small>보유 칩</small><b>🪙 ' + num(dn.chips) + '</b></div>' +
+      '<div class="den-stat"><small>소지금</small><b>' + num(RG.S.gold) + 'G</b></div>' +
+      '<div class="den-stat"><small>현재 연승</small><b>' + (dn.streak >= 2 ? '🔥 ' : '') + dn.streak + '연승</b></div>' +
+      '<div class="den-stat"><small>최고 연승</small><b>' + dn.bestStreak + '연승</b></div></div>';
+    h += '<div class="den-panel"><h3>🂡 도박장 평판 · ' + tier.n + ' <span style="font-size:12px;color:#e8c98a">(' + dn.rep + ')</span></h3>' +
+      '<div class="den-repbar"><b style="width:' + pct + '%"></b></div>' +
+      '<div class="den-rep-note">' + (next ? '다음 단계 「' + next.n + '」까지 평판 ' + (next.at - dn.rep) + ' 남음 · ' : '최고 단계에 올랐습니다 · ') +
+      '단골(15)부터 항복 반환 55%, 카드꾼(30)부터 고액 테이블 해금, 귀빈(60)부터 항복 반환 60%, 전설의 승부사(110)부터 블랙잭 배당 2:1</div></div>';
+    return h;
+  }
+  function denExchangeHTML() {
+    var dn = denState();
+    return '<div class="den-panel"><h3>🪙 칩 교환소</h3>' +
+      '<p class="dp-sub">게임 돈 <b>1G = 칩 1개</b>로 바꿉니다. 칩은 언제든 다시 G로 환전할 수 있고, 남은 칩은 다음에 와도 그대로 보관됩니다. 실제 돈은 들어가지 않습니다.</p>' +
+      '<div class="den-btnrow">' + [100, 500, 1000].map(function (v) {
+        return '<button data-den-buy="' + v + '"' + (RG.S.gold < v ? ' disabled' : '') + '>칩 +' + num(v) + '<small>' + num(v) + 'G 지불</small></button>';
+      }).join('') + '</div>' +
+      '<div class="den-btnrow">' + [100, 500].map(function (v) {
+        return '<button data-den-cash="' + v + '"' + (dn.chips < v ? ' disabled' : '') + '>칩 ' + num(v) + ' 환전<small>+' + num(v) + 'G</small></button>';
+      }).join('') +
+      '<button data-den-cash="all"' + (dn.chips <= 0 ? ' disabled' : '') + '>전부 환전<small>+' + num(dn.chips) + 'G</small></button></div></div>';
+  }
+  function bindDenExchange(rerender) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-den-buy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var v = +btn.getAttribute('data-den-buy'), dn = denState();
+        if (RG.S.gold < v) { RG.toast('소지금이 부족합니다'); return; }
+        RG.S.gold -= v; dn.chips += v;
+        if (RG.sfx) RG.sfx.coin();
+        RG.toast('🪙 칩 ' + num(v) + '개 교환 · 보유 칩 ' + num(dn.chips) + '개 · 남은 돈 ' + num(RG.S.gold) + 'G');
+        RG.save(); RG.renderAll(); rerender();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-den-cash]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var dn = denState();
+        var v = btn.getAttribute('data-den-cash') === 'all' ? dn.chips : +btn.getAttribute('data-den-cash');
+        if (v <= 0 || dn.chips < v) { RG.toast('환전할 칩이 부족합니다'); return; }
+        dn.chips -= v; RG.S.gold += v;
+        if (RG.sfx) RG.sfx.coin();
+        RG.toast('🪙 칩 ' + num(v) + '개 환전 · +' + num(v) + 'G · 남은 돈 ' + num(RG.S.gold) + 'G');
+        RG.save(); RG.renderAll(); rerender();
+      });
+    });
+  }
+  function denRecordsHTML() {
+    var dn = denState();
+    var rate = dn.hands ? Math.round(dn.wins / dn.hands * 100) : 0;
+    var h = '<div class="den-panel"><h3>🏆 도박장 기록</h3><div class="den-records">' +
+      '<div class="den-rec"><small>총 판수</small><b>' + num(dn.hands) + '판</b></div>' +
+      '<div class="den-rec"><small>승 / 패 / 무</small><b>' + dn.wins + ' / ' + dn.losses + ' / ' + dn.pushes + '</b></div>' +
+      '<div class="den-rec"><small>승률</small><b>' + rate + '%</b></div>' +
+      '<div class="den-rec"><small>블랙잭</small><b>' + dn.bjs + '회</b></div>' +
+      '<div class="den-rec"><small>현재 연승</small><b>' + dn.streak + '연승</b></div>' +
+      '<div class="den-rec"><small>최고 연승</small><b>' + dn.bestStreak + '연승</b></div>' +
+      '<div class="den-rec"><small>최대 한 판 수익</small><b class="pos">+' + num(dn.biggestWin) + '</b></div>' +
+      '<div class="den-rec"><small>누적 순손익</small><b class="' + (dn.net > 0 ? 'pos' : (dn.net < 0 ? 'neg' : '')) + '">' +
+      (dn.net > 0 ? '+' : '') + num(dn.net) + '칩</b></div></div>';
+    h += '<p class="dp-sub" style="margin:10px 0 0">' + Object.keys(DEN_GAMES).map(function (k) {
+      var g = dn.games[k];
+      return DEN_GAMES[k].ico + ' ' + DEN_GAMES[k].n + ' <b>' + g.hands + '판 ' + g.wins + '승</b>';
+    }).join(' · ') + '</p></div>';
+    return h;
+  }
+  function renderDenLobby(first) {
+    DEN.view = 'lobby'; DEN.table = null; DEN.phase = 'bet';
+    var dn = denState(), game = DEN_GAMES[DEN.game];
+    var h = '<div class="den-hero"><img src="' + RG.A('village_night.webp') + '" alt="밤 마을 뒷골목">' +
+      '<i class="den-lantern l1"></i><i class="den-lantern l2"></i><i class="den-lantern l3"></i>' +
+      '<div class="den-hero-txt"><div class="dh-k">밤 마을 뒷골목 · 지하</div>' +
+      '<h2>🂡 사설 도박장</h2>' +
+      '<p>간판 없는 문 아래, 촛불과 초록 펠트 테이블 세 개.<br>블랙잭 · 포커 · 바카라 — 승부는 게임 돈(G)으로만.</p></div></div>';
+    h += '<div class="den-host"><img src="' + RG.A('npc_barkeep.webp') + '" alt="야간 바텐더">' +
+      '<div><b>주인 · 야간 바텐더</b><span>“' + (first
+        ? '처음 오셨군요. 여긴 블랙잭, 포커, 바카라 세 가지만 합니다. 먼저 교환소에서 칩을 바꿔 오세요. 소액 테이블부터 앉으시면 됩니다.'
+        : '어서 오세요, ' + denTier(dn.rep).n + '님. 오늘은 어느 테이블에 앉으시겠습니까?') + '”</span></div></div>';
+    h += denStatsHTML();
+    h += denExchangeHTML();
+    h += '<div class="den-panel"><h3>🎲 게임 고르기</h3><div class="den-gametabs">' +
+      Object.keys(DEN_GAMES).map(function (k) {
+        var g = DEN_GAMES[k];
+        return '<button data-den-game="' + k + '" class="' + (DEN.game === k ? 'on' : '') + '">' +
+          g.ico + ' ' + g.n + '<small>' + dn.games[k].hands + '판 · ' + dn.games[k].wins + '승</small></button>';
+      }).join('') + '</div><p class="dp-sub" style="margin:9px 0 0">' + game.desc + '</p></div>';
+    h += '<div class="den-tables">' + DEN_TABLES.map(function (t) {
+      var locked = t.reqRep && dn.rep < t.reqRep;
+      var seats = '<div class="den-seat dealer"><img src="' + RG.A(t.dealer.img) + '" alt="' + esc(t.dealer.n) + '">' +
+        '<small>' + esc(t.dealer.n) + '</small></div>' +
+        t.gamblers.map(function (g, i) {
+          return '<div class="den-seat g' + (i + 1) + '"><img src="' + RG.A(g.img) + '" alt="' + esc(g.n) + '">' +
+            '<small>' + esc(g.n) + '</small><span class="den-minicards">🂠🂠</span></div>';
+        }).join('') +
+        '<span class="den-chipstack c1">🪙🪙🪙</span><span class="den-chipstack c2">🪙🪙</span>';
+      return '<div class="den-tcard' + (locked ? ' locked' : '') + '">' +
+        '<div class="den-thead"><b>' + t.n + '</b><span>베팅 ' + num(t.min) + ' ~ ' + num(t.max) + '칩</span></div>' +
+        '<div class="den-felt">' + seats + '</div>' +
+        '<div class="den-tline">' + esc(t.mood) + '<br><b>' + esc(t.dealer.n) + '</b> · “' + esc(t.greet) + '”</div>' +
+        '<button class="den-enter" data-den-table="' + t.id + '"' + (locked ? ' disabled' : '') + '>' +
+        (locked ? '🔒 평판 ' + t.reqRep + ' (카드꾼)부터 앉을 수 있습니다 · 지금 ' + dn.rep
+          : game.ico + ' ' + game.n + ' 테이블에 앉기 (' + num(t.min) + '~' + num(t.max) + '칩)') + '</button></div>';
+    }).join('') + '</div>';
+    h += denRecordsHTML();
+    h += '<button class="den-leave" id="denLeave">🌙 도박장을 나가 뒷골목으로</button>';
+    $('denWrap').innerHTML = h;
+    $('denLayer').scrollTop = 0;
+    bindDenExchange(function () { renderDenLobby(false); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-den-game]'), function (btn) {
+      btn.addEventListener('click', function () {
+        DEN.game = btn.getAttribute('data-den-game');
+        if (RG.sfx) RG.sfx.click();
+        renderDenLobby(false);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-den-table]'), function (btn) {
+      btn.addEventListener('click', function () { enterDenTable(btn.getAttribute('data-den-table')); });
+    });
+    $('denLeave').addEventListener('click', closeDen);
+  }
+  function enterDenTable(id) {
+    var t = DEN_TABLES.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    var dn = denState();
+    if (t.reqRep && dn.rep < t.reqRep) { RG.toast('🔒 고액 테이블은 평판 ' + t.reqRep + ' (카드꾼)부터 앉을 수 있습니다'); return; }
+    denClearTimers();
+    DEN.view = 'table'; DEN.table = t; DEN.phase = 'bet';
+    DEN.bet = t.min; DEN.side = 'player'; DEN.result = null;
+    DEN.line = t.greet;
+    if (RG.sfx) RG.sfx.click();
+    renderDenTable();
+  }
+  function denHeadHTML() {
+    var t = DEN.table, game = DEN_GAMES[DEN.game];
+    return '<div class="den-topbar"><button class="den-back" id="denBack">← 로비</button>' +
+      '<div><b>' + game.ico + ' ' + game.n + ' · ' + t.n + '</b>' +
+      '<span>베팅 한도 ' + num(t.min) + ' ~ ' + num(t.max) + '칩 · 딜러 ' + esc(t.dealer.n) + '</span></div></div>';
+  }
+  function denCrowdHTML() {
+    var t = DEN.table;
+    return '<div class="den-crowd">' + t.gamblers.map(function (g) {
+      return '<div class="dc"><img src="' + RG.A(g.img) + '" alt="' + esc(g.n) + '">' +
+        '<small>' + esc(g.n) + '</small><i>🂠🂠 🪙</i></div>';
+    }).join('') + '</div>';
+  }
+  function denHudHTML(extra) {
+    var dn = denState();
+    return '<div class="mini-hud"><span>보유 칩 <b>🪙 ' + num(dn.chips) + '</b></span>' +
+      '<span>소지금 <b>' + num(RG.S.gold) + 'G</b></span>' +
+      '<span>' + (dn.streak >= 2 ? '🔥 ' : '') + '연승 <b>' + dn.streak + '</b> (최고 ' + dn.bestStreak + ')</span>' +
+      '<span>평판 <b>' + denTier(dn.rep).n + ' ' + dn.rep + '</b></span>' + (extra || '') + '</div>';
+  }
+  function denBetHTML() {
+    var t = DEN.table, dn = denState();
+    var cls = ['den-chip-a', 'den-chip-b', 'den-chip-c', 'den-chip-d'];
+    var h = '<div class="bj-betbar"><span>베팅 칩 <b>' + num(DEN.bet) + '개</b></span>' +
+      '<span>한도 ' + num(t.min) + ' ~ ' + num(t.max) + '</span>' +
+      '<span class="coins">' + (DEN.bet ? '🪙'.repeat(clamp(Math.ceil(DEN.bet / (t.max / 5)), 1, 5)) : '·') + '</span></div>';
+    if (dn.chips < t.min) {
+      h += '<p class="mini-note">칩이 부족합니다. 교환소에서 게임 돈(G)을 칩으로 바꿔 오세요. (보유 칩 ' + num(dn.chips) + '개 · 소지금 ' + num(RG.S.gold) + 'G)</p>' +
+        '<div class="den-btnrow">' + [100, 500, 1000].map(function (v) {
+          return '<button data-den-buy="' + v + '"' + (RG.S.gold < v ? ' disabled' : '') + '>칩 +' + num(v) + '<small>' + num(v) + 'G 지불</small></button>';
+        }).join('') + '</div>';
+    }
+    h += '<div class="den-chips">' + t.chips.map(function (v, i) {
+      return '<button class="' + cls[i % 4] + '" data-den-chip="' + v + '"' +
+        (DEN.bet + v > t.max ? ' disabled' : '') + '>+' + num(v) + '</button>';
+    }).join('') + '</div>' +
+      '<div class="den-btnrow" style="grid-template-columns:repeat(3,1fr)">' +
+      '<button data-den-betset="min">최소 ' + num(t.min) + '</button>' +
+      '<button data-den-betset="half">절반 ' + num(Math.max(t.min, Math.floor(t.max / 2))) + '</button>' +
+      '<button data-den-betset="max">최대 ' + num(t.max) + '</button></div>';
+    return h;
+  }
+  function bindDenBet(rerender) {
+    var t = DEN.table;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-den-chip]'), function (btn) {
+      btn.addEventListener('click', function () {
+        DEN.bet = Math.min(t.max, DEN.bet + (+btn.getAttribute('data-den-chip')));
+        if (RG.sfx) RG.sfx.coin();
+        rerender();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-den-betset]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var k = btn.getAttribute('data-den-betset');
+        DEN.bet = k === 'min' ? t.min : (k === 'max' ? t.max : Math.max(t.min, Math.floor(t.max / 2)));
+        if (RG.sfx) RG.sfx.click();
+        rerender();
+      });
+    });
+    bindDenExchange(rerender);
+  }
+  function denResultHTML(r) {
+    return '<div class="bj-result"><div class="br-t">' + r.title + '</div>' +
+      r.rows.map(function (row) {
+        return '<div class="br-row"><span>' + row[0] + '</span><b' + (row[2] ? ' class="' + row[2] + '"' : '') + '>' + row[1] + '</b></div>';
+      }).join('') + '</div>' +
+      '<button class="den-big" id="denAgain" style="margin-top:11px">🂡 한 판 더</button>' +
+      '<button class="den-sub" id="denToLobby">테이블 바꾸기 · 로비로</button>' +
+      '<button class="den-sub" id="denCashLeave">칩 환전하고 나가기</button>';
+  }
+  function bindDenResult() {
+    var again = $('denAgain'), lobby = $('denToLobby'), cash = $('denCashLeave');
+    if (again) again.addEventListener('click', function () {
+      DEN.phase = 'bet'; DEN.result = null;
+      DEN.bet = clamp(DEN.bet, DEN.table.min, DEN.table.max);
+      DEN.line = '다음 판입니다. 칩을 거세요.';
+      renderDenTable();
+    });
+    if (lobby) lobby.addEventListener('click', function () { renderDenLobby(false); });
+    if (cash) cash.addEventListener('click', function () {
+      var dn = denState();
+      if (dn.chips > 0) {
+        RG.S.gold += dn.chips;
+        RG.toast('🪙 칩 ' + num(dn.chips) + '개 전부 환전 · 남은 돈 ' + num(RG.S.gold) + 'G');
+        dn.chips = 0;
+        if (RG.sfx) RG.sfx.coin();
+      }
+      RG.save(); RG.renderAll();
+      closeDen();
+    });
+  }
+  function renderDenTable() {
+    if (DEN.game === 'bj') renderDenBj(DEN.line, DEN.phase === 'settled' || DEN.reveal);
+    else if (DEN.game === 'poker') renderDenPoker();
+    else renderDenBaccarat();
+    var back = $('denBack');
+    if (back) back.addEventListener('click', function () {
+      if (denActiveHand()) {
+        if (DEN.game === 'baccarat') { RG.toast('판이 끝나기 전에는 자리를 뜰 수 없습니다'); return; }
+        denForfeit();
+      }
+      denClearTimers();
+      renderDenLobby(false);
+    });
+  }
+  function denSayHTML() {
+    return '<div class="den-say">' + DEN.line + '</div>';
+  }
+  function denFinish(game, outcome, totalBet, payout, title, rows, crowdKey) {
+    var dn = denState(), t = DEN.table;
+    dn.chips += payout;
+    if (game === 'bj' && outcome === 'bj') dn.bjs++;
+    var net = denRecord(game, outcome === 'bj' ? 'win' : outcome, totalBet, payout, t.repGain);
+    DEN.phase = 'settled';
+    DEN.result = { title: title, rows: rows.concat([
+      ['베팅 칩', num(totalBet) + '개'],
+      ['돌려받은 칩', num(payout) + '개'],
+      ['순이익 / 손실', (net > 0 ? '+' : '') + num(net) + '칩', net > 0 ? 'pos' : (net < 0 ? 'neg' : '')],
+      ['보유 칩', '🪙 ' + num(dn.chips) + '개'],
+      ['남은 돈', num(RG.S.gold) + 'G'],
+      ['연승 / 최고 연승', dn.streak + '연승 / ' + dn.bestStreak + '연승'],
+      ['도박장 평판', denTier(dn.rep).n + ' (' + dn.rep + ')']
+    ]) };
+    DEN.line = '<b>' + esc(t.dealer.n) + '</b> · ' + denCrowdLine(crowdKey || outcome);
+    if (outcome === 'win' || outcome === 'bj') { if (RG.sfx) RG.sfx.coin(); }
+    else if (outcome === 'lose') { if (RG.sfx) RG.sfx.hurt(); }
+    else if (RG.sfx) RG.sfx.ok();
+    RG.save(); RG.renderAll();
+    renderDenTable();
+  }
+
+  /* ---- 블랙잭 ---- */
+  function renderDenBj(line, reveal) {
+    var t = DEN.table, dn = denState();
+    var h = denHeadHTML() + denCrowdHTML() + denHudHTML(
+      DEN.phase !== 'bet' ? '<span>베팅 <b>' + num(DEN.bet) + '칩</b>' + (DEN.doubled ? ' (더블)' : '') + '</span>' : '');
+    h += denSayHTML();
+    if (DEN.phase === 'bet') {
+      h += '<div class="bj-table"><div class="bj-merchant"><img src="' + RG.A(t.dealer.img) + '" alt="' + esc(t.dealer.n) + '">' +
+        '<div><b>' + esc(t.dealer.n) + '</b><span>“21에 가깝게 만드세요. 저는 17 이상에서 멈춥니다. 블랙잭이면 ' +
+        (denBjRate() === 2 ? '2:1' : '3:2') + '로 쳐 드리지요.”</span></div></div>' +
+        '<div class="bj-line" style="margin:2px 0 0">에이스 1 또는 11 · 그림 카드 10 · 히트/스탠드/더블 다운/항복(반환 ' +
+        Math.round(denSurrenderRate() * 100) + '%)</div></div>';
+      h += denBetHTML();
+      h += '<button class="den-big" id="denDeal" style="margin-top:10px"' +
+        (dn.chips >= DEN.bet && DEN.bet >= t.min ? '' : ' disabled') + '>🂡 칩 ' + num(DEN.bet) + '개 걸고 카드 받기</button>';
+      $('denWrap').innerHTML = h;
+      bindDenBet(function () { renderDenTable(); });
+      var deal = $('denDeal');
+      if (deal && !deal.disabled) deal.addEventListener('click', denBjDeal);
+      return;
+    }
+    var p = denBjTotal(DEN.player), dAll = denBjTotal(DEN.dealer);
+    var pTxt = p.bj ? '블랙잭 21' : (p.bust ? p.total + ' 버스트' : (p.soft ? p.total + ' (소프트)' : String(p.total)));
+    var dTxt = reveal ? (dAll.bj ? '블랙잭 21' : (dAll.bust ? dAll.total + ' 버스트' : String(dAll.total)))
+      : denBjTotal([DEN.dealer[0]]).total + ' + ?';
+    var sense = (RG.statView && RG.statView().sense) || 0;
+    var hint = '';
+    if (sense >= 150 && DEN.phase === 'player') {
+      var high = DEN.deck.filter(function (c) { return c.val >= 10; }).length;
+      hint = '<span>감수성 힌트 · 남은 10짜리 약 ' + Math.round(high / Math.max(1, DEN.deck.length) * 100) + '%</span>';
+    }
+    h = denHeadHTML() + denCrowdHTML() + denHudHTML('<span>베팅 <b>' + num(DEN.bet) + '칩</b>' +
+      (DEN.doubled ? ' (더블)' : '') + '</span>' + hint) + denSayHTML();
+    h += '<div class="bj-table">' +
+      '<div class="bj-side"><div class="bj-who">🎩 <b>' + esc(t.dealer.n) + ' (딜러)</b><span class="bj-total' +
+      (reveal && dAll.bust ? ' bust' : (reveal && dAll.bj ? ' bj' : '')) + '">' + dTxt + '</span></div>' +
+      '<div class="bj-hand">' + DEN.dealer.map(function (c, i) { return denCardHTML(c, !reveal && i === 1); }).join('') + '</div></div>' +
+      '<div class="bj-side"><div class="bj-who">👧 <b>' + esc(RG.S.name) + '</b><span class="bj-total' +
+      (p.bust ? ' bust' : (p.bj ? ' bj' : '')) + '">' + pTxt + '</span></div>' +
+      '<div class="bj-hand">' + DEN.player.map(function (c) { return denCardHTML(c, false); }).join('') + '</div></div></div>';
+    if (DEN.phase === 'player') {
+      var canDouble = DEN.player.length === 2 && !DEN.doubled && dn.chips >= DEN.bet && DEN.bet * 2 <= t.max * 2;
+      h += '<div class="bj-acts">' +
+        '<button id="denHit">🂡 히트 (카드 받기)</button>' +
+        '<button id="denStand" class="alt">✋ 스탠드 (멈추기)</button>' +
+        '<button id="denDouble" class="alt"' + (canDouble ? '' : ' disabled') + '>⚖️ 더블 다운<small style="display:block;font-size:10px;font-weight:400">베팅 2배 · 한 장만 받기</small></button>' +
+        '<button id="denSurrender" class="alt"' + (DEN.player.length === 2 ? '' : ' disabled') + '>🏳️ 항복<small style="display:block;font-size:10px;font-weight:400">칩 ' +
+        Math.round(denSurrenderRate() * 100) + '% 돌려받기</small></button></div>';
+    }
+    if (DEN.phase === 'settled' && DEN.result) h += denResultHTML(DEN.result);
+    $('denWrap').innerHTML = h;
+    if (DEN.phase === 'player') {
+      $('denHit').addEventListener('click', denBjHit);
+      $('denStand').addEventListener('click', function () { denBjDealerTurn(); });
+      var dbl = $('denDouble'); if (dbl && !dbl.disabled) dbl.addEventListener('click', denBjDouble);
+      var sur = $('denSurrender'); if (sur && !sur.disabled) sur.addEventListener('click', denBjSurrender);
+    }
+    if (DEN.phase === 'settled') bindDenResult();
+  }
+  function denBjDeal() {
+    var dn = denState();
+    if (dn.chips < DEN.bet) { RG.toast('칩이 부족합니다. 교환소에서 바꿔 오세요'); return; }
+    dn.chips -= DEN.bet;
+    DEN.deck = denDeck();
+    DEN.player = [DEN.deck.pop(), DEN.deck.pop()];
+    DEN.dealer = [DEN.deck.pop(), DEN.deck.pop()];
+    DEN.doubled = false; DEN.reveal = false; DEN.phase = 'player';
+    if (RG.sfx) RG.sfx.click();
+    var p = denBjTotal(DEN.player), d = denBjTotal(DEN.dealer);
+    RG.save(); RG.renderAll();
+    if (p.bj || d.bj) {
+      DEN.reveal = true; DEN.phase = 'dealer';
+      DEN.line = p.bj && d.bj ? '둘 다 블랙잭…!' : (p.bj ? '블랙잭! 처음 두 장이 21입니다!' : '딜러의 블랙잭…!');
+      renderDenTable();
+      denTimer(1250, function () { denBjSettle(); });
+      return;
+    }
+    DEN.line = '딜러의 첫 카드는 ' + DEN.dealer[0].suit.n + ' ' + DEN.dealer[0].rank + '입니다. 히트할까요, 스탠드할까요?';
+    renderDenTable();
+  }
+  function denBjHit() {
+    if (DEN.phase !== 'player') return;
+    DEN.player.push(DEN.deck.pop());
+    if (RG.sfx) RG.sfx.click();
+    var p = denBjTotal(DEN.player);
+    if (p.bust) {
+      DEN.phase = 'dealer'; DEN.reveal = true;
+      DEN.line = '21을 넘었습니다. 버스트 패배…';
+      renderDenTable();
+      denTimer(1100, function () { denBjSettle('bust'); });
+    } else if (p.total === 21) {
+      DEN.line = '21! 딜러의 차례입니다.';
+      renderDenTable();
+      denTimer(800, denBjDealerTurn);
+    } else {
+      DEN.line = p.total + '입니다. 히트할까요, 스탠드할까요?';
+      renderDenTable();
+    }
+  }
+  function denBjDouble() {
+    var dn = denState();
+    if (DEN.phase !== 'player' || DEN.player.length !== 2) return;
+    if (dn.chips < DEN.bet) { RG.toast('더블 다운할 칩이 부족합니다'); return; }
+    dn.chips -= DEN.bet;
+    DEN.bet *= 2; DEN.doubled = true;
+    DEN.player.push(DEN.deck.pop());
+    if (RG.sfx) RG.sfx.coin();
+    RG.save(); RG.renderAll();
+    var p = denBjTotal(DEN.player);
+    if (p.bust) {
+      DEN.phase = 'dealer'; DEN.reveal = true;
+      DEN.line = '더블 다운 후 21을 넘었습니다…!';
+      renderDenTable();
+      denTimer(1100, function () { denBjSettle('bust'); });
+    } else {
+      DEN.line = '더블 다운! 베팅 ' + num(DEN.bet) + '칩, ' + p.total + '에서 딜러의 차례입니다.';
+      renderDenTable();
+      denTimer(850, denBjDealerTurn);
+    }
+  }
+  function denBjSurrender() {
+    if (DEN.phase !== 'player' || DEN.player.length !== 2) return;
+    DEN.phase = 'dealer'; DEN.reveal = true;
+    DEN.line = '딜러가 고개를 끄덕였다. “현명한 물러섬입니다.”';
+    renderDenTable();
+    denTimer(950, function () { denBjSettle('surrender'); });
+  }
+  function denBjDealerTurn() {
+    if (!DEN || DEN.phase === 'settled') return;
+    DEN.phase = 'dealer'; DEN.reveal = true;
+    DEN.line = '딜러가 뒤집힌 카드를 공개했다. 17 이상이면 멈춥니다.';
+    renderDenTable();
+    var step = function () {
+      if (!DEN || DEN.phase === 'settled') return;
+      var d = denBjTotal(DEN.dealer);
+      if (d.total < 17) {
+        DEN.dealer.push(DEN.deck.pop());
+        if (RG.sfx) RG.sfx.click();
+        DEN.line = '딜러가 ' + d.total + '에서 카드를 한 장 더 받았다.';
+        renderDenTable();
+        denTimer(780, step);
+      } else {
+        DEN.line = '딜러가 ' + d.total + '에서 멈췄습니다.';
+        renderDenTable();
+        denTimer(700, function () { denBjSettle(); });
+      }
+    };
+    denTimer(820, step);
+  }
+  function denBjSettle(force) {
+    if (!DEN || DEN.phase === 'settled') return;
+    var p = denBjTotal(DEN.player), d = denBjTotal(DEN.dealer);
+    var outcome, title, payout, detail;
+    if (force === 'surrender') {
+      outcome = 'lose'; title = '🏳️ 항복';
+      payout = Math.floor(DEN.bet * denSurrenderRate());
+      detail = '항복해 베팅 칩의 ' + Math.round(denSurrenderRate() * 100) + '%를 돌려받았습니다.';
+    } else if (p.bj && d.bj) {
+      outcome = 'push'; title = '무승부'; payout = DEN.bet;
+      detail = '둘 다 블랙잭이라 비겼습니다. 베팅 칩만 돌려받습니다.';
+    } else if (p.bj) {
+      outcome = 'bj'; title = '🏆 블랙잭 승리!';
+      payout = DEN.bet + Math.round(DEN.bet * denBjRate());
+      detail = '처음 두 장이 21, 블랙잭입니다! 배당 ' + (denBjRate() === 2 ? '2:1' : '3:2') + '로 정산했습니다.';
+    } else if (d.bj) {
+      outcome = 'lose'; title = '패배'; payout = 0;
+      detail = '딜러의 블랙잭에 졌습니다.';
+    } else if (p.bust) {
+      outcome = 'lose'; title = '버스트 패배'; payout = 0;
+      detail = '21을 넘어 버스트로 졌습니다.';
+    } else if (d.bust) {
+      outcome = 'win'; title = '🏆 승리!'; payout = DEN.bet * 2;
+      detail = '딜러가 21을 넘었습니다.';
+    } else if (p.total > d.total) {
+      outcome = 'win'; title = '🏆 승리!'; payout = DEN.bet * 2;
+      detail = p.total + ' 대 ' + d.total + '으로 이겼습니다.';
+    } else if (p.total < d.total) {
+      outcome = 'lose'; title = '패배'; payout = 0;
+      detail = p.total + ' 대 ' + d.total + '으로 졌습니다.';
+    } else {
+      outcome = 'push'; title = '무승부'; payout = DEN.bet;
+      detail = p.total + ' 대 ' + d.total + '으로 비겼습니다. 베팅 칩만 돌려받습니다.';
+    }
+    DEN.reveal = true;
+    denFinish('bj', outcome, DEN.bet, payout, title, [
+      ['결과', detail],
+      ['내 패 / 딜러 패', p.total + (p.bj ? ' (블랙잭)' : '') + ' / ' + d.total + (d.bj ? ' (블랙잭)' : '')]
+    ], outcome === 'bj' ? 'bj' : outcome);
+  }
+
+  /* ---- 포커: 5장 족보 대결 · 블러핑 · 표정 읽기 ---- */
+  var POKER_TELLS = [
+    { n: '불안한 표정', ico: '😰', txt: '상대의 손가락이 칩을 자꾸 만지작거린다. 눈이 카드와 칩 사이를 오간다.' },
+    { n: '평온한 표정', ico: '😐', txt: '상대는 숨을 고르며 가만히 앉아 있다. 읽어 내기 어려운 얼굴이다.' },
+    { n: '자신만만한 표정', ico: '😏', txt: '상대가 입꼬리를 올리고 칩 더미를 앞으로 밀 준비를 한다. 강한 패일까, 허세일까.' }
+  ];
+  function renderDenPoker() {
+    var t = DEN.table, dn = denState(), opp = t.opponent;
+    var h = denHeadHTML() + denCrowdHTML() + denHudHTML(
+      DEN.phase !== 'bet' ? '<span>판돈 <b>' + num(DEN.pot) + '칩</b></span><span>내 베팅 <b>' + num(DEN.paid) + '칩</b></span>' : '');
+    h += denSayHTML();
+    if (DEN.phase === 'bet') {
+      h += '<div class="bj-table"><div class="bj-merchant"><img src="' + RG.A(opp.img) + '" alt="' + esc(opp.n) + '">' +
+        '<div><b>상대 · ' + esc(opp.n) + '</b><span>“5장 족보로 겨룹시다. 원페어부터 로열 스트레이트 플러시까지. 제 표정을 읽을 수 있겠습니까?”</span></div></div>' +
+        '<div class="bj-line" style="margin:2px 0 0">기본 베팅을 걸면 상대도 같은 칩을 겁니다. 그 뒤 콜·레이즈·폴드로 승부하고, 이기면 판돈을 모두 가져갑니다.</div></div>';
+      h += denBetHTML();
+      h += '<button class="den-big" id="denDeal" style="margin-top:10px"' +
+        (dn.chips >= DEN.bet && DEN.bet >= t.min ? '' : ' disabled') + '>♠️ 칩 ' + num(DEN.bet) + '개 걸고 카드 받기</button>';
+      $('denWrap').innerHTML = h;
+      bindDenBet(function () { renderDenTable(); });
+      var deal = $('denDeal');
+      if (deal && !deal.disabled) deal.addEventListener('click', denPokerDeal);
+      return;
+    }
+    var reveal = DEN.phase === 'settled';
+    var myEv = pokerEval(DEN.player);
+    var oppEv = pokerEval(DEN.opponentHand);
+    h += '<div class="bj-table">' +
+      '<div class="bj-side"><div class="bj-who">' + (reveal ? '🃏' : DEN.tell.ico) + ' <b>' + esc(opp.n) + '</b>' +
+      '<span class="bj-total' + (reveal && pokerCompare(oppEv, myEv) > 0 ? ' bj' : '') + '">' +
+      (reveal ? oppEv.name : DEN.tell.n) + '</span></div>' +
+      '<div class="bj-hand">' + DEN.opponentHand.map(function (c) { return denCardHTML(c, !reveal); }).join('') + '</div></div>' +
+      '<div class="bj-side"><div class="bj-who">👧 <b>' + esc(RG.S.name) + '</b>' +
+      '<span class="bj-total' + (reveal && pokerCompare(myEv, oppEv) > 0 ? ' bj' : '') + '">' + myEv.name + '</span></div>' +
+      '<div class="bj-hand">' + DEN.player.map(function (c) { return denCardHTML(c, false); }).join('') + '</div></div>' +
+      '<div class="bj-line">판돈 <b>' + num(DEN.pot) + '칩</b> · 내 베팅 ' + num(DEN.paid) + '칩 · 상대 베팅 ' + num(DEN.oppPaid) + '칩</div></div>';
+    if (DEN.phase === 'act') {
+      var raise50 = Math.max(t.min, Math.round(DEN.stake * 0.5));
+      var raise100 = DEN.stake;
+      h += '<div class="bj-acts">' +
+        '<button id="denCall">🤝 콜 (쇼다운)</button>' +
+        '<button id="denFold" class="alt">🏳️ 폴드 (포기)</button>' +
+        '<button id="denRaise50" class="alt"' + (dn.chips >= raise50 ? '' : ' disabled') + '>⬆️ 레이즈 +' + num(raise50) +
+        '<small style="display:block;font-size:10px;font-weight:400">상대가 받으면 판돈이 커집니다</small></button>' +
+        '<button id="denRaise100" class="alt"' + (dn.chips >= raise100 ? '' : ' disabled') + '>🔥 레이즈 +' + num(raise100) +
+        '<small style="display:block;font-size:10px;font-weight:400">강하게 압박하기 · 블러핑도 가능</small></button></div>';
+    } else if (DEN.phase === 'npcRaise') {
+      h += '<div class="bj-acts">' +
+        '<button id="denCallRaise"' + (dn.chips >= DEN.npcRaiseAmt ? '' : ' disabled') + '>🤝 콜 +' + num(DEN.npcRaiseAmt) + '칩</button>' +
+        '<button id="denFold2" class="alt">🏳️ 폴드 (포기)</button></div>';
+    }
+    if (reveal && DEN.result) h += denResultHTML(DEN.result);
+    $('denWrap').innerHTML = h;
+    if (DEN.phase === 'act') {
+      $('denCall').addEventListener('click', denPokerCall);
+      $('denFold').addEventListener('click', function () { denPokerFold('폴드했습니다. 판돈은 상대의 몫입니다.'); });
+      var r50 = $('denRaise50'); if (r50 && !r50.disabled) r50.addEventListener('click', function () { denPokerRaise(Math.max(t.min, Math.round(DEN.stake * 0.5))); });
+      var r100 = $('denRaise100'); if (r100 && !r100.disabled) r100.addEventListener('click', function () { denPokerRaise(DEN.stake); });
+    } else if (DEN.phase === 'npcRaise') {
+      var cr = $('denCallRaise'); if (cr && !cr.disabled) cr.addEventListener('click', denPokerCallRaise);
+      $('denFold2').addEventListener('click', function () { denPokerFold('상대의 레이즈에 폴드했습니다.'); });
+    }
+    if (reveal) bindDenResult();
+  }
+  function denPokerDeal() {
+    var dn = denState(), t = DEN.table;
+    if (dn.chips < DEN.bet) { RG.toast('칩이 부족합니다. 교환소에서 바꿔 오세요'); return; }
+    dn.chips -= DEN.bet;
+    DEN.stake = DEN.bet;
+    DEN.paid = DEN.bet;
+    DEN.oppPaid = DEN.bet;
+    DEN.pot = DEN.bet * 2;
+    DEN.deck = denDeck();
+    DEN.player = [DEN.deck.pop(), DEN.deck.pop(), DEN.deck.pop(), DEN.deck.pop(), DEN.deck.pop()];
+    DEN.opponentHand = [DEN.deck.pop(), DEN.deck.pop(), DEN.deck.pop(), DEN.deck.pop(), DEN.deck.pop()];
+    DEN.phase = 'act';
+    var oppEv = pokerEval(DEN.opponentHand);
+    var bluffing = Math.random() < t.bluff;
+    DEN.bluffing = bluffing;
+    var shown = bluffing ? clamp(1 - oppEv.strength, 0, 1) : oppEv.strength;
+    shown = clamp(shown + (Math.random() * 0.24 - 0.12), 0, 1);
+    DEN.tell = POKER_TELLS[shown < 0.34 ? 0 : (shown < 0.62 ? 1 : 2)];
+    var sense = (RG.statView && RG.statView().sense) || 0;
+    var read = '';
+    if (sense >= 150) {
+      var correct = Math.random() < 0.72;
+      var strong = oppEv.strength >= 0.5;
+      read = '<br><b>감수성의 표정 읽기</b> — ' + ((strong === correct)
+        ? '저 자신감, 진짜로 패가 좋아 보인다.'
+        : '저 표정, 어딘가 허세 냄새가 난다.');
+    }
+    DEN.line = DEN.tell.ico + ' <b>' + esc(t.opponent.n) + '의 표정</b> · ' + DEN.tell.txt + read +
+      '<br>내 족보는 <b>' + pokerEval(DEN.player).name + '</b>. 콜할까요, 레이즈할까요, 폴드할까요?';
+    if (RG.sfx) RG.sfx.click();
+    RG.save(); RG.renderAll();
+    renderDenTable();
+  }
+  function denPokerFold(detail) {
+    if (DEN.phase === 'settled') return;
+    denFinish('poker', 'lose', DEN.paid, 0, '🏳️ 폴드', [
+      ['결과', detail],
+      ['내 족보', pokerEval(DEN.player).name],
+      ['판돈', num(DEN.pot) + '칩']
+    ], 'lose');
+  }
+  function denPokerRaise(amt) {
+    var dn = denState(), t = DEN.table;
+    if (DEN.phase !== 'act') return;
+    if (dn.chips < amt) { RG.toast('레이즈할 칩이 부족합니다'); return; }
+    dn.chips -= amt;
+    DEN.paid += amt;
+    DEN.pot += amt;
+    DEN.phase = 'dealer';
+    DEN.line = '⬆️ <b>' + num(amt) + '칩 레이즈!</b> ' + esc(t.opponent.n) + '이(가) 카드를 다시 보고 있다…';
+    if (RG.sfx) RG.sfx.coin();
+    RG.save(); RG.renderAll();
+    renderDenTable();
+    denTimer(1150, function () {
+      if (!DEN || DEN.phase === 'settled') return;
+      var oppEv = pokerEval(DEN.opponentHand);
+      var callProb = clamp(0.14 + oppEv.strength * 0.95 - (amt / Math.max(1, DEN.stake)) * 0.14, 0.05, 0.96);
+      if (Math.random() < callProb) {
+        DEN.oppPaid += amt;
+        DEN.pot += amt;
+        DEN.line = '“받지.” ' + esc(t.opponent.n) + '이(가) 칩 ' + num(amt) + '개를 밀어 넣었다. 쇼다운!';
+        renderDenTable();
+        denTimer(950, denPokerShowdown);
+      } else {
+        denFinish('poker', 'win', DEN.paid, DEN.pot, '🏆 상대 폴드 · 승리!', [
+          ['결과', esc(t.opponent.n) + '이(가) 레이즈를 받고 카드를 덮었습니다. 판돈을 모두 가져갑니다.'],
+          ['내 족보', pokerEval(DEN.player).name + (DEN.bluffing ? ' (상대는 블러핑 중이었습니다)' : '')],
+          ['판돈 회수', num(DEN.pot) + '칩']
+        ], 'win');
+      }
+    });
+  }
+  function denPokerCall() {
+    if (DEN.phase !== 'act') return;
+    var t = DEN.table;
+    var oppEv = pokerEval(DEN.opponentHand);
+    var raiseChance = oppEv.strength > 0.6 ? 0.55 : (DEN.bluffing && oppEv.strength < 0.4 ? 0.5 : 0.12);
+    if (Math.random() < raiseChance) {
+      DEN.npcRaiseAmt = Math.max(t.min, Math.round(DEN.stake * 0.5));
+      DEN.phase = 'npcRaise';
+      DEN.line = '🔥 ' + esc(t.opponent.n) + '이(가) 칩 ' + num(DEN.npcRaiseAmt) + '개를 더 밀어 넣었다. “레이즈.” ' +
+        (DEN.bluffing ? '저 자신감… 진짜일까, 블러핑일까.' : '표정이 흔들리지 않는다.') +
+        '<br>콜해서 쇼다운으로 갈까요, 폴드할까요?';
+      if (RG.sfx) RG.sfx.coin();
+      renderDenTable();
+      return;
+    }
+    DEN.phase = 'dealer';
+    DEN.line = '🤝 콜. 두 사람 다 카드를 뒤집는다…';
+    renderDenTable();
+    denTimer(950, denPokerShowdown);
+  }
+  function denPokerCallRaise() {
+    var dn = denState();
+    if (DEN.phase !== 'npcRaise') return;
+    if (dn.chips < DEN.npcRaiseAmt) { RG.toast('콜할 칩이 부족합니다'); return; }
+    dn.chips -= DEN.npcRaiseAmt;
+    DEN.paid += DEN.npcRaiseAmt;
+    DEN.oppPaid += DEN.npcRaiseAmt;
+    DEN.pot += DEN.npcRaiseAmt * 2;
+    DEN.phase = 'dealer';
+    DEN.line = '🤝 콜! 판돈 ' + num(DEN.pot) + '칩을 걸고 쇼다운…';
+    if (RG.sfx) RG.sfx.coin();
+    RG.save(); RG.renderAll();
+    renderDenTable();
+    denTimer(950, denPokerShowdown);
+  }
+  function denPokerShowdown() {
+    if (!DEN || DEN.phase === 'settled') return;
+    var myEv = pokerEval(DEN.player), oppEv = pokerEval(DEN.opponentHand);
+    var cmp = pokerCompare(myEv, oppEv);
+    var rows = [
+      ['내 족보', myEv.name],
+      ['상대 족보', oppEv.name + (DEN.bluffing ? ' (블러핑이었습니다)' : '')],
+      ['판돈', num(DEN.pot) + '칩']
+    ];
+    if (cmp > 0) {
+      denFinish('poker', 'win', DEN.paid, DEN.pot,
+        myEv.cat >= 8 ? '🏆 ' + myEv.name + '!' : '🏆 쇼다운 승리!',
+        [['결과', myEv.name + ' 대 ' + oppEv.name + '으로 이겨 판돈을 모두 가져갑니다.']].concat(rows),
+        myEv.cat >= 6 ? 'bj' : 'win');
+    } else if (cmp < 0) {
+      denFinish('poker', 'lose', DEN.paid, 0, '쇼다운 패배',
+        [['결과', myEv.name + ' 대 ' + oppEv.name + '으로 졌습니다.']].concat(rows), 'lose');
+    } else {
+      denFinish('poker', 'push', DEN.paid, Math.floor(DEN.pot / 2), '무승부 · 판돈 반반',
+        [['결과', '같은 족보, 같은 숫자라 판돈을 반씩 나눴습니다.']].concat(rows), 'push');
+    }
+  }
+
+  /* ---- 바카라: 플레이어/뱅커/타이 · 세 번째 카드 규칙 ---- */
+  var BAC_SIDES = {
+    player: { n: '플레이어', ico: '🔵', odds: '1:1', desc: '이기면 베팅 칩만큼 이익' },
+    banker: { n: '뱅커', ico: '🔴', odds: '0.95:1', desc: '수수료 5% · 대신 조금 유리' },
+    tie: { n: '타이', ico: '🟢', odds: '8:1', desc: '무승부 맞추면 고배당' }
+  };
+  function renderDenBaccarat() {
+    var t = DEN.table, dn = denState();
+    var h = denHeadHTML() + denCrowdHTML() + denHudHTML(
+      DEN.phase !== 'bet' ? '<span>베팅 <b>' + BAC_SIDES[DEN.side].n + ' ' + num(DEN.bet) + '칩</b></span>' : '');
+    h += denSayHTML();
+    if (DEN.phase === 'bet') {
+      h += '<div class="bj-table"><div class="bj-merchant"><img src="' + RG.A(t.dealer.img) + '" alt="' + esc(t.dealer.n) + '">' +
+        '<div><b>' + esc(t.dealer.n) + '</b><span>“플레이어와 뱅커, 9에 가까운 쪽이 이깁니다. 합이 10을 넘으면 10을 빼고 셉니다.”</span></div></div>' +
+        '<div class="den-sides">' + Object.keys(BAC_SIDES).map(function (k) {
+          var s = BAC_SIDES[k];
+          return '<button data-den-side="' + k + '" class="den-side side-' + k + (DEN.side === k ? ' on' : '') + '">' +
+            s.ico + ' ' + s.n + '<b>' + s.odds + '</b><small>' + s.desc + '</small></button>';
+        }).join('') + '</div></div>';
+      h += denBetHTML();
+      h += '<button class="den-big" id="denDeal" style="margin-top:10px"' +
+        (dn.chips >= DEN.bet && DEN.bet >= t.min ? '' : ' disabled') + '>🎴 ' + BAC_SIDES[DEN.side].n +
+        '에 칩 ' + num(DEN.bet) + '개 베팅</button>';
+      $('denWrap').innerHTML = h;
+      bindDenBet(function () { renderDenTable(); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-den-side]'), function (btn) {
+        btn.addEventListener('click', function () {
+          DEN.side = btn.getAttribute('data-den-side');
+          if (RG.sfx) RG.sfx.click();
+          renderDenTable();
+        });
+      });
+      var deal = $('denDeal');
+      if (deal && !deal.disabled) deal.addEventListener('click', denBacDeal);
+      return;
+    }
+    var pT = bacTotal(DEN.player), bT = bacTotal(DEN.banker);
+    h += '<div class="bj-table">' +
+      '<div class="bj-side"><div class="bj-who">🔴 <b>뱅커</b><span class="bj-total' +
+      (DEN.phase === 'settled' && bT > pT ? ' bj' : '') + '">' + bT + '</span></div>' +
+      '<div class="bj-hand">' + DEN.banker.map(function (c) { return denCardHTML(c, false); }).join('') + '</div></div>' +
+      '<div class="bj-side"><div class="bj-who">🔵 <b>플레이어</b><span class="bj-total' +
+      (DEN.phase === 'settled' && pT > bT ? ' bj' : '') + '">' + pT + '</span></div>' +
+      '<div class="bj-hand">' + DEN.player.map(function (c) { return denCardHTML(c, false); }).join('') + '</div></div>' +
+      '<div class="bj-line">내 베팅: <b>' + BAC_SIDES[DEN.side].ico + ' ' + BAC_SIDES[DEN.side].n + ' ' + num(DEN.bet) +
+      '칩</b> · 배당 ' + BAC_SIDES[DEN.side].odds + '</div></div>';
+    if (DEN.phase === 'settled' && DEN.result) h += denResultHTML(DEN.result);
+    $('denWrap').innerHTML = h;
+    if (DEN.phase === 'settled') bindDenResult();
+  }
+  function denBacDeal() {
+    var dn = denState();
+    if (dn.chips < DEN.bet) { RG.toast('칩이 부족합니다. 교환소에서 바꿔 오세요'); return; }
+    dn.chips -= DEN.bet;
+    DEN.deck = denDeck();
+    DEN.player = [DEN.deck.pop(), DEN.deck.pop()];
+    DEN.banker = [DEN.deck.pop(), DEN.deck.pop()];
+    DEN.phase = 'dealer';
+    if (RG.sfx) RG.sfx.click();
+    RG.save(); RG.renderAll();
+    var pT = bacTotal(DEN.player), bT = bacTotal(DEN.banker);
+    DEN.line = '플레이어 <b>' + pT + '</b> · 뱅커 <b>' + bT + '</b>' +
+      (pT >= 8 || bT >= 8 ? ' — 내추럴! 세 번째 카드는 없습니다.' : ' — 세 번째 카드 규칙을 봅니다…');
+    renderDenTable();
+    denTimer(1150, function () {
+      if (!DEN || DEN.phase === 'settled') return;
+      var playerThird = null;
+      if (pT < 8 && bT < 8) {
+        if (pT <= 5) {
+          var pc = DEN.deck.pop();
+          DEN.player.push(pc);
+          playerThird = pc.bval;
+          DEN.line = '플레이어가 ' + pT + '이라 세 번째 카드를 받았습니다. 플레이어 <b>' + bacTotal(DEN.player) + '</b>…';
+          if (RG.sfx) RG.sfx.click();
+          renderDenTable();
+        } else {
+          DEN.line = '플레이어는 ' + pT + '이라 멈춥니다. 뱅커 차례…';
+          renderDenTable();
+        }
+      }
+      denTimer(1050, function () {
+        if (!DEN || DEN.phase === 'settled') return;
+        if (pT < 8 && bT < 8 && bacBankerDraws(bT, playerThird)) {
+          DEN.banker.push(DEN.deck.pop());
+          DEN.line = '뱅커가 규칙대로 세 번째 카드를 받았습니다. 뱅커 <b>' + bacTotal(DEN.banker) + '</b>…';
+          if (RG.sfx) RG.sfx.click();
+          renderDenTable();
+          denTimer(950, denBacSettle);
+        } else {
+          if (pT < 8 && bT < 8) DEN.line = '뱅커는 ' + bT + '이라 멈춥니다.';
+          renderDenTable();
+          denTimer(800, denBacSettle);
+        }
+      });
+    });
+  }
+  function denBacSettle() {
+    if (!DEN || DEN.phase === 'settled') return;
+    var pT = bacTotal(DEN.player), bT = bacTotal(DEN.banker);
+    var winner = pT > bT ? 'player' : (bT > pT ? 'banker' : 'tie');
+    var outcome, payout, title, detail;
+    if (DEN.side === 'tie' && winner === 'tie') {
+      outcome = 'win'; payout = DEN.bet * 9;
+      title = '🏆 타이 적중! 8:1 고배당!';
+      detail = '플레이어 ' + pT + ' 대 뱅커 ' + bT + ', 무승부를 맞혔습니다!';
+    } else if (winner === 'tie') {
+      outcome = 'push'; payout = DEN.bet;
+      title = '타이 · 베팅 칩 반환';
+      detail = '플레이어 ' + pT + ' 대 뱅커 ' + bT + '으로 비겨 베팅 칩을 돌려받습니다.';
+    } else if (DEN.side === winner) {
+      outcome = 'win';
+      payout = DEN.side === 'banker' ? DEN.bet + Math.floor(DEN.bet * 0.95) : DEN.bet * 2;
+      title = '🏆 ' + BAC_SIDES[winner].n + ' 승리 · 적중!';
+      detail = '플레이어 ' + pT + ' 대 뱅커 ' + bT + ', ' + BAC_SIDES[winner].n + ' 쪽이 9에 가깝습니다.' +
+        (DEN.side === 'banker' ? ' 뱅커 배당 0.95:1 (수수료 5%)로 정산했습니다.' : '');
+    } else {
+      outcome = 'lose'; payout = 0;
+      title = BAC_SIDES[winner].n + ' 승리 · 빗나감';
+      detail = '플레이어 ' + pT + ' 대 뱅커 ' + bT + ', ' + BAC_SIDES[winner].n + ' 쪽이 이겼습니다.';
+    }
+    denFinish('baccarat', outcome, DEN.bet, payout, title, [
+      ['결과', detail],
+      ['내 베팅', BAC_SIDES[DEN.side].ico + ' ' + BAC_SIDES[DEN.side].n + ' · 배당 ' + BAC_SIDES[DEN.side].odds],
+      ['플레이어 / 뱅커', pT + ' / ' + bT]
+    ], outcome === 'win' && DEN.side === 'tie' ? 'bj' : outcome);
+  }
+
   /* ---- 마을 정보 시트 ---- */
   function villageInfoHtml() {
     var S = RG.S, v = ensureVillage();
@@ -15171,6 +16356,13 @@ body{line-height:1.5}
     h += '<div class="row"><div class="ico">🎲</div><div class="txt"><div class="nm">미니게임 · 중반 목표</div>' +
       '<div class="sub">활쏘기 · 시장 흥정 블랙잭 · 룬 외우기 · 검술 대련 · 요리 대결</div></div>' +
       '<button class="go" data-act="fun" data-id="hub">열기</button></div>';
+    if (nightUnlocked()) {
+      var dn0 = v.den, tier0 = denTier(dn0.rep);
+      h += '<div class="row"><div class="ico">🂡</div><div class="txt"><div class="nm">사설 도박장 · 블랙잭·포커·바카라</div>' +
+        '<div class="sub">밤 마을 뒷골목 지하 · 블랙잭·포커·바카라 · 보유 칩 ' + num(dn0.chips) + '개 · 평판 ' + tier0.n + ' (' + dn0.rep + ')' +
+        (dn0.streak >= 2 ? ' · 🔥 ' + dn0.streak + '연승 중' : '') + ' · 소액/중액/고액 테이블</div></div>' +
+        '<button class="go" data-act="vboard" data-id="den">들어가기</button></div>';
+    }
     var f = festivalNow();
     if (f) {
       h += '<div class="row"><div class="ico">' + f.ico + '</div><div class="txt"><div class="nm">' + f.n + ' 개최 중!</div>' +
@@ -15218,6 +16410,7 @@ body{line-height:1.5}
     if (id.indexOf('quest:') === 0) { acceptQuest(id.split(':')[1]); openVillage(); return; }
     if (id === 'questdone') { completeQuest(); openVillage(); return; }
     if (id === 'sell') { sellLoot(); openVillage(); return; }
+    if (id === 'den') { openDen(); return; }
   }
 
   /* ================= 마을 직접 이동 ================= */
@@ -15246,6 +16439,7 @@ body{line-height:1.5}
     { rival: 'luna', x: 5, y: 7, img: 'rival_magic.webp', n: '루나', event: 'luna', district: 'tower' }
   ];
   var FOUNTAIN = { x: 11, y: 8, w: 4, h: 3 };
+  var DEN_DOOR = { x: 21, y: 16 }; /* 밤 마을 뒷골목 지하 · 사설 도박장 숨은 입구 */
   var BOOTH = { x: 12, y: 6 };
   var GATE = { x: 12, y: 17 };
   var townSession = false;
@@ -15271,6 +16465,7 @@ body{line-height:1.5}
     for (i = 0; i < TOWN_NPCS.length; i++) {
       if (TOWN_NPCS[i].x === x && TOWN_NPCS[i].y === y) return true;
     }
+    if (DEN_DOOR.x === x && DEN_DOOR.y === y) return true;
     if (festivalNow() && BOOTH.x === x && BOOTH.y === y) return true;
     return false;
   }
@@ -15327,6 +16522,7 @@ body{line-height:1.5}
     });
     if (festivalNow() && Math.abs(t.x - BOOTH.x) + Math.abs(t.y - BOOTH.y) <= 1) out.push({ kind: 'booth' });
     if (Math.abs(t.x - GATE.x) + Math.abs(t.y - GATE.y) <= 1) out.push({ kind: 'gate' });
+    if (Math.abs(t.x - DEN_DOOR.x) + Math.abs(t.y - DEN_DOOR.y) <= 1) out.push({ kind: 'den' });
     return out;
   }
   function townLog(msg) { var el = $('townLog'); if (el) el.textContent = msg; }
@@ -15389,6 +16585,11 @@ body{line-height:1.5}
         html += '<button class="town-act" data-tact="fest">' + f.ico + ' ' + f.n + ' 참가하기</button>';
       } else if (t.kind === 'gate') {
         html += '<button class="town-act alt" data-tact="home">🏠 저택으로 돌아가기</button>';
+      } else if (t.kind === 'den') {
+        var dnT = denState();
+        html += '<button class="town-act" data-tact="den">' +
+          (!nightUnlocked() ? '🔒 굳게 닫힌 지하 문'
+            : (dnT && dnT.visited ? '🂡 사설 도박장 들어가기 (블랙잭·포커·바카라)' : '🂡 수상한 지하 문 열기')) + '</button>';
       }
     });
     box.innerHTML = html;
@@ -15396,6 +16597,9 @@ body{line-height:1.5}
       var t0 = targets[0];
       if (t0.kind === 'building') townLog(distById(t0.b.id).desc);
       else if (t0.kind === 'npc') townLog(t0.n.npc ? ((NPCS[t0.n.npc] || {}).n || '마을 사람') + '이(가) 가까이에 있습니다.' : t0.n.n + '이(가) 가까이에 있습니다.');
+      else if (t0.kind === 'den') townLog(nightUnlocked()
+        ? '등불 아래, 간판 없는 지하 문 틈으로 카드 섞는 소리와 낮은 웃음소리가 새어 나옵니다.'
+        : '굳게 닫힌 지하 문입니다. 밤이 깊어져야 열릴 것 같습니다.');
       else if (t0.kind === 'booth') townLog(festivalNow().desc);
     }
   }
@@ -15431,6 +16635,8 @@ body{line-height:1.5}
       openFestival();
     } else if (parts[0] === 'home') {
       closeTown();
+    } else if (parts[0] === 'den') {
+      openDen();
     }
   }
   /* NPC 데이터가 없을 때 쓰는 기본 대사 */
@@ -15581,8 +16787,35 @@ body{line-height:1.5}
     roundRect(ctx, X(12.5) - pw / 2, Y(10.9), pw, ts * 0.55, ts * 0.16); ctx.fill();
     ctx.fillStyle = '#f6e8c8'; ctx.textAlign = 'center';
     ctx.fillText(pl, X(12.5), Y(11.28));
-    /* 축제 부스 */
     var f = festivalNow();
+    /* 사설 도박장 숨은 입구: 등불 옆 간판 없는 지하 문 (축제 여부와 무관하게 항상 그린다) */
+    (function () {
+      var dx = X(DEN_DOOR.x), dy = Y(DEN_DOOR.y);
+      var glow = ctx.createRadialGradient(dx + ts * 0.5, dy + ts * 0.42, 0, dx + ts * 0.5, dy + ts * 0.42, ts * 0.95);
+      glow.addColorStop(0, 'rgba(255,190,90,.5)');
+      glow.addColorStop(1, 'rgba(255,190,90,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(dx + ts * 0.5, dy + ts * 0.42, ts * 0.95, 0, 7); ctx.fill();
+      ctx.fillStyle = '#241428';
+      roundRect(ctx, dx + ts * 0.14, dy + ts * 0.04, ts * 0.72, ts * 0.96, ts * 0.3); ctx.fill();
+      ctx.strokeStyle = 'rgba(201,162,83,.85)';
+      ctx.lineWidth = Math.max(1.2, ts * 0.045);
+      roundRect(ctx, dx + ts * 0.14, dy + ts * 0.04, ts * 0.72, ts * 0.96, ts * 0.3); ctx.stroke();
+      ctx.fillStyle = '#ffd98a';
+      ctx.beginPath(); ctx.arc(dx + ts * 0.5, dy + ts * 0.2, Math.max(2.4, ts * 0.09), 0, 7); ctx.fill();
+      ctx.font = Math.max(12, ts * 0.5) + 'px "Hahmlet","Apple SD Gothic Neo","Malgun Gothic",serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(nightUnlocked() ? '🂡' : '🔒', dx + ts * 0.5, dy + ts * 0.72);
+      var dnD = denState();
+      var dl = !nightUnlocked() ? '???' : (dnD && dnD.visited ? '🂡 사설 도박장' : '수상한 지하 문');
+      ctx.font = '700 ' + Math.max(9, ts * 0.34) + 'px "Hahmlet","Apple SD Gothic Neo","Malgun Gothic",serif';
+      var dw = ctx.measureText(dl).width + ts * 0.36;
+      ctx.fillStyle = 'rgba(16,8,20,.85)';
+      roundRect(ctx, dx + ts * 0.5 - dw / 2, dy + ts * 1.02, dw, ts * 0.48, ts * 0.14); ctx.fill();
+      ctx.fillStyle = '#f6e8c8';
+      ctx.fillText(dl, dx + ts * 0.5, dy + ts * 1.36);
+    })();
+    /* 축제 부스 */
     if (f) {
       var bx2 = X(BOOTH.x), by2 = Y(BOOTH.y);
       ctx.save();
@@ -15815,7 +17048,9 @@ body{line-height:1.5}
   RG.village = { open: openVillage, openTown: openTown, visit: visit, visitEvent: visitEvent, townAction: townAction,
     npcs: NPCS, townNpcs: TOWN_NPCS, districts: DISTRICTS, outLeft: outLeft,
     tradeStock: tradeStock, npcAff: npcAff, priceFactor: priceFactor, questOffer: questOffer,
-    buildingAction: buildingAction, festivalNow: festivalNow, nightUnlocked: nightUnlocked, openFestival: openFestival };
+    buildingAction: buildingAction, festivalNow: festivalNow, nightUnlocked: nightUnlocked, openFestival: openFestival,
+    openDen: openDen, denState: denState, denTables: DEN_TABLES, denGames: DEN_GAMES,
+    pokerEval: pokerEval, pokerCompare: pokerCompare, bacTotal: bacTotal, bacBankerDraws: bacBankerDraws };
   window.RG_VILLAGE = {
     priceFactor: priceFactor, priceNote: priceNote,
     questArea: questArea, areaUnlockedByVillage: areaUnlockedByVillage,

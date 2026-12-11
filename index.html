@@ -2369,6 +2369,137 @@ body{line-height:1.5}
   .gift-card span{line-height:1.35}
   .bday-head{margin-bottom:4px}
 }
+/* ===== 딸의 표정 · 몸짓: 메인 방에서 숨쉬고, 기지개 켜고, 표정이 바뀐다 ===== */
+/* 일러스트는 손대지 않고 그림 자체를 아주 작게 움직여 살아 있게 만든다 */
+.girl-wrap .gm{position:absolute;inset:0;transform-origin:50% 100%;pointer-events:none;backface-visibility:hidden}
+.gm-breath{animation:gmBreath 5.6s ease-in-out infinite;will-change:transform}
+.gm-sway{animation:gmSway 13s ease-in-out infinite;will-change:transform}
+.gm-act{animation:none}
+@keyframes gmBreath{
+  0%,100%{transform:translate3d(0,0,0) scale(1,1)}
+  50%{transform:translate3d(0,-.3%,0) scale(1.005,1.013)}
+}
+@keyframes gmSway{
+  0%,100%{transform:rotate(-.36deg) translate3d(-.18%,0,0)}
+  50%{transform:rotate(.38deg) translate3d(.18%,0,0)}
+}
+.gm-act.act-hop{animation:qaHop 1.05s cubic-bezier(.3,.02,.34,1)}
+.gm-act.act-stretch{animation:qaStretch 1.7s ease-in-out}
+.gm-act.act-leanL{animation:qaLeanL 1.5s cubic-bezier(.34,.03,.32,1)}
+.gm-act.act-leanR{animation:qaLeanR 1.5s cubic-bezier(.34,.03,.32,1)}
+.gm-act.act-shy{animation:qaShy 1.8s ease-in-out}
+.gm-act.act-think{animation:qaThink 2.1s ease-in-out}
+.gm-act.act-startle{animation:qaStartle .72s cubic-bezier(.2,.02,.3,1)}
+.gm-act.act-giggle{animation:qaGiggle 1.15s ease-in-out}
+@keyframes qaHop{
+  0%,100%{transform:translate3d(0,0,0)}
+  16%{transform:translate3d(0,-1.5%,0) scale(.992,1.01)}
+  38%{transform:translate3d(0,0,0) scale(1.008,.993)}
+  62%{transform:translate3d(0,-.45%,0) scale(.997,1.003)}
+  82%{transform:translate3d(0,0,0) scale(1.002,.999)}
+}
+@keyframes qaStretch{
+  0%,100%{transform:translate3d(0,0,0)}
+  32%{transform:translate3d(0,-.7%,0) scale(.991,1.015)}
+  62%{transform:translate3d(0,-.15%,0) scale(1.004,.998)}
+}
+@keyframes qaLeanL{
+  0%,100%{transform:translate3d(0,0,0)}
+  28%{transform:translate3d(-1.05%,.12%,0) rotate(-1.05deg)}
+  64%{transform:translate3d(-.62%,.05%,0) rotate(-.62deg)}
+}
+@keyframes qaLeanR{
+  0%,100%{transform:translate3d(0,0,0)}
+  28%{transform:translate3d(1.05%,.12%,0) rotate(1.05deg)}
+  64%{transform:translate3d(.62%,.05%,0) rotate(.62deg)}
+}
+@keyframes qaShy{
+  0%,100%{transform:translate3d(0,0,0)}
+  30%{transform:translate3d(-.4%,.34%,0) rotate(-.9deg) scale(.9955,1)}
+  74%{transform:translate3d(-.2%,.18%,0) rotate(-.42deg)}
+}
+@keyframes qaThink{
+  0%,100%{transform:translate3d(0,0,0)}
+  34%{transform:translate3d(.55%,-.22%,0) rotate(.8deg)}
+  78%{transform:translate3d(.2%,-.06%,0) rotate(.3deg)}
+}
+@keyframes qaStartle{
+  0%{transform:translate3d(0,0,0)}
+  13%{transform:translate3d(0,-2.05%,0) scale(.987,1.016)}
+  46%{transform:translate3d(0,.16%,0) scale(1.006,.996)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes qaGiggle{
+  0%,100%{transform:translate3d(0,0,0)}
+  18%{transform:rotate(1.05deg) translate3d(.35%,-.05%,0)}
+  44%{transform:rotate(-1.05deg) translate3d(-.35%,0,0)}
+  70%{transform:rotate(.55deg) translate3d(.15%,0,0)}
+}
+
+/* 감정 표현 말풍선 — 머리 옆에서 작게 떠오른다 (양피지 결) */
+.emote{
+  position:absolute;right:8%;top:19%;z-index:5;pointer-events:none;opacity:0;
+  display:flex;align-items:center;gap:6px;padding:5px 10px 6px 6px;border-radius:13px;
+  background:linear-gradient(180deg,rgba(252,243,224,.97),rgba(236,219,186,.97));
+  border:1px solid rgba(168,128,52,.85);
+  box-shadow:0 8px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.6);
+  max-width:58%;
+}
+.emote:after{
+  content:'';position:absolute;left:-4px;bottom:9px;width:9px;height:9px;transform:rotate(45deg);
+  background:#f2e3c4;border-left:1px solid rgba(168,128,52,.8);border-bottom:1px solid rgba(168,128,52,.8);
+}
+.emote b{font-size:15px;line-height:1;font-weight:400;color:#b5762a}
+.emote i{font-style:normal;font-size:11.5px;line-height:1.26;color:#4b3822;font-weight:600;
+  max-width:128px;white-space:normal;word-break:keep-all;overflow:hidden}
+.emote i:empty{display:none}
+.emote[data-k="heart"] b{color:#c0416b}
+.emote[data-k="note"] b{color:#a5761f}
+.emote[data-k="spark"] b{color:#a9791f}
+.emote[data-k="tired"] b{color:#5c6f9a}
+.em-face{position:relative;display:block}
+.em-face[hidden]{display:none}
+.em-face img{display:block;width:44px;height:55px;object-fit:cover;object-position:50% 26%;
+  border-radius:10px;border:1px solid rgba(168,128,52,.7);background:#e7d7b8}
+.em-face b{position:absolute;right:-6px;top:-6px;font-size:9.5px;line-height:1;padding:2px 3px;border-radius:999px;
+  background:linear-gradient(180deg,#ff9db5,#f4708f);color:#fff;box-shadow:0 2px 6px rgba(180,60,90,.45)}
+.emote.has-face{padding:4px 10px 4px 5px;gap:7px}
+.emote.has-face #emoteG{display:none}
+.emote.on{animation:emoteIn 2.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes emoteIn{
+  0%{opacity:0;transform:translate3d(0,8px,0) scale(.8)}
+  10%{opacity:1;transform:translate3d(0,0,0) scale(1.06)}
+  20%{transform:translate3d(0,-1px,0) scale(1)}
+  72%{opacity:1;transform:translate3d(0,-8px,0) scale(1)}
+  100%{opacity:0;transform:translate3d(0,-20px,0) scale(.97)}
+}
+
+/* 표정이 바뀔 때 표정 칩이 살짝 튄다 */
+.expr-chip.pop img{animation:chipPop .52s cubic-bezier(.3,.6,.3,1)}
+@keyframes chipPop{
+  0%{transform:scale(1)}
+  34%{transform:scale(1.1)}
+  68%{transform:scale(.985)}
+  100%{transform:scale(1)}
+}
+
+/* 쓰다듬으면 손끝에서 하트가 떠오른다 */
+.pat-fx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.pat-fx i{
+  position:absolute;bottom:var(--by,42%);left:var(--bx,50%);font-style:normal;font-size:var(--fs,15px);
+  color:#ffc6d5;text-shadow:0 0 10px rgba(255,150,185,.75);animation:patRise 1.65s ease-out forwards;
+}
+@keyframes patRise{
+  0%{opacity:0;transform:translate3d(0,6px,0) scale(.55) rotate(0)}
+  16%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--dx,0),-105px,0) scale(1.18) rotate(var(--rt,0deg))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gm-breath,.gm-sway,.gm-act,.emote,.pat-fx i,.expr-chip.pop img{animation:none!important}
+  .emote.on{opacity:1;animation:none!important}
+  .emote.on b{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -2408,9 +2539,17 @@ body{line-height:1.5}
     <div class="petals" id="petals" aria-hidden="true"></div>
     <div class="stage-figure" id="stageFigure">
       <div class="girl-wrap" id="girlWrap">
-        <img class="girl" id="girl" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child.webp" alt="딸의 모습">
-        <svg class="acc-layer" id="accLayer" viewBox="0 0 660 1000" preserveAspectRatio="none" aria-hidden="true"><g id="accG"></g></svg>
+        <div class="gm gm-breath" aria-hidden="true">
+          <div class="gm gm-sway" aria-hidden="true">
+            <div class="gm gm-act" id="gmAct" aria-hidden="true">
+              <img class="girl" id="girl" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child.webp" alt="딸의 모습">
+              <svg class="acc-layer" id="accLayer" viewBox="0 0 660 1000" preserveAspectRatio="none" aria-hidden="true"><g id="accG"></g></svg>
+            </div>
+          </div>
+        </div>
       </div>
+      <div class="pat-fx" id="patFx" aria-hidden="true"></div>
+      <div class="emote" id="emote" data-k="heart" aria-hidden="true"><span class="em-face" id="emFaceWrap" hidden><img id="emFace" alt=""><b>♥</b></span><b id="emoteG">♥</b><i id="emoteT"></i></div>
     </div>
     <div class="stage-top">
       <div class="chip" id="chipStage">어린 시절</div>
@@ -4302,6 +4441,7 @@ body{line-height:1.5}
     if (lb) lb.textContent = EXPR_LABEL[e] || e;
     var chip = $('exprChip');
     if (chip) chip.dataset.expr = e;
+    if (MOTION) MOTION.onExpr(e);
     var df = $('dlgFace');
     if (df && df.getAttribute('src') !== src) df.src = src;
   }
@@ -4310,11 +4450,216 @@ body{line-height:1.5}
     exprNow = expr;
     exprUntil = Date.now() + (ms || 3200);
     paintExpr();
+    if (MOTION) MOTION.react(expr);
     if (exprTimer) clearTimeout(exprTimer);
     exprTimer = after((ms || 3200) + 80, function () {
       if (Date.now() >= exprUntil) { exprNow = null; paintExpr(); }
     });
   }
+
+  /* ---------------- 딸의 표정 · 몸짓 (메인 방) ----------------
+     일러스트 원본은 그대로 두고, 그림 전체를 아주 작게 흔들어 숨쉬고
+     기지개·갸웃·폴짝 같은 몸짓을 하게 만든다. 표정은 이미 들어 있는
+     나이대별 얼굴 그림(child/teen/late · 11종)을 그대로 쓴다. */
+  var MOTION = (function () {
+    var E = {}, bound = false;
+    var actTimer = null, idleTimer = null, emoteTimer = null, playTimer = null;
+    var lastEmote = 0, lastReact = 0, lastPat = 0, lastVoice = 0, lastChip = null;
+    var ACTS = ['leanL', 'leanR', 'hop', 'stretch', 'shy', 'think', 'giggle'];
+    var QUIET = ['sheetWrap', 'sceneLayer', 'mapLayer', 'battleLayer', 'chatLayer',
+                 'endingLayer', 'outLayer', 'townLayer', 'titleLayer', 'introLayer', 'miniLayer'];
+
+    function onScreen() {
+      if (document.hidden) return false;
+      if (typeof S === 'undefined' || !S) return false;
+      var app = $('app');
+      if (app && app.hidden) return false;
+      for (var i = 0; i < QUIET.length; i++) {
+        var el = $(QUIET[i]);
+        if (el && !el.hidden) return false;
+      }
+      return true;
+    }
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    function play(name) {
+      var el = E.act;
+      if (!el || !name) return;
+      var dur = { hop: 1100, stretch: 1750, leanL: 1550, leanR: 1550, shy: 1850,
+                  think: 2150, startle: 760, giggle: 1200 }[name] || 1200;
+      clearTimeout(playTimer);
+      el.className = 'gm gm-act';
+      void el.offsetWidth;
+      el.classList.add('act-' + name);
+      playTimer = after(dur + 60, function () { el.className = 'gm gm-act'; });
+    }
+
+    function emote(kind, text, faceExpr, force) {
+      var el = E.emote;
+      if (!el || !onScreen()) return;
+      var now = Date.now();
+      if (!force && now - lastEmote < 650) return;
+      lastEmote = now;
+      var glyph = { heart: '♥', note: '♪', spark: '✦', tired: '⋯', think: '?' }[kind] || '♥';
+      el.setAttribute('data-k', kind || 'heart');
+      var face = E.faceWrap, fimg = E.face, fsrc = null;
+      if (faceExpr && fimg) { try { fsrc = exprSrc(faceExpr); } catch (e) { fsrc = null; } }
+      if (fsrc) {
+        if (fimg.getAttribute('src') !== fsrc) fimg.setAttribute('src', fsrc);
+        face.hidden = false;
+        el.classList.add('has-face');
+      } else {
+        if (face) face.hidden = true;
+        el.classList.remove('has-face');
+      }
+      if (E.emoteG) E.emoteG.textContent = glyph;
+      if (E.emoteT) E.emoteT.textContent = text || '';
+      el.classList.remove('on');
+      void el.offsetWidth;
+      el.classList.add('on');
+      clearTimeout(emoteTimer);
+      emoteTimer = after(2800, function () { el.classList.remove('on'); });
+    }
+
+    function onExpr(e) {
+      if (e === lastChip) return;
+      lastChip = e;
+      var chip = E.chip;
+      if (!chip) return;
+      chip.classList.remove('pop');
+      void chip.offsetWidth;
+      chip.classList.add('pop');
+    }
+
+    /* 대사·사건으로 표정이 바뀌면 몸도 작게 반응한다 */
+    function react(expr) {
+      if (!onScreen()) return;
+      var now = Date.now();
+      if (now - lastReact < 3400) return;
+      lastReact = now;
+      var move = { laugh: 'giggle', wink: 'giggle', smile: 'hop', shy: 'shy', pout: 'leanL',
+                   surprise: 'startle', determined: 'stretch', serious: 'think',
+                   tired: 'think', worried: 'shy', sick: 'think' };
+      var kind = { laugh: 'heart', wink: 'note', smile: 'note', shy: 'heart', pout: 'tired',
+                   worried: 'tired', tired: 'tired', sick: 'tired',
+                   surprise: 'spark', determined: 'spark', serious: 'spark' };
+      play(move[expr] || null);
+      emote(kind[expr] || 'note');
+    }
+
+    function shortLine() {
+      var a = (S && S.age) || 10;
+      if (S && S.ill > 0) return a < 13 ? '아빠… 손이 따뜻해요' : '…손이 따뜻하네요';
+      if (S && S.st && S.st.stress >= 72) return a < 13 ? '…조금만 쉴래요' : '…조금 쉬고 싶어요';
+      var lines = a < 13
+        ? ['히히!', '간지러워요, 아빠', '아빠! ♥', '한 번 더!']
+        : (a < 16
+          ? ['…뭐예요, 아빠', '헤헤, 간지러워요', '갑자기 왜요? ♥', '조금 부끄러운데요…']
+          : ['…고마워요, 아빠', '후훗, 어른한테 이러시면', '마음은 받았어요 ♥', '…잠깐만요, 아빠']);
+      return pick(lines);
+    }
+
+    function spawnHearts(fx) {
+      var box = E.fx;
+      if (!box) return;
+      var n = 5 + Math.floor(Math.random() * 4);
+      var cx = Math.max(18, Math.min(82, (fx == null ? .5 : fx) * 100));
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('i');
+        s.textContent = Math.random() < .78 ? '♥' : '✦';
+        s.style.setProperty('--bx', Math.max(6, Math.min(94, cx + (Math.random() - .5) * 26)).toFixed(1) + '%');
+        s.style.setProperty('--by', (44 + Math.random() * 26).toFixed(1) + '%');
+        s.style.setProperty('--dx', ((Math.random() - .5) * 46).toFixed(0) + 'px');
+        s.style.setProperty('--rt', ((Math.random() - .5) * 60).toFixed(0) + 'deg');
+        s.style.setProperty('--fs', (12 + Math.random() * 7).toFixed(1) + 'px');
+        s.style.animationDelay = (i * 55) + 'ms';
+        box.appendChild(s);
+        (function (el, d) {
+          after(d, function () { if (el.parentNode) el.parentNode.removeChild(el); });
+        })(s, 2000 + i * 60);
+      }
+    }
+
+    /* 쓰다듬기 · 톡 치기: 즉시 표정 + 몸짓 + 하트 + 목소리 */
+    function pat(e) {
+      if (!onScreen()) return;
+      var now = Date.now();
+      if (now - lastPat < 350) return;
+      lastPat = now;
+      var fig = $('stageFigure');
+      var r = fig && fig.getBoundingClientRect ? fig.getBoundingClientRect() : null;
+      var fx = (e && e.clientX != null && r && r.width) ? (e.clientX - r.left) / r.width : .5;
+      var aff = (S.aff || 0);
+      var cur = currentExpr();
+      var cand = (aff <= 24 && Math.random() < .45) ? ['surprise', 'shy', 'smile']
+        : (aff <= 40 ? ['shy', 'smile', 'wink'] : ['laugh', 'smile', 'shy', 'wink']);
+      var fresh = cand.filter(function (x) { return x !== cur; });
+      var expr = pick(fresh.length ? fresh : cand);
+      lastReact = now;
+      setExpr(expr, 2600);
+      play(fx < .44 ? 'leanL' : (fx > .56 ? 'leanR' : 'hop'));
+      after(250, function () { play('giggle'); });
+      emote('heart', shortLine(), expr, true);
+      spawnHearts(fx);
+      sfx.ok();
+      if (now - lastVoice > 9000 && !settings.muted && settings.voice !== false) {
+        lastVoice = now;
+        voice(expr === 'surprise' ? 'greet' : 'shy');
+      }
+    }
+
+    /* 대기 중 표정: 가끔 윙크·활짝 웃음·부끄럼 같은 표정이 스쳤다 사라진다 */
+    function idleExpr() {
+      if (!onScreen()) return;
+      var dlg = $('dialog');
+      if (dlg && !dlg.hidden) return;
+      if (exprNow && Date.now() < exprUntil) return;
+      var cur = currentExpr();
+      var stress = (S.st && S.st.stress) || 0;
+      var pool;
+      if (S.ill > 0) pool = ['sick', 'tired'];
+      else if (stress >= 58) pool = ['tired', 'worried'];
+      else if ((S.aff || 0) >= 82) pool = ['laugh', 'wink', 'smile'];
+      else if ((S.aff || 0) <= 28) pool = ['pout', 'worried'];
+      else pool = ['wink', 'laugh', 'shy', 'surprise', 'smile'];
+      var can = pool.filter(function (x) { return x !== cur; });
+      if (!can.length) can = pool;
+      setExpr(pick(can), 1500 + Math.random() * 900);
+    }
+
+    function scheduleAct() {
+      clearTimeout(actTimer);
+      actTimer = after(5200 + Math.random() * 4600, function () {
+        if (onScreen()) play(pick(ACTS));
+        scheduleAct();
+      });
+    }
+    function idleLoop() {
+      clearTimeout(idleTimer);
+      idleTimer = after(9000 + Math.random() * 6000, function () {
+        idleExpr();
+        idleLoop();
+      });
+    }
+
+    function bind() {
+      if (bound) return;
+      E.act = $('gmAct');
+      E.chip = $('exprChip');
+      E.emote = $('emote');
+      E.emoteG = $('emoteG');
+      E.emoteT = $('emoteT');
+      E.faceWrap = $('emFaceWrap');
+      E.face = $('emFace');
+      E.fx = $('patFx');
+      if (!E.act) return;
+      bound = true;
+      scheduleAct();
+      idleLoop();
+    }
+
+    return { bind: bind, pat: pat, react: react, onExpr: onExpr, play: play, emote: emote };
+  })();
   function exprForText(text) {
     var t = String(text || '');
     if (/앓아|아프|아파|몸이 무겁|머리가 무겁|열이 나|몸져/.test(t)) return 'sick';
@@ -4498,11 +4843,13 @@ body{line-height:1.5}
   function onStageTap(e) {
     if (!S) return;
     if (hideIntro()) return;
-    if (focusUI) { setFocus(false); return; }
     if (e.target && e.target.id === 'btnFullView') return;
     if (isOnDialog(e.target)) { advanceSay(); return; }
     var dlg = $('dialog');
-    if (dlg && !dlg.hidden) advanceSay();
+    if (dlg && !dlg.hidden) { advanceSay(); return; }
+    /* 대사창이 닫혀 있을 때 딸을 톡 치면 표정·몸짓으로 반응한다 */
+    if (isOnGirl(e) && MOTION) { MOTION.pat(e); return; }
+    if (focusUI) { setFocus(false); return; }
   }
 
   /* ---------------- effects ---------------- */
@@ -10086,6 +10433,7 @@ body{line-height:1.5}
     initBgm();
     initSceneBgm();
     initVoice();
+    if (MOTION) MOTION.bind();
     armBgmOnce();
     var sbv = $('sheetBody');
     if (sbv) sbv.addEventListener('input', function (e) {

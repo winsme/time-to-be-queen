@@ -2632,6 +2632,33 @@ html{-webkit-tap-highlight-color:transparent}
 .sheet{border-color:rgba(201,162,83,.5);box-shadow:0 -10px 32px rgba(0,0,0,.45)}
 .sheet-head{padding:14px 15px 9px;border-bottom:1px solid rgba(150,110,45,.16)}
 .sheet-body{padding:14px 14px 22px}
+
+/* ===== 2026-12-13: 상호작용 버튼·로그가 떠도 캔버스·방향키가 덜컹거리지 않게 (자리 고정) ===== */
+/* 마을 로그: 늘 두 줄 자리를 비워 두고, 길면 두 줄에서 자른다 */
+.town-log{height:44px;min-height:44px;max-height:44px;flex:0 0 auto;overflow:hidden;
+  padding:8px 14px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* 마을 버튼 영역: 세 줄 자리(137px)를 고정으로 비워 두고, 그보다 많으면 그 안에서만 스크롤.
+   넘치는 게 있으면 맨 아래 가장자리만 살짝 흐려 '더 있음'을 알린다. */
+.town-interact{height:137px;min-height:137px;max-height:137px;flex:0 0 auto;
+  overflow-y:auto;overflow-x:hidden;align-content:safe center;padding-bottom:2px;
+  touch-action:pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.town-interact::-webkit-scrollbar{width:0;height:0}
+.town-interact[data-more="1"]{-webkit-mask-image:linear-gradient(180deg,#000 92%,rgba(0,0,0,.12) 100%);
+  mask-image:linear-gradient(180deg,#000 92%,rgba(0,0,0,.12) 100%)}
+.town-wrap{flex:1 1 auto;min-height:0}
+/* 무사수행 로그: 늘 두 줄 자리(34px)를 비워 둔다 (예전엔 비면 display:none 이라 캔버스가 밀렸다) */
+.map-log{height:34px;min-height:34px;max-height:34px;flex:0 0 auto;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.map-log:empty{display:-webkit-box}
+
+/* ===== 2026-12-13: 대화창 동그란 얼굴 아이콘이 이름표·본문을 절대 덮지 않게 ===== */
+/* 얼굴(48px, left 10px)과 이름표·본문 사이에 늘 여백을 둔다.
+   화면 높이가 낮을 때(.dialog 의 padding 축약 규칙)도 왼쪽 여백은 유지한다. */
+.dialog{padding-left:64px}
+.dialog.intro{padding-left:64px}
+@media (max-width:380px){
+  .dialog,.dialog.intro{padding-left:62px}
+}
 </style>
 </head>
 <body>
@@ -5353,6 +5380,26 @@ html{-webkit-tap-highlight-color:transparent}
     };
   }
 
+  /* ================= 장면 실행 (안전) =================
+     2026-12-13 수정: RG_SCENE(마을 장면 플레이어)은 steps 가 있는 '장면 스펙'만 그린다.
+     활동 결과(res)처럼 스펙이 아닌 객체를 넘기면 예전에는 레이어만 만들고 던져서
+     검은 화면 + 닫기만 남고 진행이 멈췄다. 이제는
+       · 장면 스킵  → 레이어를 열지 않고 결과 요약으로 바로
+       · 스펙이 아님 → 결과 요약으로 바로
+     두 경우 모두 반드시 cb() 가 불린다. */
+  function playScene(res, cb) {
+    var done = false;
+    function go() { if (done) return; done = true; try { cb && cb(); } catch (e) {} }
+    try { closeSheet(); } catch (e) {}
+    if (!res) { go(); return; }
+    if (settings.sceneMode === 'skip') { go(); return; }        /* 결과 요약으로 바로 */
+    var ok = false;
+    try {
+      if (window.RG_SCENE && typeof RG_SCENE.play === 'function') ok = RG_SCENE.play(res, go) === true;
+    } catch (e) { ok = false; }
+    if (!ok) go();
+  }
+
   function commitActivity(res) {
     /* 활동을 적용하기 전 값을 남겨 두면, 상태창이 이번 달에 오르거나 내린 폭을 화살표로 보여 준다 */
     try {
@@ -5427,11 +5474,7 @@ html{-webkit-tap-highlight-color:transparent}
     res.cost = cost;
     closeSheet();
 
-    if (window.RG_SCENE && RG_SCENE.play) {
-      RG_SCENE.play(res, function () { finishActivity(res); });
-    } else {
-      finishActivity(res);
-    }
+    playScene(res, function () { finishActivity(res); });
   }
 
   function finishActivity(res) {
@@ -5523,9 +5566,7 @@ html{-webkit-tap-highlight-color:transparent}
       level: 1, levelName: '', line: pick(a.lines), gradeLine: null,
       reactLine: '홀의 공기가 그녀의 인사를 따라 움직였다.'
     };
-    if (window.RG_SCENE && RG_SCENE.play) {
-      RG_SCENE.play(res, function () { finishAudience(a, fx); });
-    } else finishAudience(a, fx);
+    playScene(res, function () { finishAudience(a, fx); });
   }
   function finishAudience(a, fx) {
     applyFx(fx);
@@ -6726,8 +6767,7 @@ html{-webkit-tap-highlight-color:transparent}
           if (batch) { batch.paused = false; after(520, batchStep); }
         });
       };
-      if (window.RG_SCENE && RG_SCENE.play) RG_SCENE.play(res, done);
-      else done();
+      playScene(res, done);
     };
 
     if (window.RG_FEST && RG_FEST.run && !batch) {
@@ -7303,8 +7343,7 @@ html{-webkit-tap-highlight-color:transparent}
     res.slotIdx = S.slot;
     res.nextLabel = batchNextLabel();
     res.auto = settings.sceneMode === 'fast' ? 450 : 1700; /* month run: results close by themselves */
-    if (window.RG_SCENE && RG_SCENE.play) RG_SCENE.play(res, function () { batchCommit(res); });
-    else batchCommit(res);
+    playScene(res, function () { batchCommit(res); });
   }
 
   function batchCommit(res) {
@@ -23025,6 +23064,9 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   function play(key, npcId) {
     var sc = (typeof key === 'object') ? key : sceneOf(key);
     if (!sc) return false;
+    /* 2026-12-13: 장면 스펙이 아니면(활동 결과 객체 등) 레이어를 만들지 않는다.
+       예전에는 레이어를 먼저 띄우고 steps 를 읽다가 던져서 검은 화면이 남았다. */
+    if (!sc.steps || !sc.steps.length || typeof sc.steps.forEach !== 'function') return false;
     css(); seedStars();
     var old = $('scnLayer'); if (old && old.parentNode) old.parentNode.removeChild(old);
     LAYER = document.createElement('div');
@@ -23036,19 +23078,27 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       '<div class="scn-panel" id="scnPanel"></div>';
     document.body.appendChild(LAYER);
     CV = $('scnCanvas');
+    /* 닫기 버튼은 레이어를 만든 직후 바로 연결한다 — 아래에서 무엇이 잘못돼도 갇히지 않게 */
+    var xBtn = $('scnX');
+    if (xBtn) xBtn.onclick = function () { close(); };
     var seq = [];
-    sc.steps.forEach(function (s2, i) {
-      seq.push({ type: 'cut', who: s2.who, t: s2.t });
-      if (sc.choice && sc.choice.at === i + 1) seq.push({ type: 'choice' });
-    });
-    if (sc.choice && sc.choice.at > sc.steps.length) seq.push({ type: 'choice' });
+    try {
+      sc.steps.forEach(function (s2, i) {
+        seq.push({ type: 'cut', who: s2.who, t: s2.t });
+        if (sc.choice && sc.choice.at === i + 1) seq.push({ type: 'choice' });
+      });
+      if (sc.choice && sc.choice.at > sc.steps.length) seq.push({ type: 'choice' });
+    } catch (e) {
+      try { console.warn('scene', e); } catch (e2) {}
+      close();
+      return false;
+    }
     LASTSTATE = { sc: sc, key: (typeof key === 'string' ? key : (sc.shrine ? 'pray_' + sc.shrine : 'scene')), seq: seq, i: 0, npc: npcId || sc.npc, cst: (sc.star ? (CONST[seasonOf()] || CONST['봄']) : null), W: 390, H: 844, t0: 0 };
     LASTSTATE.hue = sc.hue || '176,212,255';
     /* 별지기 장면이면 제목에 계절과 별자리 이름을 붙인다 */
     if (sc.star) { var tt = $('scnTitle'); if (tt) tt.textContent = '🔭 ' + sc.season + '의 밤 · ' + sc.constName; }
     resize();
     render();
-    $('scnX').onclick = function () { close(); };
     window.addEventListener('resize', resize);
     cancelAnimationFrame(RAF);
     RAF = requestAnimationFrame(loop);
@@ -23647,8 +23697,10 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       '.in-wrap{position:relative;flex:0 1 auto;height:56vh;max-height:56vh;min-height:220px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,220,160,.22);background:#120c18;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}' +
       '.in-wrap canvas{display:block;width:100%;height:100%}' +
       '.in-tip{position:absolute;left:10px;top:8px;padding:5px 9px;border-radius:9px;background:rgba(12,8,18,.6);color:#e9dcc4;font:600 11px "Pretendard",system-ui,sans-serif}' +
-      '.in-acts{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 2px;min-height:0}' +
-      '.in-acts:empty{display:none}' +
+      /* 2026-12-13: 문 앞에서 '마을로 나간다' 버튼이 떠도 캔버스·방향키가 위아래로 튀지 않게
+         버튼 한 줄 자리(41px)를 늘 비워 둔다. 비었을 때도 같은 높이를 지킨다. */
+      '.in-acts{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 2px;height:41px;min-height:41px;max-height:41px;flex:0 0 auto}' +
+      '.in-acts:empty{display:flex}' +
       '.in-acts button{flex:0 0 auto;padding:9px 12px;border-radius:11px;border:1px solid rgba(255,220,160,.3);background:rgba(255,214,140,.12);color:#ffe9bc;font:600 12px "Pretendard",system-ui,sans-serif;cursor:pointer}' +
       '.in-acts button.main{background:linear-gradient(180deg,#ffe2a8,#e8b45f);color:#3a2410;border-color:#b98a42}' +
       '.in-dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,44px);gap:5px;justify-content:center;padding-bottom:2px}' +
@@ -33069,6 +33121,10 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       Math.round(v ? v.fame : 0) + (f ? ' · ' + f.ico + ' ' + f.n : '') +
       (v && v.quest ? ' · 📜 의뢰 진행 중' : '');
   }
+  /* 버튼이 두 줄을 넘어 스크롤로 더 있다는 것을 아래쪽 흐림으로 알린다 */
+  function markMore(box) {
+    try { box.dataset.more = (box.scrollHeight > box.clientHeight + 2) ? '1' : '0'; } catch (e) {}
+  }
   function refreshInteract() {
     var box = $('townInteract');
     if (!box) return;
@@ -33078,6 +33134,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       if (key2 !== town.nearKey || box.dataset.town2 !== '1') {
         town.nearKey = key2; box.dataset.town2 = '1';
         box.innerHTML = RG_TOWN.html(tg2);
+        markMore(box);
         box.querySelectorAll('[data-t2]').forEach(function (b) {
           b.onclick = function () { try { RG_TOWN.action(b.getAttribute('data-t2')); } catch (e) { safeTalkClose(); } town.nearKey = ''; refreshInteract(); };
         });
@@ -33160,6 +33217,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       }
     });
     box.innerHTML = html;
+    markMore(box);
     if (targets.length) {
       var t0 = targets[0];
       if (t0.kind === 'building') { var _d0 = distById(t0.b.id); townLog(_d0 ? _d0.desc : ((t0.b && t0.b.label) || '건물')); }
@@ -33942,6 +34000,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     closeTown: function () { try { closeTown(); } catch (e) {} },
     visitDistrict: function (id) { try { visit(id, {}); } catch (e) {} },
     townPos: function (x, y) { if (x != null) { town.px = x; town.py = y; town.path = []; town.nearKey = ''; } return { x: town.px, y: town.py }; },
+    /* 개발·검증용: 위치를 옮긴 뒤 상호작용 버튼/로그를 즉시 다시 계산 */
+    refreshActs: function () { town.nearKey = ''; try { refreshInteract(); refreshTownInfo(); } catch (e) {} },
     openFast: openVillage,
     buildings: BUILDINGS,
     townNpcs: TOWN_NPCS,

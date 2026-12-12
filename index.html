@@ -34250,20 +34250,45 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     };
     cv.addEventListener('pointerup', up);
     cv.addEventListener('pointercancel', function () { OP.held = null; drag = null; });
+    /* 키보드 방향키 — 안내 문구("방향키를 누르고 있거나")대로 실제로 걷히게 */
+    var OPKEY = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+      w: 'up', s: 'down', a: 'left', d: 'right' };
+    document.addEventListener('keydown', function (e) {
+      if (!OP.on || OP.dlg || !OPKEY[e.key]) return;
+      OP.held = OPKEY[e.key]; OP.path = [];
+      if (e.preventDefault) e.preventDefault();
+    });
+    document.addEventListener('keyup', function (e) {
+      if (!OPKEY[e.key]) return;
+      if (OP.held === OPKEY[e.key]) OP.held = null;
+    });
 
     var pad = $('ehPad');
     if (pad) pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     if (pad) Array.prototype.forEach.call(pad.querySelectorAll('[data-op]'), function (b) {
       var dir = b.getAttribute('data-op');
       /* 누르고 있는 동안 계속 걷는다 — 손을 떼거나 취소되면 멈춘다 */
+      var tapFrom = null;
       var start = function (e) {
         if (e && e.preventDefault) e.preventDefault();
         if (OP.dlg) return;
         /* 손가락이 버튼을 살짝 벗어나도 계속 걷도록 포인터를 붙잡아 둔다 (pointerleave 로 끊기지 않게) */
         if (e && e.pointerId != null && b.setPointerCapture) { try { b.setPointerCapture(e.pointerId); } catch (er) {} }
         OP.held = dir; OP.path = [];
+        tapFrom = { x: OP.px, y: OP.py, t: Date.now() };
       };
-      var end = function () { if (OP.held === dir) OP.held = null; };
+      var end = function () {
+        if (OP.held === dir) OP.held = null;
+        /* 아주 짧게 짚었는데 한 걸음도 못 갔으면 한 칸 보정 — 터치가 끊겨도 걷힌다 */
+        if (tapFrom) {
+          var moved = Math.abs(OP.px - tapFrom.x) + Math.abs(OP.py - tapFrom.y);
+          if (moved < 0.45 && Date.now() - tapFrom.t < 600) {
+            var dd = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+            if (dd && !OP.dlg) OP.path = opPath(OP.px, OP.py, OP.px + dd[0], OP.py + dd[1]);
+          }
+          tapFrom = null;
+        }
+      };
       b.addEventListener('pointerdown', start);
       b.addEventListener('pointerup', end);
       b.addEventListener('pointercancel', end);

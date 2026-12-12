@@ -21561,14 +21561,20 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
 
   /* ---------------- 별자리 (계절마다 다른 별, 이름은 이 세계의 것) ---------------- */
   var CONST = {
-    '겨울': { n: '잠든 사슴', line: '뿔 끝에 별이 하나 걸려 있어요. 겨울에만 보입니다.',
-      pts: [[.18, .66], [.3, .56], [.42, .5], [.55, .44], [.66, .36], [.74, .26], [.82, .2], [.62, .55], [.7, .62], [.5, .63], [.38, .7]] },
-    '봄': { n: '꽃잎 나침반', line: '네 갈래로 뻗은 별이에요. 어느 쪽으로 가도 봄이 된다고 하지요.',
-      pts: [[.5, .5], [.5, .32], [.68, .44], [.64, .64], [.42, .66], [.32, .46], [.5, .2], [.5, .78]] },
-    '여름': { n: '물결뱀', line: '여름 밤에만 몸을 푸는 뱀이에요. 꼬리를 보면 내일 비가 온대요.',
-      pts: [[.16, .62], [.28, .56], [.38, .62], [.5, .54], [.6, .6], [.72, .5], [.84, .54], [.44, .48], [.56, .46]] },
-    '가을': { n: '수확의 손', line: '다섯 손가락이에요. 하나를 펴면 한 가지를 거둘 수 있다고 하지요.',
-      pts: [[.46, .68], [.42, .5], [.36, .34], [.46, .32], [.5, .48], [.56, .3], [.62, .36], [.55, .5], [.66, .44]] }
+    '겨울': { n: '잠든 사슴',
+      pts: [[.16, .66], [.3, .58], [.44, .52], [.58, .46], [.70, .38], [.78, .26],
+            [.60, .58], [.66, .68], [.46, .66], [.36, .74]],
+      segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [6, 7], [2, 8], [8, 9]] },
+    '봄': { n: '꽃잎 나침반',
+      pts: [[.5, .34], [.63, .43], [.60, .56], [.5, .63], [.40, .56], [.37, .43], [.5, .18], [.5, .80]],
+      segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [3, 7]] },
+    '여름': { n: '물결뱀',
+      pts: [[.14, .62], [.26, .54], [.36, .62], [.48, .52], [.58, .62], [.70, .50], [.84, .56], [.30, .40], [.62, .38]],
+      segs: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [1, 7], [5, 8]] },
+    '가을': { n: '수확의 손',
+      pts: [[.46, .70], [.42, .52], [.34, .34], [.44, .32], [.50, .50], [.54, .28], [.62, .34],
+            [.55, .52], [.68, .44], [.74, .52], [.58, .60]],
+      segs: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 4], [4, 5], [5, 6], [6, 7], [7, 9], [9, 8], [7, 10], [10, 0]] }
   };
 
   /* ---------------- 장면 ---------------- */
@@ -22178,8 +22184,11 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     g.save(); g.globalCompositeOperation = 'lighter';
     g.strokeStyle = 'rgba(168,204,255,' + (0.30 + 0.10 * Math.sin(t / 900)).toFixed(3) + ')';
     g.lineWidth = 1.2;
-    for (var i = 1; i < pts.length; i++) {
-      g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.stroke();
+    var segs = c.segs || [];
+    for (var i = 0; i < segs.length; i++) {
+      var a0 = pts[segs[i][0]], a1 = pts[segs[i][1]];
+      if (!a0 || !a1) continue;
+      g.beginPath(); g.moveTo(a0[0], a0[1]); g.lineTo(a1[0], a1[1]); g.stroke();
     }
     /* 별자리 이름 — 선 위쪽에 작게 */
     try {
@@ -22188,14 +22197,16 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       g.save(); g.globalCompositeOperation = 'source-over';
       g.font = '700 ' + Math.max(10, Math.round(W * 0.030)) + 'px "Pretendard",system-ui,sans-serif';
       g.textAlign = 'center';
-      var lx = Math.max(46, Math.min(W - 46, topX));
-      var ly = Math.max(H * 0.10, topY - 12);
-      g.fillStyle = 'rgba(9,12,26,.55)';
+      var lx = Math.max(52, Math.min(W - 52, topX));
+      var ly = Math.max(H * 0.11, topY - 26);
+      g.fillStyle = 'rgba(9,12,26,.88)';
       var tw2 = g.measureText(c.n).width + 20;
       g.beginPath();
-      if (g.roundRect) g.roundRect(lx - tw2 / 2, ly - 13, tw2, 20, 8);
-      else { g.rect(lx - tw2 / 2, ly - 13, tw2, 20); }
+      if (g.roundRect) g.roundRect(lx - tw2 / 2, ly - 14, tw2, 21, 9);
+      else { g.rect(lx - tw2 / 2, ly - 14, tw2, 21); }
       g.fill();
+      g.strokeStyle = 'rgba(168,204,255,.35)'; g.lineWidth = 1;
+      if (g.roundRect) { g.beginPath(); g.roundRect(lx - tw2 / 2, ly - 14, tw2, 21, 9); g.stroke(); }
       g.fillStyle = 'rgba(206,226,255,.92)';
       g.fillText(c.n, lx, ly + 1);
       g.restore();
@@ -22906,22 +22917,27 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       for (var sx3 = 0; sx3 <= W; sx3 += 12) g.lineTo(sx3, H * 0.92 + Math.sin(sx3 / 70) * 6);
       g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
       /* 망원경 — 세 발 받침 + 긴 관, 오른쪽 아래 실루엣 */
-      var tgx = W * 0.80, tgy = H * 0.90, thx = W * 0.80, thy = H * 0.76;
-      g.strokeStyle = '#070a14'; g.lineCap = 'round';
-      g.lineWidth = Math.max(3, W * 0.012);
+      var tgx = W * 0.80, tgy = VH * 0.90, thx = W * 0.80, thy = VH * 0.66;
+      g.strokeStyle = 'rgba(8,10,20,.96)'; g.lineCap = 'round';
+      g.lineWidth = Math.max(3, W * 0.011);
       g.beginPath(); g.moveTo(tgx, tgy); g.lineTo(thx, thy); g.stroke();
-      g.beginPath(); g.moveTo(tgx, tgy); g.lineTo(thx - W * 0.055, thy + 8); g.stroke();
-      g.beginPath(); g.moveTo(tgx, tgy); g.lineTo(thx + W * 0.055, thy + 8); g.stroke();
-      g.beginPath(); g.moveTo(tgx - W * 0.05, tgy + 2); g.lineTo(tgx + W * 0.05, tgy + 2); g.stroke();
+      g.beginPath(); g.moveTo(tgx, tgy); g.lineTo(thx - W * 0.06, thy + W * 0.05); g.stroke();
+      g.beginPath(); g.moveTo(tgx, tgy); g.lineTo(thx + W * 0.06, thy + W * 0.05); g.stroke();
+      g.beginPath(); g.moveTo(tgx - W * 0.05, tgy - 2); g.lineTo(tgx + W * 0.05, tgy - 2); g.stroke();
       g.save();
       g.translate(thx, thy);
-      g.rotate(-0.72);
-      g.fillStyle = '#070a14';
-      if (g.roundRect) { g.beginPath(); g.roundRect(-6, -W * 0.075, W * 0.026, W * 0.15, 4); g.fill(); }
-      else g.fillRect(-6, -W * 0.075, W * 0.026, W * 0.15);
-      g.fillStyle = '#0c1120';
-      if (g.roundRect) { g.beginPath(); g.roundRect(-8, -W * 0.078, W * 0.032, W * 0.03, 3); g.fill(); }
-      else g.fillRect(-8, -W * 0.078, W * 0.032, W * 0.03);
+      g.rotate(-0.7);
+      /* 관 — 굵은 원통 + 앞 렌즈 후드 + 뒤 접안부 */
+      g.fillStyle = 'rgba(10,12,24,.98)';
+      if (g.roundRect) { g.beginPath(); g.roundRect(-W * 0.030, -W * 0.022, W * 0.155, W * 0.044, W * 0.012); g.fill(); }
+      else g.fillRect(-W * 0.030, -W * 0.022, W * 0.155, W * 0.044);
+      g.fillStyle = 'rgba(22,26,44,.98)';
+      if (g.roundRect) { g.beginPath(); g.roundRect(W * 0.118, -W * 0.030, W * 0.030, W * 0.060, W * 0.010); g.fill(); }
+      else g.fillRect(W * 0.118, -W * 0.030, W * 0.030, W * 0.060);
+      g.fillStyle = 'rgba(8,10,20,.98)';
+      g.fillRect(-W * 0.048, -W * 0.016, W * 0.022, W * 0.032);
+      /* 받침 연결부 */
+      g.fillRect(-W * 0.006, -W * 0.010, W * 0.020, W * 0.048);
       g.restore();
       glow(g, W * 0.5, H * 0.5, W * 0.5, '120,150,220', 0.10);
     }

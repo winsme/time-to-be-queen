@@ -22234,13 +22234,21 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     }
   }
   function steam(g, W, H, t) {
-    for (var i = 0; i < 16; i++) {
-      var ph = ((t / 5200) + i / 16) % 1;
-      var x = (i % 5) / 5 * W + Math.sin(t / 1800 + i) * W * 0.05 + W * 0.08;
-      var y = H * 0.92 - ph * H * 0.72;
-      var r = 18 + ph * 62;
-      g.fillStyle = 'rgba(226,244,246,' + (0.11 * (1 - ph)).toFixed(3) + ')';
-      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    for (var i = 0; i < 14; i++) {
+      var ph = ((t / 5600) + i / 14) % 1;
+      var x = W * (0.10 + (i % 5) * 0.19) + Math.sin(t / 1900 + i * 1.7) * W * 0.035;
+      var y = H * 0.88 - ph * H * 0.66;
+      var r = W * (0.055 + ph * 0.075);
+      var a = 0.16 * (1 - ph) * (0.6 + 0.4 * Math.sin(i + t / 900));
+      g.save();
+      g.translate(x, y);
+      g.scale(1, 0.72);
+      var rg = g.createRadialGradient(0, 0, 1, 0, 0, r);
+      rg.addColorStop(0, 'rgba(238,250,252,' + a.toFixed(3) + ')');
+      rg.addColorStop(0.55, 'rgba(220,242,246,' + (a * 0.5).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(214,240,244,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+      g.restore();
     }
   }
   function sparks(g, W, H, t, col) {
@@ -22451,42 +22459,67 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       g.beginPath(); g.moveTo(W * 0.227, VH * 0.47); g.lineTo(W * 0.30, seaY - H * 0.01);
       g.lineTo(W * 0.227, seaY - H * 0.01); g.closePath(); g.fill();
     } else if (kind === 'steam') {
-      grad(g, W, H, '#1a1310', '#251a15', '#0a0708');
+      grad(g, W, H, '#1c1410', '#2a1c15', '#0a0708');
       /* 나무 벽 */
-      for (i = 0; i < 8; i++) {
-        g.fillStyle = 'rgba(126,88,58,' + (0.07 + (i % 2) * 0.03).toFixed(2) + ')';
-        g.fillRect(i * W / 8, 0, W / 16, VH);
+      for (i = 0; i < 9; i++) {
+        g.fillStyle = 'rgba(132,92,60,' + (0.07 + (i % 2) * 0.03).toFixed(2) + ')';
+        g.fillRect(i * W / 9, 0, W / 18, VH * 0.52);
       }
       /* 목책 */
-      g.fillStyle = '#241812';
-      for (i = 0; i < 7; i++) g.fillRect(W * (0.05 + i * 0.14), VH * 0.2, W * 0.016, VH * 0.28);
-      g.fillRect(0, VH * 0.24, W, VH * 0.014);
-      g.fillRect(0, VH * 0.38, W, VH * 0.012);
-      /* 온천 못 */
-      g.fillStyle = '#16282c';
-      g.beginPath(); g.ellipse(W * 0.5, VH * 0.78, W * 0.62, VH * 0.20, 0, 0, 7); g.fill();
-      g.fillStyle = 'rgba(150,220,225,.16)';
-      g.beginPath(); g.ellipse(W * 0.5, VH * 0.76, W * 0.56, VH * 0.16, 0, 0, 7); g.fill();
+      g.fillStyle = 'rgba(36,24,18,.95)';
+      for (i = 0; i < 7; i++) g.fillRect(W * (0.04 + i * 0.14), VH * 0.16, W * 0.015, VH * 0.30);
+      g.fillRect(0, VH * 0.19, W, VH * 0.013);
+      g.fillRect(0, VH * 0.34, W, VH * 0.011);
+      g.fillStyle = 'rgba(255,214,150,.08)'; g.fillRect(0, VH * 0.19, W, 2);
+      /* 노천탕 — 아래에서 올려다본 물그릇 */
+      /* 마루 — 물가 앞쪽 */
+      g.fillStyle = 'rgba(78,54,36,.9)';
+      g.fillRect(0, VH * 0.56, W, VH * 0.10);
+      g.fillStyle = 'rgba(255,214,150,.07)'; g.fillRect(0, VH * 0.56, W, 2);
+      for (i = 0; i < 12; i++) { g.fillStyle = 'rgba(40,26,16,.35)'; g.fillRect(i * W / 12, VH * 0.56, 1, VH * 0.10); }
+      /* 수건 바구니 */
+      g.fillStyle = 'rgba(120,86,54,.95)';
+      g.fillRect(W * 0.06, VH * 0.50, W * 0.11, VH * 0.07);
+      g.fillStyle = 'rgba(240,236,224,.9)';
+      g.fillRect(W * 0.07, VH * 0.485, W * 0.09, VH * 0.022);
+      /* 물그릇 */
+      g.fillStyle = 'rgba(58,50,44,.95)';
+      g.beginPath(); g.ellipse(W * 0.86, VH * 0.545, W * 0.055, VH * 0.016, 0, 0, 7); g.fill();
+      var px0 = W * 0.5, py0 = VH * 1.02;
+      g.fillStyle = 'rgba(52,44,38,.95)';
+      g.beginPath(); g.ellipse(px0, py0, W * 0.62, VH * 0.26, 0, 0, 7); g.fill();
+      var wg = g.createLinearGradient(0, VH * 0.74, 0, py0);
+      wg.addColorStop(0, 'rgba(96,178,186,.85)');
+      wg.addColorStop(0.6, 'rgba(52,124,140,.9)');
+      wg.addColorStop(1, 'rgba(24,72,88,.95)');
+      g.fillStyle = wg;
+      g.beginPath(); g.ellipse(px0, py0, W * 0.56, VH * 0.225, 0, 0, 7); g.fill();
+      /* 수면 결 */
+      g.strokeStyle = 'rgba(220,250,252,.20)'; g.lineWidth = 2;
       for (i = 0; i < 3; i++) {
-        var rp = ((t / 3000) + i / 3) % 1;
-        g.strokeStyle = 'rgba(190,240,245,' + (0.20 * (1 - rp)).toFixed(2) + ')';
-        g.lineWidth = 1.5;
-        g.beginPath(); g.ellipse(W * 0.5, VH * 0.77, W * (0.1 + rp * 0.4), VH * (0.03 + rp * 0.10), 0, 0, 7); g.stroke();
+        var ry3 = VH * (0.06 + i * 0.055);
+        g.beginPath(); g.ellipse(px0, py0, W * 0.50, ry3, 0, Math.PI * 1.06, Math.PI * 1.94); g.stroke();
       }
-      /* 돌 테두리 */
-      g.fillStyle = '#2e2723';
-      g.beginPath(); g.ellipse(W * 0.5, VH * 0.80, W * 0.64, VH * 0.21, 0, 0, 7); g.ellipse(W * 0.5, VH * 0.78, W * 0.60, VH * 0.18, 0, 0, 7); g.fill();
+      /* 돌 테두리 — 앞쪽 몇 개 */
+      for (i = 0; i < 5; i++) {
+        var rxp = W * (0.14 + i * 0.18), ryp = VH * (0.80 + (i % 2) * 0.035);
+        g.fillStyle = 'rgba(58,50,44,.98)';
+        g.beginPath(); g.ellipse(rxp, ryp, W * 0.062, VH * 0.026, 0, 0, 7); g.fill();
+        g.fillStyle = 'rgba(88,78,68,.9)';
+        g.beginPath(); g.ellipse(rxp, ryp - VH * 0.009, W * 0.050, VH * 0.016, 0, 0, 7); g.fill();
+      }
       /* 등불 두 개 */
       for (i = 0; i < 2; i++) {
-        var lx1 = W * (0.16 + i * 0.66), ly1 = VH * 0.22;
-        g.fillStyle = '#3a2a20'; g.fillRect(lx1 - 1, 0, 2, ly1);
-        g.fillStyle = '#4a3826'; g.fillRect(lx1 - W * 0.022, ly1, W * 0.044, VH * 0.05);
+        var lx1 = W * (0.16 + i * 0.68), ly1 = VH * 0.16;
+        g.fillStyle = 'rgba(60,44,30,.9)'; g.fillRect(lx1 - 1, 0, 2, ly1);
+        g.fillStyle = 'rgba(74,56,36,.95)'; g.fillRect(lx1 - W * 0.020, ly1, W * 0.040, VH * 0.042);
+        g.fillStyle = 'rgba(255,226,170,.85)'; g.fillRect(lx1 - W * 0.012, ly1 + VH * 0.008, W * 0.024, VH * 0.026);
         g.save(); g.globalCompositeOperation = 'lighter';
-        drawGlowRest(g, lx1, ly1 + VH * 0.03, W * 0.16, '255,200,140', 0.42 + 0.05 * Math.sin(t / 240 + i));
+        drawGlowRest(g, lx1, ly1 + VH * 0.022, W * 0.085, '255,200,140', 0.34 + 0.05 * Math.sin(t / 240 + i));
         g.restore();
       }
       steam(g, W, H, t);
-    } else if (kind === 'sand') {
+        } else if (kind === 'sand') {
       grad(g, W, H, '#1a1024', '#4a2830', '#a05a32');
       starsLayer(g, W, H, t, 60);
       /* 해 */
@@ -22536,50 +22569,79 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       g.fillStyle = 'rgba(60,26,22,.9)'; g.fillRect(W * 0.08, VH * 0.86, W * 0.14, VH * 0.06);
       dust(g, W, H, t);
     } else if (kind === 'sky') {
-      grad(g, W, H, '#101a3a', '#2b3a68', '#7b8fb4');
-      /* 구름 층 — 가장자리를 풀어 놓은 부드러운 덩어리 */
-      function cloudPuff(cx7, cy7, rx7, ry7, a7) {
-        var rg7 = g.createRadialGradient(cx7, cy7, 1, cx7, cy7, rx7);
-        rg7.addColorStop(0, 'rgba(242,248,255,' + a7.toFixed(3) + ')');
-        rg7.addColorStop(0.55, 'rgba(214,228,250,' + (a7 * 0.55).toFixed(3) + ')');
-        rg7.addColorStop(1, 'rgba(190,210,240,0)');
-        g.save();
-        g.translate(cx7, cy7); g.scale(1, ry7 / rx7);
-        g.fillStyle = rg7; g.beginPath(); g.arc(0, 0, rx7, 0, 7); g.fill();
-        g.restore();
-      }
-      for (i = 0; i < 3; i++) {
-        var yy3 = VH * (0.15 + i * 0.12);
-        var ca = 0.13 + i * 0.07;
-        var sp3 = t / (86 - i * 22);
-        for (var cxx = -2; cxx < 6; cxx++) {
-          var px2 = ((cxx * W * 0.5 + sp3 + i * 110) % (W * 2.2)) - W * 0.6;
-          cloudPuff(px2, yy3, W * 0.30, VH * (0.045 + i * 0.012), ca);
-          cloudPuff(px2 + W * 0.14, yy3 + VH * 0.012, W * 0.18, VH * (0.030 + i * 0.008), ca * 0.85);
+      grad(g, W, H, '#16234a', '#31517e', '#8fa6c8');
+      /* 구름 — 덩어리 세 무리, 천천히 흐른다 */
+      function cloudCluster(cx7, cy7, sc7, a7) {
+        var puffs = [[0, 0, 1.0], [-0.85, 0.18, 0.72], [0.9, 0.2, 0.66], [-0.4, -0.28, 0.62], [0.45, -0.3, 0.58]];
+        for (var k = 0; k < puffs.length; k++) {
+          var rx7 = W * 0.17 * sc7 * puffs[k][2];
+          var ry7 = VH * 0.055 * sc7 * puffs[k][2];
+          var px7 = cx7 + W * 0.17 * sc7 * puffs[k][0];
+          var py7 = cy7 + VH * 0.055 * sc7 * puffs[k][1];
+          g.save();
+          g.translate(px7, py7); g.scale(1, ry7 / rx7);
+          var rg7 = g.createRadialGradient(0, 0, 1, 0, 0, rx7);
+          rg7.addColorStop(0, 'rgba(250,253,255,' + a7.toFixed(3) + ')');
+          rg7.addColorStop(0.45, 'rgba(224,236,252,' + (a7 * 0.8).toFixed(3) + ')');
+          rg7.addColorStop(1, 'rgba(190,210,240,0)');
+          g.fillStyle = rg7; g.beginPath(); g.arc(0, 0, rx7, 0, 7); g.fill();
+          g.restore();
         }
       }
-      /* 떠 있는 섬 — 윗면 잔디, 아래 절벽 */
+      for (i = 0; i < 3; i++) {
+        var cy8 = VH * (0.22 + i * 0.16);
+        var a8 = 0.55 - i * 0.12;
+        var sc8 = 1.15 - i * 0.18;
+        for (var cw = -1; cw < 4; cw++) {
+          var cx8 = ((cw * W * 0.55 + t / (110 - i * 26) + i * 130) % (W * 2.0)) - W * 0.5;
+          cloudCluster(cx8, cy8, sc8, a8);
+        }
+      }
+      /* 떠 있는 섬 — 윗면 잔디, 아래는 바위 절벽 */
       function isle(cx3, cy3, rw, rh, seed) {
-        g.fillStyle = 'rgba(52,74,64,.95)';
-        g.beginPath(); g.ellipse(cx3, cy3, rw, rh * 0.32, 0, 0, 7); g.fill();
-        g.fillStyle = 'rgba(30,44,58,.95)';
+        var rock = g.createLinearGradient(0, cy3, 0, cy3 + rh * 1.7);
+        rock.addColorStop(0, 'rgba(64,82,104,.98)');
+        rock.addColorStop(0.55, 'rgba(38,50,68,.98)');
+        rock.addColorStop(1, 'rgba(18,24,36,.98)');
+        g.fillStyle = rock;
         g.beginPath();
         g.moveTo(cx3 - rw, cy3);
-        g.lineTo(cx3 - rw * 0.72, cy3 + rh * 0.9);
-        g.lineTo(cx3 - rw * 0.46, cy3 + rh * 0.5);
-        g.lineTo(cx3 - rw * 0.22, cy3 + rh * 1.5);
-        g.lineTo(cx3 + rw * 0.04, cy3 + rh * 0.85);
-        g.lineTo(cx3 + rw * 0.3, cy3 + rh * 1.45);
-        g.lineTo(cx3 + rw * 0.58, cy3 + rh * 0.7);
-        g.lineTo(cx3 + rw * 0.82, cy3 + rh * 1.0);
+        g.lineTo(cx3 - rw * 0.74, cy3 + rh * 0.85);
+        g.lineTo(cx3 - rw * 0.50, cy3 + rh * 0.45);
+        g.lineTo(cx3 - rw * 0.26, cy3 + rh * 1.45);
+        g.lineTo(cx3 + rw * 0.02, cy3 + rh * 0.80);
+        g.lineTo(cx3 + rw * 0.28, cy3 + rh * 1.40);
+        g.lineTo(cx3 + rw * 0.56, cy3 + rh * 0.66);
+        g.lineTo(cx3 + rw * 0.80, cy3 + rh * 0.98);
         g.lineTo(cx3 + rw, cy3);
         g.closePath(); g.fill();
-        g.fillStyle = 'rgba(86,124,96,.9)';
-        g.beginPath(); g.ellipse(cx3, cy3 - rh * 0.1, rw * 0.95, rh * 0.26, 0, 0, 7); g.fill();
-        g.strokeStyle = 'rgba(60,86,72,.8)'; g.lineWidth = 1.5;
-        for (var v = 0; v < 3; v++) {
-          g.beginPath(); g.moveTo(cx3 - rw * 0.5 + v * rw * 0.5, cy3);
-          g.quadraticCurveTo(cx3 - rw * 0.5 + v * rw * 0.5 + 6, cy3 + rh * 0.7, cx3 - rw * 0.5 + v * rw * 0.5 - 4, cy3 + rh * 1.1);
+        g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(cx3 - rw * 0.5, cy3 + rh * 0.15); g.lineTo(cx3 - rw * 0.3, cy3 + rh * 0.75); g.stroke();
+        g.beginPath(); g.moveTo(cx3 + rw * 0.35, cy3 + rh * 0.1); g.lineTo(cx3 + rw * 0.2, cy3 + rh * 0.7); g.stroke();
+        /* 잔디 윗면 */
+        g.fillStyle = 'rgba(96,142,104,.98)';
+        g.beginPath(); g.ellipse(cx3, cy3 - rh * 0.06, rw * 0.98, rh * 0.30, 0, 0, 7); g.fill();
+        g.fillStyle = 'rgba(132,180,132,.85)';
+        g.beginPath(); g.ellipse(cx3 - rw * 0.08, cy3 - rh * 0.14, rw * 0.72, rh * 0.20, 0, 0, 7); g.fill();
+        g.strokeStyle = 'rgba(40,72,52,.5)'; g.lineWidth = 1.5;
+        g.beginPath(); g.ellipse(cx3, cy3 - rh * 0.06, rw * 0.98, rh * 0.30, 0, 0, 7); g.stroke();
+        /* 소나무 두 그루 */
+        for (var tr = 0; tr < 2; tr++) {
+          var tx9 = cx3 + (tr ? rw * 0.36 : -rw * 0.34), ty9 = cy3 - rh * 0.14;
+          g.fillStyle = 'rgba(28,44,38,.95)';
+          g.fillRect(tx9 - 1.5, ty9 - rh * 0.06, 3, rh * 0.14);
+          g.beginPath(); g.moveTo(tx9, ty9 - rh * 0.62); g.lineTo(tx9 + rw * 0.11, ty9 - rh * 0.02);
+          g.lineTo(tx9 - rw * 0.11, ty9 - rh * 0.02); g.closePath(); g.fill();
+          g.fillStyle = 'rgba(44,66,56,.9)';
+          g.beginPath(); g.moveTo(tx9, ty9 - rh * 0.44); g.lineTo(tx9 + rw * 0.085, ty9 + rh * 0.04);
+          g.lineTo(tx9 - rw * 0.085, ty9 + rh * 0.04); g.closePath(); g.fill();
+        }
+        /* 아래로 늘어진 덩굴 */
+        g.strokeStyle = 'rgba(70,104,80,.75)'; g.lineWidth = 1.5;
+        for (var v = 0; v < 2; v++) {
+          var vx = cx3 + (v ? rw * 0.55 : -rw * 0.6);
+          g.beginPath(); g.moveTo(vx, cy3 + rh * 0.05);
+          g.quadraticCurveTo(vx + 6, cy3 + rh * 0.6, vx - 5, cy3 + rh * 1.05);
           g.stroke();
         }
       }

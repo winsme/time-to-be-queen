@@ -30346,6 +30346,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     if (t.x >= 2 && t.x <= 7 && t.y >= 21 && t.y <= 24) out.push({ kind: 'garden' });
     if (Math.abs(t.x - 3) + Math.abs(t.y - 4) <= 1) out.push({ kind: 'hill' });
     if (Math.abs(t.x - 12) + Math.abs(t.y - 21) <= 1) out.push({ kind: 'ranch' });
+    /* 교역 시세판 — 번화가 상점 문 앞과 수상한 상인 곁 */
+    if (Math.abs(t.x - 5) + Math.abs(t.y - 20) <= 1 || Math.abs(t.x - 4) + Math.abs(t.y - 19) <= 1) out.push({ kind: 'trade' });
     return out;
   }
   function townLog(msg) { var el = $('townLog'); if (el) el.textContent = msg; }
@@ -30480,6 +30482,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
         (BUILD_ACTIONS[t.b.id] || []).forEach(function (a) {
           html += '<button class="town-act alt" data-tact="act:' + t.b.id + ':' + a.id + '">' + a.ico + ' ' + a.n + '</button>';
         });
+      } else if (t.kind === 'trade') {
+        html += '<button class="town-act alt" data-tact="trade">⚖️ 교역 시세판 (특산품 매입·판매)</button>';
       } else if (t.kind === 'plaza') {
         (BUILD_ACTIONS.plaza || []).forEach(function (a) {
           html += '<button class="town-act alt" data-tact="act:plaza:' + a.id + '">' + a.ico + ' ' + a.n + '</button>';
@@ -30594,6 +30598,9 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       try { if (window.RG_NIGHT) RG_NIGHT.openWish(); } catch (e) {}
     } else if (parts[0] === 'ranch') {
       try { if (window.RG_PET && RG_PET.openRanch) RG_PET.openRanch(); } catch (e) {}
+    } else if (parts[0] === 'trade') {
+      try { if (window.RG_STAGE2 && RG_STAGE2.trade) RG_STAGE2.trade(); } catch (e) {}
+      town.nearKey = ''; refreshInteract();
     } else if (parts[0] === 'sell') {
       sellLoot();
       town.nearKey = ''; refreshInteract();
@@ -31582,23 +31589,31 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       if (ty >= 16 && ty <= 18) out.push({ kind: 'beach' });
       if (near(21, 16, 1)) out.push({ kind: 'travel' });
       if (near(36, 22, 1)) out.push({ kind: 'broker' });
+      /* 파도 무역 상회 — 무역상 곁과 상회 문 앞 */
+      if (near(6, 7, 1) || near(6, 6, 1)) out.push({ kind: 'trade' });
     } else if (id === 'onsen') {
       if (Math.pow((tx - 6.5) / 4.0, 2) + Math.pow((ty - 19) / 3.2, 2) < 1.9) out.push({ kind: 'bath' });
       if (near(19, 23, 1)) out.push({ kind: 'travel' });
       if (near(35, 22, 1)) out.push({ kind: 'broker' });
       if (tx >= 3 && tx <= 7 && ty >= 15 && ty <= 18) out.push({ kind: 'localgarden' });
+      /* 산약초 공방 — 약초상 곁과 공방 문 앞 */
+      if (near(7, 7, 1) || near(6, 6, 1)) out.push({ kind: 'trade' });
     } else if (id === 'desert') {
       if (Math.pow((tx - 9) / 4.6, 2) + Math.pow((ty - 20) / 3.3, 2) < 2.1) out.push({ kind: 'oasisfish' });
       if (near(33, 14, 1)) out.push({ kind: 'dig' });
       if (near(21, 20, 1)) out.push({ kind: 'travel' });
       if (tx >= 8 && tx <= 12 && ty >= 17 && ty <= 23) out.push({ kind: 'pantry' });
       if (near(5, 17, 1) && !desertPetSeen()) out.push({ kind: 'desertpet' });
+      /* 황금 천막 시장 — 향신료 상인 곁과 시장 문 앞 */
+      if (near(13, 7, 1) || near(13, 6, 1)) out.push({ kind: 'trade' });
     } else if (id === 'sky') {
       if (near(5, 18, 1)) out.push({ kind: 'travel' });
       if (near(5, 16, 1)) out.push({ kind: 'skyair' });
       if (near(13, 14, 1)) out.push({ kind: 'starwatch' });
       if (near(19, 5, 1)) out.push({ kind: 'skybless' });
       if (near(15, 11, 1) && !skyPetSeen()) out.push({ kind: 'skypet' });
+      /* 구름 교역소 — 정거장지기 곁과 교역소 문 앞 */
+      if (near(6, 18, 1) || near(4, 16, 1)) out.push({ kind: 'trade' });
     } else if (id === 'sea') {
       if (near(13, 3, 2)) out.push({ kind: 'island' });
       if (near(13, 17, 2)) out.push({ kind: 'backport' });
@@ -31637,6 +31652,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
         h += '<button class="town-act" data-t2="beachcomb">🐚 해변을 산책하며 소라·진주 줍기</button>';
       } else if (t.kind === 'travel') {
         h += '<button class="town-act" data-t2="travel">🐎 다른 마을로 이동 (마차·비행선)</button>';
+      } else if (t.kind === 'trade') {
+        h += '<button class="town-act" data-t2="trade">⚖️ 교역 시세판 (특산품 매입·판매)</button>';
       } else if (t.kind === 'broker') {
         h += '<button class="town-act" data-t2="broker">📜 중개인에게 땅·별채를 묻는다</button>';
       } else if (t.kind === 'oasisfish') {
@@ -31686,6 +31703,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     if (k === 'enter') return enterBuilding(parts[1]);
     if (k === 'talk') return talk(parts[1]);
     if (k === 'travel') return travel();
+    if (k === 'trade') return openTrade();
     if (k === 'seafish') return RG_LIFE.fish(here().kind === 'sea' ? 'sea' : 'port');
     if (k === 'pantry') return RG_LIFE.pantry();
     if (k === 'sail') return sellSail();
@@ -31706,6 +31724,12 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     if (k === 'mons') return fightMons();
     if (k === 'islandpet') return islandPet();
     if (k === 'shrine') return shrine();
+  }
+
+  /* ---------------- 교역 시세판 ---------------- */
+  function openTrade() {
+    try { if (window.RG_STAGE2 && RG_STAGE2.trade) return RG_STAGE2.trade(); } catch (e) {}
+    toast('교역 장부를 펼칠 수 없습니다');
   }
 
   function enterBuilding(bid) {
@@ -33231,164 +33255,287 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
 
   /* ================================================================
-     3. 양방향 교역
+     3. 특산품 교역 — 다섯 마을 · 달마다 바뀌는 시세 · 월간 매입 한도
+     ----------------------------------------------------------------
+     · 산지에서만 살 수 있고, 사 온 물건은 다른 마을에서만 값을 받는다.
+     · 매입가 = 기준가 × 그 달 그 마을 생산 사정(풍작 0.94 ~ 흉작 1.06)
+     · 판매가 = 기준가 × 그 달 그 마을 시세
+                (과잉 -10~-5% · 평시 +10~25% · 호황 +30~40% · 대유행 +42~48%)
+                + 그 마을이 유난히 찾는 물건 +5% · 외면하는 물건 -6%
+     · 한 달에 품목당 2개 · 마을당 3개 · 전부 합쳐 3개까지만 매입 (돈 복사 차단)
+     · 짐칸 6칸 (별채를 사면 1칸씩 늘어난다) — 창고에 쌓아 두고 시세를 기다리는 것도 한도 안에서만
+     · 같은 달에 같은 마을에서 많이 팔수록 그 값이 조금씩 내려간다 (최대 -20%)
      ================================================================ */
   var GOODS = {
-    bread: { n: '별빛 밀가루', ico: '🌾', base: 42, town: 'byeolbit' },
-    rosewater: { n: '장미 향수', ico: '🧴', base: 96, town: 'byeolbit' },
-    glasswork: { n: '별빛 유리잔', ico: '🍷', base: 128, town: 'byeolbit' },
-    salt: { n: '바다 소금', ico: '🧂', base: 36, town: 'port' },
-    driedfish: { n: '건어물 꾸러미', ico: '🐟', base: 74, town: 'port' },
-    rope: { n: '항해 밧줄', ico: '🪢', base: 58, town: 'port' },
-    pearlbox: { n: '진주 장식함', ico: '🦪', base: 210, town: 'port' },
-    onsenwater: { n: '온천 광천수', ico: '♨️', base: 64, town: 'onsen' },
-    herb: { n: '말린 약초', ico: '🌿', base: 82, town: 'onsen' },
-    woodcraft: { n: '목공 소반', ico: '🪵', base: 118, town: 'onsen' },
-    yujatea: { n: '유자차 세트', ico: '🍵', base: 92, town: 'onsen' },
-    dates: { n: '대추야자', ico: '🌴', base: 52, town: 'desert' },
-    spice: { n: '향신료 꾸러미', ico: '🧺', base: 96, town: 'desert' },
-    desertglass: { n: '사막 유리병', ico: '🏺', base: 146, town: 'desert' },
-    carpet: { n: '직조 카펫', ico: '🧶', base: 230, town: 'desert' },
-    cloudwool: { n: '구름 솜', ico: '☁️', base: 58, town: 'sky' },
-    starmalt: { n: '별밀', ico: '🍯', base: 104, town: 'sky' },
-    skysilk: { n: '하늘 비단', ico: '🧵', base: 168, town: 'sky' },
-    crystalchip: { n: '별빛 수정 조각', ico: '💎', base: 248, town: 'sky' }
+    /* ---- 별빛 왕도 ---- */
+    honey: { n: '별빛 꿀', ico: '🍯', base: 110, town: 'byeolbit', like: ['port', 'onsen'], dislike: ['desert'],
+      d: '왕도 뒷산의 별꽃에서 딴 꿀. 궁정 과자에 들어간다.' },
+    pastry: { n: '왕도 화과자', ico: '🍡', base: 86, town: 'byeolbit', like: ['onsen', 'sky'], dislike: ['port'],
+      d: '계절 꽃을 닮게 빚은 과자. 선물 상자로 인기가 좋다.' },
+    brocade: { n: '별빛 비단', ico: '🧵', base: 190, town: 'byeolbit', like: ['sky', 'desert'], dislike: ['onsen'],
+      d: '밤하늘 실을 섞어 짠 비단. 왕도 밖에서는 구하기 어렵다.' },
+    /* ---- 푸른 항구 ---- */
+    saltfish: { n: '소금 굴비', ico: '🐟', base: 96, town: 'port', like: ['desert', 'byeolbit'], dislike: ['sky'],
+      d: '항구식으로 소금에 절인 굴비. 오래 두고 먹을 수 있다.' },
+    pearl: { n: '항구 진주', ico: '🦪', base: 205, town: 'port', like: ['byeolbit', 'sky'], dislike: ['desert'],
+      d: '항구 진주조개에서 나온 분홍 진주. 빛을 받으면 속이 돈다.' },
+    citrus: { n: '바다 감귤청', ico: '🍊', base: 78, town: 'port', like: ['onsen', 'desert'], dislike: ['byeolbit'],
+      d: '항구 감귤을 졸여 만든 청. 찬물에 타 마시면 목이 시원하다.' },
+    /* ---- 안개 온천 ---- */
+    sulfuregg: { n: '유황 온천달걀', ico: '🥚', base: 72, town: 'onsen', like: ['port', 'byeolbit'], dislike: ['desert'],
+      d: '온천수에 익힌 달걀. 반숙이 진리라고들 한다.' },
+    herbpill: { n: '산약초 환', ico: '🌿', base: 138, town: 'onsen', like: ['byeolbit', 'desert'], dislike: ['port'],
+      d: '산속 약초를 갈아 빚은 환. 피로에 좋다고 소문났다.' },
+    misttea: { n: '안개 찻잎', ico: '🍵', base: 162, town: 'onsen', like: ['sky', 'byeolbit'], dislike: [],
+      d: '안개 속에서 자란 찻잎. 향이 오래 남는다.' },
+    /* ---- 황금 사막 ---- */
+    spice: { n: '사막 향신료', ico: '🌶️', base: 104, town: 'desert', like: ['port', 'byeolbit'], dislike: ['sky'],
+      d: '여러 향신료를 섞은 봉지. 사막 여관의 필수품이다.' },
+    datewine: { n: '대추야자 술', ico: '🍷', base: 132, town: 'desert', like: ['onsen', 'port'], dislike: ['sky'],
+      d: '대추야자로 빚은 달콤한 술. 모래 밑에서 익힌다.' },
+    sandglass: { n: '모래 유리병', ico: '🏺', base: 186, town: 'desert', like: ['sky', 'byeolbit'], dislike: ['port'],
+      d: '모래를 녹여 만든 유리병. 햇빛에 색이 흐른다.' },
+    /* ---- 하늘 마을 ---- */
+    cloudwool: { n: '구름 솜', ico: '☁️', base: 84, town: 'sky', like: ['onsen', 'desert'], dislike: ['port'],
+      d: '구름에서 거둔 솜. 베개 속에 넣으면 꿈이 가볍다 한다.' },
+    stardust: { n: '별가루', ico: '✨', base: 218, town: 'sky', like: ['byeolbit', 'desert'], dislike: [],
+      d: '별빛 신전에서 모은 가루. 밤에 은은히 빛난다.' },
+    orchid: { n: '하늘 난초', ico: '🪻', base: 152, town: 'sky', like: ['byeolbit', 'onsen'], dislike: ['desert'],
+      d: '구름 사이에서만 피는 난초. 향이 얇고 길다.' }
   };
+  var TOWNS5 = ['byeolbit', 'port', 'onsen', 'desert', 'sky'];
+  var TOWN_SHORT = { byeolbit: '별빛 왕도', port: '푸른 항구', onsen: '안개 온천', desert: '황금 사막', sky: '하늘 마을' };
+  var TOWN_MARK = { byeolbit: '👑', port: '⛵', onsen: '♨️', desert: '🐪', sky: '🛩️' };
+  var TOWN_MINI = { byeolbit: '별빛', port: '항구', onsen: '온천', desert: '사막', sky: '하늘' };
+  /* 받침에 맞춰 조사를 고른다 — '푸른 항구는' / '안개 온천은' */
+  function josa(word, withB, noB) {
+    var w = String(word || ''), c = w.charCodeAt(w.length - 1);
+    var has = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : true;
+    return has ? withB : noB;
+  }
+  var LIMIT = { perGood: 2, perTown: 3, perMonth: 3 };
+
+  function mkNum() { var s = S() || { age: 10, month: 1 }; return s.age * 12 + s.month; }
+  function r01(str) {
+    /* FNV-1a — Math.imul 로 32비트 곱을 정확히 접는다(그냥 * 를 쓰면 2^53 을 넘어 하위 비트가 뭉개져
+       마을·품목이 늘 같은 시세로 나온다) */
+    var h = 2166136261, i;
+    for (i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
+    return ((h >>> 9) % 100000) / 100000;
+  }
+  /* 그 달 그 마을의 생산 사정 — 매입가 배율 */
+  function prodOf(town, good) {
+    var r = r01('P|' + town + '|' + good + '|' + mkNum());
+    return { f: 0.94 + r * 0.12, k: r < 0.34 ? 'good' : (r > 0.72 ? 'bad' : 'mid') };
+  }
+  /* 그 달 그 마을 전체의 값 사정 — 그 마을이 이번 달 특산품을 통째로 비싸게/싸게 사는 폭 */
+  function townBias(town) { return (r01('T|' + town + '|' + mkNum()) - 0.5) * 0.24; }
+  /* 그 달 그 마을의 시세 — 기준가 대비 증감 */
+  function marketOf(town, good) {
+    var g = GOODS[good];
+    if (!g) return { add: 0, k: 'calm' };
+    var r = r01('M|' + town + '|' + good + '|' + mkNum());
+    var add, k;
+    if (r < 0.12) { k = 'glut'; add = -0.10 + (r / 0.12) * 0.05; }              /* -10% ~ -5% */
+    else if (r < 0.50) { k = 'calm'; add = 0.10 + ((r - 0.12) / 0.38) * 0.15; }  /* +10% ~ +25% */
+    else if (r < 0.90) { k = 'boom'; add = 0.30 + ((r - 0.50) / 0.40) * 0.10; }  /* +30% ~ +40% */
+    else { k = 'fever'; add = 0.42 + ((r - 0.90) / 0.10) * 0.06; }              /* +42% ~ +48% */
+    if (g.like && g.like.indexOf(town) >= 0) add += 0.05;
+    if (g.dislike && g.dislike.indexOf(town) >= 0) add -= 0.06;
+    add += townBias(town);
+    return { add: add, k: k };
+  }
+  /* 이 마을이 이번 달 특산품을 대체로 얼마나 비싸게 사는가 (힌트) */
+  function townMood(town) {
+    var sum = 0, n = 0;
+    Object.keys(GOODS).forEach(function (k) {
+      if (GOODS[k].town === town) return;
+      sum += marketOf(town, k).add; n++;
+    });
+    return n ? sum / n : 0;
+  }
+  function moodTag(add) {
+    if (add >= 0.34) return { t: '▲▲ 대유행', c: 'hot' };
+    if (add >= 0.28) return { t: '▲ 호황', c: 'up' };
+    if (add >= 0.21) return { t: '＝ 평시', c: 'flat' };
+    return { t: '▼ 과잉', c: 'down' };
+  }
+
   function tradeState() {
-    var s = S(); if (!s) return { cargo: {}, trips: 0, profit: 0 };
-    if (!s.trade) s.trade = { cargo: {}, trips: 0, profit: 0 };
-    if (!s.trade.cargo) s.trade.cargo = {};
-    return s.trade;
+    var s = S(); if (!s) return { cargo: {}, trips: 0, profit: 0, bought: {} };
+    if (!s.trade) s.trade = {};
+    var tr = s.trade;
+    if (!tr.cargo) tr.cargo = {};
+    if (!tr.cost) tr.cost = {};
+    if (typeof tr.trips !== 'number') tr.trips = 0;
+    if (typeof tr.profit !== 'number') tr.profit = 0;
+    /* 달이 바뀌면 매입·판매 한도를 새로 채운다 */
+    var mk = monthKey();
+    if (tr.month !== mk) { tr.month = mk; tr.bought = {}; tr.sold = {}; }
+    if (!tr.bought) tr.bought = {};
+    if (!tr.sold) tr.sold = {};
+    /* 예전 시세표의 물건 이름이 바뀌었으면 없는 물건은 버린다 (세이브 호환) */
+    Object.keys(tr.cargo).forEach(function (k) { if (!GOODS[k] || !(tr.cargo[k] > 0)) { delete tr.cargo[k]; delete tr.cost[k]; } });
+    Object.keys(tr.cost).forEach(function (k) { if (!tr.cargo[k]) delete tr.cost[k]; });
+    return tr;
   }
   function cargoMax() {
-    var s = S();
-    var n = 8;
-    try { if (s.trade && s.trade.max) n = s.trade.max; } catch (e) {}
+    var n = 6;
     try { var v = curVillage() || {}; var homes = v.towns || {};
       var owned = Object.keys(homes).filter(function (k) { return homes[k] && homes[k].estate; }).length;
-      n += owned * 1;
+      n += Math.min(5, owned);
     } catch (e) {}
     return n;
   }
   function cargoCount() {
     var c = tradeState().cargo, n = 0;
-    Object.keys(c).forEach(function (k) { n += c[k]; });
+    Object.keys(c).forEach(function (k) { n += c[k] || 0; });
     return n;
   }
-  /* 월별·마을별 시세 지수 (0.82 ~ 1.42) */
-  function priceIndex(town, good) {
-    var s = S() || { age: 10, month: 1 };
-    var h = Math.sin((town.length * 37 + good.length * 91 + (s.age * 12 + s.month) * 53) * 0.7) * 43758.5453;
-    var f = h - Math.floor(h);
-    return 0.82 + f * 0.60;
+  function boughtTotal(tr) {
+    var n = 0;
+    Object.keys(tr.bought).forEach(function (k) { if (k.charAt(0) !== '#') n += tr.bought[k] || 0; });
+    return n;
   }
+  function monthLeftGood(tr, good) { return Math.max(0, LIMIT.perGood - (tr.bought[good] || 0)); }
+  function monthLeftTown(tr, town) { return Math.max(0, LIMIT.perTown - (tr.bought['#' + town] || 0)); }
+  function monthLeftAll(tr) { return Math.max(0, LIMIT.perMonth - boughtTotal(tr)); }
+
   function buyPrice(good) {
     var g = GOODS[good]; if (!g) return 0;
-    var t = townId();
-    var idx = priceIndex(t, good);
-    if (g.town === t) return Math.round(g.base * (0.98 + idx * 0.10));   /* 산지 매입가 */
-    return Math.round(g.base * (1.04 + idx * 0.32));                      /* 타지 매입가(비쌈) */
+    if (g.town !== townId()) return 0;            /* 산지에서만 살 수 있다 */
+    return Math.max(1, Math.round(g.base * prodOf(g.town, good).f));
   }
   function sellPrice2(good) {
     var g = GOODS[good]; if (!g) return 0;
     var t = townId();
-    var idx = priceIndex(t, good);
-    var dist = 1;
-    if (g.town !== t) {
-      var far = (g.town === 'byeolbit' || t === 'byeolbit') || (g.town === 'desert' && t === 'sky') ||
-        (g.town === 'sky' && t === 'desert') || (g.town === 'port' && t === 'onsen') || (g.town === 'onsen' && t === 'port');
-      dist = far ? 1.32 : 1.18;
-    }
-    /* 같은 달에 많이 팔수록 그 시장의 값이 조금씩 내려간다 (되팔이 폭주 방지) */
-    var sat = 1 - Math.min(0.35, soldCount(t, good) * 0.035);
-    return Math.round(g.base * idx * dist * sat);
+    if (g.town === t) return Math.round(g.base * 0.55);   /* 산지에서 되팔면 손해 */
+    var m = marketOf(t, good);
+    var sat = 1 - Math.min(0.20, soldCount(t, good) * 0.02);
+    /* 상회가 값을 물건마다 12% 떼고 사들인다 — 왕복 차비와 함께 이문을 얇게 만드는 몫.
+       화면에 보이는 값은 수수료를 뺀, 실제로 손에 쥐는 값이다. */
+    return Math.max(1, Math.round(g.base * (1 + m.add) * sat * 0.88));
   }
   function soldCount(town, good) {
     var tr = tradeState();
-    if (!tr.sold) tr.sold = {};
-    var s0 = S() || { age: 10 };
-    var key = town + ':' + good + ':' + s0.age;
-    return tr.sold[key] || 0;
+    return tr.sold[town + ':' + good] || 0;
   }
   function addSold(town, good, n) {
     var tr = tradeState();
-    if (!tr.sold) tr.sold = {};
-    var s0 = S() || { age: 10 };
-    var key = town + ':' + good + ':' + s0.age;
-    tr.sold[key] = (tr.sold[key] || 0) + (n || 1);
+    var k = town + ':' + good;
+    tr.sold[k] = (tr.sold[k] || 0) + (n || 1);
+  }
+  /* 짐에 든 한 개의 실제 매입 단가 — 값 없이 들어온 물건(이달의 변수)은 기준가를 원가로 친다 */
+  function unitCost(tr, good) {
+    var q = tr.cargo[good] || 0, c = tr.cost[good] || 0;
+    if (!q) return GOODS[good] ? GOODS[good].base : 0;
+    if (c > 0) return Math.round(c / q);
+    return GOODS[good] ? GOODS[good].base : 0;
   }
   function bestMarket(good) {
-    var towns = ['byeolbit', 'port', 'onsen', 'desert', 'sky'];
     var best = null;
-    towns.forEach(function (t) {
-      if (t === townId()) return;
-      var s2 = S() || { age: 10, month: 1 };
-      var h = Math.sin((t.length * 37 + good.length * 91 + (s2.age * 12 + s2.month) * 53) * 0.7) * 43758.5453;
-      var f = h - Math.floor(h);
-      var idx = 0.82 + f * 0.60;
-      var far = (GOODS[good].town === 'byeolbit' || t === 'byeolbit') ||
-        (GOODS[good].town === 'desert' && t === 'sky') || (GOODS[good].town === 'sky' && t === 'desert') ||
-        (GOODS[good].town === 'port' && t === 'onsen') || (GOODS[good].town === 'onsen' && t === 'port');
-      var p = Math.round(GOODS[good].base * idx * (far ? 1.55 : 1.32));
+    TOWNS5.forEach(function (t) {
+      if (t === townId() || (GOODS[good] && GOODS[good].town === t)) return;
+      var p = 0;
+      try { p = Math.round(GOODS[good].base * (1 + marketOf(t, good).add)); } catch (e) {}
       if (!best || p > best.p) best = { t: t, p: p };
     });
     return best;
   }
-  var TOWN_SHORT = { byeolbit: '별빛', port: '항구', onsen: '온천', desert: '사막', sky: '하늘' };
+
   function openTrade() {
-    var s = S(), tr = tradeState();
-    var h = '<p class="sheet-note">산지에서 싸게 사서 다른 마을에서 되파는 교역입니다. 월마다 시세가 달라지고, 먼 마을일수록 값이 높습니다. 짐칸 ' +
-      cargoCount() + '/' + cargoMax() + ' · 누적 이익 ' + num(tr.profit) + 'G</p>';
-    /* 산지 특산물 */
-    var localList = Object.keys(GOODS).filter(function (k) { return GOODS[k].town === townId(); });
-    var otherList = Object.keys(GOODS).filter(function (k) { return GOODS[k].town !== townId(); });
-    if (localList.length) {
-      h += '<p class="sheet-note"><b>이 마을 산지 특산물 — 싸게 매입</b></p>';
-      localList.forEach(function (k) {
-        var g = GOODS[k], bp = buyPrice(k), best = bestMarket(k);
-        h += '<div class="sheet-row"><div class="sheet-ico">' + g.ico + '</div>' +
-          '<div class="sheet-tx"><b>' + esc(g.n) + '</b><i>매입 ' + bp + 'G · 보유 ' + (tr.cargo[k] || 0) + '개' +
-          (best ? ' · ' + TOWN_SHORT[best.t] + ' 시세 ' + best.p + 'G' : '') + '</i></div>' +
-          '<button class="go" data-tr-buy="' + k + '"' + (s.gold < bp ? ' disabled' : '') + '>1개 사기</button>' +
-          '<button class="go alt" data-tr-buy5="' + k + '"' + (s.gold < bp * 5 ? ' disabled' : '') + '>5개</button></div>';
-      });
-    }
-    if (otherList.length) {
-      h += '<p class="sheet-note"><b>이 마을에 들어온 물건 — 비싸게 매입(여기서는 사지 않는 편이 좋습니다)</b></p>';
-      otherList.slice(0, 6).forEach(function (k) {
-        var g = GOODS[k], bp = buyPrice(k);
-        h += '<div class="sheet-row"><div class="sheet-ico">' + g.ico + '</div>' +
-          '<div class="sheet-tx"><b>' + esc(g.n) + '</b><i>' + TOWN_SHORT[g.town] + ' 산지 · 여기 매입 ' + bp + 'G · 보유 ' + (tr.cargo[k] || 0) + '개</i></div>' +
-          '<button class="go alt" data-tr-buy="' + k + '">1개</button></div>';
-      });
-    }
-    /* 짐칸 · 판매 */
-    h += '<p class="sheet-note"><b>내 짐칸 — 여기서 팔면?</b></p>';
-    var any = false;
-    Object.keys(tr.cargo).forEach(function (k) {
-      if (!tr.cargo[k]) return;
-      any = true;
-      var g = GOODS[k], sp = sellPrice2(k), bp = buyPrice(k);
-      h += '<div class="sheet-row"><div class="sheet-ico">' + g.ico + '</div>' +
-        '<div class="sheet-tx"><b>' + esc(g.n) + ' ×' + tr.cargo[k] + '</b><i>여기 판매 ' + sp + 'G · 산지 ' + TOWN_SHORT[g.town] + '</i></div>' +
-        '<button class="go" data-tr-sell="' + k + '">1개 팔기</button>' +
-        '<button class="go alt" data-tr-sellall="' + k + '">전부</button></div>';
+    var s = S(); if (!s) return;
+    var tr = tradeState();
+    var t = townId(), here = TOWN_SHORT[t] || '이 마을';
+    var total = boughtTotal(tr), cargo = cargoCount(), cmax = cargoMax();
+    var h = '';
+
+    h += '<p class="sheet-note">산지에서 사서 <b>다른 마을</b>에서 파는 교역입니다. 값은 달마다 바뀌고, 그 마을이 그 물건을 얼마나 찾는지에 따라 오르내립니다. ' +
+      '<br>이번 달 매입 <b>' + total + '/' + LIMIT.perMonth + '개</b> · 짐칸 <b>' + cargo + '/' + cmax + '</b> · 누적 순이익 <b>' + (tr.profit >= 0 ? '+' : '') + num(tr.profit) + 'G</b></p>';
+
+    /* 이번 달 다섯 마을 시세 힌트 */
+    h += '<p class="sheet-note"><b>이번 달 다섯 마을 시세</b> · 그 마을이 특산품을 비싸게 사는 달인지 봅니다</p><div class="t3-chips">';
+    TOWNS5.forEach(function (k) {
+      var add = townMood(k), m = moodTag(add);
+      h += '<span class="t3-chip' + (k === t ? ' on' : '') + '" title="' + TOWN_SHORT[k] + '">' +
+        '<b>' + TOWN_MARK[k] + ' ' + TOWN_MINI[k] + '</b>' +
+        '<i class="' + m.c + '">' + m.t + '</i>' +
+        '<u>' + (add >= 0 ? '+' : '') + Math.round(add * 100) + '%</u></span>';
     });
-    if (!any) h += '<p class="sheet-note">짐칸이 비어 있습니다. 산지에서 특산물을 사 두세요.</p>';
-    h += '<div class="sheet-btns"><button class="go alt" data-tr-close="1">닫기</button></div>';
-    RG.openSheet('⚖️ 교역소 · ' + (TOWN_SHORT[townId()] || ''), h);
+    h += '</div>';
+
+    /* 이 마을 산지 특산품 — 매입 */
+    var locals = Object.keys(GOODS).filter(function (k) { return GOODS[k].town === t; });
+    h += '<p class="sheet-note"><b>' + here + ' 산지 특산품 — 매입</b> · 품목당 ' + LIMIT.perGood + '개 · 마을당 ' + LIMIT.perTown + '개</p>';
+    locals.forEach(function (k) {
+      var g = GOODS[k], bp = buyPrice(k), pd = prodOf(t, k);
+      var lg = monthLeftGood(tr, k), lt = monthLeftTown(tr, t), la = monthLeftAll(tr);
+      var space = cmax - cargo;
+      var room = Math.min(lg, lt, la, space);
+      var hold = tr.cargo[k] || 0;
+      var pdTxt = pd.k === 'good' ? '<span class="t3-d up">풍작 · 싸다</span>' :
+        (pd.k === 'bad' ? '<span class="t3-d down">흉작 · 비싸다</span>' : '<span class="t3-d">평년</span>');
+      var likeN = (g.like || []).map(function (x) { return TOWN_SHORT[x]; }).join('·');
+      var disN = (g.dislike || []).map(function (x) { return TOWN_SHORT[x]; }).join('·');
+      var who = (likeN ? likeN + '에서 잘 팔림' : '') +
+        (disN ? (likeN ? ' · ' : '') + disN + josa(disN, '은', '는') + ' 외면' : '');
+      var leftTxt = room > 0
+        ? '남은 매입 품목 ' + lg + ' · 마을 ' + lt + ' · 이달 ' + la + '개'
+        : (space <= 0 ? '짐칸이 가득 찼습니다 (' + cmax + '칸)' :
+          (la <= 0 ? '이번 달 매입 한도 소진 (' + LIMIT.perMonth + '개)' :
+            (lt <= 0 ? '이 마을 한도 소진 (마을당 ' + LIMIT.perTown + '개)' :
+              '이 품목 한도 소진 (품목당 ' + LIMIT.perGood + '개)')));
+      var b2 = Math.min(2, room);
+      h += '<div class="sheet-row t3-row"><div class="sheet-ico">' + g.ico + '</div>' +
+        '<div class="sheet-tx"><b>' + esc(g.n) + (hold ? ' <span class="t3-tag">보유 ' + hold + '</span>' : '') + '</b>' +
+        '<i>' + esc(g.d) + '</i>' +
+        '<i>매입 <span class="t3-n">' + bp + 'G</span> ' + pdTxt + (who ? ' · ' + who : '') + '</i>' +
+        '<i>' + leftTxt + '</i></div>' +
+        '<button class="go" data-tr-buy="' + k + '" data-n="1"' + (room <= 0 || s.gold < bp ? ' disabled' : '') + '>1개</button>' +
+        '<button class="go alt" data-tr-buy="' + k + '" data-n="' + Math.max(1, b2) + '"' + (room < 2 || s.gold < bp * 2 ? ' disabled' : '') + '>' + Math.max(2, b2) + '개</button></div>';
+    });
+
+    /* 짐칸 — 이 마을에서 파는 값 */
+    h += '<p class="sheet-note"><b>내 짐칸 — ' + here + '에서 파는 값</b></p>';
+    var keys = Object.keys(tr.cargo).filter(function (k) { return tr.cargo[k] > 0 && GOODS[k]; });
+    if (!keys.length) {
+      h += '<p class="sheet-note">짐칸이 비어 있습니다. 다른 마을 산지에 가서 특산품을 사 두세요.</p>';
+    }
+    keys.forEach(function (k) {
+      var g = GOODS[k], q = tr.cargo[k], unit = unitCost(tr, k);
+      var same = g.town === t;
+      var sp = sellPrice2(k);
+      var delta = sp - unit, dcls = delta > 0 ? 'up' : (delta < 0 ? 'down' : 'flat');
+      var arrow = delta > 0 ? '▲ +' + delta : (delta < 0 ? '▼ ' + delta : '＝ 0');
+      var allTxt = (delta * q >= 0 ? '+' : '') + (delta * q);
+      h += '<div class="sheet-row t3-row"><div class="sheet-ico">' + g.ico + '</div>' +
+        '<div class="sheet-tx"><b>' + esc(g.n) + ' ×' + q + '</b>' +
+        '<i>매입 <span class="t3-n">' + unit + 'G</span> · ' +
+        (same ? '여기가 산지라 값을 쳐주지 않습니다' : '여기 판매 <span class="t3-n">' + sp + 'G</span>') + '</i>' +
+        (same ? '' : '<i><span class="t3-d ' + dcls + '">' + arrow + 'G</span> 한 개 · 전부 <span class="t3-n">' + allTxt + 'G</span></i>') + '</div>' +
+        (same ? '' : '<button class="go" data-tr-sell="' + k + '" data-n="1">' + (q > 1 ? '1개' : '팔기') + '</button>' +
+          (q > 1 ? '<button class="go alt" data-tr-sell="' + k + '">전부</button>' : '')) + '</div>';
+    });
+
+    h += '<p class="sheet-note">· 표시된 값은 상회 수수료를 뺀 실제로 받는 값입니다. · 마차·비행선 삯은 한 달에 한 번만 냅니다(12~20G). · 같은 달에 같은 마을에서 많이 팔수록 그 값이 조금씩 내려갑니다. · 짐칸은 별채를 사면 1칸씩 늘어납니다.</p>' +
+      '<div class="sheet-btns"><button class="go alt" data-tr-close="1">닫기</button></div>';
+
+    RG.openSheet('⚖️ 교역 시세판 · ' + here, h);
     var body = $('sheetBody'); if (!body) return;
+    function rerender() {
+      var sc = body.scrollTop || 0;
+      openTrade();
+      var b2 = $('sheetBody'); if (b2) b2.scrollTop = sc;
+    }
     body.querySelectorAll('[data-tr-buy]').forEach(function (b) {
-      b.onclick = function () { tradeBuy(b.getAttribute('data-tr-buy'), 1); openTrade(); };
-    });
-    body.querySelectorAll('[data-tr-buy5]').forEach(function (b) {
-      b.onclick = function () { tradeBuy(b.getAttribute('data-tr-buy5'), 5); openTrade(); };
+      b.onclick = function () { tradeBuy(b.getAttribute('data-tr-buy'), parseInt(b.getAttribute('data-n'), 10) || 1); rerender(); };
     });
     body.querySelectorAll('[data-tr-sell]').forEach(function (b) {
-      b.onclick = function () { tradeSell(b.getAttribute('data-tr-sell'), 1); openTrade(); };
-    });
-    body.querySelectorAll('[data-tr-sellall]').forEach(function (b) {
-      b.onclick = function () { tradeSell(b.getAttribute('data-tr-sellall'), 0); openTrade(); };
+      b.onclick = function () {
+        var n = b.getAttribute('data-n');
+        tradeSell(b.getAttribute('data-tr-sell'), n ? parseInt(n, 10) : 0);
+        rerender();
+      };
     });
     body.querySelectorAll('[data-tr-close]').forEach(function (b) {
       b.onclick = function () { try { RG.closeSheet(); } catch (e) {} };
@@ -33396,31 +33543,52 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
   function tradeBuy(good, n) {
     var s = S(), tr = tradeState(), g = GOODS[good];
-    if (!g) return;
-    n = Math.min(n, cargoMax() - cargoCount());
-    if (n <= 0) { toast('짐칸이 가득 찼습니다 (별채를 사면 늘어납니다)'); return; }
-    var cost = 0;
-    for (var i = 0; i < n; i++) cost += buyPrice(good);
-    if ((s.gold || 0) < cost) { toast('은화가 부족합니다 (' + cost + 'G)'); return; }
+    if (!s || !g) return;
+    var t = townId();
+    if (g.town !== t) { toast('이 물건의 산지는 ' + TOWN_SHORT[g.town] + '입니다'); return; }
+    var lg = monthLeftGood(tr, good), lt = monthLeftTown(tr, t), la = monthLeftAll(tr);
+    var space = cargoMax() - cargoCount();
+    var room = Math.min(lg, lt, la, space);
+    if (room <= 0) {
+      toast(space <= 0 ? '짐칸이 가득 찼습니다 (' + cargoMax() + '칸)' :
+        (la <= 0 ? '이번 달 매입 한도를 다 썼습니다 (' + LIMIT.perMonth + '개)' :
+          (lt <= 0 ? '이 마을 매입 한도를 다 썼습니다 (마을당 ' + LIMIT.perTown + '개)' :
+            '이 품목은 이번 달 한도까지 샀습니다 (품목당 ' + LIMIT.perGood + '개)')));
+      return;
+    }
+    var want = Math.max(1, n || 1), take = Math.min(want, room);
+    var bp = buyPrice(good), cost = 0, i;
+    if ((s.gold || 0) < bp) { toast('은화가 부족합니다 (' + bp + 'G)'); return; }
+    while (take > 0 && (s.gold || 0) < bp * take) take--;
+    if (take <= 0) { toast('은화가 부족합니다 (' + bp + 'G)'); return; }
+    for (i = 0; i < take; i++) cost += bp;
     try { RG.addGold(-cost); } catch (e) { s.gold -= cost; }
-    tr.cargo[good] = (tr.cargo[good] || 0) + n;
+    tr.cargo[good] = (tr.cargo[good] || 0) + take;
+    tr.cost[good] = (tr.cost[good] || 0) + cost;
+    tr.bought[good] = (tr.bought[good] || 0) + take;
+    tr.bought['#' + t] = (tr.bought['#' + t] || 0) + take;
     sfx('coin');
-    toast('🧺 ' + g.n + ' ' + n + '개 매입 · -' + cost + 'G');
+    toast('🧺 ' + g.n + ' ' + take + '개 매입 · -' + cost + 'G' + (take < want ? ' (한도 ' + room + '개)' : ''));
     try { RG.save && RG.save(); } catch (e) {}
   }
   function tradeSell(good, n) {
     var tr = tradeState(), g = GOODS[good];
     if (!g || !tr.cargo[good]) { toast('팔 물건이 없습니다'); return; }
-    if (!n || n > tr.cargo[good]) n = tr.cargo[good];
-    var gain = 0, tt = townId();
-    for (var i = 0; i < n; i++) { gain += sellPrice2(good); addSold(tt, good, 1); }
-    tr.cargo[good] -= n;
-    if (!tr.cargo[good]) delete tr.cargo[good];
-    tr.profit += gain;
+    var t = townId();
+    if (g.town === t) { toast('산지에서는 이 물건을 값을 쳐주지 않습니다. 다른 마을에서 파세요'); return; }
+    var q = tr.cargo[good];
+    if (!n || n > q) n = q;
+    var unit = unitCost(tr, good), gain = 0, i;
+    for (i = 0; i < n; i++) { gain += sellPrice2(good); addSold(t, good, 1); }
+    var costShare = unit * n, net = gain - costShare;
+    tr.cargo[good] = q - n;
+    if (!tr.cargo[good]) { delete tr.cargo[good]; delete tr.cost[good]; }
+    else tr.cost[good] = Math.max(0, (tr.cost[good] || 0) - costShare);
+    tr.profit += net;
     tr.trips += 1;
     try { RG.addGold(gain); } catch (e) { S().gold += gain; }
-    sfx('fanfare');
-    toast('⚖️ ' + g.n + ' ' + n + '개 판매 · +' + gain + 'G');
+    sfx(net >= 0 ? 'fanfare' : 'click');
+    toast('⚖️ ' + g.n + ' ' + n + '개 판매 · +' + gain + 'G · 순이익 ' + (net >= 0 ? '+' : '') + net + 'G');
     try { RG.save && RG.save(); } catch (e) {}
   }
 
@@ -33974,6 +34142,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     rooms: registerRooms, trade: openTrade, home: openHomeEdit,
     roomAct: roomAct, homeState: homeState, refreshMyRoom: refreshMyRoom,
     GOODS: GOODS, tradeState: tradeState, TOWN_SHORT: TOWN_SHORT,
+    cargoMax: cargoMax, cargoCount: cargoCount, buyPrice: buyPrice, sellPrice2: sellPrice2,
+    LIMIT: LIMIT, townMood: townMood, marketOf: marketOf, prodOf: prodOf,
     openStory: openStory, startAlliance: startAlliance, extraEvents: extraEvents,
     openGrand: openGrand, STORY: STORY, RIVALS: RIVALS
   };
@@ -34002,13 +34172,42 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       '.sheet-btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}' +
       '.sheet-btns .go{flex:1 1 46%;justify-content:center;text-align:center}' +
       '.sheet-btns .go.wide{flex:1 1 100%}' +
+      /* 교역 시세판 */
+      '.t3-row{align-items:flex-start}' +
+      '.t3-row .sheet-ico{margin-top:2px;line-height:1.2}' +
+      '.t3-n{font-weight:700;color:#3d2b18}' +
+      '.t3-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 10px}' +
+      '.t3-chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:10px;background:rgba(255,255,255,.5);border:1px solid rgba(120,90,50,.22);min-width:0}' +
+      '.t3-chip.on{background:rgba(232,205,147,.55);border-color:rgba(150,110,50,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}' +
+      '.t3-chip b{font:700 10.5px var(--font-title,serif);color:#4a3320;white-space:nowrap}' +
+      '.t3-chip i{font-style:normal;font:700 8.5px var(--font-num,sans-serif);color:#7f6a4a;white-space:nowrap;letter-spacing:-.2px}' +
+      '.t3-chip u{text-decoration:none;font:700 9.5px var(--font-num,sans-serif);color:#5c4a30;white-space:nowrap}' +
+      '.t3-chip i.up{color:#2f6b45}.t3-chip i.down{color:#a44c3a}.t3-chip i.hot{color:#a8611f}.t3-chip i.flat{color:#6b5a3e}' +
+      '.t3-tag{font:600 9px var(--font-num,sans-serif);padding:1px 5px;border-radius:5px;background:rgba(90,60,25,.1);color:#7a5c30}' +
+      '.t3-d{font:700 9.5px var(--font-num,sans-serif);padding:1px 5px;border-radius:5px;background:rgba(90,70,40,.08);color:#6b563a;white-space:nowrap}' +
+      '.t3-d.up{background:rgba(70,120,80,.14);color:#2f6b45}.t3-d.down{background:rgba(160,70,55,.13);color:#a44c3a}.t3-d.flat{background:rgba(90,70,40,.08);color:#6b563a}' +
       '@media (max-width:420px){.sheet-row .sheet-tx b{font-size:12.5px}.sheet-row .sheet-tx i{font-size:10px}}';
     document.head.appendChild(st);
+  }
+  /* 교역 시세판이 놓이는 방 — 별빛 왕도의 번화가 상점과 안개 온천의 산약초 공방.
+     (푸른 항구 무역 상회·황금 천막 시장·구름 교역소는 위에서 이미 시세 장부를 둔다) */
+  function ensureTradeObjs() {
+    try {
+      if (!window.RG_IN || !RG_IN.rooms) return;
+      var plan = [['mart', 6, 2, '특산품 시세판을 연다'], ['herbworkshop', 8, 2, '특산품 시세판을 연다']];
+      plan.forEach(function (p) {
+        var r = RG_IN.rooms[p[0]]; if (!r || !r.objs) return;
+        var has = r.objs.some(function (o) { return o.act === 'trade'; });
+        if (has) return;
+        r.objs.push({ x: p[1], y: p[2], k: 'desk', label: p[3], act: 'trade' });
+      });
+    } catch (e) {}
   }
   function init() {
     try { s2css(); } catch (e0) {}
     try { registerRooms(); } catch (e) { if (window.console) console.warn('stage2 rooms', e); }
     try { registerTalks(); } catch (e2) { if (window.console) console.warn('stage2 talks', e2); }
+    try { ensureTradeObjs(); } catch (e3) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -35008,17 +35207,21 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     try {
       var G = RG_STAGE2.GOODS || {};
       var out = [];
-      for (var k in G) if (G[k] && G[k].town === townId) out.push({ id: k, n: G[k].n, p: G[k].price });
+      for (var k in G) if (G[k] && G[k].town === townId) out.push({ id: k, n: G[k].n, p: G[k].base });
       return out;
     } catch (e) { return []; }
   }
-  function addCargo(gid, n) {
+  function addCargo(gid, n, costTotal) {
     try {
       var tr = RG_STAGE2.tradeState();
       var cnt = 0;
       for (var k in tr.cargo) cnt += tr.cargo[k];
-      if (cnt + n > 8) { toast('짐칸이 가득 찼습니다 (' + cnt + '/8)'); return false; }
+      var cap = 6;
+      try { cap = RG_STAGE2.cargoMax ? RG_STAGE2.cargoMax() : 6; } catch (e0) {}
+      if (cnt + n > cap) { toast('짐칸이 가득 찼습니다 (' + cnt + '/' + cap + ')'); return false; }
       tr.cargo[gid] = (tr.cargo[gid] || 0) + n;
+      /* 값 치른 물건은 그 값을 매입 원가로 남긴다 — 되팔 때 순이익이 부푸는 일을 막는다 */
+      if (costTotal) { if (!tr.cost) tr.cost = {}; tr.cost[gid] = (tr.cost[gid] || 0) + costTotal; }
       return true;
     } catch (e) { return false; }
   }
@@ -35048,11 +35251,11 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       run: function () {
         var s = S();
         if ((s.gold || 0) < 70) return { t: '지갑이 얇다', b: '상인은 어깨를 으쓱했다. 은화 70G가 필요합니다.' };
-        var goods = goodsOf('port');
+        var goods = goodsOf('port').filter(function (x) { return (x.p || 999) <= 110; });
         if (!goods.length) return { t: '상인은 오늘 쉬는 날', b: '오늘은 상자가 다 나갔다고 합니다.' };
         var g = pick(goods);
         try { RG.addGold(-70); } catch (e) { s.gold -= 70; }
-        if (!addCargo(g.id, 2)) { try { RG.addGold(70); } catch (e2) { s.gold += 70; } return { t: '짐칸이 가득', b: '짐을 내려놓을 자리가 없습니다.' }; }
+        if (!addCargo(g.id, 2, 70)) { try { RG.addGold(70); } catch (e2) { s.gold += 70; } return { t: '짐칸이 가득', b: '짐을 내려놓을 자리가 없습니다.' }; }
         addNews('🐟', '항구 반값 상자, 별빛으로', '항구 시장의 반값 상자가 별빛 왕도로 넘어왔습니다. 다른 마을에 가져가면 차익이 남습니다.');
         return { t: g.n + ' 두 상자', b: '짐칸에 ' + g.n + ' ×2를 실었습니다. 다른 마을에서 팔면 차익이 남습니다. (-70G)' };
       } },

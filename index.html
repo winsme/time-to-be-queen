@@ -25774,7 +25774,9 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       g.fillRect(a[0] * T - 6, a[1] * T + 24, 4, 2);
     });
     [[34.6, 14], [35.6, 17], [33.8, 19.4]].forEach(function (a) { drawProp(g, 'barrel', a[0] * T, a[1] * T + 24, 0.9); });
-    [[10, 18], [13, 18]].forEach(function (a) { drawProp(g, 'net', (a[0] + 0.5) * T, (a[1] + 1) * T + 8, 0.92); });
+    /* 어망 — 물가(18행)에 낮게 놓아 17행을 걷는 캐릭터의 발밑을 가리지 않게 한다.
+       (그물 윗변이 걷는 줄의 발끝보다 아래로 내려오도록 base+scale 을 맞춤) */
+    [[10, 18], [13, 18]].forEach(function (a) { drawProp(g, 'net', (a[0] + 0.5) * T, (a[1] + 1) * T + 20, 0.78); });
     /* 작은 어선 두 척 (물가) */
     drawProp(g, 'boat', 8.5 * T, 19.6 * T, 1.0);
     drawProp(g, 'boat', 16.5 * T, 19.8 * T, 0.85);

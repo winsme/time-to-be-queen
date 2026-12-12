@@ -33454,7 +33454,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       '<br>이번 달 매입 <b>' + total + '/' + LIMIT.perMonth + '개</b> · 짐칸 <b>' + cargo + '/' + cmax + '</b> · 누적 순이익 <b>' + (tr.profit >= 0 ? '+' : '') + num(tr.profit) + 'G</b></p>';
 
     /* 이번 달 다섯 마을 시세 힌트 */
-    h += '<p class="sheet-note"><b>이번 달 다섯 마을 시세</b> · 그 마을이 특산품을 비싸게 사는 달인지 봅니다</p><div class="t3-chips">';
+    h += '<p class="sheet-note"><b>이번 달 다섯 마을 시세</b> · 그 마을이 특산품을 비싸게 사는 달인지 봅니다 (마을 평균이라 품목마다 다릅니다)</p><div class="t3-chips">';
     TOWNS5.forEach(function (k) {
       var add = townMood(k), m = moodTag(add);
       h += '<span class="t3-chip' + (k === t ? ' on' : '') + '" title="' + TOWN_SHORT[k] + '">' +
@@ -34174,6 +34174,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       '.sheet-btns .go.wide{flex:1 1 100%}' +
       /* 교역 시세판 */
       '.t3-row{align-items:flex-start}' +
+      '.t3-row .go{min-width:42px;padding:8px 10px}' +
       '.t3-row .sheet-ico{margin-top:2px;line-height:1.2}' +
       '.t3-n{font-weight:700;color:#3d2b18}' +
       '.t3-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 10px}' +

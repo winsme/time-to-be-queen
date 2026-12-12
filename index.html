@@ -22572,6 +22572,18 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   function bar() {
     css();
     var layer = $('townLayer');
+    /* 방(실내) 안에서 생활을 열면(수산시장 그물 정리·온천장 목욕 등) 마을 지도로 나와서 진행한다.
+       숨은 마을 레이어 안에 바가 생겨 '아무 일도 안 일어나고' 모드만 잡히는 것을 막는다. */
+    if (!layer || layer.hidden) {
+      try { if (window.RG_IN && RG_IN.isOpen && RG_IN.isOpen()) RG_IN.close(); } catch (e0) {}
+      layer = $('townLayer');
+    }
+    if (!layer || layer.hidden) {
+      /* 마을 지도가 없으면 생활 무대도 없다 — 모드를 남기지 않고 안내만 한다 */
+      LIFE.mode = ''; LIFE.phase = '';
+      toast('마을에 나가서 이용할 수 있습니다');
+      return null;
+    }
     if (!BAR) {
       BAR = document.createElement('div');
       BAR.id = 'lifeBar'; BAR.className = 'life2';
@@ -22588,6 +22600,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
   function setBar(html, binds) {
     var b = bar();
+    if (!b) return;
     b.innerHTML = html;
     b.querySelectorAll('[data-l2]').forEach(function (el) {
       el.onclick = function () {
@@ -22649,9 +22662,21 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   };
   function spotOf() { return SPOT[town()] || SPOT.byeolbit; }
 
+  /* 생활 무대 보장 — 실내(방)에 있으면 마을로 나온 뒤 물가·밭 좌표에 세운다 */
+  function stage() {
+    var layer = $('townLayer');
+    if (layer && !layer.hidden) return true;
+    try { if (window.RG_IN && RG_IN.isOpen && RG_IN.isOpen()) RG_IN.close(); } catch (e0) {}
+    layer = $('townLayer');
+    if (layer && !layer.hidden) return true;
+    toast('마을에 나가서 이용할 수 있습니다');
+    return false;
+  }
+
   /* ---------------- 낚시 ---------------- */
   function fish(place) {
     var L = ensure(), s = S(); if (!L || !s) return;
+    if (!stage()) return;
     LIFE.mode = 'fish'; LIFE.phase = 'cast'; LIFE.t0 = performance.now(); LIFE.tries = 3; LIFE.got = []; LIFE.place = place || town();
     LIFE.fish = null; LIFE.tension = 0.42; LIFE.prog = 0; LIFE.hold = false; LIFE.lowT = 0;
     var sp = spotOf().fish, t = tstate();
@@ -22894,6 +22919,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
   function garden(place) {
     var L = ensure(), s = S(); if (!L || !s) return;
+    if (!stage()) return;
     var pl = plots(place);
     LIFE.mode = 'garden'; LIFE.phase = 'idle'; LIFE.t0 = performance.now(); LIFE.place = place || 'home';
     if (place === 'local' && !(RG_TOWN.homes()[town()] || {}).estate) {
@@ -23160,6 +23186,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   /* ---------------- 뒷산 산책 ---------------- */
   function hike() {
     var L = ensure(), s = S(); if (!L || !s) return;
+    if (!stage()) return;
     LIFE.mode = 'hike'; LIFE.t0 = performance.now(); LIFE.phase = 'walk';
     var t = tstate(), sp = spotOf().hike;
     if (!t || !sp) { toast('지금은 산길을 오를 수 없습니다'); LIFE.mode = ''; return; }
@@ -23195,6 +23222,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   /* ---------------- 해변 · 온천 ---------------- */
   function beach() {
     var L = ensure(), s = S(); if (!L || !s) return;
+    if (!stage()) return;
     var key = 'beach';
     if (!L[key]) L[key] = '';
     LIFE.mode = 'beach'; LIFE.t0 = performance.now();
@@ -23221,6 +23249,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
   function bath() {
     var L = ensure(), s = S(); if (!L || !s) return;
+    if (!stage()) return;
     LIFE.mode = 'bath'; LIFE.t0 = performance.now();
     var t = tstate(), sp = spotOf().bath;
     if (t && sp) { t.held = null; t.path = []; t.px = sp.x; t.py = sp.y; t.dir = 'up'; }

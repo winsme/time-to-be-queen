@@ -22597,10 +22597,36 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       };
     });
   }
+  /* 이 파일 안에서만 쓰는 달 표기 (마을별 1회 제한 기록용) */
+  function monthKey() { var s = S(); return s ? ('y' + s.age + 'm' + s.month) : ''; }
+
+  /* 예약된 setTimeout은 닫을 때 한 번에 정리한다 */
+  var timers = [];
+  function later(fn, ms) {
+    var id = setTimeout(function () {
+      var i = timers.indexOf(id); if (i >= 0) timers.splice(i, 1);
+      fn();
+    }, ms);
+    timers.push(id);
+    return id;
+  }
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  /* 낚시 릴 버튼에 붙인 리스너(창 pointerup 포함)를 다음 그리기·닫기 때 걷어낸다 */
+  var reelOff = null;
   function close() {
-    stopTick();
+    /* 어떤 단계에서 닫아도 반드시 .town-layer.life-on 을 풀고 방향키를 돌려준다.
+       (예전 코드는 없는 stopTick() 을 불러 close 가 그 자리에서 멈췄다) */
+    try { stopBite(); } catch (e0) {}
+    try { stopFight(); } catch (e1) {}
+    try { clearTimers(); } catch (e2) {}
+    try { if (reelOff) { reelOff(); reelOff = null; } } catch (e3) {}
     LIFE.mode = ''; LIFE.phase = '';
-    hideBar();
+    LIFE.hold = false; LIFE.fish = null; LIFE.zone = null;
+    try { hideBar(); } catch (e4) {}
     try { RG.save && RG.save(); } catch (e) {}
   }
   window.addEventListener('RG_LIFE_CLOSED', function () { close(); });
@@ -22632,7 +22658,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     if (t) { t.held = null; t.path = []; t.px = sp.x; t.py = sp.y; t.dir = sp.dir; t.face = 1; }
     sfx('ok');
     drawFishBar('cast');
-    setTimeout(function () { if (LIFE.mode === 'fish' && LIFE.phase === 'cast') startBite(); }, 720);
+    later(function () { if (LIFE.mode === 'fish' && LIFE.phase === 'cast') startBite(); }, 720);
     try { if (RG.bgmScene) RG.bgmScene('village'); } catch (e) {}
   }
   /* ---------------- 낚시: 입질 → 챌질 → 릴 장력 싸움 ---------------- */
@@ -22686,11 +22712,11 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   function freezeFish() { LIFE.phase = 'waitagain'; }
   function endTryOrNext() {
     try { RG.save && RG.save(); } catch (e) {}
-    if (LIFE.tries <= 0) { setTimeout(function () { if (LIFE.mode === 'fish') { LIFE.phase = 'done'; drawFishBar('done'); } }, 420); }
-    else setTimeout(function () {
+    if (LIFE.tries <= 0) { later(function () { if (LIFE.mode === 'fish') { LIFE.phase = 'done'; drawFishBar('done'); } }, 420); }
+    else later(function () {
       if (LIFE.mode !== 'fish') return;
       LIFE.phase = 'cast'; drawFishBar('cast');
-      setTimeout(function () { if (LIFE.mode === 'fish' && LIFE.phase === 'cast') startBite(); }, 620);
+      later(function () { if (LIFE.mode === 'fish' && LIFE.phase === 'cast') startBite(); }, 620);
     }, 460);
   }
   function hook() {
@@ -22791,12 +22817,17 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     setBar(html, {
       hook: function () { hook(); },
       pull: function () { hook(); },
-      stop: function () { stopBite(); stopFight(); LIFE.phase = 'done'; drawFishBar('done'); },
+      stop: function () {
+        /* 이미 끝난 화면에서 한 번 더 누르면 그대로 닫는다 */
+        if (LIFE.phase === 'done' || LIFE.phase === 'waitagain') { close(); return; }
+        stopBite(); stopFight(); clearTimers(); LIFE.phase = 'done'; drawFishBar('done');
+      },
       pantry: function () { close(); pantry(); },
       exit: function () { close(); }
     });
     var reel = $('l2reel');
     if (reel) {
+      if (reelOff) { try { reelOff(); } catch (eR0) {} reelOff = null; }
       var down = function (e) { if (e && e.preventDefault) e.preventDefault(); LIFE.hold = true; reel.classList.add('on'); };
       var up = function (e) { if (e && e.preventDefault) e.preventDefault(); LIFE.hold = false; reel.classList.remove('on'); };
       reel.addEventListener('pointerdown', down);
@@ -22804,6 +22835,13 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       reel.addEventListener('pointercancel', up);
       reel.addEventListener('pointerleave', up);
       window.addEventListener('pointerup', up);
+      reelOff = function () {
+        reel.removeEventListener('pointerdown', down);
+        reel.removeEventListener('pointerup', up);
+        reel.removeEventListener('pointercancel', up);
+        reel.removeEventListener('pointerleave', up);
+        window.removeEventListener('pointerup', up);
+      };
     }
     if (phase === 'hook') sfx('notify');
   }
@@ -30997,6 +31035,14 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     }
     var _busy = !!(window.RG_LIFE && RG_LIFE.busy && RG_LIFE.busy());
     if (_busy) town.held = null;
+    /* 안전망： 생활 모드가 아닌데 .life-on 이 남아 있으면(예전 버그·예외) 방향키를 되살린다 */
+    if (!_busy) {
+      var _lw = $('townLayer');
+      if (_lw && _lw.classList.contains('life-on')) {
+        _lw.classList.remove('life-on');
+        var _lb = $('lifeBar'); if (_lb) { _lb.hidden = true; _lb.innerHTML = ''; }
+      }
+    }
     if (town.held) {
       town.path = [];
       var d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[town.held];
@@ -31192,8 +31238,10 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     });
     document.addEventListener('keydown', function (e) {
       if (!townSession || layer.hidden) return;
+      /* 시트가 '화면에 보일 때'만 막는다 — 닫힌 시트(hidden=false, display:none)가 남아
+         키보드 방향키를 통째로 막던 문제 */
       var sheet = document.querySelector('.sheet-wrap');
-      if (sheet && !sheet.hidden) return;
+      if (sheet && !sheet.hidden && sheet.offsetParent) return;
       var map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
         w: 'up', s: 'down', a: 'left', d: 'right' };
       if (map[e.key]) { town.held = map[e.key]; e.preventDefault(); }

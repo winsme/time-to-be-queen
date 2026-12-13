@@ -647,7 +647,10 @@ body{
 .tag.own{background:rgba(120,90,50,.14);color:#7a5c30}
 
 /* ---------- activity scene ---------- */
-.scene-layer{background:#07050c;z-index:60}
+
+/* 2026-12-14: 활동 장면은 마을(65)·집 안(64) 위에서 열린다 — 안에서 스케줄을 돌려도
+   장면이 마을 화면에 가려 보이지 않던 문제. 전투(68)·시트(70)·대화(78)보다는 아래. */
+.scene-layer{z-index:66}
 .scene-layer{background:
   radial-gradient(80% 50% at 50% 0%, rgba(62,40,86,.55) 0%, rgba(7,5,12,0) 62%),
   radial-gradient(70% 40% at 50% 100%, rgba(201,162,83,.12) 0%, rgba(7,5,12,0) 70%),

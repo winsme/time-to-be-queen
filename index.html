@@ -12487,6 +12487,7 @@ window.RG_EN_DICT = {
       .replace(/(\d{1,2})\s*월/g, function (m, d) { return MON[+d - 1] || d; })
       .replace(/(\d{1,2})\s*세\s*부터/g, 'Age $1 and up')
       .replace(/(\d{1,2})~\s*(\d{1,2})\s*세/g, 'Ages $1–$2')
+      .replace(/결말\s*(\d{1,2})\s*회/g, function (m, d) { return (+d === 1 ? '1 run' : d + ' runs'); })
       .replace(/별력\s*(\d{1,2})\s*년/g, 'Year $1')
       .replace(/(\d{1,2})\s*세/g, 'Age $1');
     var o = walkDict(t2, false);

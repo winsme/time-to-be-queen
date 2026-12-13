@@ -4898,9 +4898,62 @@ html{-webkit-tap-highlight-color:transparent}
     step();
     if (i < sayFull.length) sayTimer = setInterval(step, 20);
   }
-  function say(text, who) {
+  /* ---------------- 대화 순서 지키기 ----------------
+     대화창이 떠 있는 동안 다른 연출(인사·제안·드라마·라이벌 조우)이 끼어들면
+     읽던 문장이 갑자기 바뀌어 '깨진' 것처럼 보인다. 그런 연출은 창이 닫힌 뒤로 미룬다. */
+  var dlgWait = [], sayOnDone = null;
+  function dialogOpen() { var d = $('dialog'); return !!(d && !d.hidden); }
+  function sheetUp() { var s2 = $('sheetWrap'); return !!(s2 && !s2.hidden); }
+  function afterDialog(fn) {
+    if (typeof fn !== 'function') return false;
+    if (dialogOpen()) { dlgWait.push(fn); return true; }
+    return false;
+  }
+  function flushDialogWait() {
+    if (!dlgWait.length) return;
+    var q = dlgWait; dlgWait = [];
+    var i = 0;
+    var step = function () {
+      if (i >= q.length) return;
+      var fn = q[i];
+      /* 그사이 새 대화나 시트가 떠 있으면 순서를 양보하고 기다린다 */
+      if (dialogOpen() || sheetUp()) { dlgWait = q.slice(i).concat(dlgWait); return; }
+      i++;
+      try { fn(); } catch (e) {}
+      if (i < q.length) after(700, step);
+    };
+    after(160, step);
+  }
+  /* 인사·제안처럼 '끼어들면 안 되는' 연출은 대화·시트·한 달 실행이 모두 끝난 뒤로 */
+  var idleWait = [];
+  function busyForAmbient() {
+    if (dialogOpen() || sheetUp() || batch) return true;
+    var l = $('endingLayer'); if (l && !l.hidden) return true;
+    return false;
+  }
+  function afterIdle(fn) {
+    if (typeof fn !== 'function') return false;
+    if (busyForAmbient()) { idleWait.push(fn); return true; }
+    return false;
+  }
+  function flushIdle(fn) {
+    if (!idleWait.length) return;
+    var q = idleWait; idleWait = [];
+    var i = 0;
+    var step = function () {
+      if (i >= q.length) return;
+      if (busyForAmbient()) { idleWait = q.slice(i).concat(idleWait); return; }
+      i++;
+      try { q[i - 1](); } catch (e) {}
+      if (i < q.length) after(800, step);
+    };
+    after(240, step);
+  }
+
+  function say(text, who, onDone) {
     if (!$('dlgText')) return;
     if (focusUI) setFocus(false);
+    sayOnDone = (typeof onDone === 'function') ? onDone : null;
     sayWho = who || '';
     var exSay = exprForText(text);
     if (exSay && (!who || (S && who === S.name))) setExpr(exSay, 3800);
@@ -4929,6 +4982,10 @@ html{-webkit-tap-highlight-color:transparent}
       return true;
     }
     hideDialog();
+    var dcb = sayOnDone; sayOnDone = null;
+    if (dcb) after(60, dcb);
+    flushDialogWait();
+    flushIdle();
     if (S && !S.ended && fun().pending.length) pumpFunSoon();
     return true;
   }
@@ -5645,7 +5702,8 @@ html{-webkit-tap-highlight-color:transparent}
     }
     if (!batch && S.age >= 11 && S.turns - (fun().rivalLast || -99) >= 6 && Math.random() < 0.075 && !S.ended) {
       fun().rivalLast = S.turns;
-      rivalEncounter();
+      var _re = function () { rivalEncounter(); };
+      if (!afterDialog(_re)) _re();
     } else if (batch && S.age >= 11 && S.turns - (fun().rivalLast || -99) >= 9 && Math.random() < 0.05 && !S.ended) {
       fun().rivalLast = S.turns;
       queueFun({ type: 'rival', key: 'r' + S.turns });
@@ -5989,7 +6047,11 @@ html{-webkit-tap-highlight-color:transparent}
     var wr = Math.random() * wsum, ev = pool[pool.length - 1];
     for (var wi = 0; wi < pool.length; wi++) { wr -= (pool[wi].w || 1); if (wr < 0) { ev = pool[wi]; break; } }
     S.dramaSeen[ev.id] = (S.dramaSeen[ev.id] || 0) + 1;
-    after(220, function () { if (S && !S.ended) openDrama(ev); });
+    after(220, function () {
+      if (!S || S.ended) return;
+      var run = function () { if (S && !S.ended) openDrama(ev); };
+      if (!afterDialog(run)) run();
+    });
   }
 
   /* (옛 단일 라이벌 조우는 위의 3인 라이벌 시스템으로 대체됨) */
@@ -6685,6 +6747,9 @@ html{-webkit-tap-highlight-color:transparent}
 
   /* ---------------- festival ---------------- */
   function festKey() { return yearKey() + (S.month === 4 ? 's' : ''); }
+  /* 한 달 실행 중 축제 시트를 그냥 닫았을 때: 이번 달 실행은 축제를 건너뛰고 이어간다
+     (그대로 두면 batchStep 이 같은 축제를 다시 열어 진행이 멈춘 것처럼 보인다) */
+  var skipFestKey = null, festSheetBatch = false;
   function festivalDue() {
     if (S.ended || S.slot !== 1) return false;
     if (S.month !== 4 && S.month !== 10) return false;
@@ -6710,6 +6775,7 @@ html{-webkit-tap-highlight-color:transparent}
   }
 
   function openFestival() {
+    festSheetBatch = !!batch;
     var season = FEST_SEASON[S.month] || FEST_SEASON[10];
     var need = Math.round((132 + 116 * (S.age - 10)) * dnum('contest'));
     var html = '<div class="fest-banner">' +
@@ -6740,6 +6806,7 @@ html{-webkit-tap-highlight-color:transparent}
   function doFestival(kind) {
     var f = FEST[kind];
     if (!f) return;
+    festSheetBatch = false;
     var season = FEST_SEASON[S.month] || FEST_SEASON[10];
     var need = Math.round((132 + 116 * (S.age - 10)) * dnum('contest'));
     var score = Math.round(f.s(statView()) * (0.9 + Math.random() * 0.22));
@@ -6792,14 +6859,15 @@ html{-webkit-tap-highlight-color:transparent}
       };
       var done = function () {
         floaters(floatList(r));
-        say(head + '\n' + body + '\n\n' + rivalLine + '\n\n점수 ' + fmt(sc) + ' (기준 ' + fmt(need) + ' · ' + fr3.n + ' ' + fmt(rvv) + ')' +
-          (fxSummary(r) ? '\n' + fxSummary(r) : ''));
-        if (rank === 1) { sfx.fanfare(); voice('festival'); } else sfx.ok();
-        after(60, function () {
+        var afterWin = function () {
+          skipFestKey = null;
           advance();
           renderAll();
           if (batch) { batch.paused = false; after(520, batchStep); }
-        });
+        };
+        say(head + '\n' + body + '\n\n' + rivalLine + '\n\n점수 ' + fmt(sc) + ' (기준 ' + fmt(need) + ' · ' + fr3.n + ' ' + fmt(rvv) + ')' +
+          (fxSummary(r) ? '\n' + fxSummary(r) : ''), null, afterWin);
+        if (rank === 1) { sfx.fanfare(); voice('festival'); } else sfx.ok();
       };
       playScene(res, done);
     };
@@ -7080,7 +7148,17 @@ html{-webkit-tap-highlight-color:transparent}
     $('sheetWrap').hidden = true;
     $('sheetBody').innerHTML = '';
     sheetLock = false;
+    /* 한 달 실행 중이던 축제 시트를 그냥 닫았다면 실행을 멈춘 채 두지 않는다 */
+    if (festSheetBatch) {
+      festSheetBatch = false;
+      if (batch && batch.paused) {
+        skipFestKey = festKey();
+        batch.paused = false;
+        after(420, batchStep);
+      }
+    }
     if (S && !S.ended && fun().pending.length) pumpFunSoon();
+    flushIdle();
   }
 
   function rowAct(ico, name, sub, act, id, opts) {
@@ -7338,6 +7416,25 @@ html{-webkit-tap-highlight-color:transparent}
     after(settings.sceneMode === 'all' ? 180 : 50, batchStep);
   }
 
+  /* 한 달 실행이 paused 상태로 남아 아무것도 못 하는 경우를 스스로 푼다.
+     (축제 시트가 다른 시트로 밀리거나 닫히는 경로가 하나라도 어긋나면 진행이 멈춘 것처럼 보였다) */
+  function batchWatchdog() {
+    if (!batch || !batch.paused) { return; }
+    if (dialogOpen() || sheetUp()) { batch.pausedAt = 0; return; }
+    var ids2 = ['festLayer', 'sceneLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
+    for (var k = 0; k < ids2.length; k++) {
+      var e2 = $(ids2[k]);
+      if (e2 && !e2.hidden) { batch.pausedAt = 0; return; }
+    }
+    var now2 = Date.now();
+    if (!batch.pausedAt) { batch.pausedAt = now2; return; }
+    if (now2 - batch.pausedAt < 1600) return;
+    batch.paused = false; batch.pausedAt = 0;
+    skipFestKey = festKey();
+    batchStep();
+  }
+  if (typeof setInterval === 'function') setInterval(function () { try { batchWatchdog(); } catch (e) { } }, 700);
+
   function batchStep() {
     if (!batch) return;
     if (!S || S.ended) { batch = null; renderAll(); return; }
@@ -7349,7 +7446,7 @@ html{-webkit-tap-highlight-color:transparent}
       save(); renderAll();
       return;
     }
-    if (festivalDue()) { batch.paused = true; openFestival(); return; }
+    if (festivalDue() && skipFestKey !== festKey()) { batch.paused = true; openFestival(); return; }
     var sp = planGet(S.slot) || specOf('rest', 'rest');
     batchExec(sp);
   }
@@ -7416,6 +7513,7 @@ html{-webkit-tap-highlight-color:transparent}
     batch = null;
     save();
     renderAll();
+    flushIdle();
     if (S.ended) return;
     openMonthSummary(b);
   }
@@ -11042,6 +11140,7 @@ html{-webkit-tap-highlight-color:transparent}
     areaUnlocked: areaUnlocked, areaCleared: areaCleared, areaById: areaById, nextAreaOf: nextAreaOf,
     checkAchv: checkAchv, achvList: achvList, ACHV: ACHV, openCareer: openCareer, careerDue: careerDue, bondStage: bondStage,
     fun: FUN_API, sheetPastRuns: sheetPastRuns, pastRuns: pastRuns, legacyInfo: legacyInfo,
+    dialogOpen: dialogOpen, afterDialog: afterDialog, afterIdle: afterIdle, flushIdle: flushIdle,
     measure: function () { return { busy: busyLayer(), sl: sheetLock }; }
   };
   window.RG = RG;
@@ -11202,13 +11301,18 @@ html{-webkit-tap-highlight-color:transparent}
     var q = ''; try { q = window.LIVING && LIVING.cardQuote ? LIVING.cardQuote() : ''; } catch (e2) { q = ''; }
     var outfit = 'basic';
     try { outfit = RG.outfitOf ? RG.outfitOf() : 'basic'; } catch (e3) { outfit = 'basic'; }
+    /* 시작 복장은 13세부터 다른 옷으로 그려지므로, 카드에 적는 이름도 실제 그림과 맞춘다 */
+    var stage = RG.stageOf ? RG.stageOf(s.age || 18) : 'late';
+    if (outfit.indexOf('start_') === 0 && stage !== 'child') {
+      outfit = { start_noble: 'dress', start_knight: 'knight', start_mage: 'suit', start_merchant: 'basic', start_drifter: 'cloak' }[outfit] || 'basic';
+    }
     var st = s.st || {};
     return {
       v: 1, at: Date.now(),
       name: s.name || '세라', age: s.age || 18,
       id: s.endId || e.id || '', title: e.title || '이름 없는 나날', rank: e.rank || 'C',
       outfit: outfit, outfitName: outfitName(outfit),
-      stage: RG.stageOf ? RG.stageOf(s.age || 18) : 'late',
+      stage: stage,
       st: { hp: st.hp || 0, str: st.str || 0, int: st.int || 0, grace: st.grace || 0, charm: st.charm || 0,
         moral: st.moral || 0, faith: st.faith || 0, art: st.art || 0, sense: st.sense || 0 },
       fame: Math.round(s.fame || 0), aff: Math.round(s.aff || 0), gold: Math.round(s.gold || 0),
@@ -11786,10 +11890,26 @@ html{-webkit-tap-highlight-color:transparent}
     } catch (e) { return ''; }
   }
 
+  /* 미니앱/앱 웹뷰는 Hahmlet·Pretendard 를 이름만으로 내려 준다.
+     첫 카드가 대체 글꼴로 그려지지 않게, 글꼴이 준비될 때까지만(최대 700ms) 기다린다. */
+  function fontsReady() {
+    try {
+      if (!(document.fonts && document.fonts.load && document.fonts.ready)) return Promise.resolve();
+      var want = [
+        document.fonts.load('700 52px Hahmlet'),
+        document.fonts.load('400 24px Hahmlet'),
+        document.fonts.load('600 20px Pretendard'),
+        document.fonts.load('500 16px Pretendard')
+      ];
+      var all = Promise.all(want.map(function (q) { return q.catch(function () { return null; }); }));
+      return Promise.race([all, new Promise(function (r) { setTimeout(r, 700); })]);
+    } catch (e) { return Promise.resolve(); }
+  }
+
   /* 데이터 → PNG */
   function build(p) {
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-    return loadImg(girlUrl(p)).then(function (im) {
+    return fontsReady().then(function () { return loadImg(girlUrl(p)); }).then(function (im) {
       if (im) return im;
       var fallback = '';
       try { fallback = RG.girlSrc(p.stage || 'late', 'basic'); } catch (e) { fallback = ''; }
@@ -37706,6 +37826,10 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
           return;
         }
         if (k === 'parade') {
+          /* 같은 축제에서 퍼레이드를 반복해 골드를 계속 받지 않도록 1회만 */
+          if (v && v.grandParade === s.age) { RG.toast('오늘 퍼레이드는 이미 함께 걸었습니다'); return; }
+          if (v) v.grandParade = s.age;
+          b.disabled = true; b.textContent = '완주함';
           var g = (RG.statView().grace || 0) * 0.6 + (RG.statView().charm || 0) * 0.5 + Math.random() * 90;
           var gold = Math.round(120 + g * 0.7);
           try { RG.applyFx({ gold: gold, stress: -8 }); } catch (e) {}
@@ -39523,6 +39647,17 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   function after(ms, fn) { RG.after(ms, fn); }
   function toast(t) { try { RG.toast(t); } catch (e) { } }
   function say(t, who) { try { RG.say(t, who); } catch (e) { } }
+  /* 대화창이 떠 있는 동안에는 끼어들지 않고, 창이 닫힌 뒤에 말한다
+     (결과 대화를 읽는 중에 인사·제안이 덮어써 '깨진' 것처럼 보이던 문제) */
+  function sayWhenFree(t, who) {
+    var run = function () { say(t, who); };
+    try { if (RG.afterIdle && RG.afterIdle(run)) return; } catch (e) { }
+    say(t, who);
+  }
+  function openWhenFree(fn) {
+    try { if (RG.afterIdle && RG.afterIdle(fn)) return true; } catch (e) { }
+    fn(); return false;
+  }
   function fmt(v) { try { return RG.fmt(v); } catch (e) { return String(v); } }
   function num(v) { return Math.round(v); }
 
@@ -39665,7 +39800,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     l.lastSeen = now.getTime();
     l.visits++;
     var who = b === 'child' ? name() : name();
-    after(900, function () { say(line + extra, who); });
+    after(900, function () { sayWhenFree(line + extra, who); });
   }
 
   /* ================= 1. 반항기 ================= */
@@ -39907,13 +40042,14 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       : (b === 'teen' ? '“별거 아니야. 그냥…” 딸이 목도리를 밀어 넣었다. “첫 월급이잖아. 아빠한테 주고 싶었어. 안 받으면 서운해.”'
         : '“첫 월급은 아빠한테 드리는 게 맞다고 생각했어.” 목도리 끝에 딸의 손바느질이 조금 삐뚤어져 있었다. “다음엔 더 잘 만들게.”');
     s.aff = clamp(s.aff + 5, 0, 100);
-    after(1200, function () { say(line + '\n\n친밀도 +5 · 첫 월급 선물'); toast('🎁 첫 월급으로 아빠에게 선물을 샀습니다'); });
+    after(1200, function () { sayWhenFree(line + '\n\n친밀도 +5 · 첫 월급 선물'); toast('🎁 첫 월급으로 아빠에게 선물을 샀습니다'); });
     try { RG_ALBUM && RG_ALBUM.add && RG_ALBUM.add('🎁', '첫 월급 선물', line); } catch (e) { }
     RG.save && RG.save();
   }
   function birthdayMemory(g) {
     var s = S(), l = live(); if (!s || !l) return;
-    l.mem.push({ id: 'birthday', age: s.age, month: s.month, at: Date.now(), gift: g });
+    var dup = (l.mem || []).some(function (m) { return m.id === 'birthday' && m.age === s.age; });
+    if (!dup) l.mem.push({ id: 'birthday', age: s.age, month: s.month, at: Date.now(), gift: g });
     l.cnt.gift++;
   }
 
@@ -40138,15 +40274,22 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
   function endingRecollections() {
     var s = S(), l = live(); if (!s || !l) return '';
-    var out = [];
+    var out = [], seen = {};
+    var MEM_LINE = {
+      birthday: '생일에 아빠가 건넨 선물을, 딸은 아직 상자째 간직하고 있었다.',
+      firstpay: '첫 월급으로 산 목도리는, 그 뒤로 매 겨울 아빠의 목에 걸렸다.',
+      porridge: '아빠가 앓아누운 날의 죽은 조금 짰지만, 그 냄새만 맡아도 딸은 그날을 떠올렸다.',
+      towel: '물수건을 갈던 새벽, 딸은 처음으로 아빠가 늙어 간다는 걸 알았다.',
+      story: '손을 잡고 이야기하던 밤, 딸은 그 목소리를 평생의 자장가로 기억했다.',
+      rebel_trust: '믿어 준 그 한마디가, 딸에게는 세상 어느 훈장보다 무거웠다.',
+      rebel_strict: '그날의 꾸지람은 오래 남았지만, 딸은 결국 아빠의 말이 옳았음을 알았다.'
+    };
     (l.mem || []).forEach(function (m) {
-      if (m.id === 'birthday') out.push('생일에 아빠가 건넨 선물을, 딸은 아직 상자째 간직하고 있었다.');
-      if (m.id === 'firstpay') out.push('첫 월급으로 산 목도리는, 그 뒤로 매 겨울 아빠의 목에 걸렸다.');
-      if (m.id === 'porridge') out.push('아빠가 앓아누운 날의 죽은 조금 짰지만, 그 냄새만 맡아도 딸은 그날을 떠올렸다.');
-      if (m.id === 'towel') out.push('물수건을 갈던 새벽, 딸은 처음으로 아빠가 늙어 간다는 걸 알았다.');
-      if (m.id === 'story') out.push('손을 잡고 이야기하던 밤, 딸은 그 목소리를 평생의 자장가로 기억했다.');
-      if (m.id === 'rebel_trust') out.push('믿어 준 그 한마디가, 딸에게는 세상 어느 훈장보다 무거웠다.');
-      if (m.id === 'rebel_strict') out.push('그날의 꾸지람은 오래 남았지만, 딸은 결국 아빠의 말이 옳았음을 알았다.');
+      /* 같은 추억이 여러 해 쌓여도 문장은 한 번만 (같은 말이 세 번 반복되던 문제) */
+      var line = MEM_LINE[m.id];
+      if (!line || seen[m.id]) return;
+      seen[m.id] = 1;
+      out.push(line);
     });
     if (!out.length) return '';
     return '\n\n' + out.slice(0, 4).join(' ');
@@ -40198,7 +40341,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
         var b0 = band();
         s.aff = clamp(s.aff - 2, 0, 100);
         after(900, function () {
-          say(b0 === 'child' ? '“아빠, 지난번에 내가 하고 싶다고 한 거… 잊어버린 거야?”'
+          sayWhenFree(b0 === 'child' ? '“아빠, 지난번에 내가 하고 싶다고 한 거… 잊어버린 거야?”'
             : (b0 === 'teen' ? '“됐어. 이제 안 물어볼 거야.” 딸이 말끝을 흐렸다.'
               : '“아빠는 늘 바쁘니까. …제 이야기는 다음에 해요.”') + '\n\n친밀도 -2');
         });
@@ -40210,7 +40353,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       var cand = proposeCandidate();
       if (cand) {
         l.prop = { k: cand.k, id: cand.id, n: cand.n, age: age, month: month, state: 'open' };
-        after(1600, function () { if (!s.ended) openProposal(cand); });
+        after(1600, function () { if (s.ended) return; openWhenFree(function () { if (!s.ended) openProposal(cand); }); });
       }
     }
     /* 반항기 */

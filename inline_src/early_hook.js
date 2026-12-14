@@ -812,6 +812,7 @@
       if (!DEFER) return;
       DEFER.timer = 0;
       if (!S() || S().ended || OP.on) { DEFER = null; return; }
+      if (inRoom()) return deferStep(600);
       if (sheetOpen()) return deferStep(420);
       if (Q.length) return deferStep(420);
       try { if (RG.batchState && RG.batchState()) return deferStep(500); } catch (e) {}
@@ -832,6 +833,11 @@
   var HOLD = false;          /* 갈림길을 고를 때까지 다른 카드를 미룬다 */
   var DEFER = null;          /* 갈림길 뒤에 한 장씩 이어질 카드 목록 */
   function sheetOpen() { var w = $('sheetWrap'); return !!(w && !w.hidden); }
+  /* 실내(내 방·여관·신전 등 RG_IN 방 안)에 들어와 있는가?
+     2026-12-14 — 갈림길에서 「내 방」을 고르면 방 화면이 뜨자마자 이달의 변수가 방을 덮었다.
+     방 안에 있는 동안에는 미뤄 둔 카드(이달의 변수·튜토리얼·인사말)와 대기 큐를 열지 않고,
+     나가기로 마을/저택 화면에 돌아온 뒤에 이어서 연다. */
+  function inRoom() { try { return !!(window.RG_IN && RG_IN.isOpen && RG_IN.isOpen()); } catch (e) { return false; } }
   function forkDue() {
     var e = E(), s = S();
     return !!(e && s && !e.fork && s.age === 10 && s.month <= 2);
@@ -856,6 +862,7 @@
     if (QUIET) { Q.length = 0; return; }
     if (!S() || S().ended || OP.on) return;
     if (HOLD) return pumpSoon(700);
+    if (inRoom()) return pumpSoon(900);
     try { if (RG.batchState && RG.batchState()) return pumpSoon(1400); } catch (e) {}
     if (busy() || sheetOpen()) return pumpSoon(900);
     var it = Q[0];

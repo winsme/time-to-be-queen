@@ -449,7 +449,7 @@
       wallCols: ['rgba(126,80,46,0.40)', 'rgba(255,208,152,0.34)'], wallTile: 'wood',
       rug: true, rugCol: 'rgba(192,108,64,0.84)', rugBox: [2, 4.8, 7.5, 3.0],
       windowSky: ['#ffb168', '#ff7a4e'], windowSea: true, curtain: 'rgba(214,120,88,0.55)',
-      wallDecor: [{ x: 5, y: 0, k: 'lantern' }, { x: 11, y: 0, k: 'flowpot' }],
+      wallDecor: [{ x: 11, y: 0, k: 'flowpot' }],
       lights: [
         { x: 1.4, y: 3.4, r: 4.6, c: 'rgba(255,170,96,0.30)' },
         { x: 9.4, y: 3.4, r: 4.2, c: 'rgba(255,196,120,0.24)' },

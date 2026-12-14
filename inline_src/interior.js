@@ -416,6 +416,7 @@
   function enrichRoom(r, rid) {
     if (!r || r._furnished) return;
     r._furnished = 1;
+    if (r.bgImg) return;      /* 그림 배경 방은 그림 속 가구가 곧 배치도다 */
     var pool = FURN_BY_ROOM[rid || ''] || FURN[r.theme || 'temple'] || [];
     if (!pool.length) return;
     var slots = [[4, r.h - 4], [r.w - 5, r.h - 4]];
@@ -692,10 +693,13 @@
         }
       });
     }
+    /* 마법진 — 방 바닥에 깔리는 룬 원 (마법사 방) */
+    if (r.decal === 'rune') drawRuneDecal(g, r);
     /* 바닥 융단 — 실내마다 다른 무늬 (그림자 없는 평면 패턴) */
     if (r.rug === true || (r.rug !== false && (theme === 'desert' || theme === 'home' || theme === 'byeolbit'))) {
-      var rw2 = (r.w - 9) * T, rh2 = Math.max(T * 2, (r.h - 9) * T);
-      var rx2 = Math.round((r.w * T - rw2) / 2), ry2 = T * 5;
+      var _rb = r.rugBox || null;
+      var rw2 = _rb ? _rb[2] * T : (r.w - 9) * T, rh2 = _rb ? _rb[3] * T : Math.max(T * 2, (r.h - 9) * T);
+      var rx2 = _rb ? Math.round(_rb[0] * T) : Math.round((r.w * T - rw2) / 2), ry2 = _rb ? Math.round(_rb[1] * T) : T * 5;
       var rugCol = r.rugCol || (theme === 'desert' ? 'rgba(126,44,40,0.9)' : 'rgba(96,42,60,0.88)');
       g.fillStyle = rugCol;
       g.fillRect(rx2, ry2, rw2, rh2);
@@ -746,6 +750,40 @@
       g.fillStyle = 'rgba(255,214,120,0.30)'; g.fillRect(dx0 + 4, dy0 + 4, T2 * 1.8 - 8, 3);
     }
     if (ST) ST.exitX = ex;
+  }
+
+  /* 방 바닥 룬 마법진 — 원·눈금·삼각형과 별을 발광으로 그린다 (용량 0) */
+  function drawRuneDecal(g, r) {
+    var at = r.decalAt || [r.w / 2, r.h * 0.62];
+    var cx = at[0] * T, cy = at[1] * T, R = (r.decalR || 2.05) * T;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < 3; i++) {
+      g.strokeStyle = 'rgba(150,120,255,' + (0.30 - i * 0.07).toFixed(2) + ')';
+      g.lineWidth = 2;
+      g.beginPath(); g.arc(cx, cy, R - i * 9, 0, 7); g.stroke();
+    }
+    for (var a = 0; a < 12; a++) {
+      var ang = a * Math.PI / 6;
+      var x1 = cx + Math.cos(ang) * (R - 3), y1 = cy + Math.sin(ang) * (R - 3);
+      var x2 = cx + Math.cos(ang) * (R - 15), y2 = cy + Math.sin(ang) * (R - 15);
+      g.strokeStyle = 'rgba(190,160,255,0.34)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      if (a % 3 === 0) { g.fillStyle = 'rgba(226,242,255,0.60)'; g.fillRect(Math.round(x1) - 1, Math.round(y1) - 1, 3, 3); }
+    }
+    g.strokeStyle = 'rgba(150,200,255,0.26)'; g.lineWidth = 2;
+    g.beginPath();
+    for (var k = 0; k < 3; k++) {
+      var a2 = -Math.PI / 2 + k * 2 * Math.PI / 3;
+      var px2 = cx + Math.cos(a2) * (R - 18), py2 = cy + Math.sin(a2) * (R - 18);
+      if (k === 0) g.moveTo(px2, py2); else g.lineTo(px2, py2);
+    }
+    g.closePath(); g.stroke();
+    /* 가운데 작은 별 */
+    g.fillStyle = 'rgba(210,235,255,0.55)';
+    g.fillRect(Math.round(cx) - 1, Math.round(cy) - 6, 3, 13);
+    g.fillRect(Math.round(cx) - 6, Math.round(cy) - 1, 13, 3);
+    g.restore();
   }
 
   function drawPet(g, x, y, t) {
@@ -855,15 +893,26 @@
     drawPropFx(ctx, ox, oy, ts2, t);
     /* NPC — 라이벌은 전용 16비트 스프라이트(rival.*)로, 나머지는 npc_* 이미지로.
        이미지가 없어 절차 생성으로 떨어져도 딸과 키가 어긋나지 않게 높이를 맞춘다. */
+    /* 세라의 지금 화면 키 — 서 있는 성인(집사)의 키를 여기에 맞춰 정한다 */
+    var gbandNow = (window.RG && RG.stageOf) ? RG.stageOf(RG.S.age) : 'child';
+    var girlPxNow = 72 * (p.girlScale ? p.girlScale(gbandNow) * 0.96 : 0.4416) * sc;
     r.npcs.forEach(function (n) {
       var spr = n.k === 'butler' ? butlerSprite() : p.npc(n.k, Math.floor(t / 520) % 2, 'down');
       var x = ox + (n.x + 0.5) * ts2, y = oy + (n.y + 1) * ts2;
-      var nsc = spr ? (ts2 * (n.k === 'butler' ? 1.42 : 1.18) / Math.max(1, spr.height)) : sc * 0.78;
-      nsc = Math.max(sc * 0.5, Math.min(sc * 1.05, nsc));
+      var nsc;
+      if (n.k === 'butler') {
+        /* 집사 알프레드 — 10세 아가씨(33px) 옆에 선 성인 남성 비율(세라 키의 1.35배).
+           168px 스프라이트가 화면에서 차지할 키를 먼저 정하고 배율을 낸다.
+           (예전엔 sc*0.5 하한에 걸려 세라의 2.5배 거인으로 그려졌다) */
+        nsc = spr ? (girlPxNow * 1.35) / Math.max(1, spr.height) : sc * 0.26;
+      } else {
+        nsc = spr ? (ts2 * 1.18 / Math.max(1, spr.height)) : sc * 0.78;
+        nsc = Math.max(sc * 0.5, Math.min(sc * 1.05, nsc));
+      }
       if (n.k === 'butler') {
         /* 집사 — 숨쉬는 듯 아주 느리게 흘러가는 대기 모션과 발밑 그림자 */
         var bob = Math.sin(t / 1400) * ts2 * 0.02;
-        if (p.ell) p.ell(ctx, x, y - 2, ts2 * 0.30, ts2 * 0.11, 'rgba(0,0,0,0.34)');
+        if (p.ell) p.ell(ctx, x, y - 2, ts2 * 0.20, ts2 * 0.075, 'rgba(0,0,0,0.34)');
         p.drawSpr(ctx, spr, x, y + bob, nsc, false);
       } else {
         p.drawSpr(ctx, spr, x, y, nsc, false);

@@ -211,6 +211,8 @@
     for (var id in R) {
       var r = R[id];
       if (!r || r._purposeFilled) continue;
+      /* 그림 배경(bgImg) 방은 그림이 곧 인테리어다 — 절차 소품을 얹지 않는다 */
+      if (r.bgImg) { r._purposeFilled = 1; continue; }
       var pur = PURPOSE[id] || (/_(house|manor|tent)$/.test(id) ? 'home' : 'shrine');
       var set = SET[pur];
       if (!set || !set.wall) { r._purposeFilled = 1; continue; }

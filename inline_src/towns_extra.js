@@ -112,12 +112,12 @@
     chests: [{ x: 12, y: 12, got: false, n: '산호 상자' }, { x: 32, y: 8, got: false, n: '모래 속 상자' },
       { x: 34, y: 26, got: false, n: '유적의 상자' }],
     mons: [{ x: 20, y: 18, kind: 'golem', n: '산호 골렘', hp: 70, atk: 16, gold: 120 },
-      { x: 27, y: 24, kind: 'slime', n: '파도 슬라임', hp: 44, atk: 10, gold: 70 }],
+      { x: 29, y: 26, kind: 'slime', n: '파도 슬라임', hp: 44, atk: 10, gold: 70 }],
     pet: { x: 15, y: 25, got: false },
     shrine: { x: 30, y: 14 },
-    trees: [[6, 8], [9, 20], [17, 6], [24, 9], [37, 12], [39, 20], [8, 27], [14, 6], [28, 20], [33, 18], [40, 6], [4, 15]],
+    trees: [[6, 8], [9, 20], [17, 6], [24, 9], [37, 12], [39, 20], [8, 27], [14, 6], [30, 19], [33, 18], [40, 6], [4, 15]],
     ruins: [[29, 12], [31, 12], [29, 16], [31, 16]],
-    rocks: [[11, 9], [21, 25], [36, 30], [16, 20], [25, 6], [7, 13], [35, 6], [18, 30]]
+    rocks: [[11, 9], [15, 29], [36, 30], [16, 20], [25, 6], [7, 13], [35, 6], [18, 30]]
   };
   function islandWater(x, y) {
     if (x < 3 || y < 2 || x > 40 || y > 33) return true;
@@ -288,7 +288,7 @@
       if (near(ISLAND.shrine.x, ISLAND.shrine.y, 2)) out.push({ kind: 'shrine' });
       if (near(22, 33, 1) || near(21, 32, 1)) out.push({ kind: 'sail' });
       if (near(21, 32, 1)) out.push({ kind: 'islandfish' });
-      if (near(25, 26, 2)) out.push({ kind: 'villa' });
+      if (near(25, 26, 2) || near(25, 27, 1)) out.push({ kind: 'villa' });
     }
     return out;
   }
@@ -805,7 +805,7 @@
       var img = null, nat16 = false;
       if (!b.art) { try { if (window.RG_T16 && RG_T16.ready()) img = RG_T16.bldImg(id, b.build || 'inn'); } catch (eB) {} }
       if (img) nat16 = true; else img = (window.RG_A2 && RG_A2.get(akey)) || B.building(b.build || 'inn');
-      if (img && img.naturalWidth) {
+      if (img && (img.naturalWidth || img.width)) {
         if (nat16) {
           /* 16비트 건물: 1:1 픽셀(넘칠 때만 정수에 가깝게 축소) · 발밑을 발자국 아래에 맞춘다 */
           var maxw = (b.w + 0.7) * ts;

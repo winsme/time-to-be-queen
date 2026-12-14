@@ -47,16 +47,27 @@
       { id: 'gold', n: '황금잉어', ico: '✨', price: 260, w: 3, size: '빛난다', town: 'byeolbit' }
     ],
     port: [
-      { id: 'bream', n: '은빛 참돔', ico: '🐟', price: 62, w: 28, size: '손맛이 좋다', town: 'port' },
-      { id: 'squid', n: '별빛 오징어', ico: '🦑', price: 48, w: 24, size: '미끄럽다', town: 'port' },
+      { id: 'bream', n: '은빛 참돔', ico: '🐟', price: 62, w: 24, size: '손맛이 좋다', town: 'port' },
+      { id: 'herring', n: '은빛 청어', ico: '🐟', price: 44, w: 20, size: '작고 야무지다', town: 'port' },
+      { id: 'mackerel', n: '등푸른 고등어', ico: '🐟', price: 56, w: 18, size: '비늘이 파랗다', town: 'port' },
+      { id: 'squid', n: '별빛 오징어', ico: '🦑', price: 48, w: 20, size: '미끄럽다', town: 'port' },
       { id: 'tuna', n: '푸른 참치', ico: '🐟', price: 168, w: 9, size: '무겁다', town: 'port' },
       { id: 'pearl', n: '진주조개', ico: '🦪', price: 240, w: 4, size: '단단히 닫혀 있다', town: 'port' }
     ],
     sea: [
-      { id: 'tuna', n: '푸른 참치', ico: '🐟', price: 168, w: 22, size: '무겁다', town: 'port' },
-      { id: 'sword', n: '돛새치', ico: '🐟', price: 300, w: 10, size: '날렵하다', town: 'port' },
-      { id: 'deep', n: '심해 등불어', ico: '🪔', price: 380, w: 6, size: '빛을 낸다', town: 'port' },
+      { id: 'tuna', n: '푸른 참치', ico: '🐟', price: 168, w: 20, size: '무겁다', town: 'port' },
+      { id: 'herring', n: '은빛 청어', ico: '🐟', price: 44, w: 10, size: '작고 야무지다', town: 'port' },
+      { id: 'octopus', n: '대왕문어', ico: '🐙', price: 420, w: 4, size: '팔이 길다', town: 'port' },
+      { id: 'sword', n: '돛새치', ico: '🐟', price: 300, w: 8, size: '날렵하다', town: 'port' },
+      { id: 'deep', n: '심해 등불어', ico: '🪔', price: 380, w: 5, size: '빛을 낸다', town: 'port' },
+      { id: 'kingtuna', n: '대왕참치', ico: '🐟', price: 620, w: 2, size: '두 사람이 들어야 한다', town: 'port' },
       { id: 'goldpearl', n: '황금 진주', ico: '🟡', price: 480, w: 3, size: '눈이 부시다', town: 'port' }
+    ],
+    island: [
+      { id: 'coralfish', n: '산호 고비', ico: '🐠', price: 64, w: 26, size: '알록달록하다', town: 'island' },
+      { id: 'parrot', n: '앵무돔', ico: '🐠', price: 132, w: 12, size: '비늘빛이 형형하다', town: 'island' },
+      { id: 'seahorse', n: '산호 해마', ico: '🐴', price: 210, w: 5, size: '작고 단단하다', town: 'island' },
+      { id: 'shelleel', n: '조개장어', ico: '🐍', price: 96, w: 10, size: '미끄럽고 길다', town: 'island' }
     ],
     onsen: [
       { id: 'masu', n: '산천어', ico: '🐟', price: 58, w: 26, size: '차갑다', town: 'onsen' },
@@ -99,14 +110,404 @@
     cloudberry: { n: '구름 열매', ico: '🫐', kind: 'veg', seed: 38, price: 104, days: 2, town: 'sky' },
     starwheat: { n: '별밀', ico: '🌾', kind: 'veg', seed: 44, price: 128, days: 3, town: 'sky' },
     moonflower: { n: '달빛꽃', ico: '🌸', kind: 'flower', seed: 46, price: 132, days: 2, town: 'sky' },
-    skyorchid: { n: '하늘 난초', ico: '🪻', kind: 'flower', seed: 52, price: 150, days: 3, town: 'sky' }
+    skyorchid: { n: '하늘 난초', ico: '🪻', kind: 'flower', seed: 52, price: 150, days: 3, town: 'sky' },
+    /* ---- 마을별 특산 채소 ---- */
+    starradish: { n: '별빛 무', ico: '🌙', kind: 'veg', seed: 30, price: 76, days: 1, town: 'byeolbit', art: 'root', spec: 1 },
+    goldcarrot: { n: '황금 당근', ico: '🥕', kind: 'veg', seed: 38, price: 96, days: 2, town: 'byeolbit', art: 'root', spec: 1 },
+    seabasil: { n: '해풍 바질', ico: '🌿', kind: 'herb', seed: 26, price: 68, days: 1, town: 'port', art: 'herb', spec: 1 },
+    saltspinach: { n: '소금 시금치', ico: '🥬', kind: 'veg', seed: 32, price: 82, days: 1, town: 'port', art: 'leaf', spec: 1 },
+    onsenturnip: { n: '온천 순무', ico: '🥬', kind: 'veg', seed: 34, price: 88, days: 2, town: 'onsen', art: 'root', spec: 1 },
+    hotspringherb: { n: '온천 약초', ico: '🌿', kind: 'herb', seed: 40, price: 104, days: 2, town: 'onsen', art: 'herb', spec: 1 },
+    sandmelon: { n: '모래 멜론', ico: '🍈', kind: 'veg', seed: 42, price: 118, days: 2, town: 'desert', art: 'melon', spec: 1 },
+    sandchili: { n: '사막 고추', ico: '🌶️', kind: 'veg', seed: 30, price: 84, days: 1, town: 'desert', art: 'chili', spec: 1 },
+    cloudcabbage: { n: '구름 배추', ico: '🥬', kind: 'veg', seed: 44, price: 126, days: 2, town: 'sky', art: 'leaf', spec: 1 },
+    starherb: { n: '별빛 허브', ico: '🌿', kind: 'herb', seed: 46, price: 132, days: 2, town: 'sky', art: 'herb', spec: 1 },
+    pineapple: { n: '산호 파인애플', ico: '🍍', kind: 'veg', seed: 46, price: 148, days: 2, town: 'island', art: 'pineapple', spec: 1 },
+    tropicchili: { n: '열대 고추', ico: '🌶️', kind: 'veg', seed: 34, price: 96, days: 1, town: 'island', art: 'chili', spec: 1 },
+    coralcabbage: { n: '산호 배추', ico: '🥬', kind: 'veg', seed: 38, price: 108, days: 2, town: 'island', art: 'leaf', spec: 1 }
   };
+  /* ---------------- 물고기 도트 그림 (16비트 픽셀아트) --------------
+     어종마다 몸통 비율·꼬리·지느러미·무늬·색이 다르고, 비늘 음영·눈·하이라이트를
+     픽셀 단위로 찍는다. 그림은 20×12 격자에 그린 뒤 화면 크기에 맞춰 정수 배율로 확대한다. */
+  var GW_F = 28, GH_F = 16;
+  var FART_DEF = { o: '#22181f', O: '#3a2a33', 1: '#8a9cae', 2: '#53647a', 3: '#dbe7f0',
+    4: '#5c6f84', 5: '#a5b8c8', 6: '#41526a', 7: '#f6fbff', 8: '#1b1822', 9: '#ffffff', g: '#ffe08a',
+    r0: '#ff8a6a', r1: '#ffc46a', r2: '#ffe98a', r3: '#9ae08a', r4: '#7ad8c8', r5: '#8ab4ff',
+    r6: '#a98aff', r7: '#e08aff', r8: '#ff8ab4', r9: '#ffb0d0' };
+  var FISH_ART = {
+    /* 별빛 왕도 못 */
+    trout: { h: 1.00, tail: 'fork', dorsal: 'small', pattern: 'spot', glow: '#cfe6f2',
+      p: { 1: '#a1b7c6', 2: '#63788e', 3: '#eef6fb', 4: '#71889a', 5: '#b3c6d4', 6: '#d0748c' } },
+    carp: { h: 1.16, tail: 'fan', dorsal: 'sail', pattern: 'scale', glow: '#e6eef6',
+      p: { 1: '#b9c6d2', 2: '#7b8a99', 3: '#f4f9fc', 4: '#8d9cab', 5: '#cfdae4', 6: '#93a2b1' } },
+    eel: { s: 'long', h: 0.52, tail: 'ribbon', dorsal: 'ridge', pattern: 'none', glow: '#bcd2ff',
+      p: { 1: '#4a5470', 2: '#2c3247', 3: '#93a0c0', 4: '#39405a', 5: '#7d8cb0', 6: '#6d7a9e' } },
+    gold: { h: 1.12, tail: 'ribbon', dorsal: 'sail', pattern: 'scale', glow: '#ffd35e',
+      p: { 1: '#e9b64a', 2: '#b57d1e', 3: '#fff1bd', 4: '#f3cb6d', 5: '#ffe9a8', 6: '#c98f28' } },
+    /* 푸른 항구 */
+    bream: { h: 1.20, tail: 'fork', dorsal: 'spiky', pattern: 'scale', glow: '#ffd2c8',
+      p: { 1: '#d4777f', 2: '#a04a58', 3: '#ffe0d6', 4: '#c8687a', 5: '#f2a8a4', 6: '#eaa6a2' } },
+    herring: { h: 0.90, tail: 'fork', dorsal: 'small', pattern: 'stripe', glow: '#dcecff',
+      p: { 1: '#b6c9da', 2: '#5b7a99', 3: '#f2f9ff', 4: '#7e9cb8', 5: '#cfe0ee', 6: '#41637f' } },
+    mackerel: { h: 0.94, tail: 'crescent', dorsal: 'small', pattern: 'wave', glow: '#c9e6f4',
+      p: { 1: '#8fb2c4', 2: '#2f5470', 3: '#e6f2f8', 4: '#3f6b88', 5: '#a8c8da', 6: '#1f3f58' } },
+    squid: { s: 'squid', glow: '#e8d6ff',
+      p: { 1: '#d8c4dc', 2: '#a98cb8', 3: '#f6ecf8', 4: '#b79ac4', 5: '#e2cdea', 6: '#8f6fa0' } },
+    octopus: { s: 'octopus', glow: '#ffb0a0',
+      p: { 1: '#c76a6a', 2: '#8f3f4a', 3: '#f2b9ae', 4: '#a8545e', 5: '#e08a84', 6: '#7a2f3c' } },
+    tuna: { s: 'tuna', h: 1.12, tail: 'crescent', dorsal: 'small', pattern: 'none', glow: '#a8d0ee',
+      p: { 1: '#3f6f9c', 2: '#23405f', 3: '#cfe4f2', 4: '#efcf5c', 5: '#ffe9a0', 6: '#2c5478' } },
+    pearl: { s: 'shell', glow: '#ffe9b0',
+      p: { 1: '#c3aed2', 2: '#9078a4', 3: '#f3eaf8', 4: '#a48fb8', 5: '#d8c8e4', 6: '#7d6592', g: '#ffe9a8' } },
+    /* 먼바다 */
+    sword: { s: 'sword', h: 1.16, tail: 'crescent', dorsal: 'sail', pattern: 'none', glow: '#bfe4f6',
+      p: { 1: '#4a7f9f', 2: '#24506e', 3: '#d8ecf6', 4: '#2f6284', 5: '#8fc4dc', 6: '#1c3f58' } },
+    deep: { h: 1.02, tail: 'fan', dorsal: 'spiky', pattern: 'none', glow: '#ffd98a', lamp: 1,
+      p: { 1: '#3a3a52', 2: '#20202f', 3: '#8b8bb0', 4: '#2a2a3e', 5: '#6a6a90', 6: '#5a5a7a' } },
+    kingtuna: { s: 'tuna', h: 1.30, tail: 'crescent', dorsal: 'small', pattern: 'none', glow: '#9cc8ea',
+      p: { 1: '#33587f', 2: '#1b3348', 3: '#dcecf6', 4: '#f0c84a', 5: '#ffe595', 6: '#25425f' } },
+    goldpearl: { s: 'shell', glow: '#ffe27a',
+      p: { 1: '#d9b45c', 2: '#a9832f', 3: '#fff4c8', 4: '#bb923e', 5: '#ecd08a', 6: '#8f6a22', g: '#fff0a8' } },
+    /* 안개 온천 */
+    masu: { h: 0.96, tail: 'fork', dorsal: 'small', pattern: 'spot', glow: '#e2f0c8',
+      p: { 1: '#8f9a76', 2: '#5b6650', 3: '#eef0d8', 4: '#6f7a5e', 5: '#b3bda0', 6: '#3f4a3a' } },
+    ayu: { h: 0.92, tail: 'fork', dorsal: 'small', pattern: 'band', glow: '#e8f0c0',
+      p: { 1: '#a9bb8c', 2: '#77865f', 3: '#f2f6dc', 4: '#87976c', 5: '#c6d2aa', 6: '#e2c86a' } },
+    salamander: { s: 'long', h: 0.64, tail: 'ribbon', dorsal: 'ridge', pattern: 'spot', glow: '#ffd15a', legs: 1,
+      p: { 1: '#dfae3e', 2: '#b07e1e', 3: '#ffe9a0', 4: '#c8942a', 5: '#f6d685', 6: '#8a6014' } },
+    koi: { h: 1.14, tail: 'ribbon', dorsal: 'sail', pattern: 'cloud', glow: '#e4eeff',
+      p: { 1: '#dfe4ef', 2: '#a8afc4', 3: '#ffffff', 4: '#c3c9da', 5: '#eef1f8', 6: '#9aa2ba' } },
+    /* 황금 사막 오아시스 */
+    lungfish: { s: 'long', h: 0.70, tail: 'ribbon', dorsal: 'ridge', pattern: 'spot', glow: '#e8c99a', legs: 1,
+      p: { 1: '#8f6f48', 2: '#6a4f30', 3: '#dcc296', 4: '#75583a', 5: '#ab8a5e', 6: '#543c22' } },
+    cichlid: { h: 1.10, tail: 'fan', dorsal: 'spiky', pattern: 'band', glow: '#ffe08a',
+      p: { 1: '#d6a83e', 2: '#a87c22', 3: '#f8e6a8', 4: '#bf8f2c', 5: '#eed48a', 6: '#3c5c6a' } },
+    sunglass: { s: 'round', tail: 'fan', dorsal: 'spiky', pattern: 'none', glow: '#dffaff',
+      p: { 1: '#c6ecf2', 2: '#8fc8d6', 3: '#f4fdff', 4: '#a8dbe6', 5: '#d8f4fa', 6: '#7fb8c8' } },
+    sunscale: { h: 1.06, tail: 'fork', dorsal: 'sail', pattern: 'scale', glow: '#ffb340',
+      p: { 1: '#e08a2a', 2: '#b06018', 3: '#ffd98a', 4: '#c9741e', 5: '#f5b976', 6: '#8f4a10' } },
+    /* 하늘 마을 */
+    cloudkoi: { h: 1.12, tail: 'ribbon', dorsal: 'sail', pattern: 'cloud', glow: '#eef4ff',
+      p: { 1: '#cfd8f0', 2: '#a3aed2', 3: '#ffffff', 4: '#b8c2e2', 5: '#eef2ff', 6: '#c8d4f4' } },
+    starfry: { h: 0.92, tail: 'fork', dorsal: 'small', pattern: 'spot', glow: '#d4e2ff',
+      p: { 1: '#93aae4', 2: '#6478b8', 3: '#eef4ff', 4: '#7b8fd0', 5: '#b8c8f2', 6: '#ffe9a0' } },
+    mistlamp: { h: 1.02, tail: 'fan', dorsal: 'spiky', pattern: 'none', glow: '#c8d8ff', lamp: 1,
+      p: { 1: '#5f5f80', 2: '#3e3e58', 3: '#b4b4d2', 4: '#4a4a66', 5: '#8a8ab0', 6: '#7a7aa0' } },
+    aurora: { h: 0.96, tail: 'ribbon', dorsal: 'sail', pattern: 'rainbow', glow: '#9affd8',
+      p: { 1: '#7ad8c8', 2: '#4aa8a0', 3: '#e4fff6', 4: '#5fc4b8', 5: '#b0f2e8', 6: '#a0ffe0' } },
+    /* 비밀 산호섬 */
+    coralfish: { h: 1.10, tail: 'fork', dorsal: 'spiky', pattern: 'band', glow: '#ffd27a',
+      p: { 1: '#ffb04a', 2: '#d47a1e', 3: '#ffe6b0', 4: '#e89030', 5: '#ffd08a', 6: '#ffffff' } },
+    parrot: { h: 1.18, tail: 'fan', dorsal: 'sail', pattern: 'scale', glow: '#9cffe8',
+      p: { 1: '#57d0c0', 2: '#2f9a92', 3: '#dcfff8', 4: '#3fb4ac', 5: '#9fe8de', 6: '#e86aa0' } },
+    seahorse: { s: 'seahorse', glow: '#ffd98a',
+      p: { 1: '#e2a84a', 2: '#b47a1e', 3: '#ffe6ac', 4: '#c98f2a', 5: '#f0c876', 6: '#8a5a10' } },
+    shelleel: { s: 'long', h: 0.58, tail: 'ribbon', dorsal: 'ridge', pattern: 'band', glow: '#d8ecf6',
+      p: { 1: '#9fb8c9', 2: '#6a8397', 3: '#eaf6fc', 4: '#7d97a8', 5: '#c2d8e4', 6: '#d8b06a' } }
+  };
+  var FART_FALLBACK = [
+    { h: 1.00, tail: 'fork', dorsal: 'small', pattern: 'scale', glow: '#d8e8f4' },
+    { h: 1.14, tail: 'fan', dorsal: 'spiky', pattern: 'spot', glow: '#ffe0b0' },
+    { s: 'long', h: 0.60, tail: 'ribbon', dorsal: 'ridge', pattern: 'band', glow: '#c8dcf0' },
+    { h: 0.94, tail: 'fork', dorsal: 'sail', pattern: 'stripe', glow: '#e0f0ff' }
+  ];
+  function fishArtOf(id) {
+    if (FISH_ART[id]) return FISH_ART[id];
+    var h = 0, i;
+    for (i = 0; i < (id || '').length; i++) h = (h * 31 + id.charCodeAt(i)) & 0xffff;
+    var base = FART_FALLBACK[h % FART_FALLBACK.length];
+    var A = {}, k;
+    for (k in base) A[k] = base[k];
+    A.p = {
+      1: 'hsl(' + (h % 360) + ',40%,62%)', 2: 'hsl(' + (h % 360) + ',40%,40%)',
+      3: 'hsl(' + (h % 360) + ',55%,88%)', 4: 'hsl(' + (h % 360) + ',36%,50%)',
+      5: 'hsl(' + (h % 360) + ',50%,78%)', 6: 'hsl(' + ((h + 40) % 360) + ',44%,44%)'
+    };
+    return A;
+  }
+  /* 한 마리 그리기 — 28×16 격자에 몸통·꼬리·지느러미·무늬·눈을 찍고 테두리를 두른다 */
+  function fishGrid(A) {
+    var g = [], x, y, i, k;
+    for (y = 0; y < GH_F; y++) { var row = []; for (x = 0; x < GW_F; x++) row.push(''); g.push(row); }
+    function set(px, py, c) { px = Math.round(px); py = Math.round(py); if (px >= 0 && px < GW_F && py >= 0 && py < GH_F) g[py][px] = c; }
+    function at(px, py) { px = Math.round(px); py = Math.round(py); return (px >= 0 && px < GW_F && py >= 0 && py < GH_F) ? g[py][px] : ''; }
+    /* 몸통 테두리만 두른다 — 지느러미는 색이 살아 보이게 테두리를 두르지 않는다 */
+    function bodyOut() {
+      var add = [];
+      for (var yy = 0; yy < GH_F; yy++) for (var xx = 0; xx < GW_F; xx++) {
+        var c = g[yy][xx];
+        if (!c || c === 'o' || c === '4' || c === '5' || c === 'O') continue;
+        if (!at(xx - 1, yy) || !at(xx + 1, yy) || !at(xx, yy - 1) || !at(xx, yy + 1)) add.push([xx, yy]);
+      }
+      for (var a = 0; a < add.length; a++) g[add[a][1]][add[a][0]] = 'o';
+    }
+    var S_ = A.s || 'fish';
+    var cy = 8, x0 = 6, x1 = 25, ry = 4.6 * (A.h || 1);
+    if (S_ === 'long') { x0 = 4; ry = 2.2 * (A.h || 1); }
+    if (S_ === 'tuna') { x0 = 5; x1 = 25; ry = 5.0 * (A.h || 1); }
+    if (S_ === 'sword') { x0 = 5; x1 = 24; ry = 4.4 * (A.h || 1); }
+    if (S_ === 'round') { x0 = 9; x1 = 24; ry = 5.6 * (A.h || 1); }
+    var span = x1 - x0;
+    function prof(t) {
+      t = Math.max(0, Math.min(1, t));
+      if (S_ === 'long') return 0.72 + 0.28 * Math.pow(Math.sin(Math.PI * t), 0.5);
+      if (S_ === 'round') return 0.60 + 0.40 * Math.pow(Math.sin(Math.PI * t), 0.24);
+      if (S_ === 'tuna' || S_ === 'sword') {
+        if (t < 0.30) return 0.55 + 0.45 * (t / 0.30);
+        if (t < 0.74) return 1 - 0.14 * ((t - 0.30) / 0.44);
+        return 0.86 - 0.50 * Math.pow((t - 0.74) / 0.26, 1.25);
+      }
+      if (t < 0.26) return 0.52 + 0.48 * (t / 0.26);
+      if (t < 0.72) return 1 - 0.10 * ((t - 0.26) / 0.46);
+      return 0.90 - 0.48 * Math.pow((t - 0.72) / 0.28, 1.3);
+    }
+    function topAt(xx) { return cy - ry * prof((xx - x0) / span); }
+    function botAt(xx) { return cy + ry * prof((xx - x0) / span); }
+
+    /* ---------- 조개 ---------- */
+    if (S_ === 'shell') {
+      var hx2 = 14, hy2 = 14;
+      for (y = 1; y <= 13; y++) for (x = 2; x <= 26; x++) {
+        var ax = (x - hx2) / 10.6, ay = (y - hy2) / 12.0;
+        var dd = Math.sqrt(ax * ax + ay * ay);
+        var ang = Math.atan2(hy2 - y, x - hx2);
+        if (dd <= 1 && ang > 0.08 && ang < Math.PI - 0.08) {
+          set(x, y, Math.abs(Math.sin(ang * 11)) < 0.3 ? '2' : (dd < 0.42 ? '3' : '1'));
+        }
+      }
+      bodyOut();
+      set(13, 6, 'g'); set(14, 6, 'g'); set(13, 7, 'g'); set(14, 7, 'g');
+      set(12, 6, 'g'); set(15, 6, 'g'); set(12, 7, '6'); set(15, 7, '6');
+      set(12, 5, '9'); set(15, 5, '9'); set(13, 5, '9'); set(14, 5, '9');
+      return g;
+    }
+    /* ---------- 오징어 · 문어 ---------- */
+    if (S_ === 'squid' || S_ === 'octopus') {
+      var oct = S_ === 'octopus';
+      var mx = 14, my = oct ? 4.8 : 4.4, mrx = oct ? 5.4 : 3.4, mry = oct ? 3.8 : 2.4;
+      for (y = 0; y < 12; y++) for (x = 0; x < GW_F; x++) {
+        var qx = (x - mx) / mrx, qy = (y - my) / mry;
+        if (qx * qx + qy * qy <= 1) set(x, y, qy < -0.35 ? '2' : (qy > 0.42 ? '3' : '1'));
+      }
+      var legs = oct ? 8 : 7;
+      for (i = 0; i < legs; i++) {
+        var lx = mx - mrx + 1.2 + i * (2 * mrx - 2.4) / (legs - 1);
+        var ln = oct ? 8 : 9;
+        for (k = 1; k <= ln; k++) {
+          var sway = Math.sin(k * 0.66 + i * 1.5) * (0.5 + k * 0.32);
+          var px2 = lx + sway, py2 = my + mry * 0.55 + k;
+          set(px2, py2, k > ln - 3 ? '5' : '4');
+          set(px2 + (k > 2 ? 1 : 0), py2, '4');
+        }
+      }
+      bodyOut();
+      set(mx - 2, my - 1, '7'); set(mx - 1, my - 1, '7'); set(mx - 2, my, '8');
+      set(mx + 2, my - 1, '7'); set(mx + 3, my - 1, '7'); set(mx + 3, my, '8');
+      set(mx - 3, my - 2, '9'); set(mx + 2, my - 2, '9');
+      if (oct) { set(mx, my - 1, '2'); set(mx - 1, my + 1, '2'); set(mx + 1, my + 1, '2'); }
+      return g;
+    }
+    /* ---------- 해마 ---------- */
+    if (S_ === 'seahorse') {
+      var path = [[13, 2], [14, 2], [13, 3], [14, 3], [12, 3], [12, 4], [13, 4], [14, 4], [11, 5], [12, 5], [13, 5], [14, 5],
+        [11, 6], [12, 6], [13, 6], [14, 6], [11, 7], [12, 7], [13, 7], [11, 8], [12, 8], [13, 8],
+        [10, 9], [11, 9], [12, 9], [10, 10], [11, 10], [9, 10], [9, 11], [10, 11], [8, 11], [8, 12], [9, 12], [7, 12], [7, 13], [8, 13]];
+      for (i = 0; i < path.length; i++) set(path[i][0], path[i][1], '1');
+      /* 주둥이 */
+      set(15, 4, '1'); set(16, 4, '2'); set(17, 4, '2'); set(16, 3, '1'); set(15, 3, '1');
+      /* 등지느러미 */
+      for (i = 0; i < 5; i++) { set(15, 6 + i, '4'); set(16, 6 + i, i % 2 ? '5' : '4'); }
+      /* 배 하이라이트 */
+      for (i = 0; i < 4; i++) set(13, 6 + i, '3');
+      bodyOut();
+      set(13, 2, '7'); set(14, 2, '8'); set(14, 1, '9'); set(12, 2, '9'); set(12, 1, '2');
+      return g;
+    }
+
+    /* ---------- 몸통 ---------- */
+    for (x = x0; x <= x1; x++) {
+      var hh = ry * prof((x - x0) / span);
+      var yTop = Math.round(cy - hh), yBot = Math.round(cy + hh);
+      for (y = yTop; y <= yBot; y++) {
+        var v = (y - cy) / Math.max(0.6, hh);
+        set(x, y, v < -0.40 ? '2' : (v > 0.30 ? '3' : '1'));
+      }
+    }
+    /* ---------- 꼬리 ---------- */
+    if (A.tail === 'fork' || A.tail === 'crescent' || A.tail === 'fan') {
+      var tl = A.tail === 'crescent' ? 7 : 6;
+      for (i = 1; i <= tl; i++) {
+        var txx = x0 - i;
+        var gap = A.tail === 'fan' ? 0.15 : (A.tail === 'crescent' ? 2.0 + i * 0.95 : 1.0 + i * 0.5);
+        var band = A.tail === 'crescent' ? 1.6 + i * 0.15 : (A.tail === 'fan' ? 2.4 + i * 0.8 : 2.0 + i * 0.4);
+        var nb = Math.max(1, Math.round(band));
+        for (k = 0; k < nb; k++) {
+          set(txx, cy - gap - k, k === 0 ? '5' : '4');
+          set(txx, cy + gap + k, k === 0 ? '5' : '4');
+        }
+      }
+      /* 꼬리 뿌리 — 몸통과 이어지게 두 칸 두께로 채운다 */
+      for (i = 0; i <= 2; i++) {
+        var rootH = Math.round(ry * prof(0) * 0.9);
+        for (k = -rootH; k <= rootH; k++) set(x0 - i, cy + k, k === -rootH || k === rootH ? '5' : '4');
+      }
+    } else if (A.tail === 'ribbon') {
+      for (i = 1; i <= 9; i++) {
+        var wv2 = Math.sin(i * 0.62) * 2.0;
+        set(x0 - i, cy - 1 + wv2, '5');
+        set(x0 - i, cy + wv2, '4');
+        set(x0 - i, cy + 1 + wv2, i < 5 ? '4' : '');
+      }
+    }
+    /* ---------- 등지느러미 ---------- */
+    var ds = x0 + Math.round(span * 0.26), de = x0 + Math.round(span * 0.58);
+    if (A.dorsal === 'sail' || A.dorsal === 'spiky' || A.dorsal === 'small') {
+      for (x = ds; x <= de; x++) {
+        var tt = (x - ds) / Math.max(1, de - ds);
+        var fh = A.dorsal === 'sail' ? (1.0 + Math.sin(Math.PI * (0.2 + tt * 0.8)) * 4.0)
+          : A.dorsal === 'spiky' ? ((x % 2 === 0) ? 3.0 : 1.2)
+            : (1 + Math.sin(Math.PI * tt) * 1.6);
+        var tpx = Math.round(topAt(x)), nn = Math.max(1, Math.round(fh));
+        for (k = 1; k <= nn; k++) set(x, tpx - k, k === nn ? '5' : '4');
+      }
+    } else if (A.dorsal === 'ridge') {
+      for (x = x0 + 1; x <= x1 - 2; x++) { set(x, topAt(x) - 1, '4'); if (x % 3 === 0) set(x, topAt(x) - 2, '5'); }
+    }
+    /* ---------- 배지느러미 ---------- */
+    var as2 = x0 + Math.round(span * 0.42), ae2 = x0 + Math.round(span * 0.70);
+    for (x = as2; x <= ae2; x++) {
+      var tt2 = (x - as2) / Math.max(1, ae2 - as2);
+      var ah = 1 + Math.sin(Math.PI * tt2) * 2.0;
+      var bpx = Math.round(botAt(x)), nn2 = Math.max(1, Math.round(ah));
+      for (k = 1; k <= nn2; k++) set(x, bpx + k, k === nn2 ? '5' : '4');
+    }
+    /* ---------- 가슴지느러미 ---------- */
+    var pcx = x0 + Math.round(span * 0.60), pcy = Math.round(cy + ry * 0.26);
+    for (i = 0; i < 3; i++) { set(pcx + i, pcy + Math.round(i * 0.6), '4'); set(pcx + i + 1, pcy + Math.round(i * 0.6), '5'); }
+    /* ---------- 다리(폐어·도롱뇽) ---------- */
+    if (A.legs) {
+      [[x0 + 4, 1], [x1 - 6, -1], [x0 + 10, 1], [x1 - 11, -1]].forEach(function (L) {
+        var bx2 = L[0], by2 = Math.round(botAt(L[0])) + 1;
+        set(bx2, by2, '4'); set(bx2 + L[1], by2 + 1, '4'); set(bx2, by2 + 1, '5');
+      });
+    }
+    /* ---------- 가시(복어) ---------- */
+    if (S_ === 'round') {
+      for (i = 0; i < 16; i++) {
+        var an = i / 16 * Math.PI * 2;
+        var sx2 = 16.5 + Math.cos(an) * 6.8, sy2 = cy + Math.sin(an) * 6.1;
+        if (!at(sx2, sy2)) set(sx2, sy2, '5');
+      }
+    }
+
+    /* ---------- 무늬 ---------- */
+    var pat = A.pattern || 'none';
+    if (pat !== 'none') {
+      for (y = 0; y < GH_F; y++) for (x = 0; x < GW_F; x++) {
+        var c2 = g[y][x];
+        if (c2 !== '1' && c2 !== '2' && c2 !== '3') continue;
+        if (pat === 'scale') { if (x % 3 === 0 && y % 2 === 1) g[y][x] = '6'; }
+        else if (pat === 'stripe') { if (x % 4 === 1 && y < cy + 1) g[y][x] = '6'; }
+        else if (pat === 'wave') { if (Math.abs((y - cy) - Math.sin(x * 0.62) * 1.5) < 0.62 && y <= cy) g[y][x] = '6'; }
+        else if (pat === 'spot') { if (((x * 13 + y * 7) % 11) === 0 && y < cy + 1) g[y][x] = '6'; }
+        else if (pat === 'band') { if (Math.abs(y - cy) <= 0.55) g[y][x] = '6'; }
+        else if (pat === 'cloud') {
+          if (((x * 3 + y * 5) % 9) === 0) g[y][x] = '9';
+          else if (((x * 5 + y * 3) % 13) === 0) g[y][x] = '6';
+        } else if (pat === 'rainbow') {
+          g[y][x] = 'r' + Math.floor(((x * 17 + y * 29) % 300) / 30);
+        }
+      }
+    }
+    bodyOut();
+
+    /* ---------- 아가미 · 입 · 눈 ---------- */
+    var gx2 = Math.round(x0 + span * 0.66);
+    for (i = -2; i <= 2; i++) set(gx2 - Math.abs(i) * 0.4, cy + i, '2');
+    var mY = Math.round(cy + ry * 0.26);
+    set(x1, mY, 'o'); set(x1 - 1, mY, 'o');
+    if (A.bill) { for (i = 1; i <= 4; i++) { set(x1 + i, cy, '2'); set(x1 + i, cy + 1, 'o'); } }
+    var ex = Math.round(x0 + span * 0.80), ey = Math.round(cy - ry * 0.30);
+    set(ex, ey, '7'); set(ex + 1, ey, '7');
+    set(ex, ey + 1, '7'); set(ex + 1, ey + 1, '8');
+    set(ex + 1, ey - 1, '9');
+    /* 비늘 하이라이트 */
+    set(Math.round(x0 + span * 0.52), Math.round(cy - ry * 0.55), '9');
+    set(Math.round(x0 + span * 0.56), Math.round(cy - ry * 0.55), '9');
+    return g;
+  }
+  /* 물고기 한 마리를 화면에 그린다 — lenPx 는 꼬리부터 주둥이까지 길이 */
+  function drawFishPix(ctx, x, y, lenPx, id, opt) {
+    opt = opt || {};
+    var A = fishArtOf(id);
+    var grid = fishGrid(A);
+    var p = Math.max(1, Math.round(lenPx / GW_F));
+    var w = GW_F * p, h = GH_F * p;
+    var pal = {}, k;
+    for (k in FART_DEF) pal[k] = FART_DEF[k];
+    if (A.p) for (k in A.p) pal[k] = A.p[k];
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    if (opt.rot) ctx.rotate(opt.rot);
+    if (opt.flip) ctx.scale(-1, 1);
+    if (opt.alpha !== undefined) ctx.globalAlpha = opt.alpha;
+    if (A.glow) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      var gr = ctx.createRadialGradient(0, 0, 1, 0, 0, w * 0.62);
+      gr.addColorStop(0, A.glow); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = (opt.alpha === undefined ? 1 : opt.alpha) * 0.30;
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, w * 0.62, 0, 7); ctx.fill();
+      ctx.restore();
+    }
+    var x0p = -Math.round(w / 2), y0p = -Math.round(h / 2);
+    for (var gy = 0; gy < GH_F; gy++) {
+      for (var gx = 0; gx < GW_F; gx++) {
+        var ch = grid[gy][gx];
+        if (!ch) continue;
+        ctx.fillStyle = pal[ch] || pal[1];
+        ctx.fillRect(x0p + gx * p, y0p + gy * p, p, p);
+      }
+    }
+    if (A.lamp) {
+      ctx.fillStyle = pal.g;
+      ctx.fillRect(x0p + 22 * p, y0p + 1 * p, p, p);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255,235,160,0.5)';
+      ctx.beginPath(); ctx.arc(x0p + 22.5 * p, y0p + 1.5 * p, p * 2.4, 0, 7); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    return { w: w, h: h };
+  }
   function fishTable(place) {
     var t = town();
     if (place === 'sea' || (t === 'sea')) return FISH.sea;
     if (place === 'oasis') return FISH.desert;
     if (place === 'sky') return FISH.sky;
     return FISH[t] || FISH.byeolbit;
+  }
+  /* 검수용 — 모든 어종을 한 판에 그려 본다 (게임 화면에는 나오지 않는다) */
+  function fishGallery(cv) {
+    var ids = [], seen = {};
+    for (var t in FISH) {
+      FISH[t].forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; ids.push(f); } });
+    }
+    var cols = 4, cw = 168, ch = 104;
+    var rows = Math.ceil(ids.length / cols);
+    cv.width = cols * cw; cv.height = rows * ch;
+    var ctx = cv.getContext('2d');
+    var grd = ctx.createLinearGradient(0, 0, 0, cv.height);
+    grd.addColorStop(0, '#16222c'); grd.addColorStop(1, '#0a1016');
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, cv.width, cv.height);
+    ids.forEach(function (f, i) {
+      var cx = (i % cols) * cw + cw / 2, cy = Math.floor(i / cols) * ch + ch / 2 - 8;
+      drawFishPix(ctx, cx, cy, 86, f.id, {});
+      ctx.fillStyle = '#ffe9bc'; ctx.font = '700 13px "Pretendard",system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(f.n, cx, cy + 44);
+      ctx.fillStyle = '#8fa6b8'; ctx.font = '500 10px "Pretendard",system-ui,sans-serif';
+      ctx.fillText(f.id + ' · ' + f.price + 'G', cx, cy + 59);
+    });
+    return ids.length;
   }
   function cropList(place) {
     var t = town();
@@ -238,6 +639,8 @@
     try { if (reelOff) { reelOff(); reelOff = null; } } catch (e3) {}
     LIFE.mode = ''; LIFE.phase = '';
     LIFE.hold = false; LIFE.fish = null; LIFE.zone = null;
+    LIFE.dad = null; LIFE.jump = null; LIFE.dadRes = null;
+    try { var dp = $('lifeDadPick'); if (dp) dp.hidden = true; } catch (e4) {}
     try { hideBar(); } catch (e4) {}
     try { RG.save && RG.save(); } catch (e) {}
   }
@@ -402,8 +805,284 @@
     sfx(f2.price >= 120 ? 'fanfare' : 'coin');
     toast(f2.ico + ' ' + f2.n + '을(를) 낚았다! (' + f2.size + ')');
     try { if (RG_ALBUM && f2.price >= 150) RG_ALBUM.add('🐟', '큰 물고기', '물 위로 튀어 오른 것은 생각보다 무거웠다. 손아귀에 남은 비늘을 오래 들여다보았다.'); } catch (e) {}
+    /* 물고기가 물에서 튀어 오르는 연출 — 찌 자리에서 물보라와 함께 세라(와 아빠) 쪽으로 */
+    LIFE.jump = { f: f2, t0: Date.now(), dur: LIFE.dad ? 1200 : 1050 };
+    if (LIFE.dad) {
+      LIFE.phase = 'dadtalk';
+      later(function () { if (LIFE.mode === 'fish') drawFishBar('dadtalk'); }, 1050);
+      return;
+    }
     LIFE.phase = 'waitagain';
     endTryOrNext();
+  }
+  /* ---------------- 라이벌 생활 · 이달의 판매 경쟁 ---------------- */
+  var RIVALS = [
+    { id: 'lea', n: '레아', town: 'byeolbit', ico: '👑' },
+    { id: 'kailyn', n: '카일린', town: 'byeolbit', ico: '⚔️' },
+    { id: 'marina', n: '마리나', town: 'port', ico: '⚓' },
+    { id: 'yuna', n: '유나', town: 'onsen', ico: '♨️' },
+    { id: 'zahira', n: '자히라', town: 'desert', ico: '🌴' },
+    { id: 'edel', n: '에델', town: 'sky', ico: '💎' }
+  ];
+  /* 마을별 라이벌이 실제로 낚시·밭일을 하는 자리 */
+  var RIVAL_SPOT = {
+    byeolbit: { id: 'kailyn', x: 4.6, y: 25.2, act: 'farm', face: 'up' },
+    port: { id: 'marina', x: 29.6, y: 24.4, act: 'fish', face: 'down' },
+    onsen: { id: 'yuna', x: 34.4, y: 13.2, act: 'farm', face: 'up' },
+    desert: { id: 'zahira', x: 9.6, y: 21.6, act: 'fish', face: 'down' },
+    sky: { id: 'edel', x: 16.4, y: 20.6, act: 'farm', face: 'up' }
+  };
+  var RIVAL_TALK = {
+    fish: ['이번 달 어획왕은 나야. 뱃전에서 기다려 봐.', '찌가 가라앉는 순간이 제일 좋아. 넌 어때?',
+      '오늘은 큰 놈이 물었다. 손이 아직 얼얼해.', '바다는 달마다 다른 얼굴을 보여 줘.'],
+    farm: ['이번 달 특급 채소는 내가 1등 할 거야.', '흙을 만지면 머리가 맑아져. 너도 해 볼래?',
+      '황금빛으로 여무는 순간을 알면 못 참아.', '물은 아침에 줘. 그래야 잎이 단단해져.']
+  };
+  function rvHash(str) {
+    var h = 2166136261, i;
+    for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return (h % 10000) / 10000;
+  }
+  function rivalTotal(key, id, age) {
+    var a = rvHash(key + '|' + id), b = rvHash(id + '#' + key);
+    var base = 380 + a * 520;
+    return Math.round(base * (1 + Math.min(12, age || 10) * 0.055) * (0.88 + b * 0.24));
+  }
+  function mkt() {
+    var s = S(); if (!s) return null;
+    if (!s.village) s.village = {};
+    var v = s.village, key = monthKey();
+    if (!v.market || typeof v.market !== 'object') v.market = { key: key, me: 0, r: {} };
+    var M = v.market;
+    if (M.key !== key) {
+      settleMarket(M);
+      M.key = key; M.me = 0; M.r = {};
+    }
+    if (typeof M.me !== 'number') M.me = 0;
+    if (!M.r) M.r = {};
+    RIVALS.forEach(function (r) {
+      if (typeof M.r[r.id] !== 'number') M.r[r.id] = rivalTotal(key, r.id, s.age);
+    });
+    return M;
+  }
+  function marketRows(M) {
+    var s = S() || {};
+    var rows = [{ id: 'me', n: s.name || '세라', ico: '👑', v: M.me || 0, me: 1 }];
+    RIVALS.forEach(function (r) { rows.push({ id: r.id, n: r.n, ico: r.ico, v: M.r[r.id] || 0 }); });
+    rows.sort(function (a, b) { return b.v - a.v; });
+    return rows;
+  }
+  function settleMarket(M) {
+    if (!M || !M.key || !(M.me > 0)) return;
+    var rows = marketRows(M);
+    if (rows[0] && rows[0].me) {
+      var gold = 260 + Math.round(M.me * 0.14);
+      try { RG.addGold(gold); } catch (e) { var s0 = S(); if (s0) s0.gold = (s0.gold || 0) + gold; }
+      try { var s1 = S(); if (s1) s1.fame = Math.min(20, (s1.fame || 0) + 2); } catch (e2) {}
+      toast('🏆 지난달 수확·판매 경쟁 1위! 상금 ' + gold + 'G · 마을 명성 +2');
+      try { RG_ALBUM && RG_ALBUM.add('🏆', '이달의 수확왕', '시장 장부 맨 윗줄에 내 이름이 섰다. 레아가 다음 달엔 두고 보자며 웃었다.'); } catch (e3) {}
+    }
+  }
+  function marketAdd(v) {
+    var M = mkt(); if (!M) return;
+    M.me = (M.me || 0) + Math.max(0, Math.round(v || 0));
+  }
+  /* 시장·교역·수확물 화면 맨 위에 붙는 순위표 */
+  function marketHtml(opt) {
+    marketCss();
+    var M = mkt(); if (!M) return '';
+    var rows = marketRows(M), myRank = 0, i;
+    for (i = 0; i < rows.length; i++) if (rows[i].me) myRank = i + 1;
+    var top = rows[0] || { n: '-', v: 0 };
+    var max = Math.max(1, top.v);
+    var EN = (window.LANG === 'en');
+    var myLine = EN
+      ? 'My rank <b>' + myRank + '</b> · sold this month <b>' + Math.round(M.me) + 'G</b>' +
+        (myRank === 1 ? ' <i class="win">1st!</i>' : ' · 1st ' + top.n + ' ' + Math.round(top.v) + 'G')
+      : '내 순위 <b>' + myRank + '위</b> · 이번 달 판매 <b>' + Math.round(M.me) + 'G</b>' +
+        (myRank === 1 ? ' <i class="win">1위!</i>' : ' · 1위 ' + top.n + ' ' + Math.round(top.v) + 'G');
+    var h = '<div class="mkt3">' +
+      '<div class="mkt3-t">🏆 ' + (EN ? "This Month's Harvest & Sales Race" : '이달의 수확·판매 경쟁') + ' <span>' + (opt && opt.month || '') + '</span></div>' +
+      '<div class="mkt3-my">' + myLine + '</div>';
+    rows.forEach(function (r, k) {
+      var pct = Math.round(r.v / max * 100);
+      h += '<div class="mkt3-r' + (r.me ? ' me' : '') + '"><span class="mkt3-n">' + (k + 1) + '. ' + r.ico + ' ' + r.n + '</span>' +
+        '<span class="mkt3-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<b class="mkt3-v">' + Math.round(r.v) + 'G</b></div>';
+    });
+    h += '<p class="mkt3-note">물고기·특수 채소를 팔면 내 실적에 쌓입니다. 달이 바뀔 때 1위면 상금과 마을 명성을 받습니다.</p></div>';
+    return h;
+  }
+  function marketCss() {
+    if ($('lifeMktCss')) return;
+    var st = document.createElement('style');
+    st.id = 'lifeMktCss';
+    st.textContent =
+      '.mkt3{margin:6px 0 8px;padding:9px 10px 7px;border-radius:12px;background:linear-gradient(180deg,rgba(58,42,24,.92),rgba(34,24,16,.96));border:1px solid rgba(255,214,140,.34)}' +
+      '.mkt3-t{font:800 12.5px "Pretendard",system-ui,sans-serif;color:#ffe2a8;display:flex;justify-content:space-between}' +
+      '.mkt3-t span{font:600 10.5px "Pretendard",sans-serif;color:#c8b48a}' +
+      '.mkt3-my{margin:4px 0 6px;font:600 11px "Pretendard",system-ui,sans-serif;color:#e8d8bc}' +
+      '.mkt3-my b{color:#ffe9a8}.mkt3-my i.win{font-style:normal;color:#7ae08a;font-weight:800}' +
+      '.mkt3-r{display:flex;align-items:center;gap:6px;margin:2px 0;font:600 10.5px "Pretendard",system-ui,sans-serif;color:#cfc2ac}' +
+      '.mkt3-r.me{color:#ffe9bc}' +
+      '.mkt3-n{flex:0 0 92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.mkt3-bar{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}' +
+      '.mkt3-bar i{display:block;height:100%;background:linear-gradient(90deg,#8fd8a0,#4ea86a)}' +
+      '.mkt3-r.me .mkt3-bar i{background:linear-gradient(90deg,#ffe2a8,#e0a44a)}' +
+      '.mkt3-v{flex:0 0 52px;text-align:right;color:#ffe9a8}' +
+      '.mkt3-note{margin:5px 0 0;font:500 9.5px "Pretendard",system-ui,sans-serif;color:#a89a84;line-height:1.4}';
+    document.head.appendChild(st);
+  }
+  /* 마을 라이벌 — 낚싯대를 드리우거나 밭을 가꾸고, 다가가면 경쟁 대사를 건넨다 */
+  /* 밭 앞에서 실제로 몸을 쓰는 동작 — 도구·흙먼지·물줄기·뽑아 올린 작물 */
+  function drawGardenMotion(ctx, X, Y, ts, now, T2) {
+    var gm = LIFE.gm;
+    if (!gm) return;
+    var q = (now - gm.t0) / gm.dur;
+    if (q < 0 || q >= 1) { LIFE.gm = null; return; }
+    var sp = spotOf(), rect = (LIFE.place === 'local' ? sp.plots : sp.plots);
+    if (!rect) return;
+    var gx = X(rect.x + rect.w * 0.5), gy = Y(rect.y + 0.92);
+    var px = T2 ? X(T2.px + 0.5) : gx, py = T2 ? Y(T2.py + 1) : gy;
+    var handX = px + 6, handY = py - 24;
+    var bob = Math.sin(q * Math.PI);
+
+    if (gm.kind === 'water') {
+      /* 물뿌리개를 들고 밭 쪽으로 기울인다 */
+      var tip = Math.sin(Math.min(1, q * 2.2) * Math.PI * 0.5);
+      ctx.save();
+      ctx.translate(handX, handY);
+      ctx.rotate(0.5 * tip);
+      ctx.fillStyle = '#9fb6c8'; ctx.fillRect(-3, -3, 8, 7);
+      ctx.fillStyle = '#cfe0ee'; ctx.fillRect(-3, -3, 8, 2);
+      ctx.fillStyle = '#7f96a8'; ctx.fillRect(5, -1, 7, 3);
+      ctx.fillStyle = '#6f8494'; ctx.fillRect(-5, -1, 3, 2);
+      ctx.restore();
+      /* 물줄기 — 손에서 밭으로 포물선 */
+      for (var w = 0; w < 26; w++) {
+        var tt = ((q * 2.6 + w * 0.037) % 1);
+        var x0 = handX + 12, y0 = handY - 2;
+        var bx = x0 + (gx - x0) * tt;
+        var by = y0 + (gy - y0) * tt * tt + Math.sin(tt * Math.PI) * 6;
+        ctx.fillStyle = 'rgba(150,220,255,' + (0.75 * (1 - Math.abs(tt - 0.5))).toFixed(2) + ')';
+        ctx.fillRect(bx, by, 2, 3);
+      }
+      ctx.strokeStyle = 'rgba(160,225,255,0.5)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(gx, gy, 16, 5, 0, 0, 7); ctx.stroke();
+    } else if (gm.kind === 'dig' || gm.kind === 'seed' || gm.kind === 'weed' || gm.kind === 'pest') {
+      /* 허리를 숙여 호미질 / 손으로 톡톡 */
+      var sw = Math.sin(q * Math.PI * 3);
+      var tipX = handX + 9 + sw * 4, tipY = handY + 15 + Math.abs(sw) * 3;
+      if (gm.kind === 'dig' || gm.kind === 'weed') {
+        ctx.strokeStyle = '#6b4a2e'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(tipX, tipY); ctx.stroke();
+        ctx.fillStyle = '#b8bcc6'; ctx.fillRect(tipX - 1, tipY, 6, 3);
+      } else {
+        ctx.strokeStyle = '#e8c49a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(handX + 8, handY + 10 + Math.abs(sw) * 2); ctx.stroke();
+      }
+      /* 흙먼지 */
+      for (var d = 0; d < 7; d++) {
+        var dtt = ((q * 3 + d * 0.14) % 1);
+        var dx2 = gx + Math.sin(d * 2.1) * (6 + dtt * 16);
+        var dy2 = gy - dtt * 12 + dtt * dtt * 10;
+        ctx.fillStyle = 'rgba(150,112,70,' + (0.7 * (1 - dtt)).toFixed(2) + ')';
+        ctx.fillRect(dx2, dy2, 2, 2);
+      }
+      if (gm.kind === 'pest') {
+        for (var b2 = 0; b2 < 3; b2++) {
+          var bt = ((q * 2.4 + b2 * 0.3) % 1);
+          ctx.fillStyle = 'rgba(90,180,90,' + (0.8 * (1 - bt)).toFixed(2) + ')';
+          ctx.fillRect(gx + Math.sin(bt * 6 + b2) * 12, gy - 6 - bt * 16, 2, 2);
+        }
+      }
+    } else if (gm.kind === 'harvest') {
+      /* 두 손으로 쑥 뽑아 머리 위로 툭 — 뽑힌 작물이 포물선을 그린다 */
+      var pull = Math.min(1, q * 1.8);
+      var hx2 = px, hy2 = py - 54 - pull * 12;
+      /* 빛무리(테두리만) — 뽑힌 작물을 가리지 않게 */
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(255,246,200,' + (0.5 * (1 - q)).toFixed(2) + ')'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(hx2, hy2 + 10, 18 + 12 * q, 0, 7); ctx.stroke(); ctx.restore();
+      if (gm.crop) {
+        try { drawCropMature(ctx, hx2, hy2 + 16, ts * 1.35, gm.crop, now); } catch (eC) {}
+      }
+      for (var s2 = 0; s2 < 10; s2++) {
+        var st = ((q * 2.2 + s2 * 0.1) % 1);
+        ctx.fillStyle = 'rgba(255,246,190,' + (0.8 * (1 - st)).toFixed(2) + ')';
+        ctx.fillRect(px - 10 + Math.sin(s2 * 2.2) * 16, py - 30 - st * 34, 2, 2);
+      }
+      /* 뽑힌 자리의 흙먼지 */
+      for (var h3 = 0; h3 < 8; h3++) {
+        var ht = ((q * 2 + h3 * 0.12) % 1);
+        ctx.fillStyle = 'rgba(150,112,70,' + (0.65 * (1 - ht)).toFixed(2) + ')';
+        ctx.fillRect(gx + Math.sin(h3 * 2.7) * (4 + ht * 14), gy - ht * 10, 2, 2);
+      }
+    }
+  }
+  function drawRivals(ctx, X, Y, ts, now, id, T2) {
+    var rs = RIVAL_SPOT[id];
+    if (!rs || !window.RG_PIX) return;
+    var PXR = window.RG_PIX;
+    var spr = null;
+    try { spr = PXR.rival(rs.id, {}, rs.face === 'up' ? 'up' : 'down', Math.floor(now / 520) % 2); } catch (e) {}
+    if (!spr) return;
+    var cx = X(rs.x + 0.5), cy = Y(rs.y + 1);
+    var sc = PXR.fitH(spr, PXR.peerPx ? PXR.peerPx('teen') + 3 : 44);
+    PXR.footShadow(ctx, cx, cy - 1, ts, 0.28);
+    PXR.drawSpr(ctx, spr, cx, cy, sc, false);
+    if (rs.act === 'fish') {
+      /* 낚싯대 + 줄 + 찌 */
+      var hx = cx + 6, hy = cy - 24;
+      var tipX = hx + 13, tipY = hy - 22;
+      ctx.strokeStyle = '#7a5a38'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tipX, tipY); ctx.stroke();
+      var bx = cx + 34, by = cy + 4 + Math.sin(now / 430) * 1.2;
+      ctx.strokeStyle = 'rgba(245,245,255,0.55)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.quadraticCurveTo((tipX + bx) / 2, tipY - 8, bx, by); ctx.stroke();
+      ctx.fillStyle = '#e05545'; ctx.fillRect(bx - 1.5, by - 5, 3, 5);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (var r2 = 0; r2 < 2; r2++) {
+        var ph = ((now / 1100 + r2 / 2) % 1);
+        ctx.strokeStyle = 'rgba(220,248,255,' + (0.2 * (1 - ph)).toFixed(2) + ')';
+        ctx.beginPath(); ctx.ellipse(bx, by + 2, 5 + ph * 18, 1.5 + ph * 5, 0, 0, 7); ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      /* 호미질 — 흙먼지 */
+      var sw = Math.sin(now / 320);
+      var hx2 = cx + 8, hy2 = cy - 20;
+      ctx.strokeStyle = '#6b4a2e'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(hx2, hy2); ctx.lineTo(hx2 + 10 + sw * 3, hy2 + 14 + sw * 2); ctx.stroke();
+      ctx.fillStyle = '#b8bcc6'; ctx.fillRect(hx2 + 8 + sw * 3, hy2 + 14 + sw * 2, 6, 3);
+      if (sw > 0.4) {
+        for (var d2 = 0; d2 < 4; d2++) {
+          ctx.fillStyle = 'rgba(150,110,70,' + (0.5 * sw).toFixed(2) + ')';
+          ctx.fillRect(hx2 + 12 + d2 * 2, hy2 + 18 + (d2 % 2) * 2, 2, 2);
+        }
+      }
+    }
+    /* 다가가면 경쟁 대사 */
+    if (T2) {
+      var d = Math.abs(T2.px - rs.x) + Math.abs(T2.py - rs.y);
+      if (d <= 2.4 && !LIFE.mode) {
+        var lines = RIVAL_TALK[rs.act] || RIVAL_TALK.farm;
+        var ln = lines[Math.floor(now / 5200) % lines.length];
+        ctx.font = '600 ' + Math.max(10, Math.round(ts * 0.31)) + 'px "Pretendard",system-ui,sans-serif';
+        var tw = ctx.measureText(ln).width + 12;
+        var bxx = Math.max(4, Math.min(cx - tw / 2, (ctx.canvas ? ctx.canvas.clientWidth : 400) - tw - 4));
+        var byy = cy - 64;
+        ctx.fillStyle = 'rgba(16,12,20,0.86)';
+        ctx.beginPath();
+        ctx.moveTo(bxx + 8, byy); ctx.lineTo(bxx + tw - 8, byy);
+        ctx.quadraticCurveTo(bxx + tw, byy, bxx + tw, byy + 8);
+        ctx.lineTo(bxx + tw, byy + 20); ctx.quadraticCurveTo(bxx + tw, byy + 28, bxx + tw - 8, byy + 28);
+        ctx.lineTo(bxx + 8, byy + 28); ctx.quadraticCurveTo(bxx, byy + 28, bxx, byy + 20);
+        ctx.lineTo(bxx, byy + 8); ctx.quadraticCurveTo(bxx, byy, bxx + 8, byy); ctx.fill();
+        ctx.fillStyle = '#ffe9bc'; ctx.textAlign = 'center';
+        ctx.fillText(ln, bxx + tw / 2, byy + 19);
+      }
+    }
   }
   function drawFishBar(phase) {
     var tries = LIFE.tries;
@@ -416,11 +1095,13 @@
     if (phase === 'cast') {
       html += '<p class="l2-note">낚싯대를 휘둘러 물 위로 던집니다… 찌가 떨리다 멈추면 입질입니다.</p>' +
         '<div class="l2-water"><b class="l2-bob" id="l2bite">🎣</b></div>' +
-        '<div class="l2-btns"><button class="l2b main" disabled>던지는 중…</button></div>';
+        '<div class="l2-btns"><button class="l2b main" disabled>던지는 중…</button></div>' +
+        (dadSpot() && !LIFE.dad ? '<div class="l2-btns"><button class="l2b alt-dad" data-l2="dadpick">🎣 아빠와 함께 낚시한다</button></div>' : '');
     } else if (phase === 'bite') {
       html += '<p class="l2-note">찌가 둥실 떠 있습니다. <b class="l2-hint">입질이 오면 화면이 붉어지고 챌질 버튼이 열립니다.</b></p>' +
         '<div class="l2-water"><b class="l2-bob" id="l2bite">🎣</b></div>' +
-        '<div class="l2-btns"><button class="l2b main" disabled>기다리는 중…</button><button class="l2b" data-l2="stop">그만두기</button></div>';
+        '<div class="l2-btns"><button class="l2b main" disabled>기다리는 중…</button><button class="l2b" data-l2="stop">그만두기</button></div>' +
+        (dadSpot() && !LIFE.dad ? '<div class="l2-btns"><button class="l2b alt-dad" data-l2="dadpick">🎣 아빠와 함께 낚시한다</button></div>' : '');
     } else if (phase === 'hook') {
       html += '<p class="l2-note l2-alert">입질! 지금 챌질하세요!</p>' +
         '<div class="l2-timeout"><b id="l2hookbar" style="width:100%"></b></div>' +
@@ -433,6 +1114,26 @@
         '<div class="l2-btns"><button class="l2b main big" id="l2reel">🌀 릴 감기 (누르고 있기)</button></div>';
     } else if (phase === 'waitagain') {
       html += '<p class="l2-note">다음 입질을 기다립니다…</p><div class="l2-btns"><button class="l2b" disabled>잠시 후…</button></div>';
+    } else if (phase === 'dadtalk') {
+      var df = (LIFE.got[LIFE.got.length - 1] || {});
+      var line = LIFE.dad && LIFE.dad.kind === 'boat'
+        ? '아빠: “이 바다에서 이만한 걸 올리다니! …잡아라, 내가 뒤를 받칠게.”'
+        : '아빠: “줄이 팽팽하더라. …잘했어, 딸.”';
+      html += '<p class="l2-note"><b class="l2-hint">🎣 ' + (df.ico || '🐟') + ' ' + (df.n || '물고기') + '</b> — ' + line + '</p>' +
+        '<p class="l2-note">아빠가 옆에서 함빡 웃습니다. 어떻게 대답할까요?</p>' +
+        '<div class="l2-btns"><button class="l2b main" data-l2="dadtalk:boast">😤 자랑한다</button>' +
+        '<button class="l2b" data-l2="dadtalk:hold">🤝 손을 잡는다</button></div>' +
+        '<div class="l2-btns"><button class="l2b" data-l2="dadtalk:give">🎁 아빠에게 드린다</button></div>';
+    } else if (phase === 'dadout') {
+      var dr = LIFE.dadRes || {};
+      html += '<p class="l2-note"><b class="l2-hint">🎣 ' + (dr.title || '함께한 낚시') + '</b></p>' +
+        '<p class="l2-note">' + (dr.line || '') + '</p>' +
+        '<div class="l2-seeds"><button disabled>💛 부녀 애정 +' + (dr.aff || 0) + '</button>' +
+        '<button disabled>😌 피로 ' + (dr.stress || 0) + '</button>' +
+        (dr.sense ? '<button disabled>✨ 감수성 +' + dr.sense + '</button>' : '') +
+        (dr.hp ? '<button disabled>❤️ 체력 +' + dr.hp + '</button>' : '') + '</div>' +
+        '<div class="l2-btns"><button class="l2b" data-l2="pantry">🎒 수확물 보기</button>' +
+        '<button class="l2b main" data-l2="exit">닫기</button></div>';
     } else if (phase === 'done') {
       html += '<p class="l2-note">' + (LIFE.got.length ? '낚시를 마쳤습니다. 잡은 물고기는 팬트리에서 팔거나 선물할 수 있어요.' : '오늘은 입질이 없었습니다. 다음에 다시 와 보세요.') + '</p>';
       if (LIFE.got.length) {
@@ -443,6 +1144,10 @@
     setBar(html, {
       hook: function () { hook(); },
       pull: function () { hook(); },
+      dadpick: function () { dadPick(); },
+      'dadtalk:boast': function () { dadAnswer('boast'); },
+      'dadtalk:hold': function () { dadAnswer('hold'); },
+      'dadtalk:give': function () { dadAnswer('give'); },
       stop: function () {
         /* 이미 끝난 화면에서 한 번 더 누르면 그대로 닫는다 */
         if (LIFE.phase === 'done' || LIFE.phase === 'waitagain') { close(); return; }
@@ -470,6 +1175,104 @@
       };
     }
     if (phase === 'hook') sfx('notify');
+  }
+
+  /* ---------------- 아빠와 함께하는 낚시 ---------------- */
+  /* 항구·비밀섬·먼바다에서만 아빠를 부를 수 있다 */
+  function dadSpot() {
+    var t = town();
+    return t === 'port' || t === 'island' || t === 'sea';
+  }
+  function dadCss() {
+    if ($('lifeDadCss')) return;
+    var st = document.createElement('style');
+    st.id = 'lifeDadCss';
+    st.textContent =
+      '.dadpick{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,6,14,.72);backdrop-filter:blur(2px);padding:14px}' +
+      '.dadpick[hidden]{display:none}' +
+      '.dadpick .dp-box{width:100%;max-width:320px;border-radius:16px;padding:14px 13px 12px;background:linear-gradient(180deg,rgba(38,26,44,.98),rgba(22,15,28,.99));border:1px solid rgba(255,220,160,.34);box-shadow:0 12px 40px rgba(0,0,0,.55)}' +
+      '.dadpick .dp-t{font:800 15px "Pretendard",system-ui,sans-serif;color:#ffe9bc;text-align:center}' +
+      '.dadpick .dp-n{margin:5px 0 10px;font:500 11.5px "Pretendard",system-ui,sans-serif;color:#cbbcd8;text-align:center}' +
+      '.dadpick button.dp-card{display:block;width:100%;margin:0 0 7px;padding:10px 11px;border-radius:12px;text-align:left;border:1px solid rgba(255,220,160,.3);background:linear-gradient(180deg,rgba(255,214,140,.16),rgba(255,214,140,.07));color:#ffe9bc;font:700 12.5px "Pretendard",system-ui,sans-serif;cursor:pointer}' +
+      '.dadpick button.dp-card em{display:block;margin-top:3px;font:500 10.5px "Pretendard",system-ui,sans-serif;font-style:normal;color:#d7c9e2;line-height:1.45}' +
+      '.dadpick button.dp-card i{display:block;margin-top:3px;font:600 10px "Pretendard",system-ui,sans-serif;font-style:normal;color:#a8e0c0}' +
+      '.dadpick button.dp-cancel{width:100%;padding:8px;border-radius:10px;border:none;background:rgba(255,255,255,.07);color:#bfb0cc;font:600 11px "Pretendard",system-ui,sans-serif;cursor:pointer}' +
+      '.life2 button.l2b.alt-dad{background:linear-gradient(180deg,rgba(255,190,150,.26),rgba(220,130,110,.18));border-color:rgba(255,190,150,.5);color:#ffdcc4}';
+    document.head.appendChild(st);
+  }
+  function dadPick() {
+    dadCss();
+    var layer = $('townLayer'); if (!layer) return;
+    var el = $('lifeDadPick');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'lifeDadPick'; el.className = 'dadpick';
+      layer.appendChild(el);
+    }
+    el.innerHTML = '<div class="dp-box">' +
+      '<div class="dp-t">🎣 아빠와 함께 낚시한다</div>' +
+      '<p class="dp-n">어떤 낚시를 함께할까요?</p>' +
+      '<button class="dp-card" data-dp="boat">⛵ 배낚시 — 배를 타고 바다로<em>아빠와 나란히 뱃전에 앉아 낚싯대를 드리웁니다.</em><i>먼바다 어종 · 참치 · 새치 · 대왕문어</i></button>' +
+      '<button class="dp-card" data-dp="shore">🎣 바다낚시 — 부두·백사장에서<em>물가에 나란히 서서 아빠와 겨루듯 낚싯대를 드리웁니다.</em><i>연안 어종 · 돔 · 청어 · 고등어</i></button>' +
+      '<button class="dp-cancel" data-dp="cancel">그만두기</button></div>';
+    el.hidden = false;
+    el.querySelectorAll('[data-dp]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-dp');
+        el.hidden = true; sfx('click');
+        if (k === 'cancel') return;
+        startDad(k);
+      };
+    });
+  }
+  function startDad(kind) {
+    if (LIFE.mode !== 'fish') return;
+    var fromTown = town();
+    var target = kind === 'boat' ? 'sea' : (fromTown === 'island' ? 'island' : 'port');
+    stopBite(); stopFight(); clearTimers();
+    LIFE.dad = { kind: kind === 'boat' ? 'boat' : 'shore', from: fromTown };
+    if (target !== fromTown) { try { RG_TOWN.set(target, null); } catch (e0) {} }
+    var sp = (SPOT[target] || SPOT.port).fish;
+    var t = tstate();
+    if (t) { t.held = null; t.path = []; t.px = sp.x; t.py = sp.y; t.dir = sp.dir; t.face = 1; }
+    LIFE.place = target; LIFE.tries = 3; LIFE.got = []; LIFE.fish = null; LIFE.jump = null;
+    LIFE.phase = 'cast'; LIFE.t0 = performance.now();
+    sfx('ok');
+    drawFishBar('cast');
+    toast(kind === 'boat' ? '⛵ 아빠와 배를 타고 바다로 나갔습니다' : '🎣 아빠와 나란히 물가에 섰습니다');
+    later(function () { if (LIFE.mode === 'fish' && LIFE.phase === 'cast') startBite(); }, 950);
+  }
+  var DAD_LINE = {
+    boast: { line: '“아빠! 봤어? 내가 잡았어!” — 아빠가 엄지를 치켜들고 크게 웃었다.', title: '자랑하는 딸',
+      memo: '아빠가 웃음보를 터뜨렸다. 이 바다에서 그 웃음소리를 처음 들었다.' },
+    hold: { line: '말없이 아빠의 손을 잡았다. 손바닥이 낚싯대 자국으로 따뜻했다.', title: '잡은 손',
+      memo: '낚싯대를 쥐던 손과 내 손이 같은 자리에 굳은살이 있었다.' },
+    give: { line: '“아빠가 드세요.” 아빠가 한참 물끄러미 보다가 조용히 웃었다.', title: '아빠에게 드린 물고기',
+      memo: '아빠는 그 물고기를 놓지 않고 집까지 들고 갔다.' }
+  };
+  function dadAnswer(which) {
+    var s = S(); if (!s) return;
+    if (!s.village) s.village = {};
+    var v = s.village;
+    if (!v.npc) v.npc = {};
+    var key = monthKey();
+    var first = v.dadFish !== key;
+    var aff = first ? 6 : 2, stress = first ? -14 : -6, sense = first ? 2 : 1, hp = first ? 2 : 1;
+    v.npc.dad = Math.max(0, Math.min(100, (v.npc.dad || 0) + aff));
+    if (first) v.dadFish = key;
+    var ch = DAD_LINE[which] || DAD_LINE.boast;
+    try { RG.applyFx({ stress: stress, sense: sense, hp: hp }); } catch (e) {}
+    if (first) {
+      try {
+        RG_ALBUM && RG_ALBUM.add('🎣', '아빠와 함께한 낚시', ch.memo + ' (' + (LIFE.dad && LIFE.dad.kind === 'boat' ? '배 위' : '물가') + '에서)');
+      } catch (e2) {}
+    }
+    var df = LIFE.got[LIFE.got.length - 1] || {};
+    LIFE.dadRes = { title: ch.title, line: ch.line + ' · ' + (df.n || '물고기') + ' 한 마리',
+      aff: aff, stress: stress, sense: sense, hp: hp };
+    sfx('fanfare');
+    LIFE.phase = 'dadout';
+    drawFishBar('dadout');
+    try { RG.save && RG.save(); } catch (e3) {}
   }
 
   /* ---------------- 텃밭 (관리형: 물·김매기·벌레·비료 → 등급) ---------------- */
@@ -523,10 +1326,7 @@
     if (!stage()) return;
     var pl = plots(place);
     LIFE.mode = 'garden'; LIFE.phase = 'idle'; LIFE.t0 = performance.now(); LIFE.place = place || 'home';
-    if (place === 'local' && !(RG_TOWN.homes()[town()] || {}).estate) {
-      toast('먼저 이 마을의 별채와 땅을 사야 합니다 (중개인)');
-      LIFE.mode = ''; return;
-    }
+    /* 별채가 없는 마을에서도 '마을 텃밭'으로 쓸 수 있다 — 마을마다 다른 특산 채소를 기른다 */
     pl.forEach(function (p) { tend(p); });
     var sp = spotOf(), t = tstate();
     if (t) { t.held = null; t.path = []; t.px = sp.stand.x; t.py = sp.stand.y; t.dir = 'up'; }
@@ -535,7 +1335,9 @@
   }
   function drawGardenBar() {
     var pl = plots(LIFE.place === 'local' ? 'local' : null), s = S();
-    var h = '<div class="l2-top">🌱 ' + (LIFE.place === 'local' ? RG_TOWN.here().n + ' 텃밭' : '텃밭과 꽃밭') +
+    var own = false;
+    try { own = !!(RG_TOWN.homes()[town()] || {}).estate; } catch (eO) {}
+    var h = '<div class="l2-top">🌱 ' + (LIFE.place === 'local' ? RG_TOWN.here().n + (own ? ' 별채 텃밭' : ' 마을 텃밭') : '텃밭과 꽃밭') +
       '<span class="l2-tries">' + pl.filter(Boolean).length + '/6</span><button class="l2-x" data-l2="exit">나가기</button></div>';
     var ready = 0, weeds = 0, pests = 0;
     pl.forEach(function (p) {
@@ -596,11 +1398,29 @@
     try { RG.addGold(-c.seed); } catch (e) { s.gold -= c.seed; }
     pl[idx] = { id: id, m: 'y' + s.age + 'm' + s.month, watered: false, bob: 0,
       care: { water: 0, weed: 0, pest: 0, fert: 0 }, weeds: 0, pests: 0, _lm: monthIndex() };
+    gmStart('seed', 1500, id);
     sfx('coin');
     toast(c.ico + ' ' + c.n + ' 씨앗을 심었습니다 (밭 ' + (idx + 1) + ')');
-    LIFE.plantT = performance.now(); LIFE.plantIdx = idx;
+    LIFE.plantT = Date.now(); LIFE.plantIdx = idx;
     try { RG.save && RG.save(); } catch (e) {}
     drawGardenBar();
+  }
+  /* ---------------- 세라의 농사 동작 ---------------- */
+  function gmStart(kind, ms, crop) {
+    LIFE.gm = { kind: kind, t0: Date.now(), dur: ms || 1500, crop: crop || '' };
+  }
+  /* towns_extra 가 세라를 그릴 때 쓰는 자세 — 허리를 숙이고, 물을 주려 몸을 기울인다 */
+  function girlPose() {
+    var gm = LIFE.gm;
+    if (!gm || LIFE.mode !== 'garden') return null;
+    var q = (Date.now() - gm.t0) / gm.dur;
+    if (q >= 1) { LIFE.gm = null; return null; }
+    var bob = Math.sin(q * Math.PI);
+    if (gm.kind === 'dig' || gm.kind === 'seed') return { sy: 1 - 0.14 * bob, sx: 1 + 0.04 * bob, dy: 0 };
+    if (gm.kind === 'water') return { sy: 1 - 0.06 * bob, sx: 1 + 0.02 * bob, dy: 0 };
+    if (gm.kind === 'harvest') return { sy: 1 + 0.05 * Math.sin(q * Math.PI * 2), sx: 1, dy: -Math.round(2 * bob) };
+    if (gm.kind === 'pest' || gm.kind === 'weed') return { sy: 1 - 0.10 * bob, sx: 1 + 0.02 * bob, dy: 0 };
+    return null;
   }
   function waterAll() {
     var pl = plots(LIFE.place === 'local' ? 'local' : null), n = 0;
@@ -609,6 +1429,7 @@
       if (growth(p) < (CROPS[p.id] || {}).days) { p.care.water++; p.watered = true; n++; }
     });
     if (!n) { toast('물을 줄 밭이 없습니다'); return; }
+    gmStart('water', 1700);
     try { RG.applyFx({ stress: -2 }); } catch (e) {}
     sfx('potion');
     toast('💧 ' + n + '칸에 물을 주었습니다 · 피로 -2');
@@ -619,6 +1440,7 @@
     var pl = plots(LIFE.place === 'local' ? 'local' : null), n = 0;
     pl.forEach(function (p) { if (p && p.weeds) { p.care.weed += p.weeds; p.weeds = 0; n++; } });
     if (!n) { toast('뽑을 잡초가 없습니다'); return; }
+    gmStart('weed', 1400);
     sfx('click'); try { RG.applyFx({ stress: -1 }); } catch (e) {}
     toast('🌿 ' + n + '칸의 잡초를 뽑았습니다');
     try { RG.save && RG.save(); } catch (e) {}
@@ -628,6 +1450,7 @@
     var pl = plots(LIFE.place === 'local' ? 'local' : null), n = 0;
     pl.forEach(function (p) { if (p && p.pests) { p.care.pest += p.pests; p.pests = 0; n++; } });
     if (!n) { toast('잡을 벌레가 없습니다'); return; }
+    gmStart('pest', 1400);
     sfx('click');
     toast('🐛 ' + n + '칸의 벌레를 잡았습니다');
     try { RG.save && RG.save(); } catch (e) {}
@@ -655,6 +1478,7 @@
       tend(p);
       if (growth(p) >= c.days) {
         var gd = gradeOf(p);
+        LIFE.lastCrop = p.id;
         var key = p.id + (gd > 1 ? '#' + gd : '');
         ensure().produce[key] = (ensure().produce[key] || 0) + 1;
         pl[i] = null; n++; val += Math.round(c.price * GRADE_MULT[gd]);
@@ -662,6 +1486,7 @@
       }
     });
     if (!n) { toast('아직 다 자란 작물이 없습니다'); return; }
+    gmStart('harvest', 1700, LIFE.lastCrop || '');
     sfx(gold ? 'fanfare' : 'coin');
     toast('🧺 ' + n + '개 수확' + (gold ? ' · 특급 황금 작물 ' + gold + '개!' : '') + ' (+' + val + 'G 상당)');
     try { if (window.RG_ALBUM && gold) RG_ALBUM.add('🌾', '황금 작물', '흙을 만지던 손끝이 노랗게 물들었다. 특급 작물은 크기도 빛깔도 달랐다.'); } catch (e0) {}
@@ -704,7 +1529,8 @@
       var gtag = co2.g > 1 ? ' · ' + GRADE_NAME[co2.g] : '';
       rows += '<div class="sheet-row"><div class="sheet-ico">' + c.ico + '</div><div class="sheet-tx"><b>' + c.n + gtag + '</b><i>' + price2 + 'G × ' + L.produce[p] + (ORIGNOTE(co2.base, c)) + '</i></div><span class="sheet-tag">' + sum2 + 'G</span></div>';
     }
-    var h = '<p class="sheet-note">산지에서 싸고, 먼 마을에서 비쌉니다. 지금 이 마을 시세로 계산했습니다.</p>' +
+    marketCss();
+    var h = marketHtml() + '<p class="sheet-note">산지에서 싸고, 먼 마을에서 비쌉니다. 지금 이 마을 시세로 계산했습니다.</p>' +
       (rows || '<p class="sheet-note">아직 모은 것이 없습니다. 낚시터와 텃밭을 들러 보세요.</p>') +
       '<div class="sheet-btns"><button class="go wide" data-l2p="sell">💰 모두 팔기 (+' + total + 'G)</button>' +
       '<button class="go alt" data-l2p="gift">🎁 선물하기</button><button class="go alt" data-l2p="close">닫기</button></div>';
@@ -731,6 +1557,7 @@
     var g = pantryValue();
     if (!g) { toast('팔 것이 없습니다'); return; }
     try { RG.addGold(g); } catch (e) { s.gold += g; }
+    marketAdd(g);
     L.fish = {}; L.produce = {};
     sfx('coin');
     toast('💰 ' + g + 'G에 모두 팔았습니다');
@@ -863,7 +1690,7 @@
         if ((s.gold || 0) < cost) { toast('은화가 부족합니다 (30G)'); return; }
         try { RG.addGold(-cost); } catch (e) { s.gold -= cost; }
         try { RG.applyFx({ stress: -26, hp: 3, charm: 1 }); } catch (e) {}
-        sfx('potion'); LIFE.bathT = performance.now();
+        sfx('potion'); LIFE.bathT = Date.now();
         toast('♨️ 온천에 몸을 담갔습니다 · 피로 -26 · 체력 +3 · 매력 +1');
         try { RG_ALBUM && RG_ALBUM.add('♨️', '안개 온천', '물이 몸을 감싸자 소리가 멀어졌다. 세상에서 제일 조용한 곳에 온 것 같았다.'); } catch (e) {}
         /* 첫 입욕: 안개 너구리가 인연을 맺는다 */
@@ -890,8 +1717,30 @@
   function drawMap(ctx, X, Y, ts, now, layer) {
     var id = town();
     var sp = spotOf();
+    /* 세라의 농사 동작 — 호미질·물주기·수확 */
+    if (LIFE.mode === 'garden' && LIFE.gm && layer === 'over') {
+      try { drawGardenMotion(ctx, X, Y, ts, now, tstate()); } catch (eGM) {}
+    }
     /* 텃밭 작물은 생활 모드와 무관하게 항상 보인다 */
     if (layer === 'under') {
+      /* 밭두둑 — 칸마다 갈아 놓은 흙을 깔아 밭이 눈에 보이게 */
+      var bedRect = (SPOT[id] || {}).plots;
+      var bedList = null;
+      try { var Lb = ensure(); bedList = (Lb && Lb.plotsBy && Lb.plotsBy[id]) || (id === 'byeolbit' ? Lb.plots : null); } catch (eB) {}
+      if (bedRect && bedList) {
+        for (var bi = 0; bi < bedRect.w; bi++) {
+          var bxp = X(bedRect.x + bi + 0.08), byp = Y(bedRect.y + 0.28);
+          var bw2 = ts * 0.84, bh2 = ts * 0.62;
+          ctx.fillStyle = 'rgba(84,58,34,0.92)';
+          ctx.fillRect(Math.round(bxp), Math.round(byp), Math.round(bw2), Math.round(bh2));
+          ctx.fillStyle = 'rgba(120,86,52,0.95)';
+          for (var f2 = 0; f2 < 3; f2++) ctx.fillRect(Math.round(bxp + 2), Math.round(byp + 3 + f2 * (bh2 / 3.4)), Math.round(bw2 - 4), 2);
+          ctx.strokeStyle = 'rgba(60,40,22,0.8)'; ctx.lineWidth = 1;
+          ctx.strokeRect(Math.round(bxp) + 0.5, Math.round(byp) + 0.5, Math.round(bw2) - 1, Math.round(bh2) - 1);
+          /* 젖은 흙은 더 어둡게 */
+          if (bedList[bi] && bedList[bi].watered) { ctx.fillStyle = 'rgba(20,30,50,0.22)'; ctx.fillRect(Math.round(bxp), Math.round(byp), Math.round(bw2), Math.round(bh2)); }
+        }
+      }
       var plAll = [];
       try { var L = ensure(); if (L.plotsBy) { for (var k in L.plotsBy) plAll.push([k, L.plotsBy[k]]); } plAll.push(['byeolbit', L.plots]); } catch (e) {}
       plAll.forEach(function (pair) {
@@ -907,6 +1756,10 @@
           drawCrop(ctx, cx, by, ts, p.id, stage, now, p.watered);
         }
       });
+    }
+    /* 마을 라이벌의 낚시·밭일 */
+    if (layer === 'under') {
+      try { drawRivals(ctx, X, Y, ts, now, id, tstate()); } catch (eRV) {}
     }
     /* 낚시 */
     if (LIFE.mode === 'fish') {
@@ -952,24 +1805,86 @@
             ctx.beginPath(); ctx.arc(bobX, bobY, 5, 0, 7); ctx.stroke();
           }
         }
-        /* 물고기 점프 */
-        if (LIFE.fish) {
-          var ft = (now - (LIFE.fish.t || now)) / 1000;
-          if (!LIFE.fish.t) LIFE.fish.t = now - 40;
-          ft = Math.max(0, ft);
-          if (ft < 1.05) {
-            var fxp = bx + (LIFE.fish.vx || 0.02) * ts * ft * 60 * 0.16 + ft * 14;
-            var fyp = bobY - Math.sin(Math.min(1, ft / 0.8) * Math.PI) * 34 - ft * 4;
-            ctx.save(); ctx.translate(fxp, fyp); ctx.rotate(Math.sin(ft * 9) * 0.5);
-            ctx.fillStyle = '#cfe8f6'; ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, 7); ctx.fill();
-            ctx.fillStyle = '#8fc4e0'; ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-14, -5); ctx.lineTo(-14, 5); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#3d5566'; ctx.fillRect(3, -2, 2, 2);
-            ctx.restore();
-            /* 물보라 */
-            for (var s2 = 0; s2 < 8; s2++) {
-              var ang = s2 / 8 * Math.PI;
-              ctx.fillStyle = 'rgba(235,252,255,' + (0.7 * (1 - ft)).toFixed(2) + ')';
-              ctx.fillRect(bx + Math.cos(ang) * (6 + ft * 22), bobY - Math.sin(ang) * (4 + ft * 16), 2, 2);
+        /* ---- 아빠 — 세라 바로 옆에서 함께 낚싯대를 드리운다 ---- */
+        var dadHandX = 0, dadHandY = 0, dadBobX = 0, dadBobY = 0, hasDad = false;
+        if (LIFE.dad && window.RG_PIX) {
+          var PXD = window.RG_PIX;
+          hasDad = true;
+          var boatD = LIFE.dad.kind === 'boat';
+          var dOff = boatD ? -0.72 : 1.25;
+          var dCX = X((T2 ? T2.px : f.x) + dOff + 0.5);
+          var dCY = (T2 ? Y(T2.py + 1) : Y(f.y) + 2) - (onBoat ? 6 : 0) + hullBob + (boatD ? 3 : 0);
+          var dspr = null;
+          try { dspr = PXD.npc('dad', Math.floor(now / 560) % 2); } catch (eD) {}
+          if (dspr) {
+            var dsc = PXD.fitH(dspr, (PXD.npcPx ? PXD.npcPx('dad') : 45) + 4);
+            PXD.footShadow(ctx, dCX, dCY - 1, ts, 0.28);
+            PXD.drawSpr(ctx, dspr, dCX, dCY, dsc, false);
+          }
+          /* 아빠의 낚싯대·줄·찌 */
+          dadHandX = dCX + 7; dadHandY = dCY - (onBoat ? 21 : 25);
+          var dTipX = dadHandX + 13, dTipY = dadHandY - 25 - 4 * castP;
+          ctx.strokeStyle = '#6b4a2e'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(dadHandX, dadHandY); ctx.lineTo(dTipX, dTipY); ctx.stroke();
+          ctx.fillStyle = '#3d291a'; ctx.fillRect(dadHandX - 1.5, dadHandY - 2, 3, 5);
+          ctx.fillStyle = '#c9a24a'; ctx.fillRect(dadHandX + 1, dadHandY - 1, 3, 2);
+          dadBobX = bobX + ts * 1.55; dadBobY = bobY + ts * 0.35 + Math.sin(now / 470 + 1.2) * 0.9;
+          ctx.strokeStyle = 'rgba(245,245,255,0.62)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(dTipX, dTipY); ctx.quadraticCurveTo((dTipX + dadBobX) / 2, Math.min(dTipY, dadBobY) - 13, dadBobX, dadBobY); ctx.stroke();
+          ctx.fillStyle = '#e8b34a'; ctx.fillRect(dadBobX - 1.5, dadBobY - 5, 3, 6);
+          ctx.fillStyle = '#fff0b8'; ctx.fillRect(dadBobX - 1.5, dadBobY - 9, 3, 3);
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          for (var dr2 = 0; dr2 < 2; dr2++) {
+            var ph2 = ((now / 1000 + dr2 / 2) % 1);
+            ctx.strokeStyle = 'rgba(220,248,255,' + (0.25 * (1 - ph2)).toFixed(2) + ')';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.ellipse(dadBobX, dadBobY + 2, 5 + ph2 * 20, 1.6 + ph2 * 6, 0, 0, 7); ctx.stroke();
+          }
+          ctx.restore();
+        }
+        /* ---- 잡은 물고기가 물보라와 함께 튀어 오르는 연출 ---- */
+        if (LIFE.jump) {
+          var jf = LIFE.jump;
+          var jq = (now - jf.t0) / (jf.dur || 1050);
+          if (jq >= 1) { LIFE.jump = null; jq = 1; }
+          else {
+            var toX = hasDad ? (handX + dadHandX) / 2 : handX;
+            var toY = hasDad ? Math.min(handY, dadHandY) - 8 : handY - 4;
+            var arcH = 44 + Math.min(1, (jf.f.price || 40) / 420) * 26;
+            function leap(q) {
+              var e = q < 0.5 ? 2 * q * q : -1 + (4 - 2 * q) * q;
+              return { x: bobX + (toX - bobX) * e, y: bobY + (toY - bobY) * e - Math.sin(Math.PI * q) * arcH };
+            }
+            var p1 = leap(jq), p2 = leap(Math.min(1, jq + 0.03));
+            var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+            var flip2 = (p2.x - p1.x) < 0;
+            var lenPx = 34 + Math.min(1, (jf.f.price || 40) / 460) * 28;
+            /* 물보라 — 수면에서 터지는 흰 물방울 */
+            if (jq < 0.55) {
+              var fade = 1 - jq / 0.55;
+              for (var sp2 = 0; sp2 < 16; sp2++) {
+                var a2 = (sp2 / 16) * Math.PI;
+                var rr2 = 4 + jq * 62;
+                ctx.fillStyle = 'rgba(244,254,255,' + (0.9 * fade).toFixed(2) + ')';
+                ctx.fillRect(bobX + Math.cos(a2) * rr2, bobY - Math.sin(a2) * rr2 * 0.62 + jq * 12, 2, 2);
+              }
+              ctx.strokeStyle = 'rgba(230,250,255,' + (0.55 * fade).toFixed(2) + ')';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.ellipse(bobX, bobY + 1, 6 + jq * 40, 2 + jq * 12, 0, 0, 7); ctx.stroke();
+            }
+            /* 물고기 도트 — 궤적을 따라 기울며 난다 */
+            drawFishPix(ctx, p1.x, p1.y, lenPx, jf.f.id,
+              { rot: ang + Math.sin(jq * 11) * 0.14, flip: flip2 });
+            /* 손에 닿을 즈음 반짝임 */
+            if (jq > 0.72) {
+              var tw = (jq - 0.72) / 0.28;
+              ctx.save(); ctx.globalCompositeOperation = 'lighter';
+              for (var st2 = 0; st2 < 7; st2++) {
+                var aa2 = st2 * 1.9 + now / 260;
+                ctx.fillStyle = 'rgba(255,240,190,' + (0.75 * (1 - tw * 0.6)).toFixed(2) + ')';
+                ctx.fillRect(toX + Math.cos(aa2) * (10 + tw * 20), toY + Math.sin(aa2) * (7 + tw * 14), 2, 2);
+              }
+              ctx.restore();
             }
           }
         }
@@ -1018,38 +1933,148 @@
       }
     }
   }
+  /* ---------------- 특산 채소 도트 ----------------
+     다 자란 작물은 모양이 서로 다르다 — 뿌리채소·잎채소·열매·고추·멜론·파인애플·허브. */
+  var CROP_COL = {
+    starradish: ['#dfe4ff', '#a8b4ee', '#5f8ac4'], goldcarrot: ['#e8b03a', '#c8892a', '#5f9a44'],
+    seabasil: ['#6ac87a', '#4aa85c', '#3f7a34'], saltspinach: ['#a8d88a', '#7ab466', '#4f8a3c'],
+    onsenturnip: ['#f2ecf8', '#c8bcd8', '#6a9a5c'], hotspringherb: ['#8ad8a8', '#5ab080', '#3f7a5c'],
+    sandmelon: ['#8ac86a', '#5f9a44', '#c8e08a'], sandchili: ['#e04a3a', '#b8322a', '#5f9a5a'],
+    cloudcabbage: ['#dcf4e8', '#a8d8c0', '#6ac8a8'], starherb: ['#b8e8d0', '#8ac8b0', '#5f9a8a'],
+    pineapple: ['#e8b83a', '#b88a22', '#5fb04a'], tropicchili: ['#e85a3a', '#bc3a22', '#4f9a4a'],
+    coralcabbage: ['#f2c8d8', '#d89ab4', '#5f9a8a']
+  };
+  function cropArtOf(id) {
+    var c = CROPS[id] || {};
+    if (c.art) return c.art;
+    if (c.kind === 'flower') return 'flower';
+    var i2 = c.ico || '';
+    if (i2 === '🎃') return 'gourd';
+    if (i2 === '🍅') return 'fruit';
+    if (i2 === '🍊' || i2 === '🍋') return 'fruit';
+    if (i2 === '🫐') return 'bush';
+    if (i2 === '🌾') return 'corn';
+    if (i2 === '🌵') return 'cactus';
+    if (i2 === '🌴') return 'palm';
+    if (i2 === '🎍') return 'bamboo';
+    if (i2 === '🍍') return 'pineapple';
+    if (i2 === '🌶️') return 'chili';
+    if (i2 === '🥬' || i2 === '🥬') return 'leaf';
+    if (i2 === '🌿') return 'herb';
+    if (i2 === '🍈') return 'melon';
+    return 'root';
+  }
+  function drawCropMature(ctx, cx, by, ts, id, now) {
+    var c = CROPS[id] || {};
+    var kind = cropArtOf(id);
+    var col = CROP_COL[id] || (c.kind === 'flower' ? ['#f2e8f8', '#d8c8e8', '#4f8a3c'] : ['#d8564a', '#a83a32', '#3f7a34']);
+    var u = Math.max(1, Math.round(ts / 10));        /* 도트 한 칸 */
+    var c1 = col[0], c2 = col[1], lf = col[2];
+    function R(x, y, w, h, cc) { ctx.fillStyle = cc; ctx.fillRect(Math.round(cx + x * u), Math.round(by + y * u), Math.round(w * u), Math.round(h * u)); }
+    /* 공통: 흙더미 */
+    R(-1.2, -0.7, 2.4, 0.7, '#4a3320');
+    if (kind === 'flower') {
+      R(-0.3, -5.4, 0.6, 4.6, lf); R(-1.3, -3.4, 1.0, 0.6, lf); R(0.3, -2.6, 1.0, 0.6, lf);
+      R(-1.4, -6.2, 1.1, 1.1, c1); R(0.3, -6.2, 1.1, 1.1, c1);
+      R(-0.6, -7.1, 1.2, 1.0, c1); R(-0.6, -5.3, 1.2, 1.0, c1);
+      R(-0.4, -6.3, 0.8, 0.8, '#f2d06a'); R(-0.4, -6.6, 0.3, 0.3, '#fff6d0');
+    } else if (kind === 'root') {
+      /* 잎은 위로, 뿌리는 흙에 반쯤 묻혀 */
+      for (var i = 0; i < 3; i++) {
+        R(-0.3 + i * 0.5 - 0.55, -4.4 - Math.abs(i - 1) * 0.5, 0.7, 3.4, i === 1 ? lf : c2 && lf);
+      }
+      R(-1.4, -1.5, 2.8, 1.6, c1); R(-1.4, -1.5, 0.8, 1.6, c2);
+      R(-0.5, -1.9, 1.0, 0.5, c2); R(-1.0, -0.2, 0.6, 0.4, c2);
+      R(-0.9, -1.3, 0.4, 0.3, '#ffffff');
+    } else if (kind === 'leaf') {
+      /* 잎채소 — 둥근 잎 여러 겹 */
+      R(-1.9, -3.6, 3.8, 2.6, c2); R(-1.5, -4.4, 3.0, 1.4, c1);
+      R(-0.9, -5.0, 1.8, 1.0, c1); R(-0.3, -4.0, 0.6, 2.6, c2);
+      R(-1.2, -4.2, 0.6, 0.5, '#ffffff'); R(0.7, -3.4, 0.5, 0.4, '#ffffff');
+    } else if (kind === 'herb') {
+      /* 허브 — 잔가지에 작은 잎 */
+      R(-0.2, -4.6, 0.5, 3.8, lf);
+      for (var hb = 0; hb < 4; hb++) {
+        var yy = -4.2 + hb * 0.9;
+        R(0.3, yy, 1.0, 0.5, c1); R(-1.3, yy + 0.3, 1.0, 0.5, c2);
+      }
+      R(-0.3, -5.0, 0.7, 0.5, c1);
+    } else if (kind === 'fruit') {
+      R(-0.25, -4.2, 0.5, 3.6, lf);
+      R(-1.5, -3.6, 0.9, 0.5, lf); R(0.6, -3.0, 0.9, 0.5, lf);
+      R(-1.6, -2.6, 1.6, 1.6, c1); R(-0.1, -3.4, 1.5, 1.5, c1); R(0.4, -1.9, 1.3, 1.3, c1);
+      R(-1.4, -2.4, 0.5, 0.4, '#ffffff'); R(0.2, -3.2, 0.4, 0.3, '#ffffff');
+      R(-0.8, -2.8, 0.4, 0.3, c2);
+    } else if (kind === 'gourd') {
+      R(-0.25, -4.4, 0.5, 2.4, lf);
+      R(-1.2, -2.4, 2.4, 2.2, c1); R(-0.9, -2.2, 0.6, 1.6, c2);
+      R(-0.4, -2.6, 0.5, 0.6, lf); R(-0.6, -3.6, 1.2, 0.5, lf);
+      R(-1.0, -2.2, 0.5, 0.4, '#ffffff');
+    } else if (kind === 'melon') {
+      R(-0.2, -3.0, 0.5, 2.6, lf);
+      R(-1.7, -2.6, 3.4, 2.4, c1);
+      for (var st = 0; st < 3; st++) R(-1.4 + st * 1.0, -2.6, 0.35, 2.4, c2);
+      R(-1.2, -2.4, 0.6, 0.4, '#ffffff');
+    } else if (kind === 'chili') {
+      R(-0.2, -4.4, 0.5, 3.6, lf);
+      for (var ch = 0; ch < 3; ch++) {
+        R(-1.2 + ch * 1.0, -3.4 + ch * 0.5, 0.8, 0.45, lf);
+        R(-1.0 + ch * 1.0, -2.6 + ch * 0.5, 0.5, 1.1, c1);
+        R(-0.9 + ch * 1.0, -1.5 + ch * 0.5, 0.4, 0.35, c2);
+      }
+      R(-0.4, -3.0, 0.3, 0.3, '#ffffff');
+    } else if (kind === 'pineapple') {
+      R(-1.3, -2.6, 2.6, 2.6, c1);
+      for (var pn = 0; pn < 3; pn++) R(-1.3, -1.6 + pn * 0.7, 2.6, 0.25, c2);
+      for (var pn2 = 0; pn2 < 3; pn2++) R(-1.1 + pn2 * 0.8, -2.6, 0.25, 2.6, c2);
+      R(-1.0, -3.6, 0.5, 1.1, lf); R(0.1, -3.9, 0.5, 1.3, lf); R(0.5, -3.2, 0.9, 0.4, lf);
+      R(-0.6, -2.2, 0.5, 0.4, '#ffffff');
+    } else if (kind === 'corn') {
+      R(-0.2, -5.0, 0.5, 4.4, lf);
+      R(-1.6, -4.2, 1.4, 0.4, lf); R(0.3, -3.4, 1.4, 0.4, lf);
+      R(-1.1, -3.4, 1.0, 1.8, c1); R(0.1, -2.8, 0.9, 1.5, c1);
+      R(-1.1, -3.4, 1.0, 0.3, c2); R(0.1, -2.8, 0.9, 0.25, c2);
+    } else if (kind === 'cactus') {
+      R(-0.6, -3.4, 1.2, 3.0, c2); R(-2.0, -3.0, 0.8, 1.6, c2); R(0.7, -3.6, 0.8, 1.8, c2);
+      R(-0.4, -2.6, 0.5, 0.5, c1); R(0.4, -3.0, 0.4, 0.4, c1); R(-1.8, -2.6, 0.4, 0.4, c1);
+    } else if (kind === 'bush') {
+      R(-1.8, -3.2, 3.6, 2.6, lf); R(-1.2, -3.8, 2.4, 0.8, lf);
+      R(-1.2, -2.6, 0.7, 0.7, c1); R(0.4, -2.8, 0.7, 0.7, c1); R(-0.4, -2.0, 0.7, 0.7, c1);
+      R(-1.1, -2.5, 0.3, 0.3, '#ffffff');
+    } else if (kind === 'bamboo') {
+      R(-0.7, -5.0, 0.6, 4.4, c1); R(0.3, -4.4, 0.6, 3.8, c2);
+      R(-1.4, -4.2, 0.8, 0.4, lf); R(0.9, -3.6, 0.8, 0.4, lf);
+    } else {
+      R(-1.2, -3.0, 2.4, 2.2, c1); R(-0.4, -2.8, 0.5, 0.5, '#ffffff');
+    }
+    /* 반짝임 — 잘 자란 작물 */
+    ctx.fillStyle = 'rgba(255,246,200,0.75)';
+    var tw = (Math.sin(now / 520 + cx) + 1) / 2;
+    ctx.fillRect(Math.round(cx - 2 - tw * 4), Math.round(by - 3.4 * u - tw * 3), 1, 1);
+    ctx.fillRect(Math.round(cx + 2 + tw * 3), Math.round(by - 4.2 * u - tw * 2), 1, 1);
+  }
   function drawCrop(ctx, cx, by, ts, id, stage, now, watered) {
     var sway = Math.sin(now / 700 + cx * 0.05) * 1.2;
     if (stage === 0) {
       /* 흙더미와 씨앗 */
-      ctx.fillStyle = '#5a3d22'; ctx.fillRect(cx - 7, by - 4, 14, 4);
-      ctx.fillStyle = '#7a5836'; ctx.fillRect(cx - 7, by - 5, 14, 2);
-      ctx.fillStyle = '#d8c07a'; ctx.fillRect(cx - 1, by - 6, 2, 2);
+      ctx.fillStyle = '#5a3d22'; ctx.fillRect(cx - 6, by - 3, 12, 3);
+      ctx.fillStyle = '#d8c07a'; ctx.fillRect(cx - 1, by - 5, 3, 3);
+      ctx.fillStyle = '#f0e0a8'; ctx.fillRect(cx - 1, by - 5, 1, 1);
     } else if (stage === 1) {
       ctx.fillStyle = '#4f8a3c';
-      ctx.fillRect(cx - 1, by - 9, 2, 7);
-      ctx.fillRect(cx - 5, by - 8, 4, 2); ctx.fillRect(cx + 1, by - 7, 4, 2);
+      ctx.fillRect(cx - 1, by - 11, 3, 9);
+      ctx.fillRect(cx - 7, by - 10, 6, 3); ctx.fillRect(cx + 2, by - 8, 6, 3);
+      ctx.fillStyle = '#6fbf58'; ctx.fillRect(cx - 7, by - 10, 3, 1); ctx.fillRect(cx + 2, by - 8, 3, 1);
     } else if (stage === 2) {
       ctx.fillStyle = '#4f8a3c';
-      ctx.fillRect(cx - 1, by - 15, 2, 13);
+      ctx.fillRect(cx - 1, by - 18, 3, 16);
       for (var i = 0; i < 3; i++) {
-        ctx.fillRect(cx - 7 + i * 2, by - 14 + i * 3, 5, 3);
-        ctx.fillRect(cx + 2 + i * 2, by - 12 + i * 3, 5, 3);
+        ctx.fillRect(cx - 9 + i * 2, by - 17 + i * 3, 6, 3);
+        ctx.fillRect(cx + 3 + i * 2, by - 14 + i * 3, 6, 3);
       }
+      ctx.fillStyle = '#6fbf58'; ctx.fillRect(cx - 9, by - 17, 3, 1); ctx.fillRect(cx + 3, by - 14, 3, 1);
     } else {
-      var c = CROPS[id] || {};
-      if (c.kind === 'flower') {
-        ctx.fillStyle = '#4f8a3c'; ctx.fillRect(cx - 1, by - 17, 2, 15);
-        ctx.fillStyle = c.ico === '🌺' ? '#e8748a' : (c.ico === '💜' ? '#a98ae0' : (c.ico === '🌹' ? '#d24a5a' : (c.ico === '🌷' ? '#e88ab0' : '#f2f0e0')));
-        var petal = [[0, -2], [3, 0], [0, 2], [-3, 0], [0, 0]];
-        petal.forEach(function (p) { ctx.fillRect(cx + p[0] - 1 + sway, by - 19 + p[1], 3, 3); });
-        ctx.fillStyle = '#f2d06a'; ctx.fillRect(cx + sway - 1, by - 19, 2, 2);
-      } else {
-        ctx.fillStyle = '#3f7a34'; ctx.fillRect(cx - 1, by - 14, 2, 12);
-        ctx.fillStyle = c.ico === '🍊' || c.ico === '🍋' ? '#e8a63a' : (c.ico === '🎃' ? '#d88a3a' : '#d8564a');
-        ctx.beginPath(); ctx.arc(cx + sway, by - 10, 6, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(cx - 4 + sway, by - 13, 3, 2);
-      }
+      drawCropMature(ctx, cx + sway, by, ts, id, now);
     }
     if (watered) {
       ctx.fillStyle = 'rgba(120,200,255,0.85)';
@@ -1063,7 +2088,11 @@
     pantryValue: pantryValue, ensure: ensure, FISH: FISH, CROPS: CROPS, plots: plots,
     givePet: givePet, giveNpc: giveNpc, close: close, mode: function () { return LIFE.mode; },
     busy: function () { return !!LIFE.mode; }, drawMap: drawMap,
+    fishArtOf: fishArtOf, drawFishPix: drawFishPix, fishGallery: fishGallery,
+    dadPick: dadPick, startDad: startDad, girlPose: girlPose,
+    marketHtml: function () { marketCss(); return marketHtml(); }, marketAdd: marketAdd, market: mkt, RIVALS: RIVALS,
     hikeTop: hikeTop, isBusy: function () { return !!LIFE.mode; },
-    state: function () { return LIFE; }
+    state: function () { return LIFE; }, crops: CROPS, cropList: cropList, harvest: harvest,
+    waterAll: waterAll, plant: plant, drawRivals: drawRivals
   };
 })();

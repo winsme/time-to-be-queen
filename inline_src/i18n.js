@@ -53,6 +53,31 @@
 
   /* 동적으로 조립되는 흔한 표기 — 사전보다 먼저 적용한다 */
   var RULES = [
+    /* 낚시 성공: '🎣 은빛 청어을(를) 낚았다! (작고 야무지다)' */
+    [/^(\S+) (.+?)[을를]\(를\) 낚았다! \((.+)\)$/, function (m) {
+      return m[1] + ' Caught ' + tr(m[2]) + '! (' + tr(m[3]) + ')';
+    }],
+    /* 이달의 경쟁 정산 */
+    [/^🏆 지난달 수확·판매 경쟁 1위! 상금 ([\d,]+)G · 마을 명성 \+2$/, function (m) {
+      return '🏆 Last month you won the harvest race! Prize ' + m[1] + 'G · Town fame +2';
+    }],
+    /* 텃밭 동작 */
+    [/^💧 (\d+)칸에 물을 주었습니다 · 피로 -2$/, function (m) { return '💧 Watered ' + m[1] + ' plots · Fatigue -2'; }],
+    [/^🌱 (.+?) 씨앗을 심었습니다 \(밭 (\d+)\)$/, function (m) { return '🌱 Planted ' + tr(m[1]) + ' seeds (plot ' + m[2] + ')'; }],
+    [/^🧺 (\d+)개 수확(?: · 특급 황금 작물 (\d+)개!)? \(\+(\d+)G 상당\)$/, function (m) {
+      return '🧺 Harvested ' + m[1] + (m[2] ? ' · ' + m[2] + ' gold-grade!' : '') + ' (worth +' + m[3] + 'G)';
+    }],
+    [/^🌿 (\d+)칸의 잡초를 뽑았습니다$/, function (m) { return '🌿 Pulled weeds in ' + m[1] + ' plots'; }],
+    [/^🐛 (\d+)칸의 벌레를 잡았습니다$/, function (m) { return '🐛 Caught pests in ' + m[1] + ' plots'; }],
+    [/^💩 (\d+)칸에 비료를 주었습니다 \(-(\d+)G\)$/, function (m) { return '💩 Fertilised ' + m[1] + ' plots (-' + m[2] + 'G)'; }],
+    /* 아빠와 함께한 낚시 결과 칩 */
+    [/^💛 부녀 애정 \+(\d+)$/, function (m) { return '💛 Bond with Dad +' + m[1]; }],
+    [/^😌 피로 (-?\d+)$/, function (m) { return '😌 Fatigue ' + m[1]; }],
+    [/^✨ 감수성 \+(\d+)$/, function (m) { return '✨ Sensitivity +' + m[1]; }],
+    [/^❤️ 체력 \+(\d+)$/, function (m) { return '❤️ Stamina +' + m[1]; }],
+    /* 마을 텃밭 제목 */
+    [/^🌱 (.+?) 마을 텃밭$/, function (m) { return '🌱 ' + tr(m[1]) + ' village garden'; }],
+    [/^🌱 (.+?) 별채 텃밭$/, function (m) { return '🌱 ' + tr(m[1]) + ' garden plot'; }],
     /* 표지 이어하기 버튼 한 줄: '이어하기 · 세라 10세 1월 상순 · 900G · 12월 11일 14:22' */
     [/^이어하기 · (.+?) (\d{1,2})세 (\d{1,2})월 (상순|중순|하순) · (.+)$/, function (m) {
       var tail = m[5].replace(/(\d{1,2})월 (\d{1,2})일/g, function (mm, mo, dy) {

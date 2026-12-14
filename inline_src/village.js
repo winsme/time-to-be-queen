@@ -3253,7 +3253,13 @@
     try {
       if (window.RG_TOWN && RG_TOWN.active && RG_TOWN.active()) {
         var id = RG_TOWN.id();
-        if (id && id !== 'byeolbit') return ((RG_TOWN.TOWNS || {})[id] || {}).buildings || [];
+        if (id && id !== 'byeolbit') {
+          var list = ((RG_TOWN.TOWNS || {})[id] || {}).buildings || [];
+          /* 건물 목록에 없는 '문'만 있는 집(비밀섬 별장) — 그림은 지형에 박혀 있고 문만 따로 알려 준다 */
+          var extra = (RG_TOWN.doors ? RG_TOWN.doors(id) : null) || [];
+          if (extra.length) return list.concat(extra);
+          return list;
+        }
       }
     } catch (e) {}
     return BUILDINGS;

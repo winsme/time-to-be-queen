@@ -2006,7 +2006,8 @@
     kid: { hair: '#7a4f33', hairD: '#54361f', dress: '#c98a5e', dressD: '#a26941', trim: '#f2e3c4', cape: '#8a5a3c', hat: 'none', prop: 'ball', skin: '#f6cfae' },
     smith: { hair: '#3a2a20', hairD: '#241a14', dress: '#6d4a3a', dressD: '#4f3428', trim: '#c9a06a', cape: '#3c2a20', hat: 'band', prop: 'hammer' },
     noble: { hair: '#8d6a3f', hairD: '#624a2c', dress: '#7a4570', dressD: '#573050', trim: '#efd794', cape: '#4f2c4a', hat: 'plume', prop: 'none' },
-    judge: { hair: '#d7cbb4', hairD: '#a79a80', dress: '#5a4670', dressD: '#3d304e', trim: '#ecd58f', cape: '#332843', hat: 'plume', prop: 'none' }
+    judge: { hair: '#d7cbb4', hairD: '#a79a80', dress: '#5a4670', dressD: '#3d304e', trim: '#ecd58f', cape: '#332843', hat: 'plume', prop: 'none' },
+    dad: { hair: '#5b4632', hairD: '#3b2c1e', dress: '#4a6b5c', dressD: '#33503f', trim: '#e8d8a8', cape: '#3e4e5c', hat: 'none', prop: 'none', skin: '#eec39c' }
   };
   var NPC_IMG = {
     merchant: 'npc_merchant', sage: 'npc_sage', knight: 'npc_instructor', guard: 'npc_guard',

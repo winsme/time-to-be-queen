@@ -64,7 +64,15 @@
       ]
     },
     sea: { n: '푸른 바다', gw: 26, gh: 20, spawn: { x: 13, y: 16 }, kind: 'sea', buildings: [], npcs: [] },
-    island: { n: '비밀 산호섬', gw: 44, gh: 36, spawn: { x: 22, y: 30 }, kind: 'island', buildings: [], npcs: [] },
+    island: {
+      n: '비밀 산호섬', gw: 44, gh: 36, spawn: { x: 22, y: 30 }, kind: 'island', buildings: [], npcs: [],
+      /* 섬의 별장은 칸 목록(buildings)에 넣지 않는다 — 그림은 이미 섬 지형에 그려져 있고,
+         목록에 넣으면 건물 그리기 패스가 별장을 한 번 더 그린다.
+         대신 '문'만 알려 주어 위 방향키(▲) 자동 입장이 다른 집과 같은 규칙으로 동작하게 한다. */
+      doors: [
+        { id: 'island_villa', door: { x: 25, y: 26 }, label: '비밀섬 별장', ico: '🏝️' }
+      ]
+    },
     byeolbit: { n: '별빛 왕도', gw: 40, gh: 28, spawn: { x: 19, y: 24 }, kind: 'byeolbit', buildings: [], npcs: [] },
     desert: {
       n: '황금 사막', gw: 40, gh: 28, spawn: { x: 19, y: 12 }, kind: 'desert',
@@ -207,6 +215,9 @@
     }
     if (id === 'island') {
       if (islandWater(x, y)) return true;
+      /* 비밀섬 별장 — 지형 그림에 박힌 건물이라 buildings 목록에는 없지만,
+         다른 마을 건물처럼 몸으로 통과할 수는 없어야 문 앞(▲)이 성립한다. */
+      if (x >= 23 && x <= 27 && y >= 22 && y <= 25) return true;
       var j;
       for (j = 0; j < ISLAND.trees.length; j++) if (ISLAND.trees[j][0] === x && ISLAND.trees[j][1] === y) return true;
       for (j = 0; j < ISLAND.rocks.length; j++) if (ISLAND.rocks[j][0] === x && ISLAND.rocks[j][1] === y) return true;
@@ -248,6 +259,8 @@
       if (near(36, 22, 1)) out.push({ kind: 'broker' });
       /* 파도 무역 상회 — 무역상 곁과 상회 문 앞 */
       if (near(6, 7, 1) || near(6, 6, 1)) out.push({ kind: 'trade' });
+      /* 마을 텃밭 (감귤·해풍 바질) */
+      if (tx >= 2 && tx <= 8 && ty >= 12 && ty <= 15) out.push({ kind: 'localgarden' });
     } else if (id === 'onsen') {
       if (Math.pow((tx - 6.5) / 4.0, 2) + Math.pow((ty - 19) / 3.2, 2) < 1.9) out.push({ kind: 'bath' });
       if (near(19, 23, 1)) out.push({ kind: 'travel' });
@@ -258,6 +271,8 @@
     } else if (id === 'desert') {
       if (Math.pow((tx - 9) / 4.6, 2) + Math.pow((ty - 20) / 3.3, 2) < 2.1) out.push({ kind: 'oasisfish' });
       if (near(33, 14, 1)) out.push({ kind: 'dig' });
+      /* 마을 텃밭 (모래 멜론·사막 고추) */
+      if (tx >= 2 && tx <= 8 && ty >= 19 && ty <= 22) out.push({ kind: 'localgarden' });
       if (near(21, 20, 1)) out.push({ kind: 'travel' });
       if (tx >= 8 && tx <= 12 && ty >= 17 && ty <= 23) out.push({ kind: 'pantry' });
       if (near(5, 17, 1) && !desertPetSeen()) out.push({ kind: 'desertpet' });
@@ -271,6 +286,8 @@
       if (near(15, 11, 1) && !skyPetSeen()) out.push({ kind: 'skypet' });
       /* 구름 교역소 — 정거장지기 곁과 교역소 문 앞 */
       if (near(6, 18, 1) || near(4, 16, 1)) out.push({ kind: 'trade' });
+      /* 마을 텃밭 (구름 배추·별빛 허브) */
+      if (tx >= 13 && tx <= 20 && ty >= 18 && ty <= 21) out.push({ kind: 'localgarden' });
     } else if (id === 'sea') {
       if (near(13, 3, 2)) out.push({ kind: 'island' });
       if (near(13, 17, 2)) out.push({ kind: 'backport' });
@@ -289,6 +306,8 @@
       if (near(22, 33, 1) || near(21, 32, 1)) out.push({ kind: 'sail' });
       if (near(21, 32, 1)) out.push({ kind: 'islandfish' });
       if (near(25, 26, 2) || near(25, 27, 1)) out.push({ kind: 'villa' });
+      /* 섬 텃밭 (산호 파인애플·열대 고추) */
+      if (tx >= 2 && tx <= 8 && ty >= 19 && ty <= 22) out.push({ kind: 'localgarden' });
     }
     return out;
   }
@@ -333,7 +352,9 @@
       } else if (t.kind === 'bath') {
         h += '<button class="town-act" data-t2="bath">♨️ 온천에 몸을 담근다</button>';
       } else if (t.kind === 'localgarden') {
-        h += '<button class="town-act" data-t2="localgarden">🌱 우리 별채의 텃밭</button>';
+        var _own = false;
+        try { _own = !!(RG_TOWN.homes()[id] || {}).estate; } catch (eOwn) {}
+        h += '<button class="town-act" data-t2="localgarden">' + (_own ? '🌱 우리 별채의 텃밭' : '🌱 마을 텃밭 가꾸기') + '</button>';
       } else if (t.kind === 'seafish') {
         h += '<button class="town-act" data-t2="seafish">🎣 뱃전 낚시</button>';
       } else if (t.kind === 'island') {
@@ -406,7 +427,8 @@
       zahira_tent: 'zahira_tent', bazaar: 'bazaar', desert_inn: 'desert_inn', desert_oasis: 'desert_oasis',
       desert_temple: 'desert_temple', desert_stable: 'desert_stable',
       sky_temple: 'sky_temple', sky_exchange: 'sky_exchange', sky_inn: 'sky_inn',
-      sky_observatory: 'sky_observatory', edel_manor: 'edel_manor' };
+      sky_observatory: 'sky_observatory', edel_manor: 'edel_manor',
+      island_villa: 'island_villa' };
     if (map[bid] && window.RG_IN) {
       var ok = RG_IN.open(map[bid]);
       if (ok) return;
@@ -1035,7 +1057,19 @@
     } else {
       if (B.footShadow) B.footShadow(ctx, px, py - 1, ts, 0.34);
       else B.ell(ctx, px, py - 2, ts * 0.26, ts * 0.09, 'rgba(0,0,0,0.34)');
-      B.drawSpr(ctx, girl, px, py, gsc, t.dir === 'side' && t.face < 0);
+      /* 생활 동작(밭일) 중에는 허리를 숙이거나 몸을 기울인 자세로 그린다 */
+      var _pose = null;
+      try { _pose = RG_LIFE.girlPose ? RG_LIFE.girlPose() : null; } catch (ePose) {}
+      if (_pose) {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.scale(_pose.sx || 1, _pose.sy || 1);
+        ctx.translate(-px, -py);
+        B.drawSpr(ctx, girl, px, py + (_pose.dy || 0), gsc, t.dir === 'side' && t.face < 0);
+        ctx.restore();
+      } else {
+        B.drawSpr(ctx, girl, px, py, gsc, t.dir === 'side' && t.face < 0);
+      }
     }
     if (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet() && t.pet && !onBoat) {
       RG_PET.drawFollow(ctx, X(t.pet.x + 0.5), Y(t.pet.y + 1), now, t.moving, t.dir === 'side' && t.face > 0);
@@ -1319,6 +1353,7 @@
   /* ---------------- 공개 API ---------------- */
   window.RG_TOWN = {
     TOWNS: TOWNS, id: townId, active: active, set: setTown, drawTown: drawTown, blocked: extraBlocked,
+    doors: function (id) { return ((TOWNS[id] || {}).doors) || []; },
     targets: nearTargets, html: interactHtml, action: action, bindSheet: bindSheet, travel: travel, goTown: goTown, travelCost: travelCost,
     sellPrice: sellPrice, priceNote: priceNote, ORIGIN: ORIGIN, homes: homes, here: here,
     landIsland: landIsland, backPort: backPort, ISLAND: ISLAND,

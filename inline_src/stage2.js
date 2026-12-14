@@ -1192,6 +1192,7 @@
     var total = boughtTotal(tr), cargo = cargoCount(), cmax = cargoMax();
     var h = '';
 
+    try { if (window.RG_LIFE && RG_LIFE.marketHtml) h += RG_LIFE.marketHtml(); } catch (eMkt) {}
     h += '<p class="sheet-note">산지에서 사서 <b>다른 마을</b>에서 파는 교역입니다. 값은 달마다 바뀌고, 그 마을이 그 물건을 얼마나 찾는지에 따라 오르내립니다. ' +
       '<br>이번 달 매입 <b>' + total + '/' + LIMIT.perMonth + '개</b> · 짐칸 <b>' + cargo + '/' + cmax + '</b> · 누적 순이익 <b>' + (tr.profit >= 0 ? '+' : '') + num(tr.profit) + 'G</b></p>';
 

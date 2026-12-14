@@ -39,10 +39,26 @@
     }
     return null;
   }
+  /* 배의 흔들림 — 배·세라·낚싯대가 같은 함수를 써서 따로 놀지 않게 한다 */
+  function bob(now) {
+    var t = now || Date.now();
+    return Math.sin(t / 620) * 1.6 + Math.sin(t / 370 + 1.1) * 0.7;
+  }
+  /* 낚시 중인가 — 낚시하는 동안에는 배가 표류하지 않고 그 자리에 머문다 */
+  function fishingNow() {
+    try { return !!(window.RG_LIFE && RG_LIFE.mode && RG_LIFE.mode() === 'fish'); } catch (e) { return false; }
+  }
   /* 매 프레임 배 물리 */
   function step(town, dt) {
     if (!town) return;
     ensure();
+    if (fishingNow()) {
+      /* 낚싯대를 드리운 채 해류에 밀려가면 배와 낚싯대가 따로 놀기 때문에
+         낚시 중에는 닻을 내린 것으로 본다 (물리만 멈추고 흔들림은 연출로 준다) */
+      B.vx = 0; B.vy = 0; B.drift = 0;
+      for (var w0 = 0; w0 < B.wake.length; w0++) B.wake[w0].t += dt;
+      return;
+    }
     var held = town.held;
     var ax = 0, ay = 0;
     var ACC = 9.5;
@@ -203,5 +219,5 @@
     ctx.beginPath(); ctx.moveTo(ccx, ccy - 6); ctx.lineTo(ccx + 2.4, ccy); ctx.lineTo(ccx - 2.4, ccy); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
-  window.RG_SEA = { step: step, draw: draw, reset: reset, rocks: ROCKS, spots: SPOTS, crates: CRATES, hull: function () { return ensure().hull; } };
+  window.RG_SEA = { step: step, draw: draw, reset: reset, rocks: ROCKS, spots: SPOTS, crates: CRATES, hull: function () { return ensure().hull; }, bob: bob, fishing: fishingNow };
 })();

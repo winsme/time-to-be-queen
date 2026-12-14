@@ -1016,16 +1016,22 @@
     var gsc = (B.girlScale ? B.girlScale(girlBand) : 0.6);
     var onBoat = id === 'sea';
     if (onBoat) {
+      /* 배·세라·낚싯대가 같은 흔들림(bob)을 쓴다 */
+      var bb0 = (window.RG_SEA && RG_SEA.bob) ? RG_SEA.bob(now) : 0;
       var bt = RG_A2 && RG_A2.get('prop.boat');
-      if (bt && bt.naturalWidth) ctx.drawImage(bt, Math.round(px - bt.width * 0.9 / 2), Math.round(py - bt.height * 0.9 + 8), Math.round(bt.width * 0.9), Math.round(bt.height * 0.9));
+      if (bt && bt.naturalWidth) {
+        var bw0 = bt.width * 0.9, bh0 = bt.height * 0.9;
+        ctx.drawImage(bt, Math.round(px - bw0 / 2), Math.round(py - bh0 + 8 + bb0), Math.round(bw0), Math.round(bh0));
+      }
+      /* 뱃머리 물보라 — 배의 흔들림을 따라간다 */
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       for (var w2 = 0; w2 < 8; w2++) {
         var q = ((now / 500 + w2 / 8) % 1);
         ctx.fillStyle = 'rgba(230,250,255,' + (0.45 * (1 - q)).toFixed(2) + ')';
-        ctx.fillRect(px + 12 - q * 26, py - 4 + Math.sin(w2) * 3, 3, 2);
+        ctx.fillRect(px + 12 - q * 26, py - 4 + bb0 + Math.sin(w2) * 3, 3, 2);
       }
       ctx.restore();
-      B.drawSpr(ctx, girl, px, py - 6, gsc * 0.78, t.dir === 'side' && t.face < 0);
+      B.drawSpr(ctx, girl, px, py - 6 + bb0, gsc * 0.78, t.dir === 'side' && t.face < 0);
     } else {
       if (B.footShadow) B.footShadow(ctx, px, py - 1, ts, 0.34);
       else B.ell(ctx, px, py - 2, ts * 0.26, ts * 0.09, 'rgba(0,0,0,0.34)');

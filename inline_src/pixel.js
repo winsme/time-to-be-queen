@@ -1322,7 +1322,7 @@
   }
 
   /* 실내 벽걸이·바닥 소품: 촛대 · 기도 방석 · 문장 벽패 · 연장판 */
-  function candleProp(g, cx, by) {
+  function candleProp(g, cx, by, unlit) {
     ell(g, cx, by - 1, 9, 3, 'rgba(0,0,0,0.26)');
     rect(g, cx - 7, by - 3, 15, 3, '#8a6a42');
     rect(g, cx - 1, by - 20, 3, 18, '#a8875c');
@@ -1330,6 +1330,11 @@
     rect(g, cx - 3, by - 30, 7, 11, '#f2ead8');
     rect(g, cx - 3, by - 30, 2, 11, '#ffffff');
     rect(g, cx - 4, by - 31, 9, 2, '#d8cdb4');
+    if (unlit) {
+      /* 꺼진 촛불 — 심지만 남기고 불꽃·빛을 그리지 않는다 (불꽃은 실시간 연출로 따로 그린다) */
+      px(g, cx, by - 32, '#4a3a2a');
+      return;
+    }
     var fg = g.createRadialGradient(cx, by - 34, 1, cx, by - 34, 7);
     fg.addColorStop(0, 'rgba(255,244,200,0.95)');
     fg.addColorStop(0.5, 'rgba(255,196,110,0.7)');
@@ -1341,13 +1346,21 @@
   }
 
   function prayerProp(g, cx, by) {
-    ell(g, cx, by - 1, 15, 4, 'rgba(0,0,0,0.22)');
-    rect(g, cx - 13, by - 9, 27, 8, '#4a3d70');
-    rect(g, cx - 13, by - 9, 27, 2, '#5d4f88');
-    rect(g, cx - 13, by - 3, 27, 2, '#3a2f5c');
-    for (var i = 0; i < 6; i++) px(g, cx - 11 + i * 4, by - 1, '#d8b46a');
-    rect(g, cx - 4, by - 6, 9, 2, 'rgba(226,196,120,0.75)');
-    rect(g, cx - 1, by - 8, 3, 6, 'rgba(226,196,120,0.55)');
+    /* 기도 방석 — 납작한 판이 아니라 두툼한 둥근 쿠션으로 */
+    ell(g, cx, by - 1, 16, 4.5, 'rgba(0,0,0,0.24)');
+    /* 아래판(두께) */
+    ell(g, cx, by - 5, 15, 6, '#3a2f5c');
+    /* 몸통 */
+    ell(g, cx, by - 8, 15, 7, '#4a3d70');
+    /* 윗면 — 가운데가 살짝 불룩 */
+    ell(g, cx, by - 10, 12, 4.6, '#5d4f88');
+    ell(g, cx, by - 11, 8, 3, '#6b5c9c');
+    /* 금실 테두리와 단추 */
+    g.strokeStyle = 'rgba(216,180,106,0.85)'; g.lineWidth = 1;
+    g.beginPath(); g.ellipse(cx, by - 9, 13, 5.4, 0, 0, 7); g.stroke();
+    px(g, cx - 1, by - 10, '#e2c778'); px(g, cx, by - 10, '#e2c778');
+    /* 네 귀 술 */
+    for (var i = 0; i < 3; i++) px(g, cx - 12 + i * 12, by - 3, '#d8b46a');
   }
 
   function plaqueProp(g, cx, by) {
@@ -1509,7 +1522,7 @@
     else if (kind === 'fireplace') fireplaceProp(g, cx, by);
     else if (kind === 'counter') counterProp(g, cx, by);
     else if (kind === 'censer') censerProp(g, cx, by);
-    else if (kind === 'candle') candleProp(g, cx, by);
+    else if (kind === 'candle') candleProp(g, cx, by, (v || 0) === 1);
     else if (kind === 'prayer') prayerProp(g, cx, by);
     else if (kind === 'plaque') plaqueProp(g, cx, by);
     else if (kind === 'toolwall') toolwallProp(g, cx, by);

@@ -434,6 +434,40 @@
     }
   }
 
+  /* 방에 켜고 끌 수 있는 등불이 하나도 없으면 벽가에 등잔을 하나 둔다 —
+     모든 실내(상점·연병장·여관·라이벌 집·별장 등)에서 전등이 실제로 작동하게 */
+  function ensureRoomLight(r) {
+    if (!r || r._lightDone) return;
+    r._lightDone = 1;
+    if (!r.objs) r.objs = [];
+    var has = false;
+    r.objs.forEach(function (o) { if (PROP_TOGGLE[o.k]) has = true; });
+    if (has) return;
+    var wy = r.wallY || 2;
+    var cands = [];
+    /* 벽 아랫줄 → 그 아래줄 순서로 빈 칸을 찾는다 (가장자리부터) */
+    [wy, wy + 1].forEach(function (yy) {
+      if (yy < 1 || yy > r.h - 2) return;
+      for (var d = 0; d < r.w; d++) {
+        var xs = [1 + d, r.w - 2 - d];
+        for (var k = 0; k < xs.length; k++) {
+          var xx = xs[k];
+          if (xx < 1 || xx > r.w - 2) continue;
+          if (cands.some(function (c) { return c[0] === xx && c[1] === yy; })) continue;
+          cands.push([xx, yy]);
+        }
+      }
+    });
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var clash = false;
+      (r.objs || []).forEach(function (o) { if (o.x === c[0] && o.y === c[1]) clash = true; });
+      (r.npcs || []).forEach(function (n) { if (n.x === c[0] && n.y === c[1]) clash = true; });
+      if (clash) continue;
+      r.objs.push({ x: c[0], y: c[1], k: 'lantern', label: '벽 등잔에 불을 밝힌다', act: 'look', note: '등잔 기름이 반쯤 남아 있다. 심지를 조금 다듬으면 잘 탈 것 같다.' });      break;
+    }
+  }
+
   function open(bid) {
     var rid = MAP[bid] || bid;
     var room = ROOMS[rid];
@@ -441,6 +475,7 @@
     /* 내 방은 들어올 때마다 지금 아빠 직업에 맞춰 다시 꾸린다 */
     if (rid === 'home' && window.RG_STAGE2 && RG_STAGE2.refreshMyRoom) { try { RG_STAGE2.refreshMyRoom(); } catch (eR) {} }
     enrichRoom(room, rid);
+    ensureRoomLight(room);
     css();
     var tl0 = $id('townLayer'); if (tl0) tl0.hidden = true;
     layer().hidden = false;
@@ -477,7 +512,12 @@
     last = performance.now();
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
-    try { if (RG_AUDIO) RG_AUDIO.bgm('mansion'); } catch (e) {}
+    /* 실내 곡도 공용 전환기로 — 예전엔 RG_AUDIO.bgm('mansion') 을 직접 불러
+       기본 bgm.mp3 이 꺼지지 않은 채 겹쳐 울렸다 */
+    try {
+      if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene('mansion');
+      else if (window.RG_AUDIO) RG_AUDIO.bgm('mansion');
+    } catch (e) {}
     try { if (RG_AUDIO) RG_AUDIO.sfx('ok'); } catch (e) {}
     return true;
   }
@@ -500,6 +540,13 @@
       if (window.RG_VILLAGE && RG_VILLAGE.exitGrace) RG_VILLAGE.exitGrace(1400);
       /* 문 밖으로 나온 화면을 바로 한 번 다시 그려 카메라·충돌을 맞춘다 */
       if (window.RG_VILLAGE && RG_VILLAGE.showTown) RG_VILLAGE.showTown();
+    } catch (e) {}
+    /* 방에서 나오면 마을 곡으로 돌아온다 (예전엔 실내 곡이 그대로 남았다) */
+    try {
+      var tid = (window.RG_TOWN && RG_TOWN.id && RG_TOWN.id()) || 'byeolbit';
+      var sc = (tid === 'night') ? 'night' : 'village';
+      if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene(sc);
+      else if (window.RG_AUDIO) RG_AUDIO.bgm(sc);
     } catch (e) {}
   }
 
@@ -869,7 +916,12 @@
       }
       if (o.hide) return;
       var pr = null;
-      if (IN_SUB[o.k]) { try { pr = p.prop(IN_SUB[o.k], 'temple', 0); } catch (e0) { pr = null; } }
+      var _sub = IN_SUB[o.k];
+      var _off = propIsToggle(o) && !litOf(o);
+      /* 촛불·등불·램프는 '꺼진 촛대' 그림을 쓰고 불꽃은 매 프레임 따로 그린다 —
+         그림에 불꽃이 박혀 있으면 껴도 켜진 것처럼 보이고, 실시간 불꽃과 겹쳤다 */
+      var _pv = (_sub === 'candle' && propIsToggle(o)) ? 1 : 0;
+      if (_sub) { try { pr = p.prop(_sub, 'temple', _pv); } catch (e0) { pr = null; } }
       if (!pr && o.k === 'throne' && window.RG_A2) {
         var tim = null;
         try { tim = RG_A2.get('prop.throne'); } catch (e) {}
@@ -880,6 +932,8 @@
       }
       if (!pr) pr = p.prop(o.k, 'temple', 0);
       if (!pr) return;
+      /* 꺼 둔 소품은 그림 자체를 어둘게 — 벽난로·별등처럼 그림에 빛이 박힌 소품도 꺼진 티가 나게 */
+      if (_off && _sub !== 'candle') pr = dimSprite(pr);
       /* 원본 그림이 큰 소품(문·탑 등)은 타일 대비 2.4칸을 넘지 않게 줄여 방을 막지 않게 한다 */
       var _scl = sc;
       var _maxPx = ts2 * 2.4;
@@ -889,6 +943,8 @@
       var dx = ox + o.x * ts2 + ts2 / 2 - pr.width * _scl / 2;
       var dy = oy + o.y * ts2 + ts2 - pr.height * _scl + 4;
       ctx.drawImage(pr, Math.round(dx), Math.round(dy), Math.round(pr.width * _scl), Math.round(pr.height * _scl));
+      /* 그려진 실제 사각형을 기억해 둔다 — 촛불·등불의 불꽃을 심지 위치에 붙이기 위해 */
+      o._dr = { x: dx, y: dy, w: pr.width * _scl, h: pr.height * _scl };
       if (o.k === 'mirror' || o.k === 'crystal' || o.k === 'altar') {
         ctx.globalCompositeOperation = 'lighter';
         var gl = 0.16 + 0.10 * Math.sin(t / 420 + o.x);
@@ -902,6 +958,37 @@
     });
     /* 켜 둔 소품의 불빛·글로우 (세이브에 남는 실제 상태) */
     drawPropFx(ctx, ox, oy, ts2, t);
+    /* ---------- 방 전체 밝기 — 켜 둔 등불 수에 따라 실제로 달라진다 ----------
+       모두 켜면 따뜻하고 밝게, 모두 끄면 파란 밤빛으로 가라앉는다.
+       값은 매 프레임 부드럽게 따라가므로 토글할 때 밝기가 서서히 바뀐다. */
+    var litN = 0, togN = 0;
+    r.objs.forEach(function (o) {
+      if (!PROP_TOGGLE[o.k]) return;
+      togN++; if (litOf(o)) litN++;
+    });
+    var tgtDim = togN ? (0.46 - 0.40 * (litN / togN)) : 0.12;
+    if (ST.dim == null) ST.dim = tgtDim;
+    ST.dim += (tgtDim - ST.dim) * 0.18;
+    if (ST.dim > 0.004) {
+      ctx.fillStyle = 'rgba(10,14,38,' + ST.dim.toFixed(3) + ')';
+      ctx.fillRect(Math.round(ox), Math.round(oy), Math.round(r.w * ts2), Math.round(r.h * ts2));
+    }
+    /* 켜진 등불이 바닥에 만드는 빛 웅덩이 — 끄면 같이 사라진다 */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    r.objs.forEach(function (o) {
+      var tg = PROP_TOGGLE[o.k];
+      if (!tg || !litOf(o)) return;
+      var cxx = ox + (o.x + 0.5) * ts2, cyy = oy + (o.y + 1) * ts2;
+      var rr = ts2 * (tg.glow + 0.9);
+      var rad = ctx.createRadialGradient(cxx, cyy - ts2 * 0.3, ts2 * 0.2, cxx, cyy - ts2 * 0.3, rr);
+      rad.addColorStop(0, 'rgba(' + tg.col + ',' + (0.24 + 0.05 * Math.sin(t / 300 + o.x)).toFixed(3) + ')');
+      rad.addColorStop(0.55, 'rgba(' + tg.col + ',0.09)');
+      rad.addColorStop(1, 'rgba(' + tg.col + ',0)');
+      ctx.fillStyle = rad;
+      ctx.beginPath(); ctx.arc(cxx, cyy - ts2 * 0.3, rr, 0, 7); ctx.fill();
+    });
+    ctx.restore();
     /* NPC — 라이벌은 전용 16비트 스프라이트(rival.*)로, 나머지는 npc_* 이미지로.
        이미지가 없어 절차 생성으로 떨어져도 딸과 키가 어긋나지 않게 높이를 맞춘다. */
     /* 세라의 지금 화면 키 — 서 있는 성인(집사)의 키를 여기에 맞춰 정한다 */
@@ -1159,9 +1246,10 @@
     return did;
   }
 
-  function beginSleep(price, free) {
+  function beginSleep(price, free, opts) {
     if (!ST || ST.asleep) return false;
     var s = S(); if (!s) return false;
+    opts = opts || null;
     if (price > 0) {
       if ((s.gold || 0) < price) { try { RG.toast('은화가 부족합니다 (' + price + 'G)'); } catch (e) {} return false; }
       try { RG.addGold(-price); } catch (e) { s.gold -= price; }
@@ -1172,13 +1260,25 @@
     var path = findPath({ x: ST.px, y: ST.py }, goal);
     ST.held = null;
     ST.walk = (path && path.length) ? path : [{ x: goal.x, y: goal.y }];
-    ST.sleepInfo = { price: price, free: free, name: L.name || '방', bed: bed, goal: goal };
+    ST.sleepInfo = { price: price, free: free, name: (opts && opts.name) || L.name || '방', bed: bed, goal: goal, opts: opts };
     ST.nearKey = '';
     var acts = $id('inActs'); if (acts) acts.innerHTML = '';
-    try { RG.toast(free ? '🛏️ 내 별채 방으로 향합니다' : ('🛏️ ' + (L.name || '방') + '을 잡았습니다 · -' + price + 'G')); } catch (e) {}
+    var line = (opts && opts.walkToast) || (free ? '🛏️ 내 별채 방으로 향합니다' : ('🛏️ ' + (L.name || '방') + '을 잡았습니다 · -' + price + 'G'));
+    try { RG.toast(line); } catch (e) {}
     try { if (RG_AUDIO) RG_AUDIO.sfx('ok'); } catch (e) {}
     try { RG.save && RG.save(); } catch (e) {}
     return true;
+  }
+
+  /* 내 방·별장 침대 — 여관과 같은 잠 모션을 돈 없이 쓴다.
+     opts: { name, fx:{stress,hp}, line(기상 멘트), toast(기상 알림), wave, onDone() } */
+  function sleepInBed(opts) {
+    if (!ST || ST.asleep) return false;
+    if (!bedObj()) {
+      try { RG.toast('여기엔 누울 침대가 없습니다'); } catch (e) {}
+      return false;
+    }
+    return beginSleep(0, true, opts || { name: ST.room.n });
   }
 
   function beginLie() {
@@ -1189,25 +1289,30 @@
     else if (bed.y < si.goal.y) ST.dir = 'up';
     else { ST.dir = 'side'; ST.face = bed.x > si.goal.x ? 1 : -1; }
     ST.moving = false; ST.held = null; ST.walk = null;
-    ST.asleep = { t0: performance.now(), bed: bed, name: si.name, fx: 0, woke: 0 };
+    ST.asleep = { t0: performance.now(), bed: bed, name: si.name, fx: 0, woke: 0, opts: si.opts || null };
+    var o = si.opts;
+    if (o && o.wave) { try { if (RG_AUDIO) RG_AUDIO.sfx('wave'); } catch (e) {} }
     try { if (RG_AUDIO) RG_AUDIO.sfx('click'); } catch (e) {}
   }
 
   function sleepTick(ts) {
     if (!ST || !ST.asleep) return;
     var a = ST.asleep, el = ts - a.t0;
+    var o = a.opts || {};
+    var fx = o.fx || { stress: -26, hp: 3 };
     if (!a.fx && el > 2150) {
       a.fx = 1;
-      try { RG.applyFx({ stress: -26, hp: 3 }); } catch (e) {}
+      try { RG.applyFx(fx); } catch (e) {}
     }
     if (!a.woke && el > 3350) {
       a.woke = 1;
       try { if (RG_AUDIO) RG_AUDIO.sfx('heal'); } catch (e) {}
-      try { RG.toast('🌅 아침이 밝았습니다 · 피로 -26 · 체력 +3'); } catch (e) {}
-      ST.bubble = { t: performance.now(), text: '푹 잤다… 오늘은 좀 다를 것 같아.' };
+      try { RG.toast(o.toast || ('🌅 아침이 밝았습니다 · 피로 ' + fx.stress + ' · 체력 +' + (fx.hp || 0))); } catch (e) {}
+      ST.bubble = { t: performance.now(), text: o.line || '푹 잤다… 오늘은 좀 다를 것 같아.' };
+      if (o.onDone) { try { o.onDone(); } catch (eD) {} }
       try { RG.save && RG.save(); } catch (e) {}
       /* 여관 숙박도 그달의 기억으로 남긴다 */
-      try {
+      if (!o.quiet) try {
         if (window.RG_SCENE && RG_SCENE.record) {
           var bd = (RG.S.age <= 12) ? 'child' : (RG.S.age <= 15 ? 'teen' : 'late');
           var nm = (ST.asleep && ST.asleep.name) || '여관';
@@ -1326,12 +1431,19 @@
     starlamp: { def: 1, glow: 1.9, name: '별등', col: '170,205,255' },
     censer: { def: 1, glow: 1.1, name: '향로', col: '210,220,255' },
     well: { def: 1, glow: 1.0, name: '우물', col: '150,220,255' },
-    fountain: { def: 1, glow: 1.4, name: '분수', col: '150,220,255' }
+    fountain: { def: 1, glow: 1.4, name: '분수', col: '150,220,255' },
+    torch: { def: 1, glow: 1.8, name: '횟불', col: '255,190,110' }
   };
   var PROP_BURST = {
     forge: 'spark', anvil: 'spark', grind: 'spark', teatable: 'steam', shelf: 'motes',
     bed: 'zzz', crystal: 'pulse', starglobe: 'orbit', mirror: 'motes', harp: 'notes',
-    altar: 'holylight', yukata: 'steam', flowpot: 'motes', censer: 'smoke', chest: 'motes'
+    altar: 'holylight', yukata: 'steam', flowpot: 'motes', censer: 'smoke', chest: 'motes',
+    /* 집 안 인테리어 소품 — 누를 때 그 자리에서 반짝임·김·빛이 터진다 */
+    wardrobe: 'motes', desk: 'motes', counter: 'motes', prayer: 'motes', cushion: 'motes',
+    pottery: 'motes', crates: 'motes', barrel: 'steam', rack: 'spark', toolwall: 'spark',
+    net: 'motes', stall: 'motes', bench: 'motes', fence: 'motes', pillar: 'motes',
+    floatrock: 'orbit', rug: 'motes', boat: 'motes', palm: 'motes', reeds: 'steam',
+    door: 'motes', statue: 'holylight', throne: 'holylight', plaque: 'motes', ore: 'spark'
   };
   function litKey(o) { return ST.id + ':' + o.x + ',' + o.y; }
   function litOf(o) {
@@ -1352,8 +1464,24 @@
     var tg = PROP_TOGGLE[o.k];
     if (!tg) return o.label;
     var on = litOf(o);
-    var ico = { fireplace: '🔥', candle: '🕯️', lantern: '🪔', lamp: '💡', starlamp: '✨', censer: '🪔', well: '💧', fountain: '⛲' }[o.k] || '🔥';
-    return ico + ' ' + tg.name + (on ? ' 불을 끈다' : ' 불을 켠다');
+    var ico = { fireplace: '🔥', candle: '🕯️', lantern: '🪔', lamp: '💡', starlamp: '✨', censer: '🪔', well: '💧', fountain: '⛲', torch: '🔥' }[o.k] || '🔥';
+    var en = false;
+    try { en = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en = false; }
+    if (en) {
+      var nm = { fireplace: 'Fireplace', candle: 'Candle', lantern: 'Lamp', lamp: 'Lamp', starlamp: 'Starlamp', censer: 'Censer', well: 'Well', fountain: 'Fountain', torch: 'Torch' }[o.k] || 'Light';
+      var act = on ? 'put it out' : 'light it';
+      if (o.k === 'well') act = on ? 'draw water' : 'lower the bucket';
+      else if (o.k === 'fountain') act = on ? 'stop the water' : 'turn on the water';
+      else if (o.k === 'censer') act = on ? 'put out the incense' : 'light the incense';
+      else if (o.k === 'candle') act = on ? 'blow it out' : 'light it';
+      return ico + ' ' + nm + ' — ' + act;
+    }
+    var act;
+    if (o.k === 'well') act = on ? '물을 길어 올린다' : '두레박을 내린다';
+    else if (o.k === 'fountain') act = on ? '물줄기를 멈춘다' : '물줄기를 튼다';
+    else if (o.k === 'censer') act = on ? '향을 끈다' : '향을 피운다';
+    else act = on ? '불을 끈다' : '불을 켠다';
+    return ico + ' ' + tg.name + ' ' + act;
   }
   function propIsToggle(o) { return !!PROP_TOGGLE[o.k]; }
   function firstLitFire() {
@@ -1409,17 +1537,38 @@
     g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
 
+  /* 꺼진 소품용 어두운 사본 — 그림에 박힌 발광을 가라앉힌다 */
+  var _dimCache = [];
+  function dimSprite(img) {
+    for (var i = 0; i < _dimCache.length; i++) if (_dimCache[i].src === img) return _dimCache[i].out;
+    try {
+      var p = P();
+      var c = p.make(img.width, img.height), g = p.fit(c.getContext('2d'), false);
+      g.drawImage(img, 0, 0);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(16,12,26,0.62)';
+      g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = 'source-over';
+      if (_dimCache.length > 120) _dimCache.shift();
+      _dimCache.push({ src: img, out: c });
+      return c;
+    } catch (e) { return img; }
+  }
+
   /* 켜진 소품의 빛·불꽃 — 소품 그리기 직후에 덧그린다 */
   function drawPropFx(g, ox, oy, ts2, ts) {
     if (!ST) return;
     var t = ts || 0;
     ST.room.objs.forEach(function (o) {
       var cx = ox + (o.x + 0.5) * ts2, by = oy + (o.y + 1) * ts2;
+      /* 소품 그림의 실제 상단 — 불꽃을 허공이 아니라 심지 위에 놓는다 */
+      var sprTop = (o._dr && o._dr.h) ? (o._dr.y + 2) : (by - ts2 * 0.45);
+      var sprH = (o._dr && o._dr.h) ? o._dr.h : ts2 * 0.6;
       var tg = PROP_TOGGLE[o.k];
       if (tg) {
         if (!litOf(o)) return;
         g.save(); g.globalCompositeOperation = 'lighter';
-        drawGlow(g, cx, by - ts2 * 0.35, ts2 * tg.glow, tg.col || '255,214,150', 0.22 + 0.05 * Math.sin(t / 260 + o.x));
+        drawGlow(g, cx, sprTop + 4, ts2 * tg.glow, tg.col || '255,214,150', 0.22 + 0.05 * Math.sin(t / 260 + o.x));
         g.restore();
         if (o.k === 'fireplace') {
           g.save();
@@ -1444,11 +1593,12 @@
           for (var s = 0; s < 4; s++) {
             var ph2 = ((t / 4200) + s / 4) % 1;
             g.fillStyle = 'rgba(220,230,255,' + (0.10 * (1 - ph2)).toFixed(3) + ')';
-            g.beginPath(); g.arc(cx + Math.sin(t / 900 + s) * ts2 * 0.1, by - ts2 * 0.5 - ph2 * ts2 * 1.1, ts2 * (0.1 + ph2 * 0.16), 0, 7); g.fill();
+            g.beginPath(); g.arc(cx + Math.sin(t / 900 + s) * ts2 * 0.1, sprTop - ph2 * ts2 * 1.1, ts2 * (0.1 + ph2 * 0.16), 0, 7); g.fill();
           }
         } else {
-          /* 촛불·등불·램프·별등 */
+          /* 촛불·등불·램프·별등 — 심지(그림 상단)에서 피어오른다 */
           var fl = 0.8 + 0.2 * Math.sin(t / 130 + o.y);
+          var fy = sprTop - ts2 * 0.04;
           if (o.k === 'starlamp') {
             g.save(); g.globalCompositeOperation = 'lighter';
             g.fillStyle = 'rgba(190,220,255,' + (0.75 * fl).toFixed(2) + ')';
@@ -1456,15 +1606,17 @@
             for (var k = 0; k < 8; k++) {
               var ang = k * Math.PI / 4 + t / 2200;
               var rr = ts2 * (k % 2 ? 0.07 : 0.22) * fl;
-              var xx = cx + Math.cos(ang) * rr, yy = by - ts2 * 0.5 + Math.sin(ang) * rr;
+              var xx = cx + Math.cos(ang) * rr, yy = fy + Math.sin(ang) * rr;
               if (k === 0) g.moveTo(xx, yy); else g.lineTo(xx, yy);
             }
             g.closePath(); g.fill(); g.restore();
           } else {
-            g.fillStyle = 'rgba(255,214,150,' + (0.9 * fl).toFixed(2) + ')';
-            g.beginPath(); g.ellipse(cx, by - ts2 * 0.5, ts2 * 0.055, ts2 * 0.13 * fl, 0, 0, 7); g.fill();
-            g.fillStyle = 'rgba(255,255,230,.85)';
-            g.beginPath(); g.ellipse(cx, by - ts2 * 0.47, ts2 * 0.025, ts2 * 0.07 * fl, 0, 0, 7); g.fill();
+            g.fillStyle = 'rgba(255,214,150,' + (0.92 * fl).toFixed(2) + ')';
+            g.beginPath(); g.ellipse(cx, fy - ts2 * 0.07, ts2 * 0.062, ts2 * 0.16 * fl, 0, 0, 7); g.fill();
+            g.fillStyle = 'rgba(255,255,235,.9)';
+            g.beginPath(); g.ellipse(cx, fy - ts2 * 0.045, ts2 * 0.028, ts2 * 0.085 * fl, 0, 0, 7); g.fill();
+            g.fillStyle = '#5a4630';
+            g.fillRect(cx - 1, fy - 1, 2, 3);
           }
         }
         return;
@@ -1628,21 +1780,24 @@
       var on = !litOf(o2);
       setLit(o2, on);
       var nm = PROP_TOGGLE[o2.k].name;
+      var en2 = false;
+      try { en2 = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en2 = false; }
+      var nmEn = { fireplace: 'Fireplace', candle: 'Candle', lantern: 'Lamp', lamp: 'Lamp', starlamp: 'Starlamp', censer: 'Censer', well: 'Well', fountain: 'Fountain', torch: 'Torch' }[o2.k] || 'Light';
       if (on) {
         spawnBurst(o2, o2.k === 'fireplace' ? 'spark' : 'motes');
-        try { if (RG_AUDIO) RG_AUDIO.sfx(o2.k === 'fireplace' ? 'crit' : 'ok'); } catch (e) {}
-        try { RG.toast('🔥 ' + nm + ' 불이 켜졌습니다'); } catch (e) {}
+        try { if (RG_AUDIO) RG_AUDIO.sfx(o2.k === 'fireplace' ? 'crit' : 'lampOn'); } catch (e) {}
+        try { RG.toast(en2 ? ('🔥 ' + nmEn + ' is lit') : ('🔥 ' + nm + ' 불이 켜졌습니다')); } catch (e) {}
         if (o2.k === 'fireplace') {
           ST.petWarm = performance.now() + 14000;
           try {
             var pn = (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet()) ? RG_PET.name() : '';
-            if (pn) ST.bubble = { t: performance.now(), text: josa(pn, '이', '가') + ' 난로 앞으로 갑니다' };
-            RG.toast('🔥 벽난로에 불이 붙었습니다');
+            if (pn && !en2) ST.bubble = { t: performance.now(), text: josa(pn, '이', '가') + ' 난로 앞으로 갑니다' };
+            RG.toast(en2 ? '🔥 A fire is burning in the fireplace' : '🔥 벽난로에 불이 붙었습니다');
           } catch (e) {}
         }
       } else {
-        try { if (RG_AUDIO) RG_AUDIO.sfx('click'); } catch (e) {}
-        try { RG.toast('🫧 ' + nm + ' 불을 끕니다'); } catch (e) {}
+        try { if (RG_AUDIO) RG_AUDIO.sfx('lampOff'); } catch (e) {}
+        try { RG.toast(en2 ? ('🫧 ' + nmEn + ' is out') : ('🫧 ' + nm + ' 불을 끕니다')); } catch (e) {}
         if (o2.k === 'fireplace') ST.petWarm = 0;
       }
       ST.nearKey = '';
@@ -1791,7 +1946,7 @@
     refresh: function () { if (!ST) return; paintBg(); ST.nearKey = ''; refreshActs(); },
     npcName: npcName,
     /* 여관 숙박 */
-    talkExtra: talkExtra, beginSleep: beginSleep, lodge: LODGE,
+    talkExtra: talkExtra, beginSleep: beginSleep, sleepInBed: sleepInBed, lodge: LODGE,
     regularLine: regularLine, visitsOf: visitsOf,
     lodgeHere: function () { return lodgeOf(); },
     sleepState: function () {

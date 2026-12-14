@@ -1555,7 +1555,7 @@
     cancelAnimationFrame(RAF);
     RAF = requestAnimationFrame(loop);
     sfx(sc.star ? 'altar' : 'ok');
-    try { if (RG_AUDIO && RG_AUDIO.bgm) RG_AUDIO.bgm('mansion'); } catch (e) {}
+    try { if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene('mansion'); else if (window.RG_AUDIO && RG_AUDIO.bgm) RG_AUDIO.bgm('mansion'); } catch (e) {}
     return true;
   }
 

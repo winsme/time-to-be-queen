@@ -943,6 +943,15 @@
   }
   function playBgm() {
     if (!bgmReady || !bgmEl || settings.muted) return;
+    /* 칩튠 장면곡(저택·마을·필드·동굴·보스·수확제·밤)이 돌고 있으면
+       기본 bgm.mp3 을 겹쳐 틀지 않는다 — 곡이 겹치는 첫 번째 원인이었다 */
+    try {
+      if (window.RG_AUDIO && RG_AUDIO.scene && RG_AUDIO.scene()) {
+        if (bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        return;
+      }
+    } catch (e0) {}
+    try { if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause(); } catch (e1) {}
     try {
       if (!bgmEl.getAttribute('src')) bgmEl.src = A('bgm.mp3');
       var p = bgmEl.play();
@@ -958,19 +967,27 @@
       if (settings.muted) {
         if (bgmEl.pause) bgmEl.pause();
         if (sceneEl && sceneEl.pause) sceneEl.pause();
-      } else {
-        if (window.RG_AUDIO && RG_AUDIO.scene()) {
-          RG_AUDIO.bgm(RG_AUDIO.scene());
-        } else if (sceneEl && sceneKey) {
-          var sp = sceneEl.play();
-          if (sp && sp.catch) sp.catch(function () {});
-        } else { playBgm(); }
-      }
+      } else if (window.RG_AUDIO && RG_AUDIO.scene()) {
+        /* 칩튠 곡이 도는 중 — 기본곡·장면 mp3 는 그대로 멈춰 둔다 */
+        if (bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause();
+        RG_AUDIO.bgm(RG_AUDIO.scene());
+      } else if (sceneEl && sceneKey) {
+        if (bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        var sp = sceneEl.play();
+        if (sp && sp.catch) sp.catch(function () {});
+      } else { playBgm(); }
     } catch (e) {}
   }
   function armBgmOnce() {
     var go = function () {
-      if (sceneEl && sceneKey && !settings.muted) {
+      /* 첫 터치에 오디오 컨텍스트를 반드시 깨운다 (안드로이드 suspended) */
+      try { if (window.RG_AUDIO && RG_AUDIO.unlock) RG_AUDIO.unlock(); } catch (eU) {}
+      if (window.RG_AUDIO && RG_AUDIO.scene()) {
+        try { RG_AUDIO.bgm(RG_AUDIO.scene()); } catch (eA) {}
+        if (bgmEl && bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause();
+      } else if (sceneEl && sceneKey && !settings.muted) {
         var sp = sceneEl.play();
         if (sp && sp.catch) sp.catch(function () {});
         if (bgmEl && bgmEl.pause && !bgmEl.paused) bgmEl.pause();
@@ -1018,7 +1035,7 @@
         if (!settings.muted) playBgm();
         return;
       }
-      if (!SCENE_TRACK[key]) return;
+      if (!SCENE_TRACK[key]) { if (!settings.muted) playBgm(); return; }
       if (sceneKey !== key) {
         sceneKey = key;
         sceneEl.src = A(SCENE_TRACK[key]);
@@ -1030,6 +1047,12 @@
       var p = sceneEl.play();
       if (p && p.catch) p.catch(function () {});
     } catch (e) {}
+  }
+  /* 별빛 왕도 밖 외출(구역 방문) 곡 — 예전엔 없는 RG.bgmOut 을 불러 곡이 안 바뀌었다 */
+  function rgBgmOut(id) {
+    var map = { night: 'night', temple: 'mansion', barracks: 'mansion', guild: 'mansion',
+      market: 'village', street: 'village', port: 'village', harbor: 'village' };
+    rgBgmScene(map[id] || 'village');
   }
 
   /* ---------------- micel ---------------- */
@@ -7785,7 +7808,7 @@
     stageOf: stageOf, girlSrc: girlSrc, outfitOf: outfitOf, OUTFIT_NAMES: OUTFIT_NAMES,
     zodiacOf: zodiacOf, bloodOf: bloodOf, shapeOf: shapeOf, idealWeight: idealWeight, heightAt: heightAt,
     openBattle: openBattle, battleAction: battleAction, endBattle: endBattle,
-    playBgm: playBgm, syncBgm: syncBgm, bgmScene: rgBgmScene, addGold: addGold,
+    playBgm: playBgm, syncBgm: syncBgm, bgmScene: rgBgmScene, bgmOut: rgBgmOut, addGold: addGold,
     rivalName: rivalName, rivalScore: rivalScore, rivalTier: rivalTier, rivalEncounter: rivalEncounter,
     openChat: function () { if (window.RG_CHAT) window.RG_CHAT.open(); },
     FEST_SEASON: FEST_SEASON,

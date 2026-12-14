@@ -15204,6 +15204,15 @@ window.RG_EN_DICT = {
   }
   function playBgm() {
     if (!bgmReady || !bgmEl || settings.muted) return;
+    /* 칩튠 장면곡(저택·마을·필드·동굴·보스·수확제·밤)이 돌고 있으면
+       기본 bgm.mp3 을 겹쳐 틀지 않는다 — 곡이 겹치는 첫 번째 원인이었다 */
+    try {
+      if (window.RG_AUDIO && RG_AUDIO.scene && RG_AUDIO.scene()) {
+        if (bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        return;
+      }
+    } catch (e0) {}
+    try { if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause(); } catch (e1) {}
     try {
       if (!bgmEl.getAttribute('src')) bgmEl.src = A('bgm.mp3');
       var p = bgmEl.play();
@@ -15219,19 +15228,27 @@ window.RG_EN_DICT = {
       if (settings.muted) {
         if (bgmEl.pause) bgmEl.pause();
         if (sceneEl && sceneEl.pause) sceneEl.pause();
-      } else {
-        if (window.RG_AUDIO && RG_AUDIO.scene()) {
-          RG_AUDIO.bgm(RG_AUDIO.scene());
-        } else if (sceneEl && sceneKey) {
-          var sp = sceneEl.play();
-          if (sp && sp.catch) sp.catch(function () {});
-        } else { playBgm(); }
-      }
+      } else if (window.RG_AUDIO && RG_AUDIO.scene()) {
+        /* 칩튠 곡이 도는 중 — 기본곡·장면 mp3 는 그대로 멈춰 둔다 */
+        if (bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause();
+        RG_AUDIO.bgm(RG_AUDIO.scene());
+      } else if (sceneEl && sceneKey) {
+        if (bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        var sp = sceneEl.play();
+        if (sp && sp.catch) sp.catch(function () {});
+      } else { playBgm(); }
     } catch (e) {}
   }
   function armBgmOnce() {
     var go = function () {
-      if (sceneEl && sceneKey && !settings.muted) {
+      /* 첫 터치에 오디오 컨텍스트를 반드시 깨운다 (안드로이드 suspended) */
+      try { if (window.RG_AUDIO && RG_AUDIO.unlock) RG_AUDIO.unlock(); } catch (eU) {}
+      if (window.RG_AUDIO && RG_AUDIO.scene()) {
+        try { RG_AUDIO.bgm(RG_AUDIO.scene()); } catch (eA) {}
+        if (bgmEl && bgmEl.pause && !bgmEl.paused) bgmEl.pause();
+        if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause();
+      } else if (sceneEl && sceneKey && !settings.muted) {
         var sp = sceneEl.play();
         if (sp && sp.catch) sp.catch(function () {});
         if (bgmEl && bgmEl.pause && !bgmEl.paused) bgmEl.pause();
@@ -15279,7 +15296,7 @@ window.RG_EN_DICT = {
         if (!settings.muted) playBgm();
         return;
       }
-      if (!SCENE_TRACK[key]) return;
+      if (!SCENE_TRACK[key]) { if (!settings.muted) playBgm(); return; }
       if (sceneKey !== key) {
         sceneKey = key;
         sceneEl.src = A(SCENE_TRACK[key]);
@@ -15291,6 +15308,12 @@ window.RG_EN_DICT = {
       var p = sceneEl.play();
       if (p && p.catch) p.catch(function () {});
     } catch (e) {}
+  }
+  /* 별빛 왕도 밖 외출(구역 방문) 곡 — 예전엔 없는 RG.bgmOut 을 불러 곡이 안 바뀌었다 */
+  function rgBgmOut(id) {
+    var map = { night: 'night', temple: 'mansion', barracks: 'mansion', guild: 'mansion',
+      market: 'village', street: 'village', port: 'village', harbor: 'village' };
+    rgBgmScene(map[id] || 'village');
   }
 
   /* ---------------- micel ---------------- */
@@ -22046,7 +22069,7 @@ window.RG_EN_DICT = {
     stageOf: stageOf, girlSrc: girlSrc, outfitOf: outfitOf, OUTFIT_NAMES: OUTFIT_NAMES,
     zodiacOf: zodiacOf, bloodOf: bloodOf, shapeOf: shapeOf, idealWeight: idealWeight, heightAt: heightAt,
     openBattle: openBattle, battleAction: battleAction, endBattle: endBattle,
-    playBgm: playBgm, syncBgm: syncBgm, bgmScene: rgBgmScene, addGold: addGold,
+    playBgm: playBgm, syncBgm: syncBgm, bgmScene: rgBgmScene, bgmOut: rgBgmOut, addGold: addGold,
     rivalName: rivalName, rivalScore: rivalScore, rivalTier: rivalTier, rivalEncounter: rivalEncounter,
     openChat: function () { if (window.RG_CHAT) window.RG_CHAT.open(); },
     FEST_SEASON: FEST_SEASON,
@@ -27402,7 +27425,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
 
   /* 실내 벽걸이·바닥 소품: 촛대 · 기도 방석 · 문장 벽패 · 연장판 */
-  function candleProp(g, cx, by) {
+  function candleProp(g, cx, by, unlit) {
     ell(g, cx, by - 1, 9, 3, 'rgba(0,0,0,0.26)');
     rect(g, cx - 7, by - 3, 15, 3, '#8a6a42');
     rect(g, cx - 1, by - 20, 3, 18, '#a8875c');
@@ -27410,6 +27433,11 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     rect(g, cx - 3, by - 30, 7, 11, '#f2ead8');
     rect(g, cx - 3, by - 30, 2, 11, '#ffffff');
     rect(g, cx - 4, by - 31, 9, 2, '#d8cdb4');
+    if (unlit) {
+      /* 꺼진 촛불 — 심지만 남기고 불꽃·빛을 그리지 않는다 (불꽃은 실시간 연출로 따로 그린다) */
+      px(g, cx, by - 32, '#4a3a2a');
+      return;
+    }
     var fg = g.createRadialGradient(cx, by - 34, 1, cx, by - 34, 7);
     fg.addColorStop(0, 'rgba(255,244,200,0.95)');
     fg.addColorStop(0.5, 'rgba(255,196,110,0.7)');
@@ -27421,13 +27449,21 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
 
   function prayerProp(g, cx, by) {
-    ell(g, cx, by - 1, 15, 4, 'rgba(0,0,0,0.22)');
-    rect(g, cx - 13, by - 9, 27, 8, '#4a3d70');
-    rect(g, cx - 13, by - 9, 27, 2, '#5d4f88');
-    rect(g, cx - 13, by - 3, 27, 2, '#3a2f5c');
-    for (var i = 0; i < 6; i++) px(g, cx - 11 + i * 4, by - 1, '#d8b46a');
-    rect(g, cx - 4, by - 6, 9, 2, 'rgba(226,196,120,0.75)');
-    rect(g, cx - 1, by - 8, 3, 6, 'rgba(226,196,120,0.55)');
+    /* 기도 방석 — 납작한 판이 아니라 두툼한 둥근 쿠션으로 */
+    ell(g, cx, by - 1, 16, 4.5, 'rgba(0,0,0,0.24)');
+    /* 아래판(두께) */
+    ell(g, cx, by - 5, 15, 6, '#3a2f5c');
+    /* 몸통 */
+    ell(g, cx, by - 8, 15, 7, '#4a3d70');
+    /* 윗면 — 가운데가 살짝 불룩 */
+    ell(g, cx, by - 10, 12, 4.6, '#5d4f88');
+    ell(g, cx, by - 11, 8, 3, '#6b5c9c');
+    /* 금실 테두리와 단추 */
+    g.strokeStyle = 'rgba(216,180,106,0.85)'; g.lineWidth = 1;
+    g.beginPath(); g.ellipse(cx, by - 9, 13, 5.4, 0, 0, 7); g.stroke();
+    px(g, cx - 1, by - 10, '#e2c778'); px(g, cx, by - 10, '#e2c778');
+    /* 네 귀 술 */
+    for (var i = 0; i < 3; i++) px(g, cx - 12 + i * 12, by - 3, '#d8b46a');
   }
 
   function plaqueProp(g, cx, by) {
@@ -27589,7 +27625,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     else if (kind === 'fireplace') fireplaceProp(g, cx, by);
     else if (kind === 'counter') counterProp(g, cx, by);
     else if (kind === 'censer') censerProp(g, cx, by);
-    else if (kind === 'candle') candleProp(g, cx, by);
+    else if (kind === 'candle') candleProp(g, cx, by, (v || 0) === 1);
     else if (kind === 'prayer') prayerProp(g, cx, by);
     else if (kind === 'plaque') plaqueProp(g, cx, by);
     else if (kind === 'toolwall') toolwallProp(g, cx, by);
@@ -28805,12 +28841,23 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   'use strict';
   var AU = {};
   var ac = null, master = null, bgmGain = null, sfxGain = null;
-  var cur = '', timer = null, step = 0, nextT = 0, lastScene = '';
+  var cur = '', timer = null, step = 0, nextT = 0, lastScene = '', swUntil = 0;
   var SCENES = {};
 
   function cfg() { try { return window.RG && RG.settings ? RG.settings : {}; } catch (e) { return {}; } }
+  function resume() {
+    /* 안드로이드 크롬·웹뷰는 첫 제스처 전까지 AudioContext 가 suspended 다.
+       첫 터치·키 입력마다 조용히 resume() 를 걸어 두고, 실제로 풀렸는지도 상태로 확인한다. */
+    if (!ac) return;
+    try {
+      if (ac.state === 'suspended' && ac.resume) {
+        var pr = ac.resume();
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+    } catch (e) {}
+  }
   function ensure() {
-    if (ac) { if (ac.state === 'suspended' && ac.resume) ac.resume(); return ac; }
+    if (ac) { resume(); return ac; }
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -28820,6 +28867,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       master.connect(ac.destination);
       bgmGain = ac.createGain(); bgmGain.gain.value = 0; bgmGain.connect(master);
       sfxGain = ac.createGain(); sfxGain.gain.value = 0.9; sfxGain.connect(master);
+      resume();
       AU.sync();
     } catch (e) { ac = null; }
     return ac;
@@ -28832,9 +28880,18 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     try {
       master.gain.setTargetAtTime(muted ? 0 : 1, ac.currentTime, 0.05);
       sfxGain.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05);
-      if (!muted && cur) bgmGain.gain.setTargetAtTime(bgmv * 0.32, ac.currentTime, 0.12);
+      /* 전환 램프가 도는 동안에는 건드리지 않는다 — 램프와 setTarget 이 겹치면
+         목표 gain 이 0 근처로 끌려 내려가 곡이 무음으로 남는다 */
+      if (ac.currentTime >= swUntil) {
+        if (!muted && cur) bgmGain.gain.setTargetAtTime(bgmv * 0.32, ac.currentTime, 0.12);
+        else if (muted) bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08);
+      }
+      resume();
     } catch (e) {}
   };
+  AU.state = function () { return ac ? ac.state : 'none'; };
+  /* 진단·검수용 — 지금 배경음 gain (무음으로 남았는지 확인) */
+  AU.gain = function () { try { return bgmGain ? bgmGain.gain.value : 0; } catch (e) { return 0; } };
 
   /* ---------------- 기본 발음 ---------------- */
   function voice(freq, t0, dur, type, vol, dest, glide) {
@@ -28893,6 +28950,14 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     warp: function () { voice(200, now(), 0.45, 'sine', 0.06, null, 1200); },
     questDone: function () { [659, 784, 988, 1319].forEach(function (f, i) { voice(f, now() + i * 0.1, 0.24, 'triangle', 0.06); }); },
     potion: function () { voice(520, now(), 0.12, 'sine', 0.05, null, 780); },
+    /* 파도 — 낮은 물소리가 두 번 밀려왔다 빠진다 (별장·바다 휴식) */
+    wave: function () {
+      for (var i = 0; i < 3; i++) noise(now() + i * 0.75, 1.1, 0.045 - i * 0.008, null, 260);
+      voice(180, now(), 1.4, 'sine', 0.02, null, 130);
+    },
+    /* 등불 — 작은 촛농 소리와 함께 불이 붙는다 */
+    lampOn: function () { noise(now(), 0.16, 0.035, null, 1200); voice(660, now() + 0.02, 0.1, 'triangle', 0.04); },
+    lampOff: function () { noise(now(), 0.1, 0.025, null, 600); voice(300, now(), 0.08, 'sine', 0.03, null, 200); },
     /* 펫 */
     petHatch: function () { [523, 784, 1047, 1319].forEach(function (f, i) { voice(f, now() + i * 0.12, 0.3, 'sine', 0.07); }); noise(now(), 0.2, 0.03, null, 3000); },
     petPat: function () { [880, 1047, 1175].forEach(function (f, i) { voice(f, now() + i * 0.06, 0.13, 'triangle', 0.05); }); },
@@ -28983,28 +29048,38 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
   }
   AU.bgm = function (scene) {
     if (!scene) {
-      /* 끄기 — 부드럽게 사라진다 */
-      if (ac && bgmGain) { try { bgmGain.gain.setTargetAtTime(0, ac.currentTime, 0.15); } catch (e) {} }
-      cur = ''; lastScene = '';
+      /* 끄기 — 지금 크기에서 부드럽게 0 까지 내려간다 (예약값을 먼저 지운다) */
+      if (ac && bgmGain) {
+        try {
+          var t0 = ac.currentTime;
+          var now0 = bgmGain.gain.value;
+          bgmGain.gain.cancelScheduledValues(t0);
+          bgmGain.gain.setValueAtTime(Math.max(0.0001, now0), t0);
+          bgmGain.gain.linearRampToValueAtTime(0.0001, t0 + 0.4);
+          swUntil = t0 + 0.45;
+        } catch (e) {}
+      }
+      cur = ''; lastScene = ''; step = 0;
       return;
     }
     if (!SC[scene]) return;
     if (!ensure()) return;
     var s = cfg();
-    if (cur === scene) { AU.sync(); return; }
+    if (cur === scene) { if (s.muted) AU.sync(); return; }
     var switching = !!cur;
+    var prev = 0;
+    try { prev = bgmGain.gain.value; } catch (e) {}
     cur = scene; step = 0; nextT = ac.currentTime + 0.06; lastScene = scene;
     try {
-      bgmGain.gain.cancelScheduledValues(ac.currentTime);
-      if (switching) {
-        bgmGain.gain.setValueAtTime(bgmGain.gain.value, ac.currentTime);
-        bgmGain.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.55);
-        bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32, ac.currentTime + 1.15);
-      } else {
-        bgmGain.gain.setValueAtTime(0.0001, ac.currentTime);
-        bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32, ac.currentTime + 0.95);
-      }
+      var t = ac.currentTime;
+      var vol = Math.max(0.0001, (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32);
+      bgmGain.gain.cancelScheduledValues(t);
+      bgmGain.gain.setValueAtTime(switching ? Math.max(0.0001, prev) : 0.0001, t);
+      if (switching) bgmGain.gain.linearRampToValueAtTime(0.0001, t + 0.3);
+      bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : vol, t + (switching ? 0.85 : 0.7));
+      swUntil = t + (switching ? 1.0 : 0.85);
     } catch (e) {}
+    resume();
     if (!timer) timer = setInterval(tick, 120);
     tick();
   };
@@ -29022,6 +29097,21 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     if (!ac) return;
     try { if (document.hidden) { bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.1); } else { AU.sync(); } } catch (e) {}
   });
+  /* 첫 제스처에서 AudioContext 를 깨운다 — 곡이 무음으로 남는 모바일 문제의 근원 */
+  (function armUnlock() {
+    var go = function () {
+      resume();
+      setTimeout(resume, 60);
+      setTimeout(resume, 300);
+      document.removeEventListener('pointerdown', go);
+      document.removeEventListener('touchstart', go);
+      document.removeEventListener('keydown', go);
+    };
+    document.addEventListener('pointerdown', go, { passive: true });
+    document.addEventListener('touchstart', go, { passive: true });
+    document.addEventListener('keydown', go);
+    AU.unlock = go;
+  })();
 })();
 </script>
 <script>
@@ -36712,7 +36802,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     cancelAnimationFrame(RAF);
     RAF = requestAnimationFrame(loop);
     sfx(sc.star ? 'altar' : 'ok');
-    try { if (RG_AUDIO && RG_AUDIO.bgm) RG_AUDIO.bgm('mansion'); } catch (e) {}
+    try { if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene('mansion'); else if (window.RG_AUDIO && RG_AUDIO.bgm) RG_AUDIO.bgm('mansion'); } catch (e) {}
     return true;
   }
 
@@ -37459,6 +37549,40 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     }
   }
 
+  /* 방에 켜고 끌 수 있는 등불이 하나도 없으면 벽가에 등잔을 하나 둔다 —
+     모든 실내(상점·연병장·여관·라이벌 집·별장 등)에서 전등이 실제로 작동하게 */
+  function ensureRoomLight(r) {
+    if (!r || r._lightDone) return;
+    r._lightDone = 1;
+    if (!r.objs) r.objs = [];
+    var has = false;
+    r.objs.forEach(function (o) { if (PROP_TOGGLE[o.k]) has = true; });
+    if (has) return;
+    var wy = r.wallY || 2;
+    var cands = [];
+    /* 벽 아랫줄 → 그 아래줄 순서로 빈 칸을 찾는다 (가장자리부터) */
+    [wy, wy + 1].forEach(function (yy) {
+      if (yy < 1 || yy > r.h - 2) return;
+      for (var d = 0; d < r.w; d++) {
+        var xs = [1 + d, r.w - 2 - d];
+        for (var k = 0; k < xs.length; k++) {
+          var xx = xs[k];
+          if (xx < 1 || xx > r.w - 2) continue;
+          if (cands.some(function (c) { return c[0] === xx && c[1] === yy; })) continue;
+          cands.push([xx, yy]);
+        }
+      }
+    });
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var clash = false;
+      (r.objs || []).forEach(function (o) { if (o.x === c[0] && o.y === c[1]) clash = true; });
+      (r.npcs || []).forEach(function (n) { if (n.x === c[0] && n.y === c[1]) clash = true; });
+      if (clash) continue;
+      r.objs.push({ x: c[0], y: c[1], k: 'lantern', label: '벽 등잔에 불을 밝힌다', act: 'look', note: '등잔 기름이 반쯤 남아 있다. 심지를 조금 다듬으면 잘 탈 것 같다.' });      break;
+    }
+  }
+
   function open(bid) {
     var rid = MAP[bid] || bid;
     var room = ROOMS[rid];
@@ -37466,6 +37590,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     /* 내 방은 들어올 때마다 지금 아빠 직업에 맞춰 다시 꾸린다 */
     if (rid === 'home' && window.RG_STAGE2 && RG_STAGE2.refreshMyRoom) { try { RG_STAGE2.refreshMyRoom(); } catch (eR) {} }
     enrichRoom(room, rid);
+    ensureRoomLight(room);
     css();
     var tl0 = $id('townLayer'); if (tl0) tl0.hidden = true;
     layer().hidden = false;
@@ -37502,7 +37627,12 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     last = performance.now();
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
-    try { if (RG_AUDIO) RG_AUDIO.bgm('mansion'); } catch (e) {}
+    /* 실내 곡도 공용 전환기로 — 예전엔 RG_AUDIO.bgm('mansion') 을 직접 불러
+       기본 bgm.mp3 이 꺼지지 않은 채 겹쳐 울렸다 */
+    try {
+      if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene('mansion');
+      else if (window.RG_AUDIO) RG_AUDIO.bgm('mansion');
+    } catch (e) {}
     try { if (RG_AUDIO) RG_AUDIO.sfx('ok'); } catch (e) {}
     return true;
   }
@@ -37525,6 +37655,13 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       if (window.RG_VILLAGE && RG_VILLAGE.exitGrace) RG_VILLAGE.exitGrace(1400);
       /* 문 밖으로 나온 화면을 바로 한 번 다시 그려 카메라·충돌을 맞춘다 */
       if (window.RG_VILLAGE && RG_VILLAGE.showTown) RG_VILLAGE.showTown();
+    } catch (e) {}
+    /* 방에서 나오면 마을 곡으로 돌아온다 (예전엔 실내 곡이 그대로 남았다) */
+    try {
+      var tid = (window.RG_TOWN && RG_TOWN.id && RG_TOWN.id()) || 'byeolbit';
+      var sc = (tid === 'night') ? 'night' : 'village';
+      if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene(sc);
+      else if (window.RG_AUDIO) RG_AUDIO.bgm(sc);
     } catch (e) {}
   }
 
@@ -37894,7 +38031,12 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       }
       if (o.hide) return;
       var pr = null;
-      if (IN_SUB[o.k]) { try { pr = p.prop(IN_SUB[o.k], 'temple', 0); } catch (e0) { pr = null; } }
+      var _sub = IN_SUB[o.k];
+      var _off = propIsToggle(o) && !litOf(o);
+      /* 촛불·등불·램프는 '꺼진 촛대' 그림을 쓰고 불꽃은 매 프레임 따로 그린다 —
+         그림에 불꽃이 박혀 있으면 껴도 켜진 것처럼 보이고, 실시간 불꽃과 겹쳤다 */
+      var _pv = (_sub === 'candle' && propIsToggle(o)) ? 1 : 0;
+      if (_sub) { try { pr = p.prop(_sub, 'temple', _pv); } catch (e0) { pr = null; } }
       if (!pr && o.k === 'throne' && window.RG_A2) {
         var tim = null;
         try { tim = RG_A2.get('prop.throne'); } catch (e) {}
@@ -37905,6 +38047,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       }
       if (!pr) pr = p.prop(o.k, 'temple', 0);
       if (!pr) return;
+      /* 꺼 둔 소품은 그림 자체를 어둘게 — 벽난로·별등처럼 그림에 빛이 박힌 소품도 꺼진 티가 나게 */
+      if (_off && _sub !== 'candle') pr = dimSprite(pr);
       /* 원본 그림이 큰 소품(문·탑 등)은 타일 대비 2.4칸을 넘지 않게 줄여 방을 막지 않게 한다 */
       var _scl = sc;
       var _maxPx = ts2 * 2.4;
@@ -37914,6 +38058,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       var dx = ox + o.x * ts2 + ts2 / 2 - pr.width * _scl / 2;
       var dy = oy + o.y * ts2 + ts2 - pr.height * _scl + 4;
       ctx.drawImage(pr, Math.round(dx), Math.round(dy), Math.round(pr.width * _scl), Math.round(pr.height * _scl));
+      /* 그려진 실제 사각형을 기억해 둔다 — 촛불·등불의 불꽃을 심지 위치에 붙이기 위해 */
+      o._dr = { x: dx, y: dy, w: pr.width * _scl, h: pr.height * _scl };
       if (o.k === 'mirror' || o.k === 'crystal' || o.k === 'altar') {
         ctx.globalCompositeOperation = 'lighter';
         var gl = 0.16 + 0.10 * Math.sin(t / 420 + o.x);
@@ -37927,6 +38073,37 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     });
     /* 켜 둔 소품의 불빛·글로우 (세이브에 남는 실제 상태) */
     drawPropFx(ctx, ox, oy, ts2, t);
+    /* ---------- 방 전체 밝기 — 켜 둔 등불 수에 따라 실제로 달라진다 ----------
+       모두 켜면 따뜻하고 밝게, 모두 끄면 파란 밤빛으로 가라앉는다.
+       값은 매 프레임 부드럽게 따라가므로 토글할 때 밝기가 서서히 바뀐다. */
+    var litN = 0, togN = 0;
+    r.objs.forEach(function (o) {
+      if (!PROP_TOGGLE[o.k]) return;
+      togN++; if (litOf(o)) litN++;
+    });
+    var tgtDim = togN ? (0.46 - 0.40 * (litN / togN)) : 0.12;
+    if (ST.dim == null) ST.dim = tgtDim;
+    ST.dim += (tgtDim - ST.dim) * 0.18;
+    if (ST.dim > 0.004) {
+      ctx.fillStyle = 'rgba(10,14,38,' + ST.dim.toFixed(3) + ')';
+      ctx.fillRect(Math.round(ox), Math.round(oy), Math.round(r.w * ts2), Math.round(r.h * ts2));
+    }
+    /* 켜진 등불이 바닥에 만드는 빛 웅덩이 — 끄면 같이 사라진다 */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    r.objs.forEach(function (o) {
+      var tg = PROP_TOGGLE[o.k];
+      if (!tg || !litOf(o)) return;
+      var cxx = ox + (o.x + 0.5) * ts2, cyy = oy + (o.y + 1) * ts2;
+      var rr = ts2 * (tg.glow + 0.9);
+      var rad = ctx.createRadialGradient(cxx, cyy - ts2 * 0.3, ts2 * 0.2, cxx, cyy - ts2 * 0.3, rr);
+      rad.addColorStop(0, 'rgba(' + tg.col + ',' + (0.24 + 0.05 * Math.sin(t / 300 + o.x)).toFixed(3) + ')');
+      rad.addColorStop(0.55, 'rgba(' + tg.col + ',0.09)');
+      rad.addColorStop(1, 'rgba(' + tg.col + ',0)');
+      ctx.fillStyle = rad;
+      ctx.beginPath(); ctx.arc(cxx, cyy - ts2 * 0.3, rr, 0, 7); ctx.fill();
+    });
+    ctx.restore();
     /* NPC — 라이벌은 전용 16비트 스프라이트(rival.*)로, 나머지는 npc_* 이미지로.
        이미지가 없어 절차 생성으로 떨어져도 딸과 키가 어긋나지 않게 높이를 맞춘다. */
     /* 세라의 지금 화면 키 — 서 있는 성인(집사)의 키를 여기에 맞춰 정한다 */
@@ -38184,9 +38361,10 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     return did;
   }
 
-  function beginSleep(price, free) {
+  function beginSleep(price, free, opts) {
     if (!ST || ST.asleep) return false;
     var s = S(); if (!s) return false;
+    opts = opts || null;
     if (price > 0) {
       if ((s.gold || 0) < price) { try { RG.toast('은화가 부족합니다 (' + price + 'G)'); } catch (e) {} return false; }
       try { RG.addGold(-price); } catch (e) { s.gold -= price; }
@@ -38197,13 +38375,25 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     var path = findPath({ x: ST.px, y: ST.py }, goal);
     ST.held = null;
     ST.walk = (path && path.length) ? path : [{ x: goal.x, y: goal.y }];
-    ST.sleepInfo = { price: price, free: free, name: L.name || '방', bed: bed, goal: goal };
+    ST.sleepInfo = { price: price, free: free, name: (opts && opts.name) || L.name || '방', bed: bed, goal: goal, opts: opts };
     ST.nearKey = '';
     var acts = $id('inActs'); if (acts) acts.innerHTML = '';
-    try { RG.toast(free ? '🛏️ 내 별채 방으로 향합니다' : ('🛏️ ' + (L.name || '방') + '을 잡았습니다 · -' + price + 'G')); } catch (e) {}
+    var line = (opts && opts.walkToast) || (free ? '🛏️ 내 별채 방으로 향합니다' : ('🛏️ ' + (L.name || '방') + '을 잡았습니다 · -' + price + 'G'));
+    try { RG.toast(line); } catch (e) {}
     try { if (RG_AUDIO) RG_AUDIO.sfx('ok'); } catch (e) {}
     try { RG.save && RG.save(); } catch (e) {}
     return true;
+  }
+
+  /* 내 방·별장 침대 — 여관과 같은 잠 모션을 돈 없이 쓴다.
+     opts: { name, fx:{stress,hp}, line(기상 멘트), toast(기상 알림), wave, onDone() } */
+  function sleepInBed(opts) {
+    if (!ST || ST.asleep) return false;
+    if (!bedObj()) {
+      try { RG.toast('여기엔 누울 침대가 없습니다'); } catch (e) {}
+      return false;
+    }
+    return beginSleep(0, true, opts || { name: ST.room.n });
   }
 
   function beginLie() {
@@ -38214,25 +38404,30 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     else if (bed.y < si.goal.y) ST.dir = 'up';
     else { ST.dir = 'side'; ST.face = bed.x > si.goal.x ? 1 : -1; }
     ST.moving = false; ST.held = null; ST.walk = null;
-    ST.asleep = { t0: performance.now(), bed: bed, name: si.name, fx: 0, woke: 0 };
+    ST.asleep = { t0: performance.now(), bed: bed, name: si.name, fx: 0, woke: 0, opts: si.opts || null };
+    var o = si.opts;
+    if (o && o.wave) { try { if (RG_AUDIO) RG_AUDIO.sfx('wave'); } catch (e) {} }
     try { if (RG_AUDIO) RG_AUDIO.sfx('click'); } catch (e) {}
   }
 
   function sleepTick(ts) {
     if (!ST || !ST.asleep) return;
     var a = ST.asleep, el = ts - a.t0;
+    var o = a.opts || {};
+    var fx = o.fx || { stress: -26, hp: 3 };
     if (!a.fx && el > 2150) {
       a.fx = 1;
-      try { RG.applyFx({ stress: -26, hp: 3 }); } catch (e) {}
+      try { RG.applyFx(fx); } catch (e) {}
     }
     if (!a.woke && el > 3350) {
       a.woke = 1;
       try { if (RG_AUDIO) RG_AUDIO.sfx('heal'); } catch (e) {}
-      try { RG.toast('🌅 아침이 밝았습니다 · 피로 -26 · 체력 +3'); } catch (e) {}
-      ST.bubble = { t: performance.now(), text: '푹 잤다… 오늘은 좀 다를 것 같아.' };
+      try { RG.toast(o.toast || ('🌅 아침이 밝았습니다 · 피로 ' + fx.stress + ' · 체력 +' + (fx.hp || 0))); } catch (e) {}
+      ST.bubble = { t: performance.now(), text: o.line || '푹 잤다… 오늘은 좀 다를 것 같아.' };
+      if (o.onDone) { try { o.onDone(); } catch (eD) {} }
       try { RG.save && RG.save(); } catch (e) {}
       /* 여관 숙박도 그달의 기억으로 남긴다 */
-      try {
+      if (!o.quiet) try {
         if (window.RG_SCENE && RG_SCENE.record) {
           var bd = (RG.S.age <= 12) ? 'child' : (RG.S.age <= 15 ? 'teen' : 'late');
           var nm = (ST.asleep && ST.asleep.name) || '여관';
@@ -38351,12 +38546,19 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     starlamp: { def: 1, glow: 1.9, name: '별등', col: '170,205,255' },
     censer: { def: 1, glow: 1.1, name: '향로', col: '210,220,255' },
     well: { def: 1, glow: 1.0, name: '우물', col: '150,220,255' },
-    fountain: { def: 1, glow: 1.4, name: '분수', col: '150,220,255' }
+    fountain: { def: 1, glow: 1.4, name: '분수', col: '150,220,255' },
+    torch: { def: 1, glow: 1.8, name: '횟불', col: '255,190,110' }
   };
   var PROP_BURST = {
     forge: 'spark', anvil: 'spark', grind: 'spark', teatable: 'steam', shelf: 'motes',
     bed: 'zzz', crystal: 'pulse', starglobe: 'orbit', mirror: 'motes', harp: 'notes',
-    altar: 'holylight', yukata: 'steam', flowpot: 'motes', censer: 'smoke', chest: 'motes'
+    altar: 'holylight', yukata: 'steam', flowpot: 'motes', censer: 'smoke', chest: 'motes',
+    /* 집 안 인테리어 소품 — 누를 때 그 자리에서 반짝임·김·빛이 터진다 */
+    wardrobe: 'motes', desk: 'motes', counter: 'motes', prayer: 'motes', cushion: 'motes',
+    pottery: 'motes', crates: 'motes', barrel: 'steam', rack: 'spark', toolwall: 'spark',
+    net: 'motes', stall: 'motes', bench: 'motes', fence: 'motes', pillar: 'motes',
+    floatrock: 'orbit', rug: 'motes', boat: 'motes', palm: 'motes', reeds: 'steam',
+    door: 'motes', statue: 'holylight', throne: 'holylight', plaque: 'motes', ore: 'spark'
   };
   function litKey(o) { return ST.id + ':' + o.x + ',' + o.y; }
   function litOf(o) {
@@ -38377,8 +38579,24 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     var tg = PROP_TOGGLE[o.k];
     if (!tg) return o.label;
     var on = litOf(o);
-    var ico = { fireplace: '🔥', candle: '🕯️', lantern: '🪔', lamp: '💡', starlamp: '✨', censer: '🪔', well: '💧', fountain: '⛲' }[o.k] || '🔥';
-    return ico + ' ' + tg.name + (on ? ' 불을 끈다' : ' 불을 켠다');
+    var ico = { fireplace: '🔥', candle: '🕯️', lantern: '🪔', lamp: '💡', starlamp: '✨', censer: '🪔', well: '💧', fountain: '⛲', torch: '🔥' }[o.k] || '🔥';
+    var en = false;
+    try { en = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en = false; }
+    if (en) {
+      var nm = { fireplace: 'Fireplace', candle: 'Candle', lantern: 'Lamp', lamp: 'Lamp', starlamp: 'Starlamp', censer: 'Censer', well: 'Well', fountain: 'Fountain', torch: 'Torch' }[o.k] || 'Light';
+      var act = on ? 'put it out' : 'light it';
+      if (o.k === 'well') act = on ? 'draw water' : 'lower the bucket';
+      else if (o.k === 'fountain') act = on ? 'stop the water' : 'turn on the water';
+      else if (o.k === 'censer') act = on ? 'put out the incense' : 'light the incense';
+      else if (o.k === 'candle') act = on ? 'blow it out' : 'light it';
+      return ico + ' ' + nm + ' — ' + act;
+    }
+    var act;
+    if (o.k === 'well') act = on ? '물을 길어 올린다' : '두레박을 내린다';
+    else if (o.k === 'fountain') act = on ? '물줄기를 멈춘다' : '물줄기를 튼다';
+    else if (o.k === 'censer') act = on ? '향을 끈다' : '향을 피운다';
+    else act = on ? '불을 끈다' : '불을 켠다';
+    return ico + ' ' + tg.name + ' ' + act;
   }
   function propIsToggle(o) { return !!PROP_TOGGLE[o.k]; }
   function firstLitFire() {
@@ -38434,17 +38652,38 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
 
+  /* 꺼진 소품용 어두운 사본 — 그림에 박힌 발광을 가라앉힌다 */
+  var _dimCache = [];
+  function dimSprite(img) {
+    for (var i = 0; i < _dimCache.length; i++) if (_dimCache[i].src === img) return _dimCache[i].out;
+    try {
+      var p = P();
+      var c = p.make(img.width, img.height), g = p.fit(c.getContext('2d'), false);
+      g.drawImage(img, 0, 0);
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(16,12,26,0.62)';
+      g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = 'source-over';
+      if (_dimCache.length > 120) _dimCache.shift();
+      _dimCache.push({ src: img, out: c });
+      return c;
+    } catch (e) { return img; }
+  }
+
   /* 켜진 소품의 빛·불꽃 — 소품 그리기 직후에 덧그린다 */
   function drawPropFx(g, ox, oy, ts2, ts) {
     if (!ST) return;
     var t = ts || 0;
     ST.room.objs.forEach(function (o) {
       var cx = ox + (o.x + 0.5) * ts2, by = oy + (o.y + 1) * ts2;
+      /* 소품 그림의 실제 상단 — 불꽃을 허공이 아니라 심지 위에 놓는다 */
+      var sprTop = (o._dr && o._dr.h) ? (o._dr.y + 2) : (by - ts2 * 0.45);
+      var sprH = (o._dr && o._dr.h) ? o._dr.h : ts2 * 0.6;
       var tg = PROP_TOGGLE[o.k];
       if (tg) {
         if (!litOf(o)) return;
         g.save(); g.globalCompositeOperation = 'lighter';
-        drawGlow(g, cx, by - ts2 * 0.35, ts2 * tg.glow, tg.col || '255,214,150', 0.22 + 0.05 * Math.sin(t / 260 + o.x));
+        drawGlow(g, cx, sprTop + 4, ts2 * tg.glow, tg.col || '255,214,150', 0.22 + 0.05 * Math.sin(t / 260 + o.x));
         g.restore();
         if (o.k === 'fireplace') {
           g.save();
@@ -38469,11 +38708,12 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
           for (var s = 0; s < 4; s++) {
             var ph2 = ((t / 4200) + s / 4) % 1;
             g.fillStyle = 'rgba(220,230,255,' + (0.10 * (1 - ph2)).toFixed(3) + ')';
-            g.beginPath(); g.arc(cx + Math.sin(t / 900 + s) * ts2 * 0.1, by - ts2 * 0.5 - ph2 * ts2 * 1.1, ts2 * (0.1 + ph2 * 0.16), 0, 7); g.fill();
+            g.beginPath(); g.arc(cx + Math.sin(t / 900 + s) * ts2 * 0.1, sprTop - ph2 * ts2 * 1.1, ts2 * (0.1 + ph2 * 0.16), 0, 7); g.fill();
           }
         } else {
-          /* 촛불·등불·램프·별등 */
+          /* 촛불·등불·램프·별등 — 심지(그림 상단)에서 피어오른다 */
           var fl = 0.8 + 0.2 * Math.sin(t / 130 + o.y);
+          var fy = sprTop - ts2 * 0.04;
           if (o.k === 'starlamp') {
             g.save(); g.globalCompositeOperation = 'lighter';
             g.fillStyle = 'rgba(190,220,255,' + (0.75 * fl).toFixed(2) + ')';
@@ -38481,15 +38721,17 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
             for (var k = 0; k < 8; k++) {
               var ang = k * Math.PI / 4 + t / 2200;
               var rr = ts2 * (k % 2 ? 0.07 : 0.22) * fl;
-              var xx = cx + Math.cos(ang) * rr, yy = by - ts2 * 0.5 + Math.sin(ang) * rr;
+              var xx = cx + Math.cos(ang) * rr, yy = fy + Math.sin(ang) * rr;
               if (k === 0) g.moveTo(xx, yy); else g.lineTo(xx, yy);
             }
             g.closePath(); g.fill(); g.restore();
           } else {
-            g.fillStyle = 'rgba(255,214,150,' + (0.9 * fl).toFixed(2) + ')';
-            g.beginPath(); g.ellipse(cx, by - ts2 * 0.5, ts2 * 0.055, ts2 * 0.13 * fl, 0, 0, 7); g.fill();
-            g.fillStyle = 'rgba(255,255,230,.85)';
-            g.beginPath(); g.ellipse(cx, by - ts2 * 0.47, ts2 * 0.025, ts2 * 0.07 * fl, 0, 0, 7); g.fill();
+            g.fillStyle = 'rgba(255,214,150,' + (0.92 * fl).toFixed(2) + ')';
+            g.beginPath(); g.ellipse(cx, fy - ts2 * 0.07, ts2 * 0.062, ts2 * 0.16 * fl, 0, 0, 7); g.fill();
+            g.fillStyle = 'rgba(255,255,235,.9)';
+            g.beginPath(); g.ellipse(cx, fy - ts2 * 0.045, ts2 * 0.028, ts2 * 0.085 * fl, 0, 0, 7); g.fill();
+            g.fillStyle = '#5a4630';
+            g.fillRect(cx - 1, fy - 1, 2, 3);
           }
         }
         return;
@@ -38653,21 +38895,24 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       var on = !litOf(o2);
       setLit(o2, on);
       var nm = PROP_TOGGLE[o2.k].name;
+      var en2 = false;
+      try { en2 = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en2 = false; }
+      var nmEn = { fireplace: 'Fireplace', candle: 'Candle', lantern: 'Lamp', lamp: 'Lamp', starlamp: 'Starlamp', censer: 'Censer', well: 'Well', fountain: 'Fountain', torch: 'Torch' }[o2.k] || 'Light';
       if (on) {
         spawnBurst(o2, o2.k === 'fireplace' ? 'spark' : 'motes');
-        try { if (RG_AUDIO) RG_AUDIO.sfx(o2.k === 'fireplace' ? 'crit' : 'ok'); } catch (e) {}
-        try { RG.toast('🔥 ' + nm + ' 불이 켜졌습니다'); } catch (e) {}
+        try { if (RG_AUDIO) RG_AUDIO.sfx(o2.k === 'fireplace' ? 'crit' : 'lampOn'); } catch (e) {}
+        try { RG.toast(en2 ? ('🔥 ' + nmEn + ' is lit') : ('🔥 ' + nm + ' 불이 켜졌습니다')); } catch (e) {}
         if (o2.k === 'fireplace') {
           ST.petWarm = performance.now() + 14000;
           try {
             var pn = (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet()) ? RG_PET.name() : '';
-            if (pn) ST.bubble = { t: performance.now(), text: josa(pn, '이', '가') + ' 난로 앞으로 갑니다' };
-            RG.toast('🔥 벽난로에 불이 붙었습니다');
+            if (pn && !en2) ST.bubble = { t: performance.now(), text: josa(pn, '이', '가') + ' 난로 앞으로 갑니다' };
+            RG.toast(en2 ? '🔥 A fire is burning in the fireplace' : '🔥 벽난로에 불이 붙었습니다');
           } catch (e) {}
         }
       } else {
-        try { if (RG_AUDIO) RG_AUDIO.sfx('click'); } catch (e) {}
-        try { RG.toast('🫧 ' + nm + ' 불을 끕니다'); } catch (e) {}
+        try { if (RG_AUDIO) RG_AUDIO.sfx('lampOff'); } catch (e) {}
+        try { RG.toast(en2 ? ('🫧 ' + nmEn + ' is out') : ('🫧 ' + nm + ' 불을 끕니다')); } catch (e) {}
         if (o2.k === 'fireplace') ST.petWarm = 0;
       }
       ST.nearKey = '';
@@ -38816,7 +39061,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     refresh: function () { if (!ST) return; paintBg(); ST.nearKey = ''; refreshActs(); },
     npcName: npcName,
     /* 여관 숙박 */
-    talkExtra: talkExtra, beginSleep: beginSleep, lodge: LODGE,
+    talkExtra: talkExtra, beginSleep: beginSleep, sleepInBed: sleepInBed, lodge: LODGE,
     regularLine: regularLine, visitsOf: visitsOf,
     lodgeHere: function () { return lodgeOf(); },
     sleepState: function () {
@@ -39755,12 +40000,22 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
           ctx.beginPath(); ctx.ellipse(bx, byy, 6 + ph * 26, 2 + ph * 9, 0, 0, 7); ctx.stroke();
         }
       } else {
-        /* 낚싯대 + 줄 + 찌 */
-        var gx = X(f.x), gy = Y(f.y) + 2;
+        /* 낚싯대 + 줄 + 찌 — 낚싯대 손잡이는 지금 서 있는(배 위) 세라의 손에 붙는다 */
+        var T2 = tstate();
+        var pgx = T2 ? X(T2.px + 0.5) : X(f.x);
+        var pgy = T2 ? Y(T2.py + 1) : Y(f.y) + 2;
+        var onBoat = id === 'sea';
+        var hullBob = (onBoat && window.RG_SEA && RG_SEA.bob) ? RG_SEA.bob(now) : 0;
+        var footY = pgy - (onBoat ? 6 : 0) + hullBob;
+        var face = (T2 && T2.face < 0) ? -1 : 1;
+        var handX = pgx + face * 7, handY = footY - (onBoat ? 21 : 25);
         var castP = LIFE.phase === 'cast' ? Math.min(1, (now - LIFE.t0) / 620) : 1;
-        var tipX = gx + 16 * castP, tipY = gy - 30 - 6 * castP;
+        var tipX = handX + face * 14 * castP, tipY = handY - 27 - 5 * castP;
         ctx.strokeStyle = '#7a5a38'; ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.moveTo(gx + 2, gy - 18); ctx.lineTo(tipX, tipY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(tipX, tipY); ctx.stroke();
+        /* 손잡이·릴 */
+        ctx.fillStyle = '#4a3220'; ctx.fillRect(handX - 1.5, handY - 2, 3, 5);
+        ctx.fillStyle = '#c9a24a'; ctx.fillRect(handX + face * 2 - 1, handY - 1, 3, 2);
         ctx.strokeStyle = 'rgba(245,245,255,0.72)'; ctx.lineWidth = 1;
         var bobY = byy + Math.sin(now / 420) * (LIFE.phase === 'wait' ? 1.6 : 0.8);
         var bobX = bx + Math.sin(now / 700) * 1.4;
@@ -44934,10 +45189,26 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     }
     return null;
   }
+  /* 배의 흔들림 — 배·세라·낚싯대가 같은 함수를 써서 따로 놀지 않게 한다 */
+  function bob(now) {
+    var t = now || Date.now();
+    return Math.sin(t / 620) * 1.6 + Math.sin(t / 370 + 1.1) * 0.7;
+  }
+  /* 낚시 중인가 — 낚시하는 동안에는 배가 표류하지 않고 그 자리에 머문다 */
+  function fishingNow() {
+    try { return !!(window.RG_LIFE && RG_LIFE.mode && RG_LIFE.mode() === 'fish'); } catch (e) { return false; }
+  }
   /* 매 프레임 배 물리 */
   function step(town, dt) {
     if (!town) return;
     ensure();
+    if (fishingNow()) {
+      /* 낚싯대를 드리운 채 해류에 밀려가면 배와 낚싯대가 따로 놀기 때문에
+         낚시 중에는 닻을 내린 것으로 본다 (물리만 멈추고 흔들림은 연출로 준다) */
+      B.vx = 0; B.vy = 0; B.drift = 0;
+      for (var w0 = 0; w0 < B.wake.length; w0++) B.wake[w0].t += dt;
+      return;
+    }
     var held = town.held;
     var ax = 0, ay = 0;
     var ACC = 9.5;
@@ -45098,7 +45369,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     ctx.beginPath(); ctx.moveTo(ccx, ccy - 6); ctx.lineTo(ccx + 2.4, ccy); ctx.lineTo(ccx - 2.4, ccy); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
-  window.RG_SEA = { step: step, draw: draw, reset: reset, rocks: ROCKS, spots: SPOTS, crates: CRATES, hull: function () { return ensure().hull; } };
+  window.RG_SEA = { step: step, draw: draw, reset: reset, rocks: ROCKS, spots: SPOTS, crates: CRATES, hull: function () { return ensure().hull; }, bob: bob, fishing: fishingNow };
 })();
 </script>
 <script>
@@ -50398,16 +50669,22 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     var gsc = (B.girlScale ? B.girlScale(girlBand) : 0.6);
     var onBoat = id === 'sea';
     if (onBoat) {
+      /* 배·세라·낚싯대가 같은 흔들림(bob)을 쓴다 */
+      var bb0 = (window.RG_SEA && RG_SEA.bob) ? RG_SEA.bob(now) : 0;
       var bt = RG_A2 && RG_A2.get('prop.boat');
-      if (bt && bt.naturalWidth) ctx.drawImage(bt, Math.round(px - bt.width * 0.9 / 2), Math.round(py - bt.height * 0.9 + 8), Math.round(bt.width * 0.9), Math.round(bt.height * 0.9));
+      if (bt && bt.naturalWidth) {
+        var bw0 = bt.width * 0.9, bh0 = bt.height * 0.9;
+        ctx.drawImage(bt, Math.round(px - bw0 / 2), Math.round(py - bh0 + 8 + bb0), Math.round(bw0), Math.round(bh0));
+      }
+      /* 뱃머리 물보라 — 배의 흔들림을 따라간다 */
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       for (var w2 = 0; w2 < 8; w2++) {
         var q = ((now / 500 + w2 / 8) % 1);
         ctx.fillStyle = 'rgba(230,250,255,' + (0.45 * (1 - q)).toFixed(2) + ')';
-        ctx.fillRect(px + 12 - q * 26, py - 4 + Math.sin(w2) * 3, 3, 2);
+        ctx.fillRect(px + 12 - q * 26, py - 4 + bb0 + Math.sin(w2) * 3, 3, 2);
       }
       ctx.restore();
-      B.drawSpr(ctx, girl, px, py - 6, gsc * 0.78, t.dir === 'side' && t.face < 0);
+      B.drawSpr(ctx, girl, px, py - 6 + bb0, gsc * 0.78, t.dir === 'side' && t.face < 0);
     } else {
       if (B.footShadow) B.footShadow(ctx, px, py - 1, ts, 0.34);
       else B.ell(ctx, px, py - 2, ts * 0.26, ts * 0.09, 'rgba(0,0,0,0.34)');
@@ -51529,7 +51806,7 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
         }
         if (k === 'dad') {
           var d = DAD_TALK[key] || DAD_TALK.noble;
-          try { RG_AUDIO && RG_AUDIO.bgm && RG_AUDIO.bgm('mansion'); } catch (e5) {}
+          try { if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene('mansion'); else if (window.RG_AUDIO && RG_AUDIO.bgm) RG_AUDIO.bgm('mansion'); } catch (e5) {}
           RG.openSheet('🕯️ ' + d.n, '<div class="but-card"><img src="' + (typeof A === 'function' ? A('butler.webp') : '') + '" alt="">' +
             '<div><b>집사 · 알프레드</b><span>벽난로 앞, 낮은 목소리로</span></div></div>' +
             '<p class="sheet-note" style="line-height:1.85">' + d.t + '</p>' +
@@ -52073,12 +52350,30 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
       var s = S(); if (!s) return;
       var v = curVillage();
       var key = 'villa' + monthKey();
-      if (v && v.actSlot && v.actSlot[key]) { toast('이번 달은 이미 별장에서 푹 쉬었습니다'); return; }
+      var done = !!(v && v.actSlot && v.actSlot[key]);
       if (v) { v.actSlot = v.actSlot || {}; v.actSlot[key] = 1; }
-      try { RG.applyFx({ stress: -34, hp: 4 }); } catch (e) {}
-      toast('🏝️ 파도 소리에 잠이 들었다 · 피로 -34 · 체력 +4');
-      try { RG.ALBUM && RG_ALBUM.add('🛏️', '비밀섬 별장의 낮잠', '창문을 열어 둔 채 낮잠을 잤다. 파도가 방 안까지 들어와 발끝을 적셨다.'); } catch (e2) {}
-      try { RG.save && RG.save(); } catch (e3) {}
+      var fxx = done ? { stress: -8, hp: 1 } : { stress: -34, hp: 4 };
+      var en = false; try { en = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en = false; }
+      var msg = en ? (done ? '🏝️ Fell asleep to the waves · Fatigue -8 (already fully rested this month)'
+        : '🏝️ Fell asleep to the waves · Fatigue -34 · Stamina +4')
+        : (done ? '🏝️ 파도 소리에 잠이 들었다 · 피로 -8 (이번 달 푹 쉬기는 이미 받았습니다)'
+          : '🏝️ 파도 소리에 잠이 들었다 · 피로 -34 · 체력 +4');
+      /* 침대까지 걸어가 눕는 잠 모션 — 여관·내 방과 같은 연출(Zzz·암전·파도 소리) */
+      var ok = false;
+      try {
+        ok = !!(window.RG_IN && RG_IN.sleepInBed && RG_IN.sleepInBed({
+          name: en ? 'Secret Island Villa' : '비밀섬 별장', fx: fxx, wave: true, quiet: true,
+          walkToast: en ? '🛏️ Lying down on the canopy bed' : '🛏️ 캐노피 침대에 눕습니다',
+          line: en ? (done ? 'I closed my eyes for a moment. The waves sound lovely.' : 'The waves followed me under the blanket. Let me rest here today.')
+            : (done ? '잠깐 눈을 붙였다. 파도 소리가 좋다.' : '파도 소리가 이불 속까지 들어왔다. 오늘은 여기서 푹 쉬자.'),
+          toast: msg,
+          onDone: function () {
+            try { RG.ALBUM && RG_ALBUM.add('🛏️', en ? 'A nap at the secret island villa' : '비밀섬 별장의 낮잠', en ? 'I napped with the window open. The waves reached my feet.' : '창문을 열어 둔 채 낮잠을 잤다. 파도가 방 안까지 들어와 발끝을 적셨다.'); } catch (e2) {}
+            try { RG.save && RG.save(); } catch (e3) {}
+          }
+        }));
+      } catch (eR) { ok = false; }
+      if (!ok) { try { RG.applyFx(fxx); } catch (e) {} toast(msg); }
     },
     'villa:tea': function () {
       var s = S(); if (!s) return;
@@ -52094,11 +52389,22 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     rest: function () {
       var v = curVillage();
       var key = 'rest' + monthKey() + townId();
-      if (v && v.actSlot && v.actSlot[key]) { toast('이번 순에는 이미 쉬었습니다'); return; }
-      if (v) v.actSlot[key] = 1;
-      try { RG.applyFx({ stress: -14, hp: 2 }); } catch (e) {}
-      toast('🛏️ 잠시 쉬었습니다 · 피로 -14 · 체력 +2');
-      try { RG.save && RG.save(); } catch (e) {}
+      var done = !!(v && v.actSlot && v.actSlot[key]);
+      if (v) { v.actSlot = v.actSlot || {}; v.actSlot[key] = 1; }
+      var fxx = done ? { stress: -6, hp: 1 } : { stress: -14, hp: 2 };
+      var en = false; try { en = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en = false; }
+      var msg = en ? (done ? '🛏️ Dozed off for a moment · Fatigue -6' : '🛏️ Rested for a while · Fatigue -14 · Stamina +2')
+        : (done ? '🛏️ 잠깐 눈을 붙였다 · 피로 -6' : '🛏️ 잠시 쉬었습니다 · 피로 -14 · 체력 +2');
+      var ok = false;
+      try {
+        ok = !!(window.RG_IN && RG_IN.sleepInBed && RG_IN.sleepInBed({
+          name: en ? 'My Room' : '내 방', fx: fxx, quiet: true,
+          walkToast: en ? '🛏️ Lying down on the bed' : '🛏️ 침대에 눕습니다',
+          line: en ? 'I lay down for a moment and fell asleep. The blanket smells familiar.' : '잠깐 누웠는데 그대로 잠들었다. 이불 냄새가 익숙하다.',
+          toast: msg
+        }));
+      } catch (eR) { ok = false; }
+      if (!ok) { try { RG.applyFx(fxx); } catch (e) {} toast(msg); }
     },
     fish: function () { try { RG_LIFE.fish(townId() === 'desert' ? 'oasis' : (townId() === 'sky' ? 'sky' : (townId() === 'port' ? 'port' : 'byeolbit'))); } catch (e) {} },
     pantry: function () { try { RG_LIFE.pantry(); } catch (e) {} },

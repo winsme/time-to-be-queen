@@ -802,7 +802,7 @@
         }
         if (k === 'dad') {
           var d = DAD_TALK[key] || DAD_TALK.noble;
-          try { RG_AUDIO && RG_AUDIO.bgm && RG_AUDIO.bgm('mansion'); } catch (e5) {}
+          try { if (typeof RG !== 'undefined' && RG.bgmScene) RG.bgmScene('mansion'); else if (window.RG_AUDIO && RG_AUDIO.bgm) RG_AUDIO.bgm('mansion'); } catch (e5) {}
           RG.openSheet('🕯️ ' + d.n, '<div class="but-card"><img src="' + (typeof A === 'function' ? A('butler.webp') : '') + '" alt="">' +
             '<div><b>집사 · 알프레드</b><span>벽난로 앞, 낮은 목소리로</span></div></div>' +
             '<p class="sheet-note" style="line-height:1.85">' + d.t + '</p>' +
@@ -1346,12 +1346,30 @@
       var s = S(); if (!s) return;
       var v = curVillage();
       var key = 'villa' + monthKey();
-      if (v && v.actSlot && v.actSlot[key]) { toast('이번 달은 이미 별장에서 푹 쉬었습니다'); return; }
+      var done = !!(v && v.actSlot && v.actSlot[key]);
       if (v) { v.actSlot = v.actSlot || {}; v.actSlot[key] = 1; }
-      try { RG.applyFx({ stress: -34, hp: 4 }); } catch (e) {}
-      toast('🏝️ 파도 소리에 잠이 들었다 · 피로 -34 · 체력 +4');
-      try { RG.ALBUM && RG_ALBUM.add('🛏️', '비밀섬 별장의 낮잠', '창문을 열어 둔 채 낮잠을 잤다. 파도가 방 안까지 들어와 발끝을 적셨다.'); } catch (e2) {}
-      try { RG.save && RG.save(); } catch (e3) {}
+      var fxx = done ? { stress: -8, hp: 1 } : { stress: -34, hp: 4 };
+      var en = false; try { en = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en = false; }
+      var msg = en ? (done ? '🏝️ Fell asleep to the waves · Fatigue -8 (already fully rested this month)'
+        : '🏝️ Fell asleep to the waves · Fatigue -34 · Stamina +4')
+        : (done ? '🏝️ 파도 소리에 잠이 들었다 · 피로 -8 (이번 달 푹 쉬기는 이미 받았습니다)'
+          : '🏝️ 파도 소리에 잠이 들었다 · 피로 -34 · 체력 +4');
+      /* 침대까지 걸어가 눕는 잠 모션 — 여관·내 방과 같은 연출(Zzz·암전·파도 소리) */
+      var ok = false;
+      try {
+        ok = !!(window.RG_IN && RG_IN.sleepInBed && RG_IN.sleepInBed({
+          name: en ? 'Secret Island Villa' : '비밀섬 별장', fx: fxx, wave: true, quiet: true,
+          walkToast: en ? '🛏️ Lying down on the canopy bed' : '🛏️ 캐노피 침대에 눕습니다',
+          line: en ? (done ? 'I closed my eyes for a moment. The waves sound lovely.' : 'The waves followed me under the blanket. Let me rest here today.')
+            : (done ? '잠깐 눈을 붙였다. 파도 소리가 좋다.' : '파도 소리가 이불 속까지 들어왔다. 오늘은 여기서 푹 쉬자.'),
+          toast: msg,
+          onDone: function () {
+            try { RG.ALBUM && RG_ALBUM.add('🛏️', en ? 'A nap at the secret island villa' : '비밀섬 별장의 낮잠', en ? 'I napped with the window open. The waves reached my feet.' : '창문을 열어 둔 채 낮잠을 잤다. 파도가 방 안까지 들어와 발끝을 적셨다.'); } catch (e2) {}
+            try { RG.save && RG.save(); } catch (e3) {}
+          }
+        }));
+      } catch (eR) { ok = false; }
+      if (!ok) { try { RG.applyFx(fxx); } catch (e) {} toast(msg); }
     },
     'villa:tea': function () {
       var s = S(); if (!s) return;
@@ -1367,11 +1385,22 @@
     rest: function () {
       var v = curVillage();
       var key = 'rest' + monthKey() + townId();
-      if (v && v.actSlot && v.actSlot[key]) { toast('이번 순에는 이미 쉬었습니다'); return; }
-      if (v) v.actSlot[key] = 1;
-      try { RG.applyFx({ stress: -14, hp: 2 }); } catch (e) {}
-      toast('🛏️ 잠시 쉬었습니다 · 피로 -14 · 체력 +2');
-      try { RG.save && RG.save(); } catch (e) {}
+      var done = !!(v && v.actSlot && v.actSlot[key]);
+      if (v) { v.actSlot = v.actSlot || {}; v.actSlot[key] = 1; }
+      var fxx = done ? { stress: -6, hp: 1 } : { stress: -14, hp: 2 };
+      var en = false; try { en = !!(window.RG_I18N && RG_I18N.isEn); } catch (e) { en = false; }
+      var msg = en ? (done ? '🛏️ Dozed off for a moment · Fatigue -6' : '🛏️ Rested for a while · Fatigue -14 · Stamina +2')
+        : (done ? '🛏️ 잠깐 눈을 붙였다 · 피로 -6' : '🛏️ 잠시 쉬었습니다 · 피로 -14 · 체력 +2');
+      var ok = false;
+      try {
+        ok = !!(window.RG_IN && RG_IN.sleepInBed && RG_IN.sleepInBed({
+          name: en ? 'My Room' : '내 방', fx: fxx, quiet: true,
+          walkToast: en ? '🛏️ Lying down on the bed' : '🛏️ 침대에 눕습니다',
+          line: en ? 'I lay down for a moment and fell asleep. The blanket smells familiar.' : '잠깐 누웠는데 그대로 잠들었다. 이불 냄새가 익숙하다.',
+          toast: msg
+        }));
+      } catch (eR) { ok = false; }
+      if (!ok) { try { RG.applyFx(fxx); } catch (e) {} toast(msg); }
     },
     fish: function () { try { RG_LIFE.fish(townId() === 'desert' ? 'oasis' : (townId() === 'sky' ? 'sky' : (townId() === 'port' ? 'port' : 'byeolbit'))); } catch (e) {} },
     pantry: function () { try { RG_LIFE.pantry(); } catch (e) {} },

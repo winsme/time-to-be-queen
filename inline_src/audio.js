@@ -8,12 +8,23 @@
   'use strict';
   var AU = {};
   var ac = null, master = null, bgmGain = null, sfxGain = null;
-  var cur = '', timer = null, step = 0, nextT = 0, lastScene = '';
+  var cur = '', timer = null, step = 0, nextT = 0, lastScene = '', swUntil = 0;
   var SCENES = {};
 
   function cfg() { try { return window.RG && RG.settings ? RG.settings : {}; } catch (e) { return {}; } }
+  function resume() {
+    /* 안드로이드 크롬·웹뷰는 첫 제스처 전까지 AudioContext 가 suspended 다.
+       첫 터치·키 입력마다 조용히 resume() 를 걸어 두고, 실제로 풀렸는지도 상태로 확인한다. */
+    if (!ac) return;
+    try {
+      if (ac.state === 'suspended' && ac.resume) {
+        var pr = ac.resume();
+        if (pr && pr.catch) pr.catch(function () {});
+      }
+    } catch (e) {}
+  }
   function ensure() {
-    if (ac) { if (ac.state === 'suspended' && ac.resume) ac.resume(); return ac; }
+    if (ac) { resume(); return ac; }
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -23,6 +34,7 @@
       master.connect(ac.destination);
       bgmGain = ac.createGain(); bgmGain.gain.value = 0; bgmGain.connect(master);
       sfxGain = ac.createGain(); sfxGain.gain.value = 0.9; sfxGain.connect(master);
+      resume();
       AU.sync();
     } catch (e) { ac = null; }
     return ac;
@@ -35,9 +47,18 @@
     try {
       master.gain.setTargetAtTime(muted ? 0 : 1, ac.currentTime, 0.05);
       sfxGain.gain.setTargetAtTime(muted ? 0 : 0.9, ac.currentTime, 0.05);
-      if (!muted && cur) bgmGain.gain.setTargetAtTime(bgmv * 0.32, ac.currentTime, 0.12);
+      /* 전환 램프가 도는 동안에는 건드리지 않는다 — 램프와 setTarget 이 겹치면
+         목표 gain 이 0 근처로 끌려 내려가 곡이 무음으로 남는다 */
+      if (ac.currentTime >= swUntil) {
+        if (!muted && cur) bgmGain.gain.setTargetAtTime(bgmv * 0.32, ac.currentTime, 0.12);
+        else if (muted) bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08);
+      }
+      resume();
     } catch (e) {}
   };
+  AU.state = function () { return ac ? ac.state : 'none'; };
+  /* 진단·검수용 — 지금 배경음 gain (무음으로 남았는지 확인) */
+  AU.gain = function () { try { return bgmGain ? bgmGain.gain.value : 0; } catch (e) { return 0; } };
 
   /* ---------------- 기본 발음 ---------------- */
   function voice(freq, t0, dur, type, vol, dest, glide) {
@@ -96,6 +117,14 @@
     warp: function () { voice(200, now(), 0.45, 'sine', 0.06, null, 1200); },
     questDone: function () { [659, 784, 988, 1319].forEach(function (f, i) { voice(f, now() + i * 0.1, 0.24, 'triangle', 0.06); }); },
     potion: function () { voice(520, now(), 0.12, 'sine', 0.05, null, 780); },
+    /* 파도 — 낮은 물소리가 두 번 밀려왔다 빠진다 (별장·바다 휴식) */
+    wave: function () {
+      for (var i = 0; i < 3; i++) noise(now() + i * 0.75, 1.1, 0.045 - i * 0.008, null, 260);
+      voice(180, now(), 1.4, 'sine', 0.02, null, 130);
+    },
+    /* 등불 — 작은 촛농 소리와 함께 불이 붙는다 */
+    lampOn: function () { noise(now(), 0.16, 0.035, null, 1200); voice(660, now() + 0.02, 0.1, 'triangle', 0.04); },
+    lampOff: function () { noise(now(), 0.1, 0.025, null, 600); voice(300, now(), 0.08, 'sine', 0.03, null, 200); },
     /* 펫 */
     petHatch: function () { [523, 784, 1047, 1319].forEach(function (f, i) { voice(f, now() + i * 0.12, 0.3, 'sine', 0.07); }); noise(now(), 0.2, 0.03, null, 3000); },
     petPat: function () { [880, 1047, 1175].forEach(function (f, i) { voice(f, now() + i * 0.06, 0.13, 'triangle', 0.05); }); },
@@ -186,28 +215,38 @@
   }
   AU.bgm = function (scene) {
     if (!scene) {
-      /* 끄기 — 부드럽게 사라진다 */
-      if (ac && bgmGain) { try { bgmGain.gain.setTargetAtTime(0, ac.currentTime, 0.15); } catch (e) {} }
-      cur = ''; lastScene = '';
+      /* 끄기 — 지금 크기에서 부드럽게 0 까지 내려간다 (예약값을 먼저 지운다) */
+      if (ac && bgmGain) {
+        try {
+          var t0 = ac.currentTime;
+          var now0 = bgmGain.gain.value;
+          bgmGain.gain.cancelScheduledValues(t0);
+          bgmGain.gain.setValueAtTime(Math.max(0.0001, now0), t0);
+          bgmGain.gain.linearRampToValueAtTime(0.0001, t0 + 0.4);
+          swUntil = t0 + 0.45;
+        } catch (e) {}
+      }
+      cur = ''; lastScene = ''; step = 0;
       return;
     }
     if (!SC[scene]) return;
     if (!ensure()) return;
     var s = cfg();
-    if (cur === scene) { AU.sync(); return; }
+    if (cur === scene) { if (s.muted) AU.sync(); return; }
     var switching = !!cur;
+    var prev = 0;
+    try { prev = bgmGain.gain.value; } catch (e) {}
     cur = scene; step = 0; nextT = ac.currentTime + 0.06; lastScene = scene;
     try {
-      bgmGain.gain.cancelScheduledValues(ac.currentTime);
-      if (switching) {
-        bgmGain.gain.setValueAtTime(bgmGain.gain.value, ac.currentTime);
-        bgmGain.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.55);
-        bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32, ac.currentTime + 1.15);
-      } else {
-        bgmGain.gain.setValueAtTime(0.0001, ac.currentTime);
-        bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32, ac.currentTime + 0.95);
-      }
+      var t = ac.currentTime;
+      var vol = Math.max(0.0001, (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32);
+      bgmGain.gain.cancelScheduledValues(t);
+      bgmGain.gain.setValueAtTime(switching ? Math.max(0.0001, prev) : 0.0001, t);
+      if (switching) bgmGain.gain.linearRampToValueAtTime(0.0001, t + 0.3);
+      bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : vol, t + (switching ? 0.85 : 0.7));
+      swUntil = t + (switching ? 1.0 : 0.85);
     } catch (e) {}
+    resume();
     if (!timer) timer = setInterval(tick, 120);
     tick();
   };
@@ -225,4 +264,19 @@
     if (!ac) return;
     try { if (document.hidden) { bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.1); } else { AU.sync(); } } catch (e) {}
   });
+  /* 첫 제스처에서 AudioContext 를 깨운다 — 곡이 무음으로 남는 모바일 문제의 근원 */
+  (function armUnlock() {
+    var go = function () {
+      resume();
+      setTimeout(resume, 60);
+      setTimeout(resume, 300);
+      document.removeEventListener('pointerdown', go);
+      document.removeEventListener('touchstart', go);
+      document.removeEventListener('keydown', go);
+    };
+    document.addEventListener('pointerdown', go, { passive: true });
+    document.addEventListener('touchstart', go, { passive: true });
+    document.addEventListener('keydown', go);
+    AU.unlock = go;
+  })();
 })();

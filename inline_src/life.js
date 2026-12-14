@@ -921,12 +921,22 @@
           ctx.beginPath(); ctx.ellipse(bx, byy, 6 + ph * 26, 2 + ph * 9, 0, 0, 7); ctx.stroke();
         }
       } else {
-        /* 낚싯대 + 줄 + 찌 */
-        var gx = X(f.x), gy = Y(f.y) + 2;
+        /* 낚싯대 + 줄 + 찌 — 낚싯대 손잡이는 지금 서 있는(배 위) 세라의 손에 붙는다 */
+        var T2 = tstate();
+        var pgx = T2 ? X(T2.px + 0.5) : X(f.x);
+        var pgy = T2 ? Y(T2.py + 1) : Y(f.y) + 2;
+        var onBoat = id === 'sea';
+        var hullBob = (onBoat && window.RG_SEA && RG_SEA.bob) ? RG_SEA.bob(now) : 0;
+        var footY = pgy - (onBoat ? 6 : 0) + hullBob;
+        var face = (T2 && T2.face < 0) ? -1 : 1;
+        var handX = pgx + face * 7, handY = footY - (onBoat ? 21 : 25);
         var castP = LIFE.phase === 'cast' ? Math.min(1, (now - LIFE.t0) / 620) : 1;
-        var tipX = gx + 16 * castP, tipY = gy - 30 - 6 * castP;
+        var tipX = handX + face * 14 * castP, tipY = handY - 27 - 5 * castP;
         ctx.strokeStyle = '#7a5a38'; ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.moveTo(gx + 2, gy - 18); ctx.lineTo(tipX, tipY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(handX, handY); ctx.lineTo(tipX, tipY); ctx.stroke();
+        /* 손잡이·릴 */
+        ctx.fillStyle = '#4a3220'; ctx.fillRect(handX - 1.5, handY - 2, 3, 5);
+        ctx.fillStyle = '#c9a24a'; ctx.fillRect(handX + face * 2 - 1, handY - 1, 3, 2);
         ctx.strokeStyle = 'rgba(245,245,255,0.72)'; ctx.lineWidth = 1;
         var bobY = byy + Math.sin(now / 420) * (LIFE.phase === 'wait' ? 1.6 : 0.8);
         var bobX = bx + Math.sin(now / 700) * 1.4;

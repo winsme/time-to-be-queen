@@ -53,7 +53,10 @@
     'prop_fountain', 'prop_stall', 'prop_lantern', 'prop_tree', 'prop_pine', 'prop_palm', 'prop_flowerbed',
     'prop_barrels', 'prop_bench', 'prop_bridge', 'prop_well', 'prop_fence', 'prop_statue', 'prop_cactus',
     'prop_rock', 'prop_fishnet', 'prop_stall_spice', 'prop_cart', 'prop_pot', 'prop_torii'];
-  function preloadSpr() { for (var i = 0; i < SPRKEYS.length; i++) spr('t16_' + SPRKEYS[i] + '.webp'); }
+  function preloadSpr() {
+    for (var i = 0; i < SPRKEYS.length; i++) spr('t16_' + SPRKEYS[i] + '.webp');
+    for (var hk in HOME_KEYS) if (HOME_KEYS[hk]) spr(HOME_KEYS[hk]);
+  }
 
   /* ---------- 표면 격자 ---------- */
   var CODE = { g: 'grass', p: 'plaza', r: 'cobble', v: 'gravel', s: 'sand', o: 'onsen', k: 'sky', w: 'wood', W: 'water', c: 'cliff', d: 'dirt' };
@@ -1246,150 +1249,19 @@
     ctx.restore();
   }
 
-  /* ---------- 우리 저택(내 방 건물) — 아빠 직업별 외관 ----------
-     레아의 저택(bld_manor)과 겹치지 않도록, 이 저택만 코드로 그린다(용량 0).
-     탑·차양·굴뚝·현판을 직업마다 다르게 붙여 다섯 집이 서로 다르게 보인다. */
-  var HOME_STYLE = {
-    noble:    { wall: '#f6ead2', wall2: '#d9c49c', wall3: '#b89a70', roof: '#a8443a', roof2: '#6b2723', ridge: '#d8a45a', trim: '#b98f52', flag: '#f0cf72', tower: false, chimney: false, awning: false, sign: false },
-    knight:   { wall: '#dfe3e8', wall2: '#b3bac2', wall3: '#858d96', roof: '#42546b', roof2: '#26313f', ridge: '#7f92a6', trim: '#7f8891', flag: '#a8c8ea', tower: true, chimney: false, awning: false, sign: false },
-    mage:     { wall: '#e6e0f4', wall2: '#bdb2d6', wall3: '#8d80ac', roof: '#4f3880', roof2: '#2c1f52', ridge: '#9b82d8', trim: '#8d76c4', flag: '#c0a6ff', tower: true, chimney: false, awning: false, sign: false },
-    merchant: { wall: '#f7e3b4', wall2: '#d6b982', wall3: '#a98a54', roof: '#77863f', roof2: '#47522a', ridge: '#c4a24a', trim: '#b8902f', flag: '#f0d072', tower: false, chimney: true, awning: true, sign: true },
-    drifter:  { wall: '#d8b585', wall2: '#ab855a', wall3: '#7d5b3a', roof: '#7d5432', roof2: '#4a2f1a', ridge: '#a87840', trim: '#8a6134', flag: '#c88a4a', tower: false, chimney: true, awning: false, sign: false }
+  /* ---------- 우리 저택(내 방 건물) — 아빠 직업별 16비트 외관 ----------
+     직업마다 다른 16비트 픽셀아트 스프라이트(t16_home_*.webp)를 그대로 얹는다.
+     (예전의 코드 사각형 드로잉은 걷어냈다 — 옆 건물들과 같은 입체감·질감.) */
+  var HOME_KEYS = {
+    noble: 't16_home_noble.webp', knight: 't16_home_knight.webp', mage: 't16_home_mage.webp',
+    merchant: 't16_home_merchant.webp', drifter: 't16_home_drifter.webp'
   };
-  var HOME_CV = {};
-  function homeSprite() {
-    var job = 'noble';
-    try { var o0 = (window.RG && RG.S) ? (RG.S.origin || 'noble') : 'noble'; if (HOME_STYLE[o0]) job = o0; } catch (e) {}
-    if (HOME_CV[job]) return HOME_CV[job];
-    var S2 = HOME_STYLE[job] || HOME_STYLE.noble;
-    var W = 132, H = 140;
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
-    var g = c.getContext('2d');
-    g.imageSmoothingEnabled = false;
-    function R(x, y, w2, h2, col) { g.fillStyle = col; g.fillRect(x, y, w2, h2); }
-    var by = 132;                                  /* 지면 */
-    g.fillStyle = 'rgba(20,14,8,0.26)';
-    g.beginPath(); g.ellipse(66, by - 3, 56, 8, 0, 0, 7); g.fill();
-    /* ---- 2층(뒤) ---- */
-    R(46, 32, 56, 44, S2.wall2);
-    R(46, 32, 56, 2, S2.wall);
-    for (var y2 = 40; y2 < 74; y2 += 8) R(46, y2, 56, 1, 'rgba(60,40,26,0.12)');
-    for (var r2 = 0; r2 < 26; r2++) {
-      var half2 = 32 - r2;
-      if (half2 < 2) break;
-      var yy2 = 32 - r2;
-      R(74 - half2, yy2, half2 * 2, 1, r2 % 5 === 3 ? S2.roof2 : S2.roof);
-      if (r2 % 3 === 1) for (var sx2 = 74 - half2 + 2; sx2 < 74 + half2; sx2 += 7) R(sx2, yy2, 1, 1, S2.roof2);
-      if (r2 === 0) R(74 - half2, yy2, half2 * 2, 1, S2.ridge);
-    }
-    R(69, 5, 10, 3, S2.roof2); R(70, 4, 8, 1, S2.ridge);
-    /* 2층 창 — 아치 + 셔터 */
-    [52, 84].forEach(function (wx) {
-      R(wx - 3, 40, 18, 20, S2.wall3);
-      R(wx - 2, 42, 16, 16, '#3a2a1c');
-      R(wx, 43, 12, 14, '#ffcf72'); R(wx, 43, 12, 4, '#ffe6a8');
-      R(wx + 5, 42, 2, 16, '#4a3222');
-      R(wx - 5, 40, 2, 18, S2.trim); R(wx + 16, 40, 2, 18, S2.trim);
-    });
-    /* ---- 1층 몸체 ---- */
-    R(20, 66, 92, 62, S2.wall);
-    R(20, 66, 92, 5, S2.wall2);
-    R(20, 118, 92, 10, S2.wall3);
-    R(20, 66, 92, 1, 'rgba(255,255,255,0.28)');
-    /* 반목재 골조 */
-    for (var t3 = 0; t3 < 6; t3++) {
-      var px3 = 22 + t3 * 18;
-      R(px3, 68, 3, 50, S2.trim);
-      R(px3, 68, 1, 50, 'rgba(255,255,255,0.20)');
-    }
-    R(20, 94, 92, 3, S2.trim);
-    R(20, 94, 92, 1, 'rgba(255,255,255,0.18)');
-    /* 1층 지붕 — 넓은 처마 · 기와 줄 · 용마루 */
-    for (var r3 = 0; r3 < 24; r3++) {
-      var half3 = 56 - r3 * 2.0;
-      if (half3 < 4) break;
-      var yy3 = 66 - r3;
-      R(66 - half3, yy3, half3 * 2, 1, r3 % 5 === 4 ? S2.roof2 : S2.roof);
-      if (r3 % 3 === 1) for (var sx3 = 66 - half3 + 2 + (r3 % 2 ? 3 : 0); sx3 < 66 + half3; sx3 += 7) R(sx3, yy3, 1, 1, S2.roof2);
-      if (r3 === 0) R(66 - half3, yy3, half3 * 2, 1, S2.ridge);
-      if (r3 === 2) R(66 - half3, yy3, half3 * 2, 1, 'rgba(255,255,255,0.10)');
-    }
-    R(10, 62, 112, 4, S2.roof2); R(10, 62, 112, 1, S2.roof);
-    R(14, 66, 104, 2, 'rgba(0,0,0,0.26)');
-    /* 1층 창 — 아치 · 셔터 · 창대 */
-    [[30, 78], [86, 78]].forEach(function (wp) {
-      var wx = wp[0], wy = wp[1];
-      R(wx - 3, wy - 3, 22, 22, S2.wall3);
-      R(wx - 1, wy - 1, 18, 18, '#33241a');
-      R(wx + 1, wy + 1, 14, 14, '#ffd27c');
-      R(wx + 1, wy + 1, 14, 5, '#ffeab8');
-      R(wx + 7, wy - 1, 2, 18, '#4a3222');
-      R(wx - 6, wy - 2, 3, 20, S2.trim); R(wx + 19, wy - 2, 3, 20, S2.trim);
-      R(wx - 4, wy + 18, 24, 2, S2.wall2);
-    });
-    /* 문 — 아치 · 등불 · 계단 */
-    R(56, 92, 20, 34, S2.wall3);
-    R(58, 94, 16, 32, '#3a2718');
-    R(60, 96, 12, 30, '#e8b45f');
-    R(61, 97, 10, 4, '#ffdc9a');
-    R(61, 104, 10, 2, '#c9922f');
-    R(63, 110, 3, 3, '#7a5a2a');
-    R(57, 90, 18, 3, S2.trim);
-    R(50, 96, 2, 7, '#5a4028'); R(49, 98, 4, 5, '#ffd27c');   /* 문 옆 등불 */
-    R(54, 124, 24, 4, S2.wall2); R(52, 128, 28, 3, S2.wall3);
-    /* 기단 */
-    R(18, 126, 96, 6, '#b0a48c'); R(18, 126, 96, 1, '#cdc2aa');
-    for (var sb = 0; sb < 7; sb++) R(21 + sb * 13, 128, 11, 2, 'rgba(90,80,64,0.20)');
-    /* ---- 직업별 표식 ---- */
-    if (S2.tower) {
-      var tx = job === 'mage' ? 102 : 10;
-      R(tx, 44, 22, 84, S2.wall2);
-      R(tx, 44, 4, 84, S2.wall);
-      R(tx + 18, 44, 4, 84, S2.wall3);
-      for (var ry = 50; ry < 126; ry += 9) R(tx, ry, 22, 1, 'rgba(40,26,16,0.16)');
-      for (var r4 = 0; r4 < 18; r4++) {
-        var half4 = 14 - r4 * 0.75;
-        if (half4 < 1) break;
-        R(tx + 11 - half4, 44 - r4, half4 * 2, 1, r4 % 4 === 3 ? S2.roof2 : S2.roof);
-      }
-      R(tx + 10, 12, 2, 14, '#5a4028');
-      R(tx + 12, 13, 10, 5, S2.flag); R(tx + 12, 18, 8, 3, S2.flag);
-      if (job === 'mage') { R(tx + 6, 33, 10, 9, '#7c68c8'); R(tx + 8, 35, 6, 5, '#e4dbff'); }
-      R(tx + 7, 58, 8, 13, '#33241a'); R(tx + 8, 60, 6, 10, '#ffd27c');
-      R(tx + 7, 100, 8, 13, '#33241a'); R(tx + 8, 102, 6, 10, '#ffd27c');
-    }
-    if (S2.chimney) {
-      R(88, 10, 14, 28, S2.wall3);
-      R(88, 10, 5, 28, S2.wall2);
-      R(86, 7, 18, 5, S2.roof2); R(87, 6, 16, 1, S2.ridge);
-      for (var sm = 0; sm < 3; sm++) {
-        g.fillStyle = 'rgba(232,232,226,' + (0.26 - sm * 0.06).toFixed(2) + ')';
-        g.beginPath(); g.arc(95 + sm * 4 - 4, 3 - sm * 5, 4 + sm * 2, 0, 7); g.fill();
-      }
-    }
-    if (S2.awning) {
-      R(48, 88, 36, 3, S2.ridge);
-      for (var aw = 0; aw < 7; aw++) R(48 + aw * 5, 91, 6, 4, aw % 2 ? '#8e3a34' : '#f0e2bc');
-    }
-    if (S2.sign) {
-      R(108, 74, 3, 18, '#5a4028');
-      R(98, 88, 22, 11, '#5a4028'); R(99, 89, 20, 9, '#e8c46a');
-      R(101, 92, 16, 2, '#6b4a22'); R(103, 95, 12, 1, '#6b4a22');
-    }
-    if (job === 'noble') {
-      R(24, 68, 8, 24, S2.flag); R(24, 92, 8, 3, '#a8842e');
-      R(100, 68, 8, 24, S2.flag); R(100, 92, 8, 3, '#a8842e');
-      R(26, 71, 4, 4, '#a8443a'); R(102, 71, 4, 4, '#a8443a');
-      R(25, 68, 1, 24, 'rgba(255,255,255,0.35)'); R(101, 68, 1, 24, 'rgba(255,255,255,0.35)');
-    }
-    if (job === 'drifter') {
-      for (var pl = 0; pl < 7; pl++) R(22, 70 + pl * 8, 88, 1, 'rgba(60,38,20,0.20)');
-      R(50, 86, 32, 3, S2.roof2);
-      R(46, 90, 3, 36, S2.trim); R(83, 90, 3, 36, S2.trim);
-    }
-    HOME_CV[job] = c;
-    return c;
+  function homeJob() {
+    var j = 'noble';
+    try { var o0 = (window.RG && RG.S) ? (RG.S.origin || 'noble') : 'noble'; if (HOME_KEYS[o0]) j = o0; } catch (e) {}
+    return j;
   }
+  function homeSprite() { return spr(HOME_KEYS[homeJob()]); }
 
   /* ---------- 공개 ---------- */
   function sunlight(g, gw, gh, id) {

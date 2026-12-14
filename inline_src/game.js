@@ -2187,8 +2187,14 @@
     markSlotDone();
     var d = DIETS[S.diet];
     if (d && d.cost) {
-      if (S.gold >= d.cost) { S.gold -= d.cost; applyFx(roll(d.fx)); }
-      else { S.diet = 'normal'; toast('식비가 모자라 일반 식사로 바뀌었습니다'); }
+      /* 보유 식자재(낚시·텃밭)로 이번 순 식비를 아낀다 — 1~2개를 쓰고 그만큼 깎는다 */
+      var fsave = { cut: 0, used: [] };
+      try { fsave = (window.RG_LIFE && RG_LIFE.dietSave) ? RG_LIFE.dietSave(d.cost) : fsave; } catch (eFs) {}
+      var pay = Math.max(0, d.cost - (fsave.cut || 0));
+      if (S.gold >= pay) {
+        S.gold -= pay; applyFx(roll(d.fx));
+        if (fsave.cut > 0) toast('🥬 ' + fsave.used.join(' · ') + ' 으로 식비 ' + fsave.cut + 'G 를 아꼈습니다');
+      } else { S.diet = 'normal'; toast('식비가 모자라 일반 식사로 바뀌었습니다'); }
     } else if (d) { applyFx(roll(d.fx)); }
     /* 생활비 — 나이가 들수록 조금씩 늘어난다 (골드 인플레이션 완화) */
     var living = 3 + Math.round(S.age * 0.8);
@@ -3789,6 +3795,19 @@
 
   function sheetDiet() {
     var h = '<p class="sheet-note">한 순(10일)마다 자동으로 지출되는 식사입니다. 식단은 키와 체중, 체형에도 천천히 영향을 줍니다.</p>';
+    /* 보유 식자재 배지 — 냉장고에 있는 물고기·채소가 식비를 깎아 준다 */
+    try {
+      var haveF = window.RG_LIFE && RG_LIFE.pantryCount ? RG_LIFE.pantryCount('fish') : 0;
+      var haveC = window.RG_LIFE && RG_LIFE.pantryCount ? RG_LIFE.pantryCount('crop') : 0;
+      var haveAll = haveF + haveC;
+      var cur = DIETS[S.diet] || DIETS.normal;
+      var cut = Math.min(Math.ceil((cur.cost || 0) * 0.5), Math.min(2, haveAll) * 4);
+      h += '<div class="diet-card on" style="margin-bottom:8px"><div class="dc-top"><span class="dc-ico">🥬</span>' +
+        '<div class="dc-nm">보유 식자재 ' + haveAll + '개 <span class="dc-now">냉장고</span></div></div>' +
+        '<div class="dc-desc">물고기 ' + haveF + ' · 채소 ' + haveC + ' — 다음 순 식비에서 ' +
+        (haveAll ? '<b>최대 ' + cut + 'G</b>를 아낍니다 (식자재 1~2개 사용)' : '아직 없습니다. 낚시·텃밭으로 채우면 식비가 줄어듭니다') + '</div></div>';
+    } catch (eBadge) {}
+
     Object.keys(DIETS).forEach(function (k) {
       var d = DIETS[k];
       var on = S.diet === k;

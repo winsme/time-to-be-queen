@@ -815,6 +815,314 @@
     LIFE.phase = 'waitagain';
     endTryOrNext();
   }
+  /* ---------------- 요리 — 잡은 물고기·기른 채소로 한 끼 ---------------- */
+  var RECIPES = [
+    { id: 'herbgrill', n: '허브 생선구이', ico: '🐟', kind: 'fish', need: { fish: 1, crop: 1 },
+      fx: { stress: -10, hp: 2, sense: 1 }, note: '프라이팬에 생선을 올리고 허브를 뿌린다.' },
+    { id: 'vegsoup', n: '맑은 채소 수프', ico: '🥣', kind: 'veg', need: { crop: 2 },
+      fx: { stress: -8, hp: 1, grace: 1 }, note: '채소를 잘게 썰어 냄비에 넣고 끓인다.' },
+    { id: 'seafoodpot', n: '해산물 찜', ico: '🍲', kind: 'deluxe', need: { fish: 2, crop: 1 },
+      fx: { stress: -14, hp: 3, grace: 1, charm: 1 }, note: '생선과 채소를 한 냄비에 겹겹이 안친다.' },
+    { id: 'goldplate', n: '특급 황금 정식', ico: '🍱', kind: 'deluxe', need: { fish: 1, crop: 1, rare: 1 },
+      fx: { stress: -20, hp: 4, grace: 2, sense: 2 }, note: '황금빛 생선과 특산 채소를 한 상에 올린다.' },
+    { id: 'salad', n: '채소 샐러드', ico: '🥗', kind: 'veg', need: { crop: 2 },
+      fx: { stress: -6, charm: 1, sense: 1 }, note: '싱싱한 채소를 그릇에 수북이 담는다.' }
+  ];
+  function pantryCount(kind) {
+    var L = ensure(); if (!L) return 0;
+    var n = 0, k;
+    if (kind === 'fish') { for (k in L.fish) n += L.fish[k] || 0; }
+    else {
+      for (k in L.produce) {
+        var base = String(k).split('#')[0], c = CROPS[base] || {};
+        if (kind === 'rare') { if (c.spec) n += L.produce[k] || 0; }
+        else n += L.produce[k] || 0;
+      }
+    }
+    return n;
+  }
+  function canCook(r) {
+    return pantryCount('fish') >= (r.need.fish || 0) && pantryCount('crop') >= (r.need.crop || 0) &&
+      pantryCount('rare') >= (r.need.rare || 0);
+  }
+  /* 재료 소모 — 생선은 값싼 것부터, 채소는 일반 → 특산 순 */
+  function eatIngredient(kind, rareFirst) {
+    var L = ensure(); if (!L) return null;
+    var k;
+    if (kind === 'fish') {
+      var best = null;
+      for (k in L.fish) if (L.fish[k] > 0 && (!best || fishBase(k) < fishBase(best))) best = k;
+      if (best) { L.fish[best]--; if (!L.fish[best]) delete L.fish[best]; return fishName(best).n; }
+      return null;
+    }
+    var pick = null;
+    for (k in L.produce) {
+      if (!(L.produce[k] > 0)) continue;
+      var base = String(k).split('#')[0], c = CROPS[base] || {};
+      if (rareFirst ? !c.spec : c.spec) continue;
+      pick = k; break;
+    }
+    if (!pick) for (k in L.produce) if (L.produce[k] > 0) { pick = k; break; }
+    if (pick) {
+      L.produce[pick]--; if (!L.produce[pick]) delete L.produce[pick];
+      var b2 = String(pick).split('#')[0];
+      return (CROPS[b2] || {}).n || '채소';
+    }
+    return null;
+  }
+  /* 요리 화면 */
+  function cookSheet() {
+    marketCss(); dadCss();
+    var rows = '';
+    RECIPES.forEach(function (r) {
+      var ok = canCook(r);
+      rows += '<div class="sheet-row"><div class="sheet-ico">' + r.ico + '</div>' +
+        '<div class="sheet-tx"><b>' + r.n + '</b><i>' + r.note + '</i>' +
+        '<i>' + (ok ? '재료 충분' : '재료 부족') + ' · 생선 ' + pantryCount('fish') + '/' + (r.need.fish || 0) +
+        ' · 채소 ' + pantryCount('crop') + '/' + (r.need.crop || 0) + (r.need.rare ? ' · 특산 ' + pantryCount('rare') + '/' + r.need.rare : '') + '</i></div>' +
+        '<button class="go" data-cook="' + r.id + '"' + (ok ? '' : ' disabled') + '>요리</button></div>';
+    });
+    var h = '<p class="sheet-note">보유한 물고기·채소로 한 끼를 만듭니다. 재료가 소모되고 피로가 풀립니다. 누가 조리할지도 고를 수 있습니다.</p>' +
+      rows + '<div class="sheet-btns"><button class="go alt" data-cookclose="1">닫기</button></div>';
+    RG.openSheet('🍳 요리', h);
+    var body = $('sheetBody'); if (!body) return;
+    body.querySelectorAll('[data-cook]').forEach(function (b) {
+      b.onclick = function () { chefPick(b.getAttribute('data-cook')); };
+    });
+    body.querySelectorAll('[data-cookclose]').forEach(function (b) {
+      b.onclick = function () { try { RG.closeSheet(); } catch (e) {} };
+    });
+  }
+  function chefPick(id) {
+    dadCss();
+    var r = null;
+    RECIPES.forEach(function (x) { if (x.id === id) r = x; });
+    if (!r || !canCook(r)) { toast('재료가 부족합니다'); return; }
+    var layer = $('townLayer'); if (!layer) return;
+    var el = $('lifeChefPick');
+    if (!el) { el = document.createElement('div'); el.id = 'lifeChefPick'; el.className = 'dadpick'; layer.appendChild(el); }
+    el.innerHTML = '<div class="dp-box">' +
+      '<div class="dp-t">' + r.ico + ' ' + r.n + '</div>' +
+      '<p class="dp-n">누가 조리할까요?</p>' +
+      '<button class="dp-card" data-chef="alone">👧 혼자 요리한다<em>세라가 직접 팬과 냄비를 다룹니다.</em><i>감수성 · 기품 보너스</i></button>' +
+      '<button class="dp-card" data-chef="dad">👨‍👧 아빠와 함께 요리한다<em>아빠가 옆에서 함께 손을 보탭니다.</em><i>부녀 애정 보너스</i></button>' +
+      '<button class="dp-card" data-chef="butler">🤵 집사 알프레드에게 맡긴다<em>알프레드가 앞치마를 두르고 완벽하게 차립니다.</em><i>피로 추가 회복</i></button>' +
+      '<button class="dp-cancel" data-chef="cancel">그만두기</button></div>';
+    el.hidden = false;
+    el.querySelectorAll('[data-chef]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-chef');
+        el.hidden = true; sfx('click');
+        if (k === 'cancel') return;
+        try { RG.closeSheet(); } catch (e) {}
+        cookStart(id, k);
+      };
+    });
+  }
+  function cookStart(id, chef) {
+    var r = null;
+    RECIPES.forEach(function (x) { if (x.id === id) r = x; });
+    if (!r || !canCook(r)) { toast('재료가 부족합니다'); return; }
+    var used = [], i;
+    for (i = 0; i < (r.need.fish || 0); i++) { var f = eatIngredient('fish'); if (f) used.push(f); }
+    for (i = 0; i < (r.need.crop || 0); i++) { var c = eatIngredient('crop', !!r.need.rare); if (c) used.push(c); }
+    if (r.need.rare) { var rr = eatIngredient('crop', true); if (rr) used.push(rr); }
+    var t = tstate();
+    if (t) { t.held = null; t.path = []; }
+    LIFE.mode = 'cook';
+    LIFE.cook = { r: r, chef: chef, t0: Date.now(), dur: chef === 'butler' ? 2600 : 2400, used: used };
+    sfx('ok');
+    drawCookBar();
+    try { if (RG.bgmScene) RG.bgmScene('village'); } catch (e) {}
+  }
+  function drawCookBar() {
+    var ck = LIFE.cook; if (!ck) return;
+    var who = ck.chef === 'dad' ? '👨‍👧 아빠와 함께' : (ck.chef === 'butler' ? '🤵 알프레드가' : '👧 혼자');
+    var h = '<div class="l2-top">🍳 ' + ck.r.n + '<span class="l2-tries">' + who + '</span><button class="l2-x" data-l2="stopcook">그만</button></div>' +
+      '<p class="l2-note">' + (ck.r.kind === 'fish' ? '프라이팬이 지글지글… 생선 살이 하얗게 익어 갑니다.' :
+        (ck.r.kind === 'deluxe' ? '고급 냄비에 황금빛 기운이 돕니다… 재료가 어우러집니다.' : '냄비가 보글보글… 채소 색이 국물에 번집니다.')) + '</p>' +
+      '<div class="l2-progress"><b id="l2cookprog"></b></div>' +
+      '<p class="l2-note">재료: ' + (ck.used.join(' · ') || '—') + '</p>';
+    setBar(h, { stopcook: function () { finishCook(true); } });
+    var raf = 0;
+    var step = function () {
+      if (LIFE.cook !== ck) return;
+      var q = (Date.now() - ck.t0) / ck.dur;
+      var el = $('l2cookprog'); if (el) el.style.width = Math.min(100, q * 100).toFixed(1) + '%';
+      if (q >= 1) { finishCook(); return; }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function finishCook(early) {
+    var ck = LIFE.cook; if (!ck) return;
+    var r = ck.r, fx = {}, k;
+    for (k in r.fx) fx[k] = r.fx[k];
+    if (ck.chef === 'alone') { fx.sense = (fx.sense || 0) + 1; fx.grace = (fx.grace || 0) + 1; }
+    if (ck.chef === 'dad') {
+      fx.stress = (fx.stress || 0) - 4;
+      try {
+        var s1 = S(); if (s1) { if (!s1.village) s1.village = {}; if (!s1.village.npc) s1.village.npc = {};
+          s1.village.npc.dad = Math.min(100, (s1.village.npc.dad || 0) + 4); }
+      } catch (e1) {}
+    }
+    if (ck.chef === 'butler') { fx.stress = (fx.stress || 0) - 8; fx.hp = (fx.hp || 0) + 1; }
+    if (!early) {
+      try { RG.applyFx(fx); } catch (e2) {}
+      sfx('fanfare');
+      try { RG_ALBUM && RG_ALBUM.add(r.ico, r.n, ck.chef === 'dad' ? '아빠와 함께 만든 ' + r.n + '. 손이 부딪히고 웃음이 났다.' :
+        (ck.chef === 'butler' ? '알프레드가 차린 ' + r.n + '. 식탁 위가 조용히 정돈되어 있었다.' :
+          '내가 처음으로 끝까지 만든 ' + r.n + '. 짜고 맵고 그래도 다 먹었다.')); } catch (e3) {}
+    }
+    var word = early ? '요리를 그만두었다' : (r.ico + ' ' + r.n + ' 완성!');
+    var line = [];
+    if (fx.stress) line.push('😌 피로 ' + fx.stress);
+    if (fx.hp) line.push('❤️ 체력 +' + fx.hp);
+    if (fx.grace) line.push('👑 기품 +' + fx.grace);
+    if (fx.sense) line.push('✨ 감수성 +' + fx.sense);
+    if (fx.charm) line.push('💗 매력 +' + fx.charm);
+    if (ck.chef === 'dad') line.push('💛 아빠와의 정 +4');
+    LIFE.cook = null;
+    LIFE.mode = '';
+    hideBar();
+    try { RG.save && RG.save(); } catch (e4) {}
+    toast(word + ' · ' + line.join(' · '));
+    LIFE.cookDone = { t0: Date.now(), r: r, chef: ck.chef };
+  }
+  /* 요리·시식 연출 — 팬/냄비 위 조리 → 접시 → 먹기 */
+  function drawCook(ctx, X, Y, ts, now, T2) {
+    var ck = LIFE.cook; if (!ck || LIFE.mode !== 'cook') return;
+    var q = (now - ck.t0) / ck.dur;
+    var px = T2 ? X(T2.px + 0.5) : 0, py = T2 ? Y(T2.py + 1) : 0;
+    var cx = px + ts * 0.95, cy = py - ts * 0.1;
+    /* 조리 도구 */
+    if (q < 0.62) {
+      var fire = 0.7 + Math.sin(now / 90) * 0.3;
+      /* 불 */
+      ctx.fillStyle = 'rgba(255,150,50,' + (0.75 * fire).toFixed(2) + ')';
+      ctx.fillRect(cx - 9, cy - 2, 18, 3);
+      ctx.fillStyle = 'rgba(255,224,120,' + (0.9 * fire).toFixed(2) + ')';
+      for (var fl = 0; fl < 5; fl++) ctx.fillRect(cx - 8 + fl * 4, cy - 4 - (fl % 2) * 2, 2, 4);
+      if (ck.r.kind === 'fish') {
+        /* 프라이팬 + 생선 */
+        ctx.fillStyle = '#3d3a44'; ctx.fillRect(cx - 12, cy - 7, 24, 5);
+        ctx.fillStyle = '#55525e'; ctx.fillRect(cx - 12, cy - 7, 24, 2);
+        ctx.fillStyle = '#2a2830'; ctx.fillRect(cx + 11, cy - 6, 8, 2);
+        try { drawFishPix(ctx, cx + (now / 12 % 2 ? 0 : 1), cy - 9, 20, 'bream', {}); } catch (eF) {}
+        ctx.fillStyle = 'rgba(255,236,180,' + (0.6 * fire).toFixed(2) + ')';
+        for (var sp = 0; sp < 6; sp++) ctx.fillRect(cx - 8 + sp * 3, cy - 12 - ((now / 120 + sp) % 4) * 2, 1, 2);
+      } else {
+        /* 냄비 */
+        ctx.fillStyle = '#4a4652'; ctx.fillRect(cx - 11, cy - 10, 22, 10);
+        ctx.fillStyle = '#5f5b6a'; ctx.fillRect(cx - 11, cy - 10, 22, 2);
+        ctx.fillStyle = ck.r.kind === 'deluxe' ? '#c8a24a' : '#6f8a5a';
+        ctx.fillRect(cx - 9, cy - 8, 18, 3);
+        /* 건더기 */
+        var cols = ck.r.kind === 'deluxe' ? ['#ffd166', '#ff9c5a', '#9ae08a', '#ffe9a8'] : ['#e08a3a', '#8ac86a', '#e8e2f0', '#d8564a'];
+        for (var b2 = 0; b2 < 8; b2++) {
+          ctx.fillStyle = cols[b2 % cols.length];
+          var bx = cx - 8 + ((b2 * 5 + Math.sin(now / 260 + b2) * 3) % 16);
+          var by = cy - 8 + Math.sin(now / 180 + b2 * 1.7) * 1.6;
+          ctx.fillRect(bx, by, 2, 2);
+        }
+        /* 김 */
+        ctx.fillStyle = 'rgba(240,248,255,0.5)';
+        for (var st = 0; st < 5; st++) {
+          var sy = cy - 12 - ((now / 200 + st * 1.4) % 5) * 4;
+          ctx.fillRect(cx - 8 + st * 4, sy, 2, 3);
+        }
+        if (ck.r.kind === 'deluxe') {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          for (var g2 = 0; g2 < 6; g2++) {
+            var a3 = now / 300 + g2;
+            ctx.fillStyle = 'rgba(255,226,140,0.85)';
+            ctx.fillRect(cx + Math.cos(a3) * 14, cy - 12 + Math.sin(a3) * 8, 2, 2);
+          }
+          ctx.restore();
+        }
+      }
+    } else {
+      /* 완성 접시 */
+      var pq = Math.min(1, (q - 0.62) / 0.12);
+      var sy2 = cy - 6 - (1 - pq) * 10;
+      drawDish(ctx, cx, sy2, ts, ck.r.kind, now);
+      /* 시식 — 하트·반짝임 */
+      if (q > 0.74) {
+        for (var hh = 0; hh < 5; hh++) {
+          var ht = ((q - 0.74) * 3 + hh * 0.18) % 1;
+          ctx.fillStyle = 'rgba(255,140,180,' + (0.9 * (1 - ht)).toFixed(2) + ')';
+          ctx.fillRect(px - 10 + hh * 5, py - 30 - ht * 34, 3, 3);
+        }
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        for (var s3 = 0; s3 < 6; s3++) {
+          ctx.fillStyle = 'rgba(255,244,200,0.6)';
+          ctx.fillRect(cx - 12 + s3 * 5, cy - 22 - (s3 % 3) * 5, 2, 2);
+        }
+        ctx.restore();
+      }
+    }
+    /* 조리 파트너 */
+    if (ck.chef !== 'alone' && window.RG_PIX) {
+      var PX2 = window.RG_PIX;
+      var kind = ck.chef === 'dad' ? 'dad' : 'steward';
+      var spr2 = null;
+      try { spr2 = PX2.npc(kind, Math.floor(now / 520) % 2); } catch (e5) {}
+      if (spr2) {
+        var sc2 = PX2.fitH(spr2, ck.chef === 'dad' ? 40 : 38);
+        var dx2 = px - ts * 0.75, dy2 = py + 1;
+        PX2.footShadow(ctx, dx2, dy2 - 1, ts, 0.26);
+        PX2.drawSpr(ctx, spr2, dx2, dy2, sc2, false);
+      }
+    }
+  }
+  /* 16비트 요리 접시 */
+  function drawDish(ctx, cx, cy, ts, kind, now) {
+    var u = Math.max(1, Math.round(ts / 12));
+    function R(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(cx + x * u), Math.round(cy + y * u), Math.round(w * u), Math.round(h * u)); }
+    /* 접시 */
+    R(-4, -0.6, 8, 1.2, '#e8e4dc'); R(-3.4, -0.2, 6.8, 0.7, '#ffffff');
+    if (kind === 'fish') {
+      R(-2.6, -1.6, 5.2, 1.2, '#d89a52'); R(-2.2, -1.9, 4.4, 0.6, '#f0bc74');
+      R(1.4, -1.5, 1.2, 0.8, '#c9803a');
+      R(-1.6, -2.1, 0.7, 0.4, '#5fbf58'); R(0.4, -2.2, 0.7, 0.4, '#5fbf58');
+      R(-2.0, -1.2, 1.2, 0.3, '#8a5a2a');
+    } else if (kind === 'veg') {
+      R(-2.8, -0.6, 5.6, 0.8, '#ffffff');
+      R(-2.6, -2.2, 5.2, 1.7, '#e8a23a');
+      R(-2.2, -2.0, 1.0, 0.6, '#d8564a'); R(-0.9, -2.2, 0.9, 0.6, '#8ac86a'); R(0.4, -2.0, 1.0, 0.6, '#e8e2f0');
+      R(-1.4, -2.6, 0.5, 0.4, '#5fbf58');
+      ctx.fillStyle = 'rgba(240,248,255,0.45)';
+      for (var st2 = 0; st2 < 3; st2++) ctx.fillRect(Math.round(cx - 2 * u + st2 * 2 * u), Math.round(cy - (3.4 + (st2 % 2)) * u), 2, 2);
+    } else {
+      R(-4.2, -0.6, 8.4, 1.2, '#d8b45a'); R(-3.6, -0.2, 7.2, 0.7, '#fff0c0');
+      R(-3.0, -1.8, 2.6, 1.4, '#e8a24a'); R(0.4, -1.9, 2.2, 1.5, '#8ac86a');
+      R(-1.2, -2.3, 1.8, 1.2, '#ffd166');
+      R(-2.4, -2.2, 0.5, 0.4, '#ffffff'); R(1.6, -2.3, 0.5, 0.4, '#ffffff');
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (var g3 = 0; g3 < 5; g3++) {
+        var a4 = now / 320 + g3 * 1.3;
+        ctx.fillStyle = 'rgba(255,238,160,0.9)';
+        ctx.fillRect(Math.round(cx + Math.cos(a4) * 4 * u), Math.round(cy - 2 * u + Math.sin(a4) * 2 * u), 2, 2);
+      }
+      ctx.restore();
+    }
+  }
+  /* 식단 식비 절감 — 보유 식자재 1~2개를 쓰고 그만큼 아낀다 */
+  function dietSave(cost) {
+    var L = ensure();
+    if (!L) return { cut: 0, used: [] };
+    var have = pantryCount('fish') + pantryCount('crop');
+    if (!have) return { cut: 0, used: [] };
+    var use = Math.min(2, have);
+    var used = [], i;
+    for (i = 0; i < use; i++) {
+      var got = eatIngredient(i % 2 === 0 ? 'crop' : 'fish');
+      if (!got) got = eatIngredient(i % 2 === 0 ? 'fish' : 'crop');
+      if (got) used.push(got);
+    }
+    var cut = Math.min(Math.ceil(cost * 0.5), used.length * 4);
+    return { cut: cut, used: used };
+  }
   /* ---------------- 라이벌 생활 · 이달의 판매 경쟁 ---------------- */
   var RIVALS = [
     { id: 'lea', n: '레아', town: 'byeolbit', ico: '👑' },
@@ -1532,6 +1840,7 @@
     marketCss();
     var h = marketHtml() + '<p class="sheet-note">산지에서 싸고, 먼 마을에서 비쌉니다. 지금 이 마을 시세로 계산했습니다.</p>' +
       (rows || '<p class="sheet-note">아직 모은 것이 없습니다. 낚시터와 텃밭을 들러 보세요.</p>') +
+      '<div class="sheet-btns"><button class="go wide" data-l2p="cook">🍳 요리하기</button></div>' +
       '<div class="sheet-btns"><button class="go wide" data-l2p="sell">💰 모두 팔기 (+' + total + 'G)</button>' +
       '<button class="go alt" data-l2p="gift">🎁 선물하기</button><button class="go alt" data-l2p="close">닫기</button></div>';
     RG.openSheet('🎒 수확물 · 어획물', h);
@@ -1540,6 +1849,7 @@
       b.onclick = function () {
         var a = b.getAttribute('data-l2p');
         if (a === 'close') { try { RG.closeSheet(); } catch (e) {} return; }
+        if (a === 'cook') { try { RG.closeSheet(); } catch (e) {} return cookSheet(); }
         if (a === 'sell') return sellAll();
         if (a === 'gift') return giftSheet();
       };
@@ -1717,6 +2027,10 @@
   function drawMap(ctx, X, Y, ts, now, layer) {
     var id = town();
     var sp = spotOf();
+    /* 요리 연출 — 팬/냄비 → 접시 → 시식 */
+    if (LIFE.mode === 'cook' && layer === 'over') {
+      try { drawCook(ctx, X, Y, ts, now, tstate()); } catch (eCK) {}
+    }
     /* 세라의 농사 동작 — 호미질·물주기·수확 */
     if (LIFE.mode === 'garden' && LIFE.gm && layer === 'over') {
       try { drawGardenMotion(ctx, X, Y, ts, now, tstate()); } catch (eGM) {}
@@ -1811,13 +2125,14 @@
           var PXD = window.RG_PIX;
           hasDad = true;
           var boatD = LIFE.dad.kind === 'boat';
-          var dOff = boatD ? -0.72 : 1.25;
+          var dOff = boatD ? -0.30 : 1.25;
           var dCX = X((T2 ? T2.px : f.x) + dOff + 0.5);
-          var dCY = (T2 ? Y(T2.py + 1) : Y(f.y) + 2) - (onBoat ? 6 : 0) + hullBob + (boatD ? 3 : 0);
+          var dCY = (T2 ? Y(T2.py + 1) : Y(f.y) + 2) - (onBoat ? 6 : 0) + hullBob + (boatD ? -3 : 0);
           var dspr = null;
           try { dspr = PXD.npc('dad', Math.floor(now / 560) % 2); } catch (eD) {}
           if (dspr) {
-            var dsc = PXD.fitH(dspr, (PXD.npcPx ? PXD.npcPx('dad') : 45) + 4);
+            /* 배 위에서는 세라와 같은 배율대(작게) — 배 밖으로 삐져나오지 않게 */
+            var dsc = PXD.fitH(dspr, boatD ? 34 : (PXD.npcPx ? PXD.npcPx('dad') : 45) + 4);
             PXD.footShadow(ctx, dCX, dCY - 1, ts, 0.28);
             PXD.drawSpr(ctx, dspr, dCX, dCY, dsc, false);
           }
@@ -2090,6 +2405,8 @@
     busy: function () { return !!LIFE.mode; }, drawMap: drawMap,
     fishArtOf: fishArtOf, drawFishPix: drawFishPix, fishGallery: fishGallery,
     dadPick: dadPick, startDad: startDad, girlPose: girlPose,
+    cookSheet: cookSheet, cookStart: cookStart, RECIPES: RECIPES, canCook: canCook, dietSave: dietSave,
+    pantryCount: pantryCount,
     marketHtml: function () { marketCss(); return marketHtml(); }, marketAdd: marketAdd, market: mkt, RIVALS: RIVALS,
     hikeTop: hikeTop, isBusy: function () { return !!LIFE.mode; },
     state: function () { return LIFE; }, crops: CROPS, cropList: cropList, harvest: harvest,

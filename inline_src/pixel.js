@@ -2022,7 +2022,8 @@
     gambler_port: 'npc_gambler_port', gambler_onsen: 'npc_gambler_onsen',
     gambler_desert: 'npc_gambler_desert', gambler_sky: 'npc_gambler_sky',
     desert_merchant: 'npc_desert_merchant', desert_keeper: 'npc_desert_keeper',
-    sky_keeper: 'npc_sky_keeper', sky_stargazer: 'npc_sky_stargazer'
+    sky_keeper: 'npc_sky_keeper', sky_stargazer: 'npc_sky_stargazer',
+    dad: 'npc_dad'
   };
   var npcCache = {};
   /* 라이벌은 전용 16비트 스프라이트(rival.*)로 그린다 — 실내·마을 어디서든 같은 모습 */

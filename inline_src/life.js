@@ -5,6 +5,13 @@
    ================================================================ */
 (function () {
   'use strict';
+  /* 16비트 아빠 스프라이트 — images 로 생성 → 마젠타 누끼 → 84px WebP (2.6KB) */
+  try {
+    var _dadImg = new Image();
+    _dadImg.src = 'data:image/webp;base64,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';
+    window.RG_IMG = window.RG_IMG || {};
+    window.RG_IMG['misc.npc_dad'] = _dadImg;
+  } catch (eDadImg) {}
   function S() { try { return window.RG && RG.S; } catch (e) { return null; } }
   function $(x) { return document.getElementById(x); }
   function toast(t) { try { RG.toast(t); } catch (e) {} }
@@ -696,8 +703,8 @@
   }
   function startBite() {
     LIFE.phase = 'bite';
-    LIFE.biteAt = performance.now() + 900 + Math.random() * 2300;
-    LIFE.windowMs = 760;
+    LIFE.biteAt = performance.now() + 700 + Math.random() * 1500;
+    LIFE.windowMs = 980;
     drawFishBar('bite');
     tickBite();
   }
@@ -770,8 +777,8 @@
       var wave = Math.sin(tsec * (2.2 + LIFE.res * 1.7)) * 0.5 + Math.sin(tsec * 5.3) * 0.2;
       var kick = (Math.sin(tsec * 0.9 + 1.3) > 0.93) ? 0.55 : 0;
       var pull = 0.30 * LIFE.res + wave * 0.16 * LIFE.res + kick * LIFE.res;
-      if (LIFE.hold) { LIFE.tension += (0.62 - pull) * dt; LIFE.prog += (0.20 + 0.22 * (1 - Math.abs(LIFE.tension - 0.55))) * dt; }
-      else { LIFE.tension -= (0.34 + pull * 0.5) * dt; LIFE.prog -= 0.028 * dt; }
+      if (LIFE.hold) { LIFE.tension += (0.58 - pull) * dt; LIFE.prog += (0.30 + 0.24 * (1 - Math.abs(LIFE.tension - 0.55))) * dt; }
+      else { LIFE.tension -= (0.30 + pull * 0.45) * dt; LIFE.prog -= 0.018 * dt; }
       LIFE.tension = Math.max(0, Math.min(1.2, LIFE.tension));
       LIFE.prog = Math.max(0, Math.min(1, LIFE.prog));
       if (LIFE.tension < 0.12) LIFE.lowT += dt; else LIFE.lowT = 0;
@@ -781,8 +788,8 @@
         el.style.left = Math.min(100, LIFE.tension * 100) + '%';
         el.style.background = LIFE.tension > 0.9 ? '#ff8a6a' : (LIFE.tension < 0.16 ? '#7fb8ff' : '#fff2c8');
       }
-      if (LIFE.tension >= 1.05) { fightRaf = 0; return failFish('줄이 팽팽하다… 결국 끊어졌다'); }
-      if (LIFE.lowT > 1.25) { fightRaf = 0; return failFish('줄이 늘어졌다… 물고기가 빠져나갔다'); }
+      if (LIFE.tension >= 1.16) { fightRaf = 0; return failFish('줄이 팽팽하다… 결국 끊어졌다'); }
+      if (LIFE.lowT > 1.7) { fightRaf = 0; return failFish('줄이 늘어졌다… 물고기가 빠져나갔다'); }
       if (LIFE.prog >= 1) { fightRaf = 0; return landFish(); }
       fightRaf = requestAnimationFrame(step);
     }
@@ -1153,8 +1160,9 @@
   }
   function rivalTotal(key, id, age) {
     var a = rvHash(key + '|' + id), b = rvHash(id + '#' + key);
-    var base = 380 + a * 520;
-    return Math.round(base * (1 + Math.min(12, age || 10) * 0.055) * (0.88 + b * 0.24));
+    /* 한 달에 낚시·재배·판매를 2~4번 하면 1~2위 접전이 되는 폭 */
+    var base = 300 + a * 470;
+    return Math.round(base * (1 + Math.min(12, age || 10) * 0.03) * (0.9 + b * 0.2));
   }
   function mkt() {
     var s = S(); if (!s) return null;

@@ -1849,8 +1849,8 @@
           if (jq >= 1) { LIFE.jump = null; jq = 1; }
           else {
             var toX = hasDad ? (handX + dadHandX) / 2 : handX + 4;
-            var toY = hasDad ? Math.min(handY, dadHandY) - 26 : handY - 30;
-            var arcH = 44 + Math.min(1, (jf.f.price || 40) / 420) * 26;
+            var toY = hasDad ? Math.min(handY, dadHandY) - 32 : handY - 44;
+            var arcH = 58 + Math.min(1, (jf.f.price || 40) / 420) * 30;
             function leap(q) {
               var e = q < 0.5 ? 2 * q * q : -1 + (4 - 2 * q) * q;
               return { x: bobX + (toX - bobX) * e, y: bobY + (toY - bobY) * e - Math.sin(Math.PI * q) * arcH };
@@ -1858,7 +1858,7 @@
             var p1 = leap(jq), p2 = leap(Math.min(1, jq + 0.03));
             var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
             var flip2 = (p2.x - p1.x) < 0;
-            var lenPx = 34 + Math.min(1, (jf.f.price || 40) / 460) * 28;
+            var lenPx = 44 + Math.min(1, (jf.f.price || 40) / 460) * 34;
             /* 물보라 — 수면에서 터지는 흰 물방울 */
             if (jq < 0.55) {
               var fade = 1 - jq / 0.55;

@@ -449,7 +449,7 @@
       wallCols: ['rgba(126,80,46,0.40)', 'rgba(255,208,152,0.34)'], wallTile: 'wood',
       rug: true, rugCol: 'rgba(192,108,64,0.84)', rugBox: [2, 4.8, 7.5, 3.0],
       windowSky: ['#ffb168', '#ff7a4e'], windowSea: true, curtain: 'rgba(214,120,88,0.55)',
-      wallDecor: [{ x: 11, y: 0, k: 'flowpot' }],
+      wallDecor: [{ x: 11, y: 0, k: 'flowpot' }, { x: 6, y: 0, k: 'dishshelf' }],
       lights: [
         { x: 1.4, y: 3.4, r: 4.6, c: 'rgba(255,170,96,0.30)' },
         { x: 9.4, y: 3.4, r: 4.2, c: 'rgba(255,196,120,0.24)' },
@@ -467,7 +467,9 @@
         { x: 11, y: 7, k: 'flowpot', label: '문가 화분을 살핀다', act: 'look', note: '모래가 아직 화분 흙에 섞여 있다.' },
         { x: 11, y: 3, k: 'crates', label: '여행 짐 상자를 살핀다', act: 'look', note: '섬에 두고 갈 물건과 가지고 돌아갈 물건이 반반이다.' },
         { x: 2, y: 7, k: 'flowpot', label: '창가 화분을 살핀다', act: 'look', note: '해 질 무렵에만 피는 꽃이 심겨 있다.' },
-        { x: 1, y: 8, k: 'candle', label: '촛불을 밝힌다', act: 'look', note: '해가 지면 이 촛불 하나로 방이 충분하다.' }
+        { x: 1, y: 8, k: 'candle', label: '촛불을 밝힌다', act: 'look', note: '해가 지면 이 촛불 하나로 방이 충분하다.' },
+        { x: 6, y: 2, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+        { x: 5, y: 2, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 }
       ],
       npcs: []
     });
@@ -554,7 +556,7 @@
       wallCols: ['rgba(84,28,44,0.56)', 'rgba(230,190,140,0.24)'], wallTile: 'wood',
       rug: true, rugCol: 'rgba(150,26,58,0.88)', rugBox: [2, 5.2, 9, 3.2],
       wallDecor: [{ x: 1, y: 0, k: 'banner' }, { x: 4, y: 0, k: 'lamp' }, { x: 7, y: 0, k: 'starlamp' },
-        { x: 10, y: 0, k: 'lamp' }, { x: 12, y: 0, k: 'banner' }],
+        { x: 10, y: 0, k: 'lamp' }, { x: 12, y: 0, k: 'banner' }, { x: 8, y: 0, k: 'dishshelf' }],
       lights: [{ x: 7, y: 5.6, r: 5.6, c: 'rgba(255,220,164,0.26)' }, { x: 2.6, y: 4.2, r: 2.8, c: 'rgba(255,206,150,0.16)' }],
       objs: [
         { x: 2, y: 2, k: 'bed', label: '캐노피 침대에 잠깐 눕는다', act: 'rest' },
@@ -565,7 +567,9 @@
         { x: 5, y: 6, k: 'teatable', label: '응접 찻상에서 차를 마신다', act: 'look', note: '찻잔 두 개가 마주 놓여 있다. 손님이 오면 쓸 자리다.' },
         { x: 9, y: 6, k: 'cushion', label: '벨벳 의자에 앉는다', act: 'look', note: '앉으면 허리가 곧게 펴진다.' },
         { x: 12, y: 5, k: 'flowpot', label: '장미 화분을 살핀다', act: 'look', note: '이 방에서 유일하게 손이 가는 식물이다. 물은 집사가 준다.' },
-        { x: 2, y: 6, k: 'candle', label: '벽 촛대에 불을 붙인다', act: 'look', note: '촛농이 황금빛이다.' }
+        { x: 2, y: 6, k: 'candle', label: '벽 촛대에 불을 붙인다', act: 'look', note: '촛농이 황금빛이다.' },
+        { x: 8, y: 2, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+        { x: 7, y: 2, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 }
       ],
       /* 슬롯은 출입문(exitX)앞 동선을 비켜 둔다 — 문 바로 앞·옆칸 금지 */
       butler: [11, 8], slots: [[3, 9], [10, 9], [12, 8]]
@@ -577,7 +581,7 @@
       wallCols: ['rgba(38,44,58,0.62)', 'rgba(150,176,210,0.22)'], wallTile: 'stone',
       rug: true, rugCol: 'rgba(36,52,78,0.82)', rugBox: [1.5, 5.2, 8, 2.6],
       wallDecor: [{ x: 1, y: 0, k: 'banner' }, { x: 3, y: 0, k: 'toolwall' }, { x: 6, y: 0, k: 'banner' },
-        { x: 9, y: 0, k: 'lamp' }, { x: 10, y: 0, k: 'banner' }],
+        { x: 9, y: 0, k: 'lamp' }, { x: 10, y: 0, k: 'banner' }, { x: 7, y: 0, k: 'dishshelf' }],
       lights: [{ x: 6, y: 4.4, r: 5.0, c: 'rgba(206,224,255,0.22)' }, { x: 2.4, y: 4, r: 2.6, c: 'rgba(255,214,150,0.12)' }],
       objs: [
         { x: 2, y: 2, k: 'rack', label: '무구 거치대에서 검을 살핀다', act: 'look', note: '아버지가 처음 쓴 검이다. 손잡이 가죽이 손 모양으로 패어 있다.' },
@@ -585,7 +589,9 @@
         { x: 6, y: 2, k: 'anvil', label: '작은 모루를 만져 본다', act: 'look', note: '차갑다. 두드린 자리가 오목하다.' },
         { x: 9, y: 2, k: 'bed', label: '단단한 침대에 눕는다', act: 'rest' },
         { x: 8, y: 6, k: 'bench', label: '벤치에 앉아 숨을 고른다', act: 'look', note: '등받이가 없다. 기대지 말고 앉으라는 뜻이다.' },
-        { x: 2, y: 6, k: 'ore', label: '광석 더미를 살핀다', act: 'look', note: '무기 수리에 쓸 철광석이 쌓여 있다.' }
+        { x: 2, y: 6, k: 'ore', label: '광석 더미를 살핀다', act: 'look', note: '무기 수리에 쓸 철광석이 쌓여 있다.' },
+        { x: 7, y: 2, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+        { x: 8, y: 2, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 }
       ],
       butler: [10, 7], slots: [[3, 8], [8, 8]]
     },
@@ -595,7 +601,7 @@
       floorTiles: ['marble', 'stone'], floorPattern: 'plain', floorTint: 'rgba(30,20,58,0.34)',
       wallCols: ['rgba(46,36,92,0.62)', 'rgba(176,160,255,0.20)'], wallTile: 'stone',
       rug: false, decal: 'rune', decalAt: [6.5, 6.6], decalR: 2.15,
-      wallDecor: [{ x: 2, y: 0, k: 'starlamp' }, { x: 6, y: 0, k: 'rune' }, { x: 11, y: 0, k: 'starlamp' }, { x: 4, y: 0, k: 'banner' }],
+      wallDecor: [{ x: 2, y: 0, k: 'starlamp' }, { x: 6, y: 0, k: 'rune' }, { x: 11, y: 0, k: 'starlamp' }, { x: 4, y: 0, k: 'banner' }, { x: 5, y: 0, k: 'dishshelf' }],
       lights: [{ x: 6.5, y: 6.6, r: 6.4, c: 'rgba(178,196,255,0.26)' }, { x: 2.4, y: 3.6, r: 2.8, c: 'rgba(150,120,255,0.18)' }],
       objs: [
         { x: 2, y: 2, k: 'shelf', label: '마법 서가에서 책을 꺼낸다', act: 'look', note: '등뼈에 적힌 글씨가 책마다 다르게 흔들린다.' },
@@ -606,7 +612,9 @@
         { x: 11, y: 2, k: 'crystal', label: '수정 등잔을 밝힌다', act: 'look', note: '손을 대면 은은하게 울린다.' },
         { x: 1, y: 2, k: 'shelf', label: '아버지의 주문 노트를 펼친다', act: 'look', note: '“빛은 끝까지 따라와 준다. 최소한 그것만은.”' },
         { x: 3, y: 8, k: 'cushion', label: '방석에 앉아 명상한다', act: 'look', note: '앉은 자리 주위로 공기가 조용해진다.' },
-        { x: 10, y: 8, k: 'flowpot', label: '별꽃 화분을 살핀다', act: 'look', note: '밤에만 피는 꽃이다.' }
+        { x: 10, y: 8, k: 'flowpot', label: '별꽃 화분을 살핀다', act: 'look', note: '밤에만 피는 꽃이다.' },
+        { x: 4, y: 2, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+        { x: 3, y: 2, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 }
       ],
       butler: [9, 9], slots: [[4, 9], [8, 9]]
     },
@@ -617,7 +625,7 @@
       wallCols: ['rgba(74,48,26,0.58)', 'rgba(232,190,120,0.24)'], wallTile: 'wood',
       rug: true, rugCol: 'rgba(158,74,32,0.90)', rugBox: [1.2, 4.4, 11.4, 3.6],
       wallDecor: [{ x: 1, y: 0, k: 'banner' }, { x: 4, y: 0, k: 'lamp' }, { x: 7, y: 0, k: 'banner' },
-        { x: 10, y: 0, k: 'lamp' }, { x: 12, y: 0, k: 'starlamp' }],
+        { x: 10, y: 0, k: 'lamp' }, { x: 12, y: 0, k: 'starlamp' }, { x: 8, y: 0, k: 'dishshelf' }],
       lights: [{ x: 4, y: 5.6, r: 5.4, c: 'rgba(255,206,140,0.26)' }, { x: 10.5, y: 5.4, r: 3.6, c: 'rgba(255,226,170,0.18)' }],
       objs: [
         { x: 2, y: 2, k: 'counter', label: '장부대에서 오늘의 장부를 편다', act: 'look', note: '먼 길 다녀온 상인의 기록이 빽빽하다.' },
@@ -629,7 +637,9 @@
         { x: 6, y: 6, k: 'teatable', label: '응접 탁자에서 차를 마신다', act: 'look', note: '거래는 대개 이 탁자에서 끝났다.' },
         { x: 3, y: 6, k: 'cushion', label: '카펫 위에 앉아 계산을 맞춰 본다', act: 'look', note: '융단이 두껍다. 숫자가 잘못 세어지지 않는다.' },
         { x: 12, y: 6, k: 'flowpot', label: '거래처에서 온 화분을 살핀다', act: 'look', note: '먼 항구의 흙이 아직 마르지 않았다.' },
-        { x: 12, y: 2, k: 'bed', label: '큰 침대에 눕는다', act: 'rest' }
+        { x: 12, y: 2, k: 'bed', label: '큰 침대에 눕는다', act: 'rest' },
+        { x: 7, y: 2, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+        { x: 8, y: 2, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 }
       ],
       butler: [11, 8], slots: [[4, 9], [9, 9], [12, 8]]
     },
@@ -640,7 +650,7 @@
       wallCols: ['rgba(56,38,24,0.60)', 'rgba(190,150,100,0.20)'], wallTile: 'wood',
       rug: true, rugCol: 'rgba(104,64,36,0.88)', rugBox: [2.2, 4.4, 5.6, 2.6],
       motes: { n: 10, c: 'rgba(255,186,120,0.55)' },
-      wallDecor: [{ x: 1, y: 0, k: 'lantern' }, { x: 8, y: 0, k: 'banner' }, { x: 10, y: 0, k: 'lantern' }],
+      wallDecor: [{ x: 1, y: 0, k: 'lantern' }, { x: 8, y: 0, k: 'banner' }, { x: 10, y: 0, k: 'lantern' }, { x: 7, y: 0, k: 'dishshelf' }],
       lights: [{ x: 5, y: 3.4, r: 5.6, c: 'rgba(255,178,96,0.30)' }, { x: 2, y: 4, r: 2.6, c: 'rgba(255,196,120,0.16)' }],
       objs: [
         { x: 5, y: 2, k: 'fireplace', label: '벽난로에 장작을 넣는다', act: 'look', note: '장작이 낮게 타고 있다. 겨울이면 이 앞에서 잔다.' },
@@ -648,7 +658,9 @@
         { x: 8, y: 2, k: 'barrel', label: '여행 통을 살핀다', act: 'look', note: '물과 건빵이 반쯤 남았다.' },
         { x: 9, y: 2, k: 'crates', label: '배낭을 내려놓는다', act: 'look', note: '아버지가 꿰맨 자국이 있다. 바늘땀이 반듯하지 않아 더 좋다.' },
         { x: 3, y: 5, k: 'bench', label: '벤치에 앉아 불을 쬔다', act: 'look', note: '얇은 요가 깔려 있다. 그래도 여기 앉으면 하루가 정리된다.' },
-        { x: 10, y: 4, k: 'candle', label: '촛불을 밝힌다', act: 'look', note: '초가 얼마 남지 않았다. 아껴 써야 한다.' }
+        { x: 10, y: 4, k: 'candle', label: '촛불을 밝힌다', act: 'look', note: '초가 얼마 남지 않았다. 아껴 써야 한다.' },
+        { x: 7, y: 2, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+        { x: 6, y: 2, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 }
       ],
       butler: [9, 6], slots: [[2, 6], [7, 6]]
     }
@@ -688,6 +700,9 @@
     (J.objs || []).forEach(function (o) {
       var c = { x: o.x, y: o.y, k: o.k, label: o.label, act: o.act };
       if (o.note) c.note = o.note;
+      /* 주방 화덕·조리대 표시(hearth·plate)는 방을 다시 꾸릴 때도 그대로 옮긴다 */
+      if (o.hearth) c.hearth = 1;
+      if (o.plate) c.plate = o.plate;
       out.push(c);
       occ[o.x + ',' + o.y] = 1;
     });
@@ -1341,6 +1356,8 @@
   window.RG_IN_EXT = {
     trade: openTrade,
     den: function () { try { RG_VILLAGE.openDen(townId()); } catch (e) {} },
+    /* 화덕 앞에서 요리 — 지금 들어와 있는 방(내 방·별장)에서 그대로 요리 목록을 연다 */
+    cookhearth: function () { try { if (window.RG_LIFE && RG_LIFE.cookSheet) RG_LIFE.cookSheet(); } catch (e) {} },
     'home:edit': openHomeEdit,
     'home:deco': openHomeEdit,
     news: function () { try { RG_NEWS && RG_NEWS.open(); } catch (e) {} },

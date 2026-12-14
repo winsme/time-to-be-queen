@@ -1305,6 +1305,94 @@
     rect(g, cx + 8, by - 42, 4, 6, '#c8b088');
   }
 
+  /* 부엌 화덕 — 아궁이 위에 평평한 무쇠 상판을 얹어 프라이팬·냄비를 바로 올린다.
+     상판 높이는 스프라이트 기준 아래에서 27px (실내 요리 연출이 이 높이에 팬을 얹는다:
+     방 소품 정의의 plate 값과 같아야 한다). 벽 쪽에는 타일 벽판과 양념 단지를 둔다. */
+  function hearthProp(g, cx, by) {
+    ell(g, cx, by - 1, 21, 5, 'rgba(0,0,0,0.32)');
+    /* 벽판(타일) · 선반 위 단지 */
+    rect(g, cx - 20, by - 39, 41, 12, '#5d6a6e');
+    for (var ry = 0; ry < 3; ry++) for (var rx = 0; rx < 6; rx++) {
+      rect(g, cx - 20 + rx * 7, by - 39 + ry * 4, 7, 4, (rx + ry) % 2 ? '#66757a' : '#566166');
+    }
+    rect(g, cx - 20, by - 39, 41, 1, 'rgba(235,245,250,0.22)');
+    rect(g, cx - 20, by - 28, 41, 2, '#4a5257');
+    ballGrad(g, cx - 12, by - 36, 3, 4, '#e0cfa8', '#a38a5e');
+    ballGrad(g, cx - 5, by - 36, 3, 3, '#c8d8b0', '#8a9a70');
+    ballGrad(g, cx + 9, by - 36, 3, 4, '#e8c6b0', '#b08468');
+    /* 돌 아궁이 몸통 */
+    rect(g, cx - 19, by - 25, 39, 25, '#6a5a4c');
+    for (var y = 0; y < 5; y++) for (var x = 0; x < 6; x++) {
+      var bx = cx - 19 + x * 7 + (y % 2) * 3, byy = by - 25 + y * 5;
+      rect(g, bx, byy, 7, 5, shade('#6a5a4c', (x + y) % 2 ? 0.09 : -0.09));
+      px(g, bx, byy, 'rgba(255,240,210,0.10)');
+    }
+    /* 아궁이 입 · 장작 · 불 */
+    rect(g, cx - 11, by - 20, 23, 16, '#211310');
+    rect(g, cx - 9, by - 9, 19, 3, '#5a3d24');
+    rect(g, cx - 7, by - 12, 15, 3, '#6b4728');
+    var fg = g.createRadialGradient(cx, by - 14, 2, cx, by - 14, 15);
+    fg.addColorStop(0, 'rgba(255,240,190,0.95)');
+    fg.addColorStop(0.45, 'rgba(255,150,60,0.85)');
+    fg.addColorStop(1, 'rgba(180,50,16,0.12)');
+    g.fillStyle = fg; g.beginPath(); g.ellipse(cx, by - 13, 12, 7, 0, 0, 7); g.fill();
+    for (var c2 = 0; c2 < 6; c2++) px(g, cx - 7 + c2 * 3, by - 10 + (c2 % 2), c2 % 2 ? '#ffb45a' : '#ffd88a');
+    /* 무쇠 상판 (윗면 by-27) */
+    rect(g, cx - 21, by - 27, 43, 3, '#4b4f55');
+    rect(g, cx - 21, by - 27, 43, 1, '#8b929a');
+    rect(g, cx - 21, by - 24, 43, 1, '#33373c');
+    px(g, cx - 18, by - 26, '#b8c0c8'); px(g, cx + 17, by - 26, '#b8c0c8');
+    /* 불티 */
+    px(g, cx - 5, by - 30, 'rgba(255,200,120,0.75)'); px(g, cx + 6, by - 31, 'rgba(255,170,90,0.6)');
+  }
+
+  /* 조리대 — 상판 가운데는 비워 두고, 양끝에 단지와 바구니를 놓아 완성 접시가 올라간다.
+     상판 높이는 스프라이트 기준 아래에서 20px (실내 요리 연출이 이 높이에 접시를 놓는다:
+     방 소품 정의의 plate 값과 같아야 한다). */
+  function prepProp(g, cx, by) {
+    ell(g, cx, by - 1, 20, 4, 'rgba(0,0,0,0.30)');
+    /* 상판 (진한 원목 — 방 조명에 씻기지 않게) */
+    rect(g, cx - 21, by - 20, 43, 5, '#6b4426');
+    rect(g, cx - 21, by - 20, 43, 1, '#946032');
+    rect(g, cx - 21, by - 16, 43, 1, '#40280f');
+    /* 다리 · 앞치마 판 */
+    rect(g, cx - 18, by - 15, 5, 14, '#4e3218');
+    rect(g, cx + 14, by - 15, 5, 14, '#4e3218');
+    rect(g, cx - 14, by - 12, 29, 8, 'rgba(46,28,12,0.75)');
+    /* 왼쪽 끝 — 향단지 */
+    ballGrad(g, cx - 16, by - 25, 3, 5, '#d8b478', '#a07845');
+    px(g, cx - 17, by - 27, 'rgba(255,240,200,0.55)');
+    /* 오른쪽 끝 — 채소 바구니 */
+    rect(g, cx + 11, by - 25, 9, 5, '#8a6a3e');
+    rect(g, cx + 11, by - 26, 9, 2, '#a07f4c');
+    px(g, cx + 13, by - 22, '#e8c060'); px(g, cx + 17, by - 22, '#d8564a');
+  }
+
+  /* 식기 선반 — 벽에 거는 접시 · 잔 · 구리 팬 */
+  function dishshelfProp(g, cx, by) {
+    /* 선반 판 두 단 */
+    rect(g, cx - 20, by - 9, 41, 3, '#7a5636');
+    rect(g, cx - 20, by - 9, 41, 1, '#a07f4c');
+    rect(g, cx - 16, by - 22, 33, 3, '#7a5636');
+    rect(g, cx - 16, by - 22, 33, 1, '#a07f4c');
+    /* 아래 단 — 접시 세 장 */
+    ell(g, cx - 13, by - 12, 6, 6, '#e8e2d4');
+    ell(g, cx - 13, by - 12, 4, 4, '#cfc7b4');
+    ell(g, cx - 3, by - 12, 6, 6, '#dfe8ee');
+    ell(g, cx - 3, by - 12, 4, 4, '#c2ccd4');
+    ell(g, cx + 8, by - 12, 5, 5, '#e8e2d4');
+    ell(g, cx + 8, by - 12, 3, 3, '#cfc7b4');
+    /* 위 단 — 잔 두 개 · 항아리 */
+    rect(g, cx - 12, by - 28, 5, 6, '#c8d8e0');
+    rect(g, cx - 12, by - 28, 5, 1, '#eef6fa');
+    rect(g, cx - 5, by - 27, 4, 5, '#c8d8e0');
+    ballGrad(g, cx + 7, by - 26, 4, 5, '#d8b478', '#a07845');
+    /* 구리 팬 걸이 */
+    rect(g, cx + 13, by - 20, 2, 10, 'rgba(60,40,22,0.6)');
+    ell(g, cx + 14, by - 12, 4, 3, '#c98a4a');
+    px(g, cx + 13, by - 13, '#e8b070');
+  }
+
   function counterProp(g, cx, by) {
     ell(g, cx, by - 1, 22, 5, 'rgba(0,0,0,0.26)');
     /* 카운터 상판 */
@@ -1482,7 +1570,7 @@
       sign: [36, 46], fence: [44, 28], spring: [38, 26],
       altar: [44, 52], lever: [28, 34], gate: [36, 44], teleport: [56, 32],
       anvil: [42, 32], forge: [58, 62], rack: [46, 60], grind: [42, 36], ore: [44, 32],
-      fireplace: [56, 54], counter: [52, 34], censer: [30, 34],
+      fireplace: [56, 54], hearth: [44, 44], prep: [46, 32], dishshelf: [44, 32], counter: [52, 34], censer: [30, 34],
       candle: [22, 44], prayer: [32, 16], plaque: [28, 28], toolwall: [34, 34], vase: [26, 32],
       trap: [32, 26], stele: [30, 40], statue: [40, 56], fallen: [40, 26], stall: [46, 44] }[kind] || [48, 56];
     var W = dim[0], H = dim[1];
@@ -1520,6 +1608,9 @@
     else if (kind === 'grind') grindProp(g, cx, by);
     else if (kind === 'ore') oreProp(g, cx, by);
     else if (kind === 'fireplace') fireplaceProp(g, cx, by);
+    else if (kind === 'hearth') hearthProp(g, cx, by);
+    else if (kind === 'prep') prepProp(g, cx, by);
+    else if (kind === 'dishshelf') dishshelfProp(g, cx, by);
     else if (kind === 'counter') counterProp(g, cx, by);
     else if (kind === 'censer') censerProp(g, cx, by);
     else if (kind === 'candle') candleProp(g, cx, by, (v || 0) === 1);

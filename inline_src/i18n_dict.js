@@ -1,5 +1,5 @@
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9029개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9041개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -8082,6 +8082,17 @@ window.RG_EN_DICT = {
 "아직 없습니다. 낚시·텃밭으로 채우면 식비가 줄어듭니다":"Nothing yet. Fish or garden to cut your food costs",
 " 으로 식비 ":" saved ",
 " 를 아꼈습니다":"G on food",
+"🍳 화덕에 불을 피워 요리한다":"🍳 Light the hearth and cook",
+"🍳 조리대에 재료를 놓고 요리한다":"🍳 Cook at the prep counter",
+"🏠 우리 집 주방으로 들어가 요리를 시작합니다":"🏠 She steps into the kitchen at home to cook",
+"🏝️ 별장 주방으로 들어가 요리를 시작합니다":"🏝️ She steps into the villa kitchen to cook",
+"주방으로 들어갈 수 없습니다":"Cannot get into the kitchen",
+"화덕을 찾지 못했습니다":"No hearth found",
+"👧 혼자":"👧 Alone",
+"👨‍👧 아빠와 함께":"👨‍👧 With Dad",
+"🤵 알프레드가":"🤵 Alfred",
+" 완성!":" is ready!",
+"아빠와의 정 +":"Bond with Dad +",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",
@@ -9030,5 +9041,6 @@ window.RG_EN_DICT = {
 "· 채소":"· Vegetables",
 "— 다음 순 식비에서":"— next period's food cost drops by",
 "으로 식비":"saved",
-"를 아꼈습니다":"G on food"
+"를 아꼈습니다":"G on food",
+"완성!":"is ready!"
 };

@@ -1003,18 +1003,10 @@
     var r = null;
     RECIPES.forEach(function (x) { if (x.id === id) r = x; });
     if (!r || !canCook(r)) { toast('재료가 부족합니다'); return; }
-    var used = [], i;
-    for (i = 0; i < (r.need.fish || 0); i++) { var f = eatIngredient('fish'); if (f) used.push(f); }
-    for (i = 0; i < (r.need.crop || 0); i++) { var c = eatIngredient('crop', !!r.need.rare); if (c) used.push(c); }
-    if (r.need.rare) { var rr = eatIngredient('crop', true); if (rr) used.push(rr); }
     var t = tstate();
     if (t) { t.held = null; t.path = []; }
-    LIFE.mode = 'cook';
-    try { warmCook(); warmFish(); } catch (eWarm2) {}
-    LIFE.cook = { r: r, chef: chef, t0: Date.now(), dur: chef === 'butler' ? 2600 : 2400, used: used };
-    sfx('ok');
-    drawCookBar();
-    try { if (RG.bgmScene) RG.bgmScene('village'); } catch (e) {}
+    /* 요리는 반드시 집·별장의 주방(화덕 앞)에서 — 야외에서 누르면 실내로 들어가 이어서 한다 */
+    startRoomCook(r, chef);
   }
   function drawCookBar() {
     var ck = LIFE.cook; if (!ck) return;
@@ -1066,13 +1058,14 @@
     LIFE.cook = null;
     LIFE.mode = '';
     hideBar();
+    /* 실내 주방이면 걷기 잠금을 풀고, 완성 접시를 조리대 위에 남긴다 */
+    endRoomCook(ck, early);
     try { RG.save && RG.save(); } catch (e4) {}
     toast(word + ' · ' + line.join(' · '));
     LIFE.cookDone = { t0: Date.now(), r: r, chef: ck.chef };
   }
   /* 16비트 조리 도구 — 지글지글 생선 프라이팬 / 보글보글 채소 냄비 */
-  function drawCookware(ctx, cx, cy, ts, now, r) {
-    var key = (r.kind === 'fish') ? 'pan' : 'pot';
+  function drawCookware(ctx, cx, cy, ts, now, r) {    var key = (r.kind === 'fish') ? 'pan' : 'pot';
     var im = cookImg(key);
     cx = cx + ts * 0.42;
     var W = Math.round(ts * 1.95);
@@ -1148,6 +1141,7 @@
   /* 요리·시식 연출 — 팬/냄비 위 조리 → 접시 → 먹기 */
   function drawCook(ctx, X, Y, ts, now, T2) {
     var ck = LIFE.cook; if (!ck || LIFE.mode !== 'cook') return;
+    if (ck.room) return;      /* 실내 주방 요리는 drawCookRoom 이 그린다 (야외 풀밭 금지) */
     var q = (now - ck.t0) / ck.dur;
     var px = T2 ? X(T2.px + 0.5) : 0, py = T2 ? Y(T2.py + 1) : 0;
     var cx = px + ts * 0.95, cy = py - ts * 0.1;
@@ -1239,6 +1233,258 @@
       ctx.restore();
     }
   }
+  /* ================= 실내 주방 요리 (내 방 5직업 · 비밀섬 별장) =================
+     팬·냄비는 반드시 화덕 상판(plateY) 위에, 완성 접시는 조리대(plateY) 위에 올린다.
+     세라는 화덕 앞에 서고, 접시가 나오면 조리대 앞으로 한 걸음 옮겨 시식한다.
+     ============================================================================ */
+  function roomNow() {
+    try { if (window.RG_IN && RG_IN.isOpen && RG_IN.isOpen()) return RG_IN.state(); } catch (e) {}
+    return null;
+  }
+  function kitchenOf(roomId) {
+    var rooms = window.RG_IN && RG_IN.rooms; if (!rooms) return null;
+    var r = rooms[roomId]; if (!r || !r.objs) return null;
+    var hob = null, prep = null, i;
+    for (i = 0; i < r.objs.length; i++) {
+      var o = r.objs[i];
+      if (!hob && o.hearth) hob = o;
+      if (!prep && o.k === 'prep') prep = o;
+    }
+    if (!hob) return null;
+    return { room: r, hob: hob, prep: prep };
+  }
+  function tileFreeIn(r, x, y) {
+    if (!r) return false;
+    var wy = r.wallY || 2;
+    if (x < 1 || y < wy || x > r.w - 2 || y > r.h - 2) return false;
+    for (var i = 0; i < r.objs.length; i++) {
+      if (Math.round(r.objs[i].x) === x && Math.round(r.objs[i].y) === y) return false;
+    }
+    for (var j = 0; j < (r.npcs || []).length; j++) {
+      if (Math.round(r.npcs[j].x) === x && Math.round(r.npcs[j].y) === y) return false;
+    }
+    return true;
+  }
+  function cookVenue() {
+    var st = roomNow();
+    if (st && (st.id === 'home' || st.id === 'island_villa')) return st.id;
+    return (town() === 'island') ? 'island_villa' : 'home';
+  }
+  function placeButler(room, spot) {
+    if (!room || !room.npcs) return null;
+    for (var i = 0; i < room.npcs.length; i++) {
+      var n = room.npcs[i];
+      if (n.k === 'butler') { var old = { x: n.x, y: n.y }; n.x = spot.x; n.y = spot.y; return old; }
+    }
+    room.npcs.push({ k: 'butler', x: spot.x, y: spot.y, talk: 'butler' });
+    return { tmp: 1 };
+  }
+  function restoreButler(room, old) {
+    if (!room || !old || !room.npcs) return;
+    if (old.tmp) {
+      for (var i = room.npcs.length - 1; i >= 0; i--) if (room.npcs[i].k === 'butler') { room.npcs.splice(i, 1); break; }
+      return;
+    }
+    for (var j = 0; j < room.npcs.length; j++) if (room.npcs[j].k === 'butler') { room.npcs[j].x = old.x; room.npcs[j].y = old.y; break; }
+  }
+  /* 실내 요리 시작 — 방 안이면 그대로, 야외면 집·별장 주방으로 들어가 시작한다 */
+  function startRoomCook(r, chef) {
+    var venue = cookVenue();
+    var st = roomNow();
+    var moved = false;
+    if (!st || st.id !== venue) {
+      try { RG.closeSheet && RG.closeSheet(); } catch (e0) {}
+      var ok = false;
+      try { ok = !!(window.RG_IN && RG_IN.open && RG_IN.open(venue)); } catch (e1) { ok = false; }
+      if (!ok) { toast('주방으로 들어갈 수 없습니다'); return false; }
+      st = roomNow(); moved = true;
+    }
+    var K = kitchenOf(venue);
+    if (!st || !K) { toast('화덕을 찾지 못했습니다'); return false; }
+    var room = K.room, hob = K.hob, prep = K.prep;
+    var hx = Math.round(hob.x), hy = Math.round(hob.y);
+    var stand = { x: hx, y: hy + 1 };
+    if (!tileFreeIn(room, stand.x, stand.y)) {
+      stand = { x: hx, y: hy + 2 };
+      if (!tileFreeIn(room, stand.x, stand.y)) stand = { x: hx, y: hy + 1 };
+    }
+    /* 완성 접시를 올릴 조리대 — 그 앞자리로 옮겨 시식한다 */
+    var pSpot = null;
+    if (prep) {
+      var pxx = Math.round(prep.x), pyy = Math.round(prep.y);
+      if (tileFreeIn(room, pxx, pyy + 1)) pSpot = { x: pxx, y: pyy + 1 };
+      else if (tileFreeIn(room, pxx + (pxx > hx ? -1 : 1), pyy + 1)) pSpot = { x: pxx + (pxx > hx ? -1 : 1), y: pyy + 1 };
+    }
+    /* 함께 요리하는 사람(아빠·집사) 자리 */
+    var mate = null, cands = [[hx + 1, hy + 1], [hx - 1, hy + 1], [hx + 1, hy], [hx - 1, hy]];
+    for (var ci = 0; ci < cands.length && !mate; ci++) {
+      var c = cands[ci];
+      if (stand.x === c[0] && stand.y === c[1]) continue;
+      if (pSpot && pSpot.x === c[0] && pSpot.y === c[1]) continue;
+      if (tileFreeIn(room, c[0], c[1])) mate = { x: c[0], y: c[1] };
+    }
+    try { if (RG_IN.lightFire) RG_IN.lightFire(hob); } catch (e2) {}
+    st.px = stand.x; st.py = stand.y; st.dir = 'up'; st.face = 1;
+    st.held = null; st.path = []; st.moving = false; st.lookObj = null; st.nearKey = '';
+    st.cook = 1; st.cookWalk = null;
+    LIFE.butlerRoom = null; LIFE.butlerOld = null;
+    if (chef === 'butler' && mate) {
+      LIFE.butlerRoom = room; LIFE.butlerOld = placeButler(room, mate);
+    }
+    LIFE.mode = 'cook';
+    LIFE.dish = null;
+    /* 재료 소모는 주방에 들어와 화덕 자리를 잡은 뒤에 — 실패해도 재료를 잃지 않는다 */
+    var used = [], ui;
+    for (ui = 0; ui < (r.need.fish || 0); ui++) { var f = eatIngredient('fish'); if (f) used.push(f); }
+    for (ui = 0; ui < (r.need.crop || 0); ui++) { var c = eatIngredient('crop', !!r.need.rare); if (c) used.push(c); }
+    if (r.need.rare) { var rr = eatIngredient('crop', true); if (rr) used.push(rr); }
+    try { warmCook(); warmFish(); } catch (eWarm2) {}
+    LIFE.cook = {
+      r: r, chef: chef, t0: Date.now(), dur: chef === 'butler' ? 2600 : 2400, used: used,
+      room: venue, hx: hx, hy: hy,
+      mx: mate ? mate.x : null, my: mate ? mate.y : null,
+      px2: pSpot ? pSpot.x : hx, py2: pSpot ? pSpot.y : hy + 1,
+      phase: 'cook'
+    };
+    sfx('ok');
+    try { if (RG.bgmScene) RG.bgmScene('mansion'); } catch (e5) {}
+    if (moved) {
+      toast(venue === 'island_villa' ? '🏝️ 별장 주방으로 들어가 요리를 시작합니다'
+        : '🏠 우리 집 주방으로 들어가 요리를 시작합니다');
+    }
+    return true;
+  }
+  /* 실내 요리 정리 — 걷기 잠금 해제 · 집사 자리 복귀 · 완성 접시 남기기 */
+  function endRoomCook(ck, early) {
+    try {
+      if (LIFE.butlerRoom) { restoreButler(LIFE.butlerRoom, LIFE.butlerOld); }
+    } catch (e0) {}
+    LIFE.butlerRoom = null; LIFE.butlerOld = null;
+    try {
+      var st = roomNow();
+      if (st && ck && st.id === ck.room) {
+        st.cook = 0; st.cookWalk = null; st.nearKey = '';
+        if (!early) {
+          LIFE.dish = { t0: Date.now(), r: ck.r, chef: ck.chef, room: ck.room, hx: ck.hx, hy: ck.hy,
+            mx: ck.mx, my: ck.my, px2: ck.px2, py2: ck.py2 };
+        }
+      }
+    } catch (e1) {}
+  }
+  /* 조리대 위 완성 접시 · 화덕 상판 위 팬/냄비 — interior.js 가 매 프레임 부른다 */
+  function drawCookRoom(ctx, V, now) {
+    if (!V || !ctx) return;
+    var ck = LIFE.cook, dn = LIFE.dish;
+    var r = null, chef = 'alone', q = 0, mxx = null, myy = null;
+    if (ck && ck.room && ck.room === V.room) {
+      r = ck.r; chef = ck.chef; mxx = ck.mx; myy = ck.my;
+      q = Math.max(0, Math.min(1, (Date.now() - ck.t0) / ck.dur));
+    } else if (dn && dn.room && dn.room === V.room && (Date.now() - dn.t0) < 3800) {
+      r = dn.r; chef = dn.chef; mxx = dn.mx; myy = dn.my; q = 1;
+    }
+    if (!r) return;
+    var ts = V.ts, ox = V.ox, oy = V.oy;
+    var hobX = ox + (V.hx + 0.5) * ts;
+    var plateY = (V.plateY != null) ? V.plateY : (oy + (V.hy + 1) * ts - ts * 0.84);
+    if (q < 0.62) {
+      /* 1) 조리 — 화덕 무쇠 상판 위에 정확히 올린 프라이팬·구리 냄비 */
+      drawRoomCookware(ctx, hobX, plateY, ts, now, r);
+    } else {
+      /* 2) 완성 접시 — 조리대 상판 위 (조리대가 없으면 화덕 상판) */
+      var dx = (V.prepX != null) ? ox + (V.prepX + 0.5) * ts : hobX;
+      var dy = (V.prepPlateY != null) ? V.prepPlateY : plateY;
+      var pq = Math.max(0, Math.min(1, (q - 0.62) / 0.10));
+      drawDish(ctx, dx, dy - (1 - pq) * ts * 0.24, ts * 0.60, r.id, now);
+      if (q > 0.74) drawTasteFx(ctx, dx, dy, ts, now, (q - 0.74) / 0.26);
+    }
+    /* 3) 아빠 — 집사는 방 NPC 자리로 옮겨 그려진다 */
+    if (chef === 'dad' && mxx != null && window.RG_PIX) {
+      var spr = null;
+      try { spr = window.RG_PIX.npc('dad', Math.floor(now / 520) % 2); } catch (e5) {}
+      if (spr) {
+        var dx2 = ox + (mxx + 0.5) * ts, dy2 = oy + (myy + 1) * ts;
+        var sc2 = window.RG_PIX.fitH(spr, (V.girlH || ts * 0.95) * 1.32);
+        try { window.RG_PIX.footShadow(ctx, dx2, dy2 - 1, ts, 0.26); } catch (e6) {}
+        window.RG_PIX.drawSpr(ctx, spr, dx2, dy2, sc2, false);
+      }
+    }
+  }
+  /* 화덕 상판 위 팬·냄비 — 아래에서 올라오는 열기와 지글지글/보글보글 */
+  function drawRoomCookware(ctx, cx, plateY, ts, now, r) {
+    var key = (r.kind === 'fish') ? 'pan' : 'pot';
+    var im = cookImg(key);
+    var W = Math.round(ts * 1.30);
+    var H = imgReady(im) ? Math.round(W * im.naturalHeight / im.naturalWidth) : Math.round(W * 0.62);
+    var by = Math.round(plateY - H + Math.max(1, ts * 0.04));
+    var bx = Math.round(cx - W / 2);
+    /* 상판 위 그림자 */
+    ctx.fillStyle = 'rgba(0,0,0,0.26)';
+    ctx.beginPath(); ctx.ellipse(cx, plateY, W * 0.36, 3.2, 0, 0, 7); ctx.fill();
+    if (imgReady(im)) {
+      var sm = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(im, bx, by, W, H);
+      ctx.imageSmoothingEnabled = sm;
+    } else {
+      ctx.fillStyle = r.kind === 'fish' ? '#3d3a44' : '#4a4652';
+      ctx.fillRect(bx, by + H * 0.4, W, H * 0.6);
+    }
+    /* 화덕 입에서 새어 나오는 불빛 — 팬 아래 상판을 붉게 */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var fire = 0.62 + Math.sin(now / 120) * 0.22;
+    var gg = ctx.createRadialGradient(cx, plateY + ts * 0.06, 1, cx, plateY + ts * 0.06, ts * 0.62);
+    gg.addColorStop(0, 'rgba(255,168,72,' + (0.34 * fire).toFixed(2) + ')');
+    gg.addColorStop(1, 'rgba(255,120,40,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.arc(cx, plateY + ts * 0.06, ts * 0.62, 0, 7); ctx.fill();
+    ctx.restore();
+    if (r.kind === 'fish') {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (var sp = 0; sp < 7; sp++) {
+        var t3 = ((now / 420 + sp * 0.17) % 1);
+        ctx.fillStyle = 'rgba(255,236,168,' + (0.85 * (1 - t3)).toFixed(2) + ')';
+        ctx.fillRect(Math.round(bx + W * 0.22 + ((sp * 37) % Math.round(W * 0.5))), Math.round(by + H * 0.34 - t3 * 13), 2, 2);
+      }
+      ctx.restore();
+    } else {
+      ctx.fillStyle = 'rgba(240,248,255,0.42)';
+      for (var st4 = 0; st4 < 5; st4++) {
+        var ty = ((now / 520 + st4 * 0.21) % 1);
+        var tx = bx + W * 0.3 + ((st4 * 29) % Math.round(W * 0.42));
+        ctx.fillRect(Math.round(tx), Math.round(by + 2 - ty * 18), 2, 3);
+      }
+    }
+    if (r.kind === 'deluxe') {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (var g4 = 0; g4 < 7; g4++) {
+        var a4 = now / 300 + g4;
+        ctx.fillStyle = 'rgba(255,226,140,0.85)';
+        ctx.fillRect(cx + Math.cos(a4) * (W * 0.3), by + H * 0.3 + Math.sin(a4) * (H * 0.3), 2, 2);
+      }
+      ctx.restore();
+    }
+  }
+  /* 시식 연출 — 접시 위로 피어오르는 김과 하트·반짝임 */
+  function drawTasteFx(ctx, cx, cy, ts, now, p) {
+    ctx.fillStyle = 'rgba(240,248,255,0.34)';
+    for (var st = 0; st < 4; st++) {
+      var ty = ((now / 620 + st * 0.24) % 1);
+      ctx.fillRect(Math.round(cx - ts * 0.16 + st * ts * 0.1), Math.round(cy - ts * 0.34 - ty * ts * 0.5), 2, 3);
+    }
+    for (var hh = 0; hh < 5; hh++) {
+      var ht = ((p * 1.6 + hh * 0.18) % 1);
+      ctx.fillStyle = 'rgba(255,140,180,' + (0.9 * (1 - ht)).toFixed(2) + ')';
+      ctx.fillRect(Math.round(cx - ts * 0.3 + hh * ts * 0.12), Math.round(cy - ts * 0.5 - ht * ts * 0.7), 3, 3);
+    }
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (var s3 = 0; s3 < 6; s3++) {
+      ctx.fillStyle = 'rgba(255,244,200,0.6)';
+      ctx.fillRect(Math.round(cx - ts * 0.4 + s3 * ts * 0.14), Math.round(cy - ts * 0.42 - (s3 % 3) * ts * 0.1), 2, 2);
+    }
+    ctx.restore();
+  }
+
   /* 식단 식비 절감 — 보유 식자재 1~2개를 쓰고 그만큼 아낀다 */
   function dietSave(cost) {
     var L = ensure();
@@ -2544,6 +2790,8 @@
     drawDish: drawDish, cookImg: cookImg, fishImg: fishImg, warmFish: warmFish, warmCook: warmCook,
     dadPick: dadPick, startDad: startDad, girlPose: girlPose,
     cookSheet: cookSheet, cookStart: cookStart, RECIPES: RECIPES, canCook: canCook, dietSave: dietSave,
+    finishCook: finishCook, cancelCook: function () { if (LIFE.cook) finishCook(true); },
+    drawCookRoom: drawCookRoom, kitchenOf: kitchenOf, roomNow: roomNow,
     pantryCount: pantryCount,
     marketHtml: function () { marketCss(); return marketHtml(); }, marketAdd: marketAdd, market: mkt, RIVALS: RIVALS,
     hikeTop: hikeTop, isBusy: function () { return !!LIFE.mode; },

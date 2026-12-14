@@ -3321,6 +3321,11 @@
   }
   /* 실내에서 나왔을 때: 그 건물 문 바로 앞(남쪽) 칸에서 아래를 보고 선다 */
   function leaveRoom(bid) {
+    /* 마을 세션 없이 방에 들어온 경우(시작 갈림길 시트의 「내 방」 등) —
+       세션 없이 townLayer 만 열면 캔버스가 한 번도 그려지지 않아
+       CSS 배경(연두 단색)만 보인다. 먼저 마을 세션을 열어 타일·건물·NPC 가 그려지게 한다.
+       이 경로는 외출 횟수를 쓰지 않는다(집 안방에서 문을 나선 것과 같다). */
+    if (!townSession) { try { beginTownSession(0); } catch (e0) {} }
     town.held = null; town.path = []; town.nearKey = '';
     town.cd = performance.now() + 500;
     var b = null, list = curBuildings();
@@ -4057,6 +4062,8 @@
   function showTown() {
     var layer = $('townLayer');
     if (!layer) return;
+    /* 세션이 없으면 캔버스를 비운 채 띄우지 않는다 — 연두 단색 사각형 방지 */
+    if (!townSession) { layer.hidden = true; return; }
     layer.hidden = false;
     town.nearKey = '';
     town.forceIx = 1;
@@ -4065,6 +4072,24 @@
     town.last = performance.now();
     town.raf = requestAnimationFrame(townStep);
   }
+  /* 마을 세션 열기 — spawn·배경음·상태 초기화를 한 곳에서 (openTown·실내 나가기 공용) */
+  function beginTownSession(charge) {
+    if (townSession) return true;
+    ensureVillage();
+    recomputeBonus();
+    if (charge && outLeft() > 0) {
+      var st = outState();
+      st.n++;
+      try { RG.applyFx({ stress: 1 }); } catch (e) {}
+    }
+    townSession = true;
+    var _sp = (window.RG_TOWN && RG_TOWN.here) ? RG_TOWN.here().spawn : { x: 19, y: 25 };
+    if (window.RG_TOWN && RG_TOWN.id && RG_TOWN.id() === 'byeolbit') _sp = { x: 19, y: 25 };
+    var _fs = freeNear(_sp.x, _sp.y);
+    town.px = _fs.x; town.py = _fs.y; town.path = [];
+    try { if (RG.bgmScene) RG.bgmScene('village'); } catch (e2) {}
+    return true;
+  }
   function openTown() {
     if (!RG.S || RG.S.ended) return;
     RC_setLast('village');
@@ -4072,15 +4097,7 @@
     recomputeBonus();
     if (!townSession) {
       if (outLeft() <= 0) { RG.toast('이번 달 외출을 다 썼습니다. 다음 순에 다시 나설 수 있습니다'); return; }
-      var st = outState();
-      st.n++;
-      RG.applyFx({ stress: 1 });
-      townSession = true;
-      var _sp = (window.RG_TOWN && RG_TOWN.here) ? RG_TOWN.here().spawn : { x: 19, y: 25 };
-      if (window.RG_TOWN && RG_TOWN.id && RG_TOWN.id() === 'byeolbit') _sp = { x: 19, y: 25 };
-      var _fs = freeNear(_sp.x, _sp.y);
-      town.px = _fs.x; town.py = _fs.y; town.path = [];
-      try { if (RG.bgmScene) RG.bgmScene('village'); } catch (e) {}
+      if (!beginTownSession(1)) return;
     }
     showTown();
     consumeCelebrate();

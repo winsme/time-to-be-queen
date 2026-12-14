@@ -437,24 +437,37 @@
     R('home', buildMyRoom('home', '내 방'));
 
     /* ---------- 비밀 산호섬 · 비밀섬 별장 ---------- */
-    /* 남국 휴양지 별장 — 노을 테라스·캐노피 침대·원목 찻상이 그려진 배경(bg_villa)을
-       깔고, 그림 속 가구 자리에 투명 핫스팟만 둔다(내방의 옛 방식과 같은 결).
-       방 크기는 그림 비율(14:11)에 맞춰 14×11. */
+    /* 남국 휴양지 별장 — 내 방과 같은 정통 16비트 타일 룸(그림 배경 없음).
+       13×10 · 문은 아래 가운데(6). 양쪽 창으로 노을 바다가 들어오고,
+       러그 위 찻상 · 오른쪽 뒤 캐노피 침대 · 왼쪽 창가 벤치에서 노을을 본다.
+       문 앞 (5~7, 8)과 문칸 (6, 9)은 비워 둔다. */
     R('island_villa', {
-      n: '비밀섬 별장', theme: 'onsen', w: 14, h: 11, exitX: 7,
-      bgImg: 'bg_villa.webp', bgTint: 'rgba(255,206,150,0.05)', wallY: 7,
-      rug: false,
+      n: '비밀섬 별장', theme: 'onsen', w: 13, h: 10, exitX: 6, wallY: 2,
+      _furnished: 1,                 /* 자동 소품 채우기 금지 — 배치는 아래에서 직접 잡는다 */
+      floorTiles: ['wood'], floorPattern: 'plain', planks: true,
+      floorTint: 'rgba(206,140,72,0.13)',
+      wallCols: ['rgba(126,80,46,0.40)', 'rgba(255,208,152,0.34)'], wallTile: 'wood',
+      rug: true, rugCol: 'rgba(192,108,64,0.84)', rugBox: [2, 4.8, 7.5, 3.0],
+      windowSky: ['#ffb168', '#ff7a4e'], windowSea: true, curtain: 'rgba(214,120,88,0.55)',
+      wallDecor: [{ x: 5, y: 0, k: 'lantern' }, { x: 11, y: 0, k: 'flowpot' }],
       lights: [
-        { x: 2.6, y: 6.4, r: 4.2, c: 'rgba(255,176,110,0.20)' },
-        { x: 3.4, y: 8.4, r: 3.0, c: 'rgba(255,226,170,0.18)' },
-        { x: 10.4, y: 6.6, r: 3.2, c: 'rgba(255,214,150,0.16)' }
+        { x: 1.4, y: 3.4, r: 4.6, c: 'rgba(255,170,96,0.30)' },
+        { x: 9.4, y: 3.4, r: 4.2, c: 'rgba(255,196,120,0.24)' },
+        { x: 6, y: 6.4, r: 3.6, c: 'rgba(255,226,170,0.16)' }
       ],
-      motes: { n: 12, c: 'rgba(255,246,214,0.5)' },
+      motes: { n: 14, c: 'rgba(255,240,200,0.5)' },
       objs: [
-        /* 난간 핫스팟을 먼저 둔다 — 찻상과 이웃 칸에서 겹칠 때 난간이 이기도록 */
-        { x: 1, y: 7, ghost: 1, k: 'plaque', label: '👑 노을 난간에서 왕자를 별장에 초대한다', act: 'villa:date' },
-        { x: 10, y: 6, ghost: 1, k: 'bed', label: '🛏️ 캐노피 침대에서 푹 쉬며 낮잠을 잔다 (피로 -34)', act: 'villa:rest' },
-        { x: 3, y: 8, ghost: 1, k: 'teatable', label: '🍵 테라스 찻상에서 열대 차를 마신다 (피로 -12 · 감수성 +2)', act: 'villa:tea' }
+        { x: 9, y: 2, k: 'bed', label: '🛏️ 캐노피 침대에서 푹 쉬며 낮잠을 잔다 (피로 -34 · 체력 +4)', act: 'villa:rest' },
+        { x: 4, y: 6, k: 'teatable', label: '🍵 원목 찻상에서 열대 과일차를 마신다 (피로 -12 · 감수성 +2)', act: 'villa:tea' },
+        { x: 7, y: 6, k: 'cushion', label: '러그 방석에 앉아 파도 소리를 듣는다', act: 'look', note: '앉으면 등받이가 없어 저절로 하늘이 보인다.' },
+        { x: 1, y: 3, k: 'bench', label: '👑 창가 벤치에 앉아 노을 바다를 보며 왕자를 초대한다', act: 'villa:date' },
+        { x: 2, y: 2, k: 'flowpot', label: '야자 화분을 살핀다', act: 'look', note: '잎이 손바닥만 하다. 바닷바람에 조금씩 기울어 있다.' },
+        { x: 11, y: 2, k: 'flowpot', label: '부겐빌레아 화분을 살핀다', act: 'look', note: '분홍 꽃이 창가 빛을 받아 더 짙다.' },
+        { x: 12, y: 6, k: 'chest', label: '여행 상자를 연다', act: 'look', note: '섬에서만 나는 조개와 마른 꽃이 종이에 싸여 있다.' },
+        { x: 11, y: 7, k: 'flowpot', label: '문가 화분을 살핀다', act: 'look', note: '모래가 아직 화분 흙에 섞여 있다.' },
+        { x: 11, y: 3, k: 'crates', label: '여행 짐 상자를 살핀다', act: 'look', note: '섬에 두고 갈 물건과 가지고 돌아갈 물건이 반반이다.' },
+        { x: 2, y: 7, k: 'flowpot', label: '창가 화분을 살핀다', act: 'look', note: '해 질 무렵에만 피는 꽃이 심겨 있다.' },
+        { x: 1, y: 8, k: 'candle', label: '촛불을 밝힌다', act: 'look', note: '해가 지면 이 촛불 하나로 방이 충분하다.' }
       ],
       npcs: []
     });
@@ -554,7 +567,8 @@
         { x: 12, y: 5, k: 'flowpot', label: '장미 화분을 살핀다', act: 'look', note: '이 방에서 유일하게 손이 가는 식물이다. 물은 집사가 준다.' },
         { x: 2, y: 6, k: 'candle', label: '벽 촛대에 불을 붙인다', act: 'look', note: '촛농이 황금빛이다.' }
       ],
-      butler: [11, 8], slots: [[7, 9], [4, 9], [12, 8]]
+      /* 슬롯은 출입문(exitX)앞 동선을 비켜 둔다 — 문 바로 앞·옆칸 금지 */
+      butler: [11, 8], slots: [[3, 9], [10, 9], [12, 8]]
     },
     /* ---------------- 기사단장: 석조 무가 ---------------- */
     knight: {
@@ -573,7 +587,7 @@
         { x: 8, y: 6, k: 'bench', label: '벤치에 앉아 숨을 고른다', act: 'look', note: '등받이가 없다. 기대지 말고 앉으라는 뜻이다.' },
         { x: 2, y: 6, k: 'ore', label: '광석 더미를 살핀다', act: 'look', note: '무기 수리에 쓸 철광석이 쌓여 있다.' }
       ],
-      butler: [10, 7], slots: [[4, 8], [7, 8]]
+      butler: [10, 7], slots: [[3, 8], [8, 8]]
     },
     /* ---------------- 대마법사: 별빛 서재 + 바닥 마법진 ---------------- */
     mage: {
@@ -593,7 +607,7 @@
         { x: 3, y: 8, k: 'cushion', label: '방석에 앉아 명상한다', act: 'look', note: '앉은 자리 주위로 공기가 조용해진다.' },
         { x: 10, y: 8, k: 'flowpot', label: '별꽃 화분을 살핀다', act: 'look', note: '밤에만 피는 꽃이다.' }
       ],
-      butler: [9, 9], slots: [[5, 9], [7, 9]]
+      butler: [9, 9], slots: [[4, 9], [8, 9]]
     },
     /* ---------------- 대상인: 교역 저택 + 큰 페르시아 융단 ---------------- */
     merchant: {
@@ -615,7 +629,7 @@
         { x: 3, y: 6, k: 'cushion', label: '카펫 위에 앉아 계산을 맞춰 본다', act: 'look', note: '융단이 두껍다. 숫자가 잘못 세어지지 않는다.' },
         { x: 12, y: 6, k: 'flowpot', label: '거래처에서 온 화분을 살핀다', act: 'look', note: '먼 항구의 흙이 아직 마르지 않았다.' }
       ],
-      butler: [11, 8], slots: [[8, 9], [4, 9], [13, 8]]
+      butler: [11, 8], slots: [[4, 9], [9, 9], [12, 8]]
     },
     /* ---------------- 떠돌이 용병: 소박한 오두막 ---------------- */
     drifter: {
@@ -634,7 +648,7 @@
         { x: 3, y: 5, k: 'bench', label: '벤치에 앉아 불을 쬔다', act: 'look', note: '얇은 요가 깔려 있다. 그래도 여기 앉으면 하루가 정리된다.' },
         { x: 10, y: 4, k: 'candle', label: '촛불을 밝힌다', act: 'look', note: '초가 얼마 남지 않았다. 아껴 써야 한다.' }
       ],
-      butler: [9, 6], slots: [[2, 6], [6, 6]]
+      butler: [9, 6], slots: [[2, 6], [7, 6]]
     }
   };
   function jobKey() {
@@ -644,21 +658,45 @@
   var JOB_SHORT = { noble: '귀족', knight: '기사단장', mage: '대마법사', merchant: '대상인', drifter: '떠돌이 용병' };
   function jobRoom() { return JOB_ROOM[jobKey()] || JOB_ROOM.noble; }
 
-  /* 내 방 가구 — 직업별 고정 가구 + (방마다 비워 둔 자리에) 내가 들인 가구 */
+  /* 내 방 가구 — 직업별 고정 가구 + (방마다 비워 둔 자리에) 내가 들인 가구
+     · 출입문 앞 동선(exitX ±1칸, 바닥 맨 아랫줄)은 어떤 가구도 놓지 않는다.
+       슬롯이 그 자리로 어긋나 있으면 가까운 안전한 빈 칸으로 비켜 놓는다. */
+  function roomSafeTile(J, x, y, occ) {
+    function ok(px, py) {
+      if (px < 1 || py < (J.wallY || 2) || px > J.w - 2 || py > J.h - 2) return false;
+      if (py >= J.h - 2 && Math.abs(px - J.exitX) <= 1) return false;  /* 문 앞 3칸 */
+      return !occ[px + ',' + py];
+    }
+    if (ok(x, y)) return [x, y];
+    /* 가까운 칸부터 — 아래(문 쪽)로는 밀지 않고 위·좌·우로만 비켜 둔다 */
+    for (var d = 1; d <= J.w + J.h; d++) {
+      for (var dy = -d; dy <= d; dy++) {
+        var rest = d - Math.abs(dy);
+        if (rest === 0) { if (ok(x, y + dy)) return [x, y + dy]; continue; }
+        if (ok(x + rest, y + dy)) return [x + rest, y + dy];
+        if (ok(x - rest, y + dy)) return [x - rest, y + dy];
+      }
+    }
+    return null;
+  }
   function myRoomObjs() {
     var h = homeState(), J = jobRoom();
     var out = [];
+    var occ = {};
     (J.objs || []).forEach(function (o) {
       var c = { x: o.x, y: o.y, k: o.k, label: o.label, act: o.act };
       if (o.note) c.note = o.note;
       out.push(c);
+      occ[o.x + ',' + o.y] = 1;
     });
+    if (J.butler) occ[J.butler[0] + ',' + J.butler[1]] = 1;
     (J.slots || []).forEach(function (sp, i) {
       var it = h.items[i]; if (!it) return;
       var def = HOME_ITEMS[it.id]; if (!def) return;
-      var clash = out.some(function (o) { return o.x === sp[0] && o.y === sp[1]; });
-      if (clash) return;
-      out.push({ x: sp[0], y: sp[1], k: def.k, label: def.n + ' · 손본다', act: 'home:edit', mine: 1 });
+      var at = roomSafeTile(J, sp[0], sp[1], occ);
+      if (!at) return;
+      occ[at[0] + ',' + at[1]] = 1;
+      out.push({ x: at[0], y: at[1], k: def.k, label: def.n + ' · 손본다', act: 'home:edit', mine: 1 });
     });
     return out;
   }

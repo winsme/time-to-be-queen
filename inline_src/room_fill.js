@@ -27,7 +27,8 @@
     sky_observatory: 'observatory',
     lea_house: 'home', kailyn_house: 'home', marina_house: 'home', yuna_house: 'home',
     zahira_tent: 'home', edel_manor: 'home',
-    home: 'myroom'
+    home: 'myroom',
+    island_villa: 'myroom'      /* 별장은 직접 짠 16비트 타일 룸 — 절차 소품을 얹지 않는다 */
   };
 
   /* ---------- 용도별 소품 세트 (전부 실내용) ----------

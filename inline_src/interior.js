@@ -661,18 +661,29 @@
       g.fillStyle = 'rgba(40,24,16,0.75)';
       g.fillRect(px0 - 4, py0 - 4, ww + 8, wh + 8);
       var sky = g.createLinearGradient(px0, py0, px0, py0 + wh);
-      if (theme === 'sky') { sky.addColorStop(0, '#a8c8f8'); sky.addColorStop(1, '#e6f2ff'); }
+      /* 방마다 창밖 풍경 — r.windowSky(2색)가 있으면 그 색으로 (별장: 노을 바다) */
+      if (r.windowSky && r.windowSky.length === 2) { sky.addColorStop(0, r.windowSky[0]); sky.addColorStop(1, r.windowSky[1]); }
+      else if (theme === 'sky') { sky.addColorStop(0, '#a8c8f8'); sky.addColorStop(1, '#e6f2ff'); }
       else if (theme === 'desert') { sky.addColorStop(0, '#ffcf7a'); sky.addColorStop(1, '#f6a94e'); }
       else if (theme === 'onsen') { sky.addColorStop(0, '#c4e0da'); sky.addColorStop(1, '#98bcb4'); }
       else { sky.addColorStop(0, '#93bde4'); sky.addColorStop(1, '#d6e9ff'); }
       g.fillStyle = sky; g.fillRect(px0, py0, ww, wh);
+      /* 노을 바다 — 해·수평선 (별장 창). r.windowSea 방만 */
+      if (r.windowSea) {
+        var hz = py0 + wh * 0.58;
+        g.fillStyle = 'rgba(186,92,78,0.55)'; g.fillRect(px0, hz, ww, py0 + wh - hz);
+        g.fillStyle = 'rgba(255,238,180,0.88)';
+        g.beginPath(); g.arc(px0 + ww * 0.5, hz - wh * 0.07, wh * 0.13, 0, 7); g.fill();
+        g.fillStyle = 'rgba(255,226,170,0.5)';
+        for (var wq = 0; wq < 3; wq++) g.fillRect(px0 + 2 + wq * 6, hz + 3 + wq * 4, ww - 6 - wq * 4, 1);
+      }
       g.fillStyle = 'rgba(30,18,12,0.7)';
       g.fillRect(px0 + Math.round(ww / 2) - 1, py0, 2, wh);
       g.fillRect(px0, py0 + Math.round(wh / 2) - 1, ww, 2);
       g.fillStyle = 'rgba(255,246,220,0.45)';
       g.fillRect(px0 - 3, py0 + wh + 1, ww + 6, 2);
       /* 커튼 */
-      g.fillStyle = theme === 'sky' ? 'rgba(180,215,255,0.55)' : 'rgba(196,120,96,0.55)';
+      g.fillStyle = r.curtain || (theme === 'sky' ? 'rgba(180,215,255,0.55)' : 'rgba(196,120,96,0.55)');
       g.fillRect(px0 - 6, py0 - 2, 5, wh + 6);
       g.fillRect(px0 + ww + 1, py0 - 2, 5, wh + 6);
     }

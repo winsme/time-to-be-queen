@@ -443,10 +443,82 @@
     set(Math.round(x0 + span * 0.56), Math.round(cy - ry * 0.55), '9');
     return g;
   }
+  /* 16비트 물고기 WebP — images 로 생성한 어종별 스프라이트 (없으면 코드 도트로 폴백) */
+  var FIMG = {};
+  function fishImg(id) {
+    if (FIMG[id] !== undefined) return FIMG[id];
+    var im = null;
+    try {
+      var src = (typeof window.A === 'function') ? window.A('fish_' + id + '.webp') : '';
+      if (src && String(src).indexOf('fish_') !== 0) { im = new Image(); im.src = src; }
+    } catch (eImg) { im = null; }
+    FIMG[id] = im;
+    return im;
+  }
+  function imgReady(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+  function warmFish() {
+    for (var t in FISH) {
+      for (var i = 0; i < FISH[t].length; i++) fishImg(FISH[t][i].id);
+    }
+  }
+  /* 16비트 요리 도구·접시 WebP */
+  var CIMG = {};
+  function cookImg(key) {
+    if (CIMG[key] !== undefined) return CIMG[key];
+    var im = null;
+    try {
+      var src = (typeof window.A === 'function') ? window.A('cook_' + key + '.webp') : '';
+      if (src && String(src).indexOf('cook_') !== 0) { im = new Image(); im.src = src; }
+    } catch (eImg2) { im = null; }
+    CIMG[key] = im;
+    return im;
+  }
+  function warmCook() {
+    ['pan', 'pot', 'herbgrill', 'vegsoup', 'seafoodpot', 'goldplate', 'salad'].forEach(function (k) { cookImg(k); });
+  }
+  function fishThumb(id, f) {
+    var src = '';
+    try { src = (typeof window.A === 'function') ? window.A('fish_' + id + '.webp') : ''; } catch (eT) { src = ''; }
+    if (!src || String(src).indexOf('fish_') === 0) return (f && f.ico) || '🐟';
+    return '<img class="fthumb" src="' + src + '" alt="">';
+  }
+  function cookThumb(key, ico) {
+    var src = '';
+    try { src = (typeof window.A === 'function') ? window.A('cook_' + key + '.webp') : ''; } catch (eT2) { src = ''; }
+    if (!src || String(src).indexOf('cook_') === 0) return ico;
+    return '<img class="cthumb" src="' + src + '" alt="">';
+  }
   /* 물고기 한 마리를 화면에 그린다 — lenPx 는 꼬리부터 주둥이까지 길이 */
   function drawFishPix(ctx, x, y, lenPx, id, opt) {
     opt = opt || {};
     var A = fishArtOf(id);
+    var IM = fishImg(id);
+    if (imgReady(IM)) {
+      var iw = IM.naturalWidth, ih = IM.naturalHeight;
+      var w2 = Math.max(10, lenPx), h2 = w2 * ih / iw;
+      /* 세로로 긴 어종(해마·잉어)이 화면을 덮지 않게 높이를 함께 제한한다 */
+      var maxH = lenPx * 0.92;
+      if (h2 > maxH) { h2 = maxH; w2 = h2 * iw / ih; }
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      if (opt.rot) ctx.rotate(opt.rot);
+      if (opt.flip) ctx.scale(-1, 1);
+      if (opt.alpha !== undefined) ctx.globalAlpha = opt.alpha;
+      if (A.glow) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        var gr1 = ctx.createRadialGradient(0, 0, 1, 0, 0, w2 * 0.62);
+        gr1.addColorStop(0, A.glow); gr1.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = (opt.alpha === undefined ? 1 : opt.alpha) * 0.26;
+        ctx.fillStyle = gr1; ctx.beginPath(); ctx.arc(0, 0, w2 * 0.62, 0, 7); ctx.fill();
+        ctx.restore();
+      }
+      var sm1 = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = (w2 < iw * 0.92);
+      ctx.drawImage(IM, -w2 / 2, -h2 / 2, w2, h2);
+      ctx.imageSmoothingEnabled = sm1;
+      ctx.restore();
+      return { w: w2, h: h2 };
+    }
     var grid = fishGrid(A);
     var p = Math.max(1, Math.round(lenPx / GW_F));
     var w = GW_F * p, h = GH_F * p;
@@ -499,7 +571,7 @@
     for (var t in FISH) {
       FISH[t].forEach(function (f) { if (!seen[f.id]) { seen[f.id] = 1; ids.push(f); } });
     }
-    var cols = 4, cw = 168, ch = 104;
+    var cols = 4, cw = 168, ch = 118;
     var rows = Math.ceil(ids.length / cols);
     cv.width = cols * cw; cv.height = rows * ch;
     var ctx = cv.getContext('2d');
@@ -510,9 +582,9 @@
       var cx = (i % cols) * cw + cw / 2, cy = Math.floor(i / cols) * ch + ch / 2 - 8;
       drawFishPix(ctx, cx, cy, 86, f.id, {});
       ctx.fillStyle = '#ffe9bc'; ctx.font = '700 13px "Pretendard",system-ui,sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(f.n, cx, cy + 44);
+      ctx.fillText(f.n, cx, cy + 52);
       ctx.fillStyle = '#8fa6b8'; ctx.font = '500 10px "Pretendard",system-ui,sans-serif';
-      ctx.fillText(f.id + ' · ' + f.price + 'G', cx, cy + 59);
+      ctx.fillText(f.id + ' · ' + f.price + 'G', cx, cy + 67);
     });
     return ids.length;
   }
@@ -684,6 +756,7 @@
 
   /* ---------------- 낚시 ---------------- */
   function fish(place) {
+    try { warmFish(); warmCook(); } catch (eWarm) {}
     var L = ensure(), s = S(); if (!L || !s) return;
     if (!stage()) return;
     LIFE.mode = 'fish'; LIFE.phase = 'cast'; LIFE.t0 = performance.now(); LIFE.tries = 3; LIFE.got = []; LIFE.place = place || town();
@@ -883,7 +956,7 @@
     var rows = '';
     RECIPES.forEach(function (r) {
       var ok = canCook(r);
-      rows += '<div class="sheet-row"><div class="sheet-ico">' + r.ico + '</div>' +
+      rows += '<div class="sheet-row"><div class="sheet-ico cico">' + cookThumb(r.id, r.ico) + '</div>' +
         '<div class="sheet-tx"><b>' + r.n + '</b><i>' + r.note + '</i>' +
         '<i>' + (ok ? '재료 충분' : '재료 부족') + ' · 생선 ' + pantryCount('fish') + '/' + (r.need.fish || 0) +
         ' · 채소 ' + pantryCount('crop') + '/' + (r.need.crop || 0) + (r.need.rare ? ' · 특산 ' + pantryCount('rare') + '/' + r.need.rare : '') + '</i></div>' +
@@ -937,6 +1010,7 @@
     var t = tstate();
     if (t) { t.held = null; t.path = []; }
     LIFE.mode = 'cook';
+    try { warmCook(); warmFish(); } catch (eWarm2) {}
     LIFE.cook = { r: r, chef: chef, t0: Date.now(), dur: chef === 'butler' ? 2600 : 2400, used: used };
     sfx('ok');
     drawCookBar();
@@ -996,63 +1070,96 @@
     toast(word + ' · ' + line.join(' · '));
     LIFE.cookDone = { t0: Date.now(), r: r, chef: ck.chef };
   }
+  /* 16비트 조리 도구 — 지글지글 생선 프라이팬 / 보글보글 채소 냄비 */
+  function drawCookware(ctx, cx, cy, ts, now, r) {
+    var key = (r.kind === 'fish') ? 'pan' : 'pot';
+    var im = cookImg(key);
+    cx = cx + ts * 0.42;
+    var W = Math.round(ts * 1.95);
+    var H = imgReady(im) ? Math.round(W * im.naturalHeight / im.naturalWidth) : Math.round(W * 0.62);
+    var bx = Math.round(cx - W / 2), by = Math.round(cy + 4 - H);
+    var fire = 0.72 + Math.sin(now / 90) * 0.28;
+    if (imgReady(im)) {
+      var sm2 = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = true;
+      /* 바닥 그림자 */
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 4, W * 0.42, 3.4, 0, 0, 7); ctx.fill();
+      ctx.drawImage(im, bx, by, W, H);
+      ctx.imageSmoothingEnabled = sm2;
+    } else {
+      ctx.fillStyle = r.kind === 'fish' ? '#3d3a44' : '#4a4652';
+      ctx.fillRect(bx, by + H * 0.4, W, H * 0.6);
+    }
+    /* 화덕 불 — 장작 위에서 일렁이는 불꽃 */
+    var fw2 = Math.round(W * 0.52);
+    var baseY = Math.round(cy + 7);
+    ctx.fillStyle = 'rgba(62,40,24,0.92)';
+    ctx.fillRect(Math.round(cx - fw2 / 2 - 3), baseY, fw2 + 6, 3);
+    ctx.fillStyle = 'rgba(120,78,42,0.85)';
+    ctx.fillRect(Math.round(cx - fw2 / 2), baseY - 1, fw2, 2);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var gg = ctx.createRadialGradient(cx, baseY - 5, 1, cx, baseY - 5, fw2 * 0.95);
+    gg.addColorStop(0, 'rgba(255,190,96,' + (0.5 * fire).toFixed(2) + ')');
+    gg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.arc(cx, baseY - 5, fw2 * 0.95, 0, 7); ctx.fill();
+    for (var fq = 0; fq < 5; fq++) {
+      var tw2 = Math.max(3, Math.round(fw2 / 6));
+      var tx2 = Math.round(cx - fw2 / 2 + fq * (fw2 / 5) + Math.sin(now / 140 + fq * 1.1) * 1.4);
+      var th2 = Math.round(10 + 6 * (0.5 + 0.5 * Math.sin(now / 110 + fq * 1.7)));
+      ctx.fillStyle = 'rgba(255,128,32,' + (0.7 * fire).toFixed(2) + ')';
+      ctx.beginPath(); ctx.moveTo(tx2, baseY + 1); ctx.lineTo(tx2 + tw2, baseY + 1);
+      ctx.lineTo(tx2 + tw2 / 2, baseY - th2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,232,150,' + (0.85 * fire).toFixed(2) + ')';
+      ctx.beginPath(); ctx.moveTo(tx2 + tw2 * 0.28, baseY + 1); ctx.lineTo(tx2 + tw2 * 0.72, baseY + 1);
+      ctx.lineTo(tx2 + tw2 / 2, baseY - th2 * 0.55); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    /* 지글지글 튀는 기름방울 / 보글보글 김 */
+    if (r.kind === 'fish') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (var sp3 = 0; sp3 < 7; sp3++) {
+        var t3 = ((now / 420 + sp3 * 0.17) % 1);
+        ctx.fillStyle = 'rgba(255,236,168,' + (0.85 * (1 - t3)).toFixed(2) + ')';
+        ctx.fillRect(Math.round(bx + W * 0.22 + ((sp3 * 37) % Math.round(W * 0.5))), Math.round(by + H * 0.34 - t3 * 14), 2, 2);
+      }
+      ctx.restore();
+    } else {
+      ctx.fillStyle = 'rgba(240,248,255,0.42)';
+      for (var st4 = 0; st4 < 5; st4++) {
+        var ty = ((now / 520 + st4 * 0.21) % 1);
+        var tx = bx + W * 0.3 + ((st4 * 29) % Math.round(W * 0.42));
+        ctx.fillRect(Math.round(tx), Math.round(by + 2 - ty * 18), 2, 3);
+      }
+    }
+    if (r.kind === 'deluxe') {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (var g4 = 0; g4 < 7; g4++) {
+        var a4 = now / 300 + g4;
+        ctx.fillStyle = 'rgba(255,226,140,0.85)';
+        ctx.fillRect(cx + Math.cos(a4) * (W * 0.34), by + H * 0.3 + Math.sin(a4) * (H * 0.34), 2, 2);
+      }
+      ctx.restore();
+    }
+  }
   /* 요리·시식 연출 — 팬/냄비 위 조리 → 접시 → 먹기 */
   function drawCook(ctx, X, Y, ts, now, T2) {
     var ck = LIFE.cook; if (!ck || LIFE.mode !== 'cook') return;
     var q = (now - ck.t0) / ck.dur;
     var px = T2 ? X(T2.px + 0.5) : 0, py = T2 ? Y(T2.py + 1) : 0;
     var cx = px + ts * 0.95, cy = py - ts * 0.1;
-    /* 조리 도구 */
+    /* 조리 도구 — 16비트 프라이팬·냄비 WebP 위에 불·김·기름방울을 코드로 얹는다 */
     if (q < 0.62) {
-      var fire = 0.7 + Math.sin(now / 90) * 0.3;
-      /* 불 */
-      ctx.fillStyle = 'rgba(255,150,50,' + (0.75 * fire).toFixed(2) + ')';
-      ctx.fillRect(cx - 9, cy - 2, 18, 3);
-      ctx.fillStyle = 'rgba(255,224,120,' + (0.9 * fire).toFixed(2) + ')';
-      for (var fl = 0; fl < 5; fl++) ctx.fillRect(cx - 8 + fl * 4, cy - 4 - (fl % 2) * 2, 2, 4);
-      if (ck.r.kind === 'fish') {
-        /* 프라이팬 + 생선 */
-        ctx.fillStyle = '#3d3a44'; ctx.fillRect(cx - 12, cy - 7, 24, 5);
-        ctx.fillStyle = '#55525e'; ctx.fillRect(cx - 12, cy - 7, 24, 2);
-        ctx.fillStyle = '#2a2830'; ctx.fillRect(cx + 11, cy - 6, 8, 2);
-        try { drawFishPix(ctx, cx + (now / 12 % 2 ? 0 : 1), cy - 9, 20, 'bream', {}); } catch (eF) {}
-        ctx.fillStyle = 'rgba(255,236,180,' + (0.6 * fire).toFixed(2) + ')';
-        for (var sp = 0; sp < 6; sp++) ctx.fillRect(cx - 8 + sp * 3, cy - 12 - ((now / 120 + sp) % 4) * 2, 1, 2);
-      } else {
-        /* 냄비 */
-        ctx.fillStyle = '#4a4652'; ctx.fillRect(cx - 11, cy - 10, 22, 10);
-        ctx.fillStyle = '#5f5b6a'; ctx.fillRect(cx - 11, cy - 10, 22, 2);
-        ctx.fillStyle = ck.r.kind === 'deluxe' ? '#c8a24a' : '#6f8a5a';
-        ctx.fillRect(cx - 9, cy - 8, 18, 3);
-        /* 건더기 */
-        var cols = ck.r.kind === 'deluxe' ? ['#ffd166', '#ff9c5a', '#9ae08a', '#ffe9a8'] : ['#e08a3a', '#8ac86a', '#e8e2f0', '#d8564a'];
-        for (var b2 = 0; b2 < 8; b2++) {
-          ctx.fillStyle = cols[b2 % cols.length];
-          var bx = cx - 8 + ((b2 * 5 + Math.sin(now / 260 + b2) * 3) % 16);
-          var by = cy - 8 + Math.sin(now / 180 + b2 * 1.7) * 1.6;
-          ctx.fillRect(bx, by, 2, 2);
-        }
-        /* 김 */
-        ctx.fillStyle = 'rgba(240,248,255,0.5)';
-        for (var st = 0; st < 5; st++) {
-          var sy = cy - 12 - ((now / 200 + st * 1.4) % 5) * 4;
-          ctx.fillRect(cx - 8 + st * 4, sy, 2, 3);
-        }
-        if (ck.r.kind === 'deluxe') {
-          ctx.save(); ctx.globalCompositeOperation = 'lighter';
-          for (var g2 = 0; g2 < 6; g2++) {
-            var a3 = now / 300 + g2;
-            ctx.fillStyle = 'rgba(255,226,140,0.85)';
-            ctx.fillRect(cx + Math.cos(a3) * 14, cy - 12 + Math.sin(a3) * 8, 2, 2);
-          }
-          ctx.restore();
-        }
-      }
+      drawCookware(ctx, cx, cy, ts, now, ck.r);
+
     } else {
       /* 완성 접시 */
       var pq = Math.min(1, (q - 0.62) / 0.12);
       var sy2 = cy - 6 - (1 - pq) * 10;
-      drawDish(ctx, cx, sy2, ts, ck.r.kind, now);
+      drawDish(ctx, cx, sy2, ts, ck.r.id, now);
       /* 시식 — 하트·반짝임 */
       if (q > 0.74) {
         for (var hh = 0; hh < 5; hh++) {
@@ -1082,8 +1189,26 @@
       }
     }
   }
-  /* 16비트 요리 접시 */
-  function drawDish(ctx, cx, cy, ts, kind, now) {
+  /* 16비트 완성 접시 5종 WebP — 요리 이름으로 고른다 (없으면 코드 접시로 폴백) */
+  function dishKindOf(rid) {
+    for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === rid) return RECIPES[i].kind;
+    return 'veg';
+  }
+  function drawDish(ctx, cx, cy, ts, rid, now) {
+    var im = cookImg(rid);
+    cx = cx + ts * 0.16;
+    if (imgReady(im)) {
+      var W = Math.round(ts * 1.78);
+      var H = Math.round(W * im.naturalHeight / im.naturalWidth);
+      var sm3 = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = true;
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + 1, W * 0.34, 3, 0, 0, 7); ctx.fill();
+      ctx.drawImage(im, Math.round(cx - W / 2), Math.round(cy - H + 3), W, H);
+      ctx.imageSmoothingEnabled = sm3;
+      return;
+    }
+    var kind = dishKindOf(rid);
     var u = Math.max(1, Math.round(ts / 12));
     function R(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(cx + x * u), Math.round(cy + y * u), Math.round(w * u), Math.round(h * u)); }
     /* 접시 */
@@ -1246,7 +1371,11 @@
       '.mkt3-bar i{display:block;height:100%;background:linear-gradient(90deg,#8fd8a0,#4ea86a)}' +
       '.mkt3-r.me .mkt3-bar i{background:linear-gradient(90deg,#ffe2a8,#e0a44a)}' +
       '.mkt3-v{flex:0 0 52px;text-align:right;color:#ffe9a8}' +
-      '.mkt3-note{margin:5px 0 0;font:500 9.5px "Pretendard",system-ui,sans-serif;color:#a89a84;line-height:1.4}';
+      '.mkt3-note{margin:5px 0 0;font:500 9.5px "Pretendard",system-ui,sans-serif;color:#a89a84;line-height:1.4}' +
+      '.sheet-row .sheet-ico.fico{width:42px;margin-right:7px}' +
+      '.sheet-row .sheet-ico.cico{width:36px;margin-right:6px}' +
+      '.sheet-ico img.fthumb{width:38px;height:auto;max-height:28px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto}' +
+      '.sheet-ico img.cthumb{width:32px;height:auto;max-height:28px;object-fit:contain;display:block;margin:0 auto}';
     document.head.appendChild(st);
   }
   /* 마을 라이벌 — 낚싯대를 드리우거나 밭을 가꾸고, 다가가면 경쟁 대사를 건넨다 */
@@ -1836,7 +1965,7 @@
     for (var k in L.fish) {
       var f = fishName(k), price = sellOf(k, f.price), sum = price * L.fish[k];
       total += sum;
-      rows += '<div class="sheet-row"><div class="sheet-ico">' + f.ico + '</div><div class="sheet-tx"><b>' + f.n + '</b><i>' + price + 'G × ' + L.fish[k] + (ORIGNOTE(k, f)) + '</i></div><span class="sheet-tag">' + sum + 'G</span></div>';
+      rows += '<div class="sheet-row"><div class="sheet-ico fico">' + fishThumb(k, f) + '</div><div class="sheet-tx"><b>' + f.n + '</b><i>' + price + 'G × ' + L.fish[k] + (ORIGNOTE(k, f)) + '</i></div><span class="sheet-tag">' + sum + 'G</span></div>';
     }
     for (var p in L.produce) {
       var co2 = cropOf(p), c = co2.c; if (!c) continue;
@@ -2179,7 +2308,6 @@
               return { x: bobX + (toX - bobX) * e, y: bobY + (toY - bobY) * e - Math.sin(Math.PI * q) * arcH };
             }
             var p1 = leap(jq), p2 = leap(Math.min(1, jq + 0.03));
-            var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
             var flip2 = (p2.x - p1.x) < 0;
             var lenPx = 44 + Math.min(1, (jf.f.price || 40) / 460) * 34;
             /* 물보라 — 수면에서 터지는 흰 물방울 */
@@ -2196,8 +2324,9 @@
               ctx.beginPath(); ctx.ellipse(bobX, bobY + 1, 6 + jq * 40, 2 + jq * 12, 0, 0, 7); ctx.stroke();
             }
             /* 물고기 도트 — 궤적을 따라 기울며 난다 */
+            /* 물고기는 눕힌 채 파닥이며 난다 — 세워 두면 서 있는 것처럼 보인다 */
             drawFishPix(ctx, p1.x, p1.y, lenPx, jf.f.id,
-              { rot: ang + Math.sin(jq * 11) * 0.14, flip: flip2 });
+              { rot: Math.sin(jq * 10) * 0.17, flip: flip2 });
             /* 손에 닿을 즈음 반짝임 */
             if (jq > 0.72) {
               var tw = (jq - 0.72) / 0.28;
@@ -2412,6 +2541,7 @@
     givePet: givePet, giveNpc: giveNpc, close: close, mode: function () { return LIFE.mode; },
     busy: function () { return !!LIFE.mode; }, drawMap: drawMap,
     fishArtOf: fishArtOf, drawFishPix: drawFishPix, fishGallery: fishGallery,
+    drawDish: drawDish, cookImg: cookImg, fishImg: fishImg, warmFish: warmFish, warmCook: warmCook,
     dadPick: dadPick, startDad: startDad, girlPose: girlPose,
     cookSheet: cookSheet, cookStart: cookStart, RECIPES: RECIPES, canCook: canCook, dietSave: dietSave,
     pantryCount: pantryCount,

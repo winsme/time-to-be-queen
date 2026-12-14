@@ -1,0 +1,210 @@
+The Village Rumours
+ · visits 
+Nothing is being said yet. Try doing something at the gambling hall, the temple, an adventure or a festival.
+🗣️ Hear rumours
+Time Together
+Talk · warmth
+Support for learning
+Balance of rest
+Gifts · thoughtfulness
+'s father report card
+ months · time together 
+ · talk 
+ · learning 
+times
+Dad earned money well, but the time you spent playing with me was a little short.
+Dad was always beside me. That was my favourite part.
+Thank you for making time for me even when you were busy.
+It was always reassuring that you spoke to me and looked after me.
+I wish you'd spoken to me a little more. I like your voice, Dad.
+You gave me too much work. It was hard then. …But you must have had it hard too.
+Not just work but letting me rest was the best.
+Presents, clothes, a pet… you remembered everything I like.
+Do you remember me nursing you when you were ill? I felt most grown-up that day.
+The scarf I bought with my first pay is still in your drawer, isn't it?
+Thank you for trusting me when I changed my schedule at thirteen.
+Being scolded then hurt a little. But you were right, Dad.
+You ate all my porridge even though it was salty.
+I haven't forgotten changing the cloth four times for you.
+I still remember your voice on the night you held my hand and told me stories.
+Looking at my diary secretly… still stings a little. But it's all right now.
+I actually knew you looked at my diary. I pretended not to.
+When the villagers talk about you I feel a little proud.
+The gambling-hall stories… those are only for you, Dad. Don't tell Mum.
+Now it's my turn to look after you. Thank you for all of it, Dad.
+…Thank you. I don't say this often. It's true.
+Dad, I still like you best!
+Dad, thank you for everything.
+The gift Dad gave on her birthday, her daughter still kept in its box.
+The scarf bought with her first pay hung at her father's neck every winter after.
+The porridge on the day Dad was ill was a little salty, but the smell alone brings the day back to her daughter.
+At dawn, changing the wet cloth, her daughter understood for the first time that her father was growing old.
+On the night they sat holding hands, her daughter remembered that voice as a lullaby for life.
+That one word of trust weighed more to her daughter than any medal in the world.
+That day's scolding stayed a long time, but in the end her daughter knew her father had been right.
+"Dad, that thing I said I wanted to do last time… did you forget?"
+"Forget it. I won't ask again." Her daughter trailed off.
+"You're always busy. …I'll tell you my story next time."
+\n\nCloseness -2
+Planned
+Not checked yet
+Father's condition 
+He must rest today
+He is pushing himself a little
+Village rumours 
+items
+Father is in good condition now
+🫖 Father rested a moment (condition +18)
+Starlight Lighthouse
+Wave Trading Company
+The Saltwater Tavern
+The Morning Fish Market
+Marina's Cabin
+Harbour Child
+Fisherman
+The Open-air Hot Spring
+Moonlight Ryokan
+The Mountain Herbal Workshop
+The Steaming Tea House
+Yuna's House
+Hot-spring Traveller
+Mountain Child
+The Blue Sea
+Secret Coral Island
+Zahira's Tent
+The Golden Tent Market
+The Caravan Inn
+The Oasis Water's Edge
+Camel Stables · Trade Road
+Desert Child
+Caravan Traveller
+Cloud Trading Post · Airship Station
+The Cloud Inn
+The Star Observatory
+Edel's Crystal Salon
+Cloud Child
+A coral chest
+A chest in the sand
+A chest in the ruins
+Coral Golem
+Wave Slime
+🎣 Sea fishing
+🎒 View and sell the catch
+⛵ Take a boat out to sea
+🐚 Walk the beach and gather shells and pearls
+🐎 Travel to another village (carriage · airship)
+📜 Ask the broker about land and an annex
+🎣 Fish at the oasis
+🏺 Dig relics from under the sand
+🛩️ Look at the airship station
+🔭 Observe the stars
+🦊 Approach the desert fox
+☁️ Hold out a hand to the cloud cat
+✨ Pray at the Starlight Temple
+♨️ Soak in the hot spring
+🌱 Our annex garden
+🎣 Fish from the boat
+🏝️ Land on the island
+⚓ Return to the pier
+ heat
+Fight 
+🐾 Approach the coral otter
+🔮 Examine the coral altar
+⛵ Take the boat back to the harbour
+They cannot open the trade ledger
+The door is locked
+You cannot talk now
+reached. From the carriage stop you can go to another village.
+Carriages and airships link the five villages. Travelling does not use an outing, and the fare is charged only once a month.
+Airship fare 
+Carriage fare 
+ · fare paid today
+🐎 Travel to another village
+Not enough for the carriage fare (
+reached
+The annex and small field on the hill east of the harbour
+The annex and herb field on the edge of the hot-spring village
+. Buy once and you can tend a garden and rest in this village too.
+You already own the annex and land in this village. You can tend six garden squares right away.
+🌱 Tend the local garden
+🛏️ Rest at the annex (Fatigue -12)
+Annex + six garden squares · 1,500G
+Buying it lets you tend a garden and flowerbed in this village and rest at the annex to recover fatigue.
+📜 Buy it for 1,500G (you have 
+Later
+📜 The Broker
+Not enough silver (1,500G needed)
+📜 The annex and land are bought · you can tend a garden in this village
+'s annex
+I have a room in this village too. When I open the window 
+the sound of waves
+the hot-spring steam
+ comes in.
+🛏️ Rested at the annex · Fatigue -12 · Stamina +2
+She is too tired to put out the boat
+⛵ Sails raised · out to sea
+Out to the blue sea
+Once we left the pier the sound of the water changed. Spray breaking at the bow touched her fingertips.
+🏝️ Landed on the secret coral island
+⚓ Returned to Blue Harbour
+An island not on the map
+She stepped onto the sand and left footprints. That she reached an island no one knew, first, would stay with her a long time.
+ at 
+G and a piece of coral gained
+There is no chest to open
+There is no opponent
+You cannot fight now
+The island's guardian
+ defeated · 
+Victory beyond the cave
+Pushed back by the island's guardian… she returns to the pier
+You have already made friends with this island's companion
+The coral otter waved its hand
+🐾 A coral otter has decided to follow us · you can meet it at the pet ranch
+Bond with the coral otter
+A small otter on the sand held out a shell to her. She took it and called it by name.
+The altar's light has already been received this month
+🔮 The coral altar shone · Sensitivity +2 · Charm +1 · Fatigue -8
+Seawater flows between the ruins, and the altar seemed to hum an old song.
+The sand has already been swept this month
+🏺 A piece of raw amber came out from under the sand · +
+Amber of the Sand
+Under the temple pillar she dug out an old piece of raw amber. A small insect slept inside.
+🏺 Broken pottery and silver dug up · +
+🏺 A brick with old writing found under the sand · Sensitivity +2
+The station above the clouds is reached by airship twice a day. Pay the fare and you can go to any village, and once you have paid today the next boarding is free.
+"On a day with good wind everything below is cloud, and you feel you're walking a road with no ground under it." — the station keeper
+Look around the station
+🛩️ The airship station
+The stars have already been observed this month
+🔭 Observed the night sky · Sensitivity +3 · Intellect +1 · Fatigue -8
+✨ A shooting star fell and she picked up a star shard in the yard · +160G
+The starlight has already been received this month
+✨ Prayed at the Starlight Temple · Faith +2 · Charm +1 · Fatigue -12
+You have already made friends with this companion
+Desert fox
+Cloud cat
+ — became friends · you can meet them at the pet ranch
+Bond with 
+On the oasis sand a desert fox held out its hand. Its ears were so large they seemed to hear every sound of the wind.
+A small cat came down from among the clouds. Cloud clung to its paws.
+Look at the shell collection
+Open the voyage log
+Examine the herb jars
+Look at the basket of hot-spring eggs
+Look at the lighthouse lens
+Look at the trade ledger (price guide)
+Examine the trade contract
+Look at the fireplace
+Sell the catch
+Soak in the hot spring
+Ask about rooms
+Choose herbs
+Ask for tea
+"The sea is wider and quieter than you think. The quiet side is the more frightening."
+"That animal, set at the bow, would find the way well. Sailors say so."
+"If you want to put out a boat, get used to the smell of salt first. The harbour must remember your smell."
+Hear stories of the sea
+"When a storm comes you tie down the people first, not the sails. That's the old rule."
+Dig for the secret island's story
+"…I won't say that island's name. Only, when you smell eels you're near it."

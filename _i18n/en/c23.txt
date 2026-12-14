@@ -1,0 +1,149 @@
+"In summer the library gets damp. Books bear it; people don't."
+"There are notes left in the books you read. I like those best."
+"Writing down that you don't know something is half of reading."
+Ask for a book recommendation
+"This time I recommend 『Footprints of Stars』. It's the story of someone lost reading the stars."
+Ask for study tips
+"Better to read one book three times than one book an hour. By the third it becomes yours.
+Intellect lessons favour repetition."
+Read quietly together
+"…This kind of time is part of the library too."
+"You've got living eyes for a small one. Take up a wooden sword today."
+"I had the report. They say you didn't step back in the cave. The barracks prizes that above all."
+"Winter training short, but hot. Fall to a cold and that is defeat."
+"A sword isn't frightening. What's frightening is the moment it trembles."
+Ask for training
+"Good. Feet first today. If the feet fail, the sword lies."
+Give the battle report
+"If you saw the enemy's tell, you have already half won. Next time, counter.
+Block a heavy attack's tell and you can counter."
+Ask about the barracks' worries
+"The soldiers talk of constellations these days. …Turning that from fear into hope is my job."
+"For a young customer it's juice. But bad news isn't free."
+"That animal remembers my glass. Better manners than some guests."
+"Summer nights bring many guests. Many rumours too, and the accounts get dirtier."
+"When you come I keep a quiet seat empty. That's my kind of trust."
+"Kingdom rumours travel faster than a glass."
+Ask about kingdom rumours
+"They say the north frontier's magistrate is moving. Not for any good reason."
+Ask for a warm drink
+"Here, today's glass. I'll take the price in a story."
+Leave a tip
+"For this, I'll bring the next rumour to you first."
+"A little child in an alley like this. …Well, you're not bad people. Not yet."
+"You carried the cave map out three times, they say. More accurate than my information. My pride hurts."
+"That familiar can smell hidden doors? …Better than me."
+"Good information chooses people. I chose you."
+"Secrets have a price, and a price screens people."
+Ask about the hidden room
+"There's a place where the cave wall is too smooth. Something is behind it. Keep a lever close."
+Open the iron door with a lever to find a treasure vault
+Ask about boss weaknesses
+"Stags their antlers, golems their cracks, the demon king his shadow. Strike where the light does not reach.
+Each boss has a different weak element."
+Ask about the starlight egg
+"There's a story of an egg seen deep in the cave. The price… that you like stars."
+You can find a starlight egg in the cave
+A Pedlar
+"That companion sniffed around here and found treasure. We'll trade next time; for now I'm being lenient."
+"I heard you brought back a stag's antler. Customers like that don't haggle, which suits me."
+"Seeing a traveller like you makes me want to go once without a map."
+"Meeting on the road is beyond price. Not that I can sell it."
+Look over the goods
+"I have good things. Though next month's purse will suit them better than this one."
+Ask the news from inside the cave
+"The cave has three ways. Right is traps, middle is water, left is… an egg if you're lucky.
+At the cave fork, look left first."
+Share warm tea
+"Tea in a place like this. Today's business should end here."
+A Hermit Sage
+"The name on a stage rides the wind. The root of the earth knows no stage. You need both."
+"In winter many stars come down. But they don't stay long."
+"Have you talked with that familiar? Animals are more exact in the face than in answers."
+"To one who asks the way, I give not the road but eyes."
+Answer the riddle
+"Correct. A door long shut was usually locked from inside. Take this key."
+Hear a constellation tale
+"Your star is in the seat of hesitation. Hesitation isn't bad; it only makes one step heavier.
+When uncertain, check once more."
+Share tea
+"Hot tea and a hot heart kept together will hurt you."
+Ria
+"We meet again. Three meetings on the road and I may call you friend."
+"Seeing the two of you, you look like a pair of travellers. You seem unable to lose the way even without a map."
+"The summer riverside road is cool but the sand catches your ankles. Watch your ankles."
+"All the way far from home, I sometimes look back. To check that home is still there."
+Ask the way
+"This direction twice, then the water on your right three times. Don't forget."
+Hear about her travels
+"At the end of the sea I saw a white cliff like a gate. Since that day maps have been dull."
+Share water
+"Thank you, this was really something. Next time I'll bring it."
+A Patrol Knight
+"I came out on patrol because they said a child had gone into the cave alone. …That's you."
+"You left marks at the cave mouth? Because of those marks we found an injured man."
+"Footprints on the snowfield vanish fast. If you're lost, stand with your back to the wind."
+"A knight is not one who wins but one who comes back."
+Take the request
+"Bring me the great antlers from inside the cave. One favour, that's all."
+"See the tell of a heavy attack and block it. Once you block, the chance to counter comes.
+Blocking lets the tell pass and opens a counter."
+Thank him for the peace
+"…It's been a while since I heard that. Travel carefully."
+"It's dark here, so it's easy to think the heart is dark too. But a torch does not beat the dark; it just walks with it."
+"That familiar is quiet, as if praying. Starlight never spoke anyway."
+"The altar in the cave asks for honesty, not greed."
+Rest a while
+"I'll offer a prayer. …Your energy has returned."
+Ask for protection
+"May the starlight watch your next step."
+Talk about the cave
+"The monuments here carry forgotten names. Not forgetting is the oldest prayer."
+A Traveller
+"You seem to have lost your way around here."
+Part
+"Travel safely."
+Together: 
+📰 Rumours lately · 
+👗 My daughter as she is now
+Bow and part
+💗 Closeness +
+Now 
+Ball dress
+Default
+Serious
+Changing her clothes changes this standing picture too.
+The Sleeping Stag
+The Petal Compass
+The Wave Serpent
+The Hand of Harvest
+Before the Iron Cools
+"You came at the right time. Look at this iron. Third fold today and it's still holding."
+"Iron must hear the sound of being struck. Let me see if your ear is any good." The tongs move the iron onto the anvil.
+Stand before the anvil.
+🔨 Take up the hammer and strike
+"Watch the angle, the angle. Strength comes from the eye, not the arm." On the third strike the sound changed. Bram laughed briefly.
+🔥 Work the bellows and raise the fire
+"If the fire dies the iron lies. Breathe evenly, that's all the bellows are." When the flame lay low Bram nodded.
+"What you made today is yours. I'll take the price later. Only, use this sparingly."
+Night of the Closed Shelf
+"No one comes at this hour to borrow a book. …I know too that you could not turn the last page."
+At the end of the shelf a chained book shows halfway past the lamp. "It's a book you may read. Only, reading it means someone will remember."
+Touch the chain.
+📖 Open the pages and read
+"Calling a forgotten name again is a quiet thing. That is why it lasts." The letters seemed to run down her fingertips.
+🕯️ Leave the chain and only light the lamp
+"Not reading is reading too. …Guests like you are rare." The chain looked a very little less black.
+"If there were someone to borrow this book in your place, it would be me. Today you borrowed it."
+Before the Second Bell
+"Today's audience list is thirty-two names. Not one of them is looking for you. …Which is, in fact, better."
+"Only one whom no one summons can properly see the corridor. Follow me." One candle, two, go out.
+Stand in the unlit corridor.
+🚪 Listen beyond the door
+"Behind that door the name changed three times today. Those the clerk serves are hurrying."
+🕯️ Light the candles again
+"Lighting them is the harder choice. Darkness is always easier." The attendant looked at me a while longer.
+"Not being on the list does not close the door. I remembered you."
+The Order of the Glasses
+"Few guests today, so it's quiet. On a day like this, watch the glasses, not the guests."
+"The glasses in this bar stand to the right, oldest first. Then tomorrow, whoever comes, the order is known."

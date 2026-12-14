@@ -1,0 +1,244 @@
+Get half the bet back
+You went over 21. Bust, you lose…
+21! The merchant's turn.
+Not enough gold to double down
+Double down and went over 21…!
+Double down! Bet 
+ — the merchant's turn.
+The merchant shrugged. "A wise retreat."
+The merchant turned over his card. He stands on 17 or more.
+The merchant 
+ drew one more card.
+ stood.
+Surrender
+You surrendered and got half your bet back. The price is full.
+Draw
+Both had blackjack, so it is a draw. Only your bet is returned.
+Blackjack win!
+21 on your first two cards — blackjack! The merchant clicked his tongue.
+Defeat
+You lost to the merchant's blackjack. Your bet is gone and the price is full.
+Bust
+You went over 21 and lost as a bust. Your bet is gone and the price is full.
+Win!
+The merchant went over 21. A haggling win!
+ vs 
+ — haggling win!
+ — lost, your bet and full price
+ — a draw, bet returned, full price
+Practice round (no change to the discount)
+% off
+Full price (no discount)
+Your hand / merchant's hand
+ (blackjack)
+Money returned
+Net profit / loss
+Shop discount this month
+Merchant father haggling bonus
++3% included
+Money left
+See the result
+Rune-card blackjack 
+ bet 
+G, returned 
+G, discount 
+, money left 
+You stopped the market haggling blackjack, so it counted as a surrender. Half the bet, 
+G, returned.
+Surrender · half the bet, 
+G, returned
+Fire
+Water
+Wind
+Star
+Moon
+Flower
+Round 
+Watch closely…
+Press them in order
+Memorise the order the runes glow
+ · runes: 
+ to memorise
+Now press them in the same order (
+)
+She memorised all three rounds. The flow of the spell is in her hands.
+All correct!
+Correct! The next round is longer
+ …Good, keep going
+Wrong… this round ends here
+She did not memorise the order to the end, but the feel of it has grown.
+Your opponent takes a stance…
+Kailyn
+Luna
+Barracks instructor
+Exchanges 
+Combo 
+'s attack — read it
+◀ Block left
+▲ Block up
+Block right ▶
+⚔️ Counter!
+Leans to the left!
+Raises the sword high!
+Stabs to the right!
+Too late! You were hit
+Blocked! Counter now!
+You missed the chance to counter
+Wrong direction!
+Counter! +
+ (stamina left 
+The match is over
+The next attack is coming…
+She weathered eight exchanges. Stamina bonus +
+ points.
+She fell, but she never let go of the sword to the end.
+Egg
+Milk
+Flour
+Strawberry
+Honey
+Butter
+Herb
+Cheese
+Strawberry cake
+Honey herb bread
+Cheese omelette
+Berry pudding
+Cooking 
+ingredients added 
+ · mistakes 
+th
+Memorise the recipe order!
+Press the ingredients in order
+Good! What was the next ingredient?
+Oops, wrong order. Think again (mistake 
+Final heat control! Stop in the green band
+🔥 Lower the heat now
+Perfect heat! Baked to a golden brown
+Good heat control
+A little off on the heat
+It burned or stayed raw…
+ ready · ingredient mistakes 
+. The judges cleaned the plate.
+This month's event
+Rival encounter
+Goal news
+No slots left
+Balanced plan
+Goal-focused plan
+Earnings plan
+Recovery plan
+ filled. Check it, then press Run Month
+Quick plans
+ · one press fills all three slots
+ (goal 
+ benchmark)
+⚖️ Balanced
+ · work · rest
+🎯 Focused
+ ×2 · rest
+🪙 Earnings
+🌙 Recovery
+rest ×3
+She is bedridden. Please continue after she recovers
+First set this month's plan and run the month. A three-month run continues with that plan
+'s goal is “
+”.
+ to all three hurdles and rewards and a rival scene follow with 
+. You can see the progress in the schedule.
+There is no record to continue
+'s record loaded. 
+The Square Before the Castle
+Flagstones where banners flutter. The castle bell rings right down to your feet.
+The Prince
+The Minstrel
+Performances · Rumours · Royal connections
+The Busy Quarter · Shops
+The smell of baked bread and spice, the calls of prices. The place where a day goes fastest.
+The Blacksmith
+Haggling · Selling spoils · Rare goods
+The Knights' Training Yard
+The ring of steel and shouted commands. Sword shadows lie long on the sand.
+The Royal Guard
+Martial training · Sparring · Strength
+The Magic Tower · Royal Library
+Shelves smelling of dust and blue light. Even footsteps grow quiet.
+The Magic Teacher
+The Archivist
+Magic lessons · Intellect · Ancient knowledge
+The Temple · Spring of Healing
+The sound of water and the smell of candle wax. A place where even a hurt heart can lie down a while.
+The Priest
+The Nun
+A Pilgrim
+Prayer · Recovering fatigue · Faith
+The Night Market · Back Alley
+Laughter under the lanterns and low voices. Things that do not exist by day are set out, and underground cards are being shuffled.
+The Night Merchant
+The Informant
+The Black-Gloved Dealer
+Night market · Stargazing · Hidden gambling hall (blackjack, poker, baccarat)
+Opens from fifteen, or earlier if she explores a great deal (now 
+ or older (now 
+A royal procession
+Dad, those people in crowns! Can I wave too?
+I think the queen looked this way. I haven't trembled like this in a long time.
+The queen's gaze rested here. I must bow as etiquette requires.
+When one child waved on tiptoe, the queen smiled for just a moment.
+The queen inclined her head a little in reply. The noblewomen around her saw it.
+The queen closed her fan and gave a light nod. For a moment the square's eyes came to her.
+Wave broadly
+Bow deeply as etiquette requires
+Step forward and bow formally
+The queen smiled and waved back!
+The queen met her eyes and smiled faintly.
+The queen said something to an attendant, and the attendant wrote down her name.
+Hide behind her father
+Step back a pace and watch
+Bow quietly and withdraw
+It was a little embarrassing, but inside she was glad.
+Even from a distance it was splendid enough.
+Not making a fuss left a dignity of its own.
+Dad! The prince greeted me!
+The prince… just now he knew my name and asked. Why?
+The prince was waiting at the end of the square. I must decide what to say.
+The prince stood awkwardly with a letter folded in one hand.
+"I heard your name. I saw you singing in the square." The prince's voice shook a little.
+"May I see you at the next festival." The prince asked that and left at once.
+Ask him to play together
+Tell him her name and talk
+Bow politely and ask for a word
+The prince smiled and came along!
+The prince seemed a little surprised, then told her his name.
+The prince hesitated a moment, then took a seat.
+Run away in embarrassment
+Only smile and pass by
+Bow and quietly withdraw
+She ran, but her heart kept looking back.
+She could not say anything. Tomorrow she will say hello.
+Dignity was kept. Only the prince's face looked a little sorry.
+Dad, Lea is looking at me again. With a scary face!
+Lea was waiting for me in the square. She walked as if she were in a ballroom.
+Lea came over with her fan covering her mouth. Her eyes were not smiling.
+"Hey, you're here again. The front of the castle isn't a place for just anyone."
+"Standing out in the square like that is a problem. I'll be standing first at the next festival."
+"This is where I used to stand. How does it feel to be in it?"
+Stand her ground
+Take one step forward
+Answer with a smile
+Lea pouted, but she moved aside!
+Lea froze for a moment, then said "…Fine, try it," and walked on.
+Lea narrowed her eyes. "Interesting. See you on the next stage."
+Greet her first
+Smile first
+Bow first
+When I greeted her first, Lea was a little surprised.
+When I smiled first, Lea's eyes went wide. It doesn't seem bad.
+When I bowed first Lea lowered her fan. The guard eased a little.
+The Gate Captain
+Dad, the gate captain greeted me!
+The captain remembered my name. He said he saw me every time I passed the gate.
+The captain set his spear upright and stepped aside. The rumours of the castle gather with him.
+"Your name? You're the child who went into the Starlight Wood alone."
+"Your story is going round the castle these days. For good and for ill."
+"It's quiet today. Only, the back alley gets loud at night. Don't go there, young lady."

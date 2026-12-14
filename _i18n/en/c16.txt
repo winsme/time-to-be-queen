@@ -1,0 +1,159 @@
+"Grip the sword too hard and your hand stiffens. Let the strength out of your fingertips."
+"We look first at the person who holds the sword. The young lady's eye is better than her blade yet."
+Learn the stance
+Learn from the basic stance
+Learn how to grip the sword
+They say to place your feet like this! The knights praised me!
+After fixing my stance my back feels much easier. I'm glad I asked.
+She came back having understood that the strength comes from the shoulder, not the wrist.
+Try it alone without help
+Try it alone, then ask
+Try it her own way
+I tried alone but I think asking would be better.
+Trying alone made me wonder more why it doesn't work.
+Finding a way that fits her own hand is better. But without learning others' stances the road grows long.
+The Training Instructor
+Dad, that man is making me shoot arrows and I'm scared!
+The instructor said, "If not now, when?" It was a little frightening.
+Handing her a longbow, the instructor said, "Strength comes later. For now, just breathe correctly."
+"Look. If your hand shakes the arrow won't go there. Take one breath, and release on the rest."
+"Today's arrow is about learning to settle your breath in a broad chest. That is the first step."
+"With wind, waiting is the skill. Today let's just place one arrow properly."
+Try once more
+Settle her breath and try again
+Take the instructor's correction and fix it
+The arrow reached the target! The instructor smiled!
+She hit on the third try. Her hand is still shaking.
+Correcting her breathing the way she was taught, the arrow sank into the inner ring.
+Say she wants to rest
+Admit honestly that her arm hurts
+Only observe today and go back
+The instructor said, "You may rest." It was comfortable.
+She decided not to overdo it. Her body gave the signal first.
+Deciding not to overdo it was right. Training continues next part too.
+The Shade in the Corner of the Yard
+Dad, the shade here is cool! Can I sit a moment?
+Sitting in the yard's shade loosens my body. Everyone else is the excited one.
+The shade of the yard wall is a wind path. Sit a moment and the heat leaves your body.
+When the wind blew, the sand of the yard brushed her ankles.
+From the window came the knights' singing. A marching song, and yet sad.
+Far off, the sound of swords. This sound will not harm the young lady.
+Rest in the shade
+Sit a moment and catch her breath
+Settle her breathing in the shade
+I feel better! I want to run again!
+Ten minutes of sitting and I'm this light.
+Her fatigue eased noticeably.
+Go straight back
+Get up at once
+Get up and walk
+A little disappointing, but it's all right.
+Standing up made her dizzy again, but she bore it.
+Keeping her dignity is a good instinct, but the body comes first.
+Dad, Luna showed me a book! She says it's a spellbook!
+Luna was sitting on the tower stairs. When I passed she closed her book.
+Leaning on the railing Luna closed her book. A half-read diagram of a spell structure shows.
+"You too… can you do magic? You just read the book." Luna spoke strangely.
+"I thought you'd understand this book too… or never mind. Want to read it now?"
+"This diagram — with the young lady it might be different. It's too hard for my eyes, and I'm the adult."
+Read the book together
+Open the spellbook
+Look over the diagram together
+Luna patted my head! It was a strange book!
+Reading together, Luna kept glancing at me. It was cute.
+Luna blushed and explained again where she had got it wrong. They grew a little closer.
+Only look at the book
+Read it alone
+Look through the archived material
+The writing was hard, so I got a little sleepy…
+It was a little hard, but I want to read it to the end.
+Finding the material herself is the first step of magic.
+Dad, the archivist picked out a book for me!
+The archivist said, "This one is too early yet," and chose another book.
+The archivist looked her over the railing. "Do you have a proper reader's pass for the royal library?"
+"This picture book suits your age. Hard books later."
+"Books do not punish people. But there is something each age needs."
+"The pass for these shelves is earned with grace and manners. The young lady has come half a step in today."
+Borrow the book and read it
+Read the recommended book quietly
+Skim the shelf list
+The book was so good I read all of it!
+She read it all where she sat. The archivist was surprised.
+In the catalogue she found the names of a forgotten royal house. A quiet pleasure.
+Put the book back
+Say it is too hard and return it
+Tidy the unfamiliar shelves
+The archivist said, "I like your honesty."
+It was still too much for her, so she returned it. She will try again another time.
+The archivist was pleased at her offer to tidy the shelves.
+The Old Mage
+Dad, a grandfather with lots of hair and glasses spoke to me!
+The mage looked at my hands and asked, "Do you like fire or ice?"
+The old mage folds his two hands differently. "Fire, or ice."
+"Fire leaves the hands. Ice leaves the heart."
+"A person's organs are already set at birth. Whether fire or water suits is the first sentence."
+"I look not at magic but at the person. Brave, or quiet. The young lady is the quiet kind."
+Answer that she likes fire
+Choose the property of fire
+Choose fire magic
+The grandfather laughed, "With those eyes, it's fire!"
+He explained fire to her. For the first time magic became interesting.
+She was taught that the nature of fire comes from focus and control.
+Answer that she likes ice
+Choose the property of ice
+Choose ice magic
+When she said ice was better he said, "Honest."
+He said ice needs time. I like waiting.
+He told her ice is the road of laying things out patiently.
+An Old Book on the Shelf
+Dad, strange letters are glowing here!
+Letters glow faintly in a dusty book. It seems no one else can see them.
+The worn book at the bottom of the shelf glows faintly. No one has touched it.
+The letters writhe. Reading them feels like it would open something.
+The moment she read, the air went quiet. The pages turn by themselves.
+The ancient words are closer to prayer than to magic. This book chooses its owner.
+Read it especially
+Follow the letters and read
+Check the structure of the ancient tongue
+The letters flashed and vanished! What did they mean?
+Reading it made her fingertips warm. A strange feeling.
+One passage of the ancient tongue was deciphered. The magic record is updated.
+Close it quietly
+Put the book back in place
+Leave the material tidied
+It felt as if something was saying not to, so she closed it.
+She closed it out of a vague fear. She will look again later.
+Not reading it carelessly is the rule of this library.
+Dad, the priest tells me to pray! How?
+The priest asked, "What will you hope for?" She could not answer.
+The priest sat without looking at her forehead. "Say what you hope for yourself."
+"Child, prayer is not receiving an answer but being still."
+"The words need not be grand. That today passes safely is enough."
+"The spring is the oldest story in this city. Bring out the story you want to tell."
+Pray for today
+Read the wish in her heart
+Recite the garden's old prayer
+Praying keeps my heart from pounding!
+Praying made my heart a little lighter. I hope the rest of the year goes well too.
+Reciting the old prayer quiets the noise in the heart.
+Make a wish
+Pray quietly for herself
+Pray for the kingdom's peace
+A wish that comes true must not be spoken!
+She kept the wish in her heart and set it in the shrine.
+A prayer for the kingdom's peace is itself preparation to become its keeper.
+Dad, the nun says I smell of herbs!
+The nun took my hand and said, "These are hands that have helped something."
+Drying herbs, the nun looked up. She examined her hands for a moment.
+"I recommend this herb, it smells good. Only, don't get water on your hands."
+"If praying is hard, try helping people. Helping is itself a prayer."
+"If you have money for the poor, don't choose your words, just put it down. That is the best prayer."
+Help dry the herbs
+Bring water to the sick
+Sort the temple's relief goods
+I love the smell of herbs! I helped with all of it!
+The look in the patient's eyes when I gave them water is still with me.
+When the relief goods were sorted, the nun wrote her name in the register.
+Sit quietly
+Leave a letter and step out
+It was so quiet I got a little sleepy.

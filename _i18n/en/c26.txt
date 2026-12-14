@@ -1,0 +1,243 @@
+The boss is defeated. Return through the portal to end this adventure.
+Deep in the cave — find 
+ and defeat them. Take the treasure beside the torch.
+Follow the fork and find 
+the cave entrance
+. The boss is deepest in the cave.
+☠ Boss 
+This iron door is locked fast — a lever must be somewhere
+Something suspicious blocks the way
+You cannot pass that way
+The rune glowed (
+The rune's light went out — the order was wrong
+The sage's protection has faded
+She picked up an egg
+The boss is not defeated yet. Step back to keep exploring
+Her energy is spent… she returns to the manor
+She stepped into the dark cave. Torches light the way here and there
+She came out of the cave. The wind is cold
+She found a healing potion in the chest (🧪 +1)
+Silver 
+ from the chest
+She found rare gear! 
+ that needs appraisal
+ — check it in Gear
+She found 80G of silver in the chest
+She lit a campfire at the campsite (energy +
+This campsite's embers have gone out
+A fairy spring — 
+ +2 · energy +12
+The spring water glints quietly (energy +8)
+Silver 
+G came out from under an old monument
+Someone had left a potion beside the monument (🧪 +1)
+She read the writing on the monument — 
+Something glittering runs away! Catch it for a windfall
+She caught the golden slime! Silver +
+She cannot go to that square
+The way is blocked
+Mook the wandering merchant
+"To meet a customer in a place like this! I'll pay well. Anything you need before going into the cave?"
+Arl the riddling sage
+"Two roads, one answer. Answer my question and I'll give you protection. I'll appraise for you too."
+Doran the wounded knight
+"…What's inside the cave did this to me. Bring me that antler and I'll give you my relic."
+Ria the lost traveller
+"I lost my map. But I know the way to the cave. Would you like to hear it?"
+Benen the pilgrim
+"Below here sleeps an old prayer. Shall I let your body rest a while?"
+Trade
+Have gear appraised (30G)
+Take the quest
+Rest a while (40G)
+"You brought the antler. I keep my promises. Take this."
+"Not yet… bring me the great antler from deep in the cave."
+Not enough silver (40G needed)
+She offered a prayer — energy restored · Fatigue -8 · Stamina +3
+Ria marked the boss room on the map
+Ria traced the road to the cave entrance with her finger
+The knight handed over the relic 
+The knight handed her two potions
+The knight has already given his relic. "Thank you."
+Quest accepted — defeat the boss deep in the cave and bring back the antler
+Correct! She received the sage's protection (22 steps · attack and defence up) · 
+…Wrong. The sage shook his head quietly.
+"What walks on four legs in the morning, two at noon and three in the evening?"
+A person
+A horse
+A bird
+A cloud
+"What grows lighter the more you have of it?"
+Stone
+A hole
+A shadow
+"What runs faster when it rains?"
+A river
+Time
+"Where can you enter without a door and be trapped without walls?"
+A dream
+A forest
+A cave
+A castle
+Beneath the roots a star grows. To the lost, the wood gives its breath.
+A mossy monument: "A stag lowers its body when it leads with its antlers. That is your chance."
+An old mark: a tree hung with red cloth is a trap. Look at the soil before you step.
+This temple was built to shut something in. Prayer was the key and silence the lock.
+A stone slab: "The door of light opens twice. Once with the foot, once with the heart."
+Graffiti in the corridor: what was sealed lost its name. Call the name and the way opens.
+The soil of the Demon Lord's Realm is black. Yet beneath it an old spring still runs.
+A monument with the name erased: "Do not try to beat the shadow. Ask the shadow the way."
+An old signpost: turn three times and an unseen door appears.
+Frost holds time still. On this mountain a stopped season remains.
+Words carved in ice: "Three even breaths and your feet will not burn."
+A mark on the snow wall: rocks high up guard the low ground.
+Fire is honest. It says hot when hot, and ash when all is burnt.
+A scorched monument: "Lava does not show its back. Cross this point head on."
+Graffiti in ash: the chalice is at the colossus's feet, under the shadow of fire.
+These islands are someone's dream risen up. Set foot on them and you dream a while.
+Words scattered by wind: "Clouds are less honest than a bridge. Step where they are thin."
+A shard of the sky: the guardian of the sky is weak when it folds its wings.
+The Ancient Altar
+A blue flame sways low. What will you offer?
+Pray
+Greatly restores energy and settles the body (Fatigue -10)
+Pray
+Receive a blessing
+Attacks grow stronger for the next three steps (energy -6)
+Blessing
+Take the risk
+Offer 30% of her stamina for a relic or gear
+Withdraw
+She knelt at the altar. Energy +
+Not enough energy
+The altar's blessing
+The blue flame seeped into the back of her hand — attack +4 (for a while)
+Blood wet the altar — 
+ gained (Stamina -
+An old monument
+— rumour of this region: 
+A sealed iron door lies in the deep wood, and its key is on some lever.
+Two of the magic circles in the temple corridor are linked.
+The narrower the path, the more traps. Watch your feet.
+From the ridge above you can see the hidden road.
+More than one bridge crosses the lava.
+Cloud bridges are thin. Cross quickly.
+She read the carved words
+The map grew a little brighter
+The Ancient Statue
+An old hand stands gripping a sword. She can ask for protection.
+Pass quietly
+The statue's protection
+The statue's eyes shone for a moment — protection and a map
+A Fallen Adventurer
+He is still breathing. She gave him water and helped him up.
+"Thank you… take this. And be careful, "
+Leave the place
+Silver +
+ · Potion +1
+A Suspicious Pedlar
+His worn stall holds only expensive goods. Gold 
+Leave
+Not enough silver
+ bought 
+Sold
+This lever has already been pulled
+The lever turned heavily — an iron door somewhere opened!
+The lever turned uselessly
+The ground feels strange — she avoided a trap
+A snare sprang up! Stamina -
+ · energy -
+The magic circle shone and the ground beneath her changed
+Healing Potion
+Restores 45% stamina in battle
+Portable Tent
+Greatly restores energy by camping (Shop > Adventure)
+A small elixir
+Fatigue -12 · Stamina +4
+The Sage's Appraisal
+Reveals the appraisal of one unidentified piece of gear
+ · The price is the same even inside the cave.
+There is no gear to appraise — the fee was returned
+Attack
+Defence
+Morals
+Adventure gear · Relics
+Equipping these affects her stats. Unappraised gear has its name and power hidden.
+Equipped
+Not equipped yet
+">Unequip]
+Bag (
+No gear yet. Aim for chests, monsters and bosses.
+Appraisal needed
+">Appraise 30G]
+">Equip]
+Gear equipped — stats rose
+Appraisal needs 30G
+Appraisal done — 
+Chief · 
+ · area boss
+ · chief
+Struck from behind! 
+ never had time to turn — first strike!
+Boss 
+ blocked the way!
+Enemy
+Daughter · HP 
+Flee
+ · boss
+turn · your move
+turn · enemy's move
+⚔️ Attack
+💥 Heavy blow
+✨ Magic
+🛡️ Guard
+🧪 Potion
+🔍 Examine
+💥 Heavy blow (MP3)
+✨ Magic (MP4)
+🧪 Potion x
+Still full of fight
+Breathing a little hard
+Staggering — now is the chance
+ · The next attack is strong! Block it with guard
+She raised her shield and caught her breath. (Defence up · MP +2)
+No potion!
+Drank a potion — Stamina +
+ (iron wall — halved)
+ (slipped aside)
+Not enough MP
+ (heavy blow — breaks the iron wall)
+ (struck exactly)
+ (magic — melts the iron wall)
+ (magic is hard to slip)
+ first strike!
+ Critical hit!
+ — 
+ damage!
+ heavy blow!
+ magic!
+Gathering mana
+Roars and lowers its body
+Takes a deep breath
+… The next attack is strong! Block it with guard
+ blocked with the shield and countered (+
+ sidestepped the heavy attack and countered — 
+ fell!
+ Poison seeps in (-2)
+ Her hands freeze, MP -2
+ Drains her life
+ Drains her vigour (MP -3)
+ Breaks through her guard
+ Heals its wounds (+
+ A curse weakens her defence
+'s attack! 
+'s damage
+Boss defeated
+In the deepest part of the cave a great shadow collapsed. It would be a lie to say I wasn't afraid, but looking back, my footprints remained like a road.
+He Who Beat the Boss
+👑 Victory!
+Battle won
+ obtained.
+Title 
+ gained · Potion +1
+This time no gear dropped.

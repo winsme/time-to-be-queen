@@ -1,0 +1,304 @@
+Look at the small chest
+Handwritten letters tied neatly.
+Examine the spice jars (trading post)
+Open the ledger (trading post)
+Draw the velvet curtain (gambling room)
+Open the trade crate
+A crate with sand in it. It has come a long way.
+Look at the spice jars
+Opening the lid, a sharp smell catches at the nose.
+The inside of the tent is cool without sun.
+Look at the date-palm tea
+The cup glints sand-coloured.
+Light the lamp
+A lamp hung on the tent pole.
+Look at the water jar
+Half the water remains.
+Look at the valuable chest
+It has a double lock.
+Examine the woven carpet
+The hand-woven pattern is dense.
+Ask for date-palm tea
+Dipping a hand in cools it at once.
+Look at the caravan loads
+Camel saddles from a long road are stacked there.
+Even at night the road shows bright.
+Lean on the wall cushion
+Leaning back, the smell of sand.
+Beyond the window the stars are clear.
+Look at the travellers' shelf
+A few books left by travellers.
+Look at the storage chest
+Unclaimed luggage is piled there.
+Draw water (fishing)
+Examine the water jar
+Sit by the water and rest
+Look at the palm tree
+The sand is cool in the leaves' shade.
+Look at the reeds by the water
+Fish pass between the reeds.
+Look at the rocks by the water
+Water seeps into the rock and glints.
+Look at the shard of water-light
+A trace of when this was sea, long ago.
+Sit on the cushion on the sand
+Light the lamp by the water
+The light stretches long on the water.
+Look at the water jars in a row
+Jars used by the villagers.
+Bow at the sun altar
+Look at the guardian statue of sand
+Examine the amber relic
+Examine the stone pillar
+An old pillar half buried in sand.
+A sun pattern is carved on the pillar.
+The lamplight sways in the sand wind.
+Look at the offering jar
+Someone has set water and dates in it.
+Sit on the prayer cushion
+Look at the relic chest
+Dug-up relics wrapped in cloth.
+Look at the small guardian statue
+A guardian statue the size of a palm.
+The camel stables
+Fill the water trough
+Examine the caravan loads
+Sit on a saddle
+Open the feed chest
+Dry grass and grain mixed together.
+Look at the pen fence
+A camel stretches its neck out.
+Look at the netted load
+A net tied around trade goods.
+The water is full. Ready to set out.
+Light the stable lamp
+Kept lit so loads can be taken at night.
+Look at the trade loads
+A crate with a price tag.
+Water for the camels to drink first.
+Look at the earthenware jar
+Share the date-palm tea
+Look at the small lute
+Lie down on the tent bed
+Examine the lamp
+Light the tent lamp
+The inside of the tent is dyed red.
+Look at the small carpet
+The hand-stitching is dense.
+A silk cord is tied around the lid.
+Lean on the edge cushion
+Cloth with sand worked into it.
+Pray at the starlight altar
+Turn the star orbit
+Starlight settles blue.
+Look at the small crystal
+Lukewarm to the touch.
+Examine the lamp
+Light spreads between the clouds.
+Look at the floating stone
+It rises from underfoot a little at a time.
+Lay a hand on it and it pushes back.
+Look at the starlight shelf
+Scrolls with star names are shelved there.
+The cloud trading post
+Open the trade ledger (trading post)
+Examine the sky cargo
+Look at the crystal scales
+Look out of the station window
+Open the cargo crate
+Cloud cotton pokes out between the crates.
+Goods from other villages lie in order.
+Look at the contract desk
+A contract with only the signature space empty.
+Look at the sky barrel
+They say the drink ripens above the clouds.
+Light the station lamp
+A light visible even in mist.
+Look at the crystal ball
+The drifting of clouds is reflected.
+Look at the cargo net
+A net hung from the airship.
+Lie on the cloud quilt
+Ask for warm tea
+Pluck the harp once
+The room turns a faint blue.
+Look at the travellers' bookcase
+A book someone was reading lies open.
+Clouds flow beyond the window.
+Light the small lamp
+Warm light settles on the quilt.
+Tonight's constellation is set.
+Look at the crystal ornament
+Clouds turn slowly inside the crystal.
+Look at the cloud planter
+A flower said to grow in clouds.
+Look at the corner table
+A good place to drink tea quietly.
+Turn the star map
+Write in the observation log
+Look at the observation lens
+Each volume records the same sky a little differently.
+Look at the constellation scroll
+The lines joining the stars are drawn by hand.
+Lower the observation lamp
+The light was dimmed to see the stars.
+Light the star lamp
+A lamp left lit again when the observation ends.
+Look at the floating stone
+A stone used as the telescope stand.
+Look at the calculation desk
+Papers calculating the movement of stars are stacked.
+Open the lens box
+Spare lenses wrapped in cloth.
+Look at the crystal harp
+Sit on the long bench
+Ask for the salon tea
+Examine the study
+Open the crystal door (gambling room)
+Look at the crystal planter
+Light the salon star lamp
+Starlight breaks on the crystal wall.
+Look at the floating crystal
+It rises very slowly toward the ceiling.
+Look at the crystal pillar
+Sit in the window chair
+Clouds pass beneath her feet.
+My Room
+Wallpaper
+Floor
+Lighting
+Furniture
+Trophies
+Keepsakes
+Warm wallpaper
+Rose wallpaper
+Starlight wallpaper
+Desert wallpaper
+Pearl wallpaper
+Wooden floor
+Stone floor
+Marble
+Pearl paving
+Sand floor
+Candle lamp
+Crystal chandelier
+Starlight lamp
+Sky-blue bed
+Carved wardrobe
+Tea table
+Small harp
+Star orbit device
+Velvet cushion
+Bookcase
+Planter
+Desert carpet
+Starlight statue
+Small fountain
+Crystal ornament
+Harvest laurel
+Gamblers' Union medal
+Boss trophy
+Coral shell
+Basket of hot-spring eggs
+Raw amber
+Star shard
+ · tend
+Open the decorating notebook
+This is my room in the manor. Changing wallpaper, floor, lighting and furniture changes the room at once. Trophies and keepsakes open with achievements so far.
+ · default
+Furniture · trophies · keepsakes
+ (placed 
+ · achievement reward
+ · still locked
+Placed
+Available
+">Clear]
+Buy and place
+Place
+The arrangement is saved even after leaving the room. The same furniture can be used in a purchased annex.
+🏠 Decorate my room
+ changed to 
+This keepsake is not unlocked yet
+The room is full. Clear one and place another
+ brought into the room
+Furniture cleared
+Starlight Honey
+Honey from the starflowers on the hill behind the capital. It goes into court sweets.
+Capital Wagashi
+Sweets shaped like seasonal flowers. Popular as gift boxes.
+Starlight Silk
+Silk woven with threads of the night sky. Hard to find outside the capital.
+Salted Gulbi
+Gulbi salted the harbour way. It keeps a long time.
+Harbour Pearl
+A pink pearl from a harbour oyster. It turns inside when the light catches it.
+Sea Mandarin Syrup
+Syrup reduced from harbour mandarins. Mixed with cold water it cools the throat.
+Sulphur Hot-spring Egg
+An egg cooked in spring water. They say half-boiled is the truth.
+Mountain Herb Pill
+A pill ground from mountain herbs. Rumoured to be good for fatigue.
+Misty Tea Leaves
+Leaves grown in mist. The scent lasts long.
+Desert Spice
+A bag of mixed spices. Essential at desert inns.
+Date-palm Wine
+Sweet wine made from dates. Ripened under the sand.
+Sand Glass Bottle
+A bottle made of melted sand. Colour flows in the sunlight.
+Cloud Cotton
+Cotton gathered from clouds. They say dreams are lighter in a pillow of it.
+Stardust
+Dust gathered at the Starlight Temple. It glows faintly at night.
+An orchid that blooms only among clouds. Its scent is thin and long.
+Starlight
+Harbour
+Hot spring
+Desert
+Sky
+Blue Harbour is
+Misty Hot Spring is
+▲▲ Boom
+▲ Strong
+＝ Steady
+▼ Oversupply
+this village
+Buy where it is made and sell in 
+. Prices change monthly, rising and falling with how much that village wants the goods. 
+This month's purchases 
+ · hold 
+ · running profit 
+This month's prices in the five villages
+ · see whether that village buys specialties high this month (a village average; it differs by item)
+ local specialty — buy
+ · per item 
+ · per village 
+Good harvest · cheap
+Poor harvest · dear
+Normal year
+ sells well in 
+silver
+is
+ avoided
+Purchase items left 
+ · villages 
+ · this month 
+The hold is full (
+squares)
+This month's purchase limit reached (
+This village's limit reached (per village 
+This item's limit reached (per item 
+Held 
+Buy 
+>1]
+My hold — 
+the price it sells for in 
+The hold is empty. Go to another village's production area and buy specialties.
+This is where it is made, so they will not pay well
+Sell here 
+ each · all 
+1]
+Sell
+">All]
+· The price shown is what you actually receive after the guild's commission. · The carriage or airship fare is paid only once a month (12–20G). · The more you sell in the same village in the same month, the more the price drops a little each time. · The hold grows by one square when you buy an annex.
+⚖️ Trade price board · 

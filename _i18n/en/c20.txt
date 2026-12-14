@@ -1,0 +1,275 @@
+The dealer's blackjack…!
+The dealer's first card is 
+21! The dealer's turn.
+Not enough chips to double down
+Double down! Betting 
+ chips, 
+ — the dealer's turn.
+The dealer nodded. "A wise retreat."
+The dealer turned over his card. He stands on 17 or more.
+The dealer 
+🏳️ Surrender
+You surrendered and got 
+% of your betting chips back.
+Both had blackjack, so it is a draw. Only your betting chips are returned.
+🏆 Blackjack win!
+21 on the first two cards — blackjack! Paid at 
+.
+You lost to the dealer's blackjack.
+You went over 21 and lost as a bust.
+🏆 Win!
+The dealer went over 21.
+ — you won.
+ — you lost.
+ — a draw. Only your betting chips are returned.
+Result
+My hand / dealer's hand
+Uneasy face
+The opponent's fingers keep touching the chips. Their eyes go between cards and chips.
+Calm face
+The opponent sits still, breathing evenly. A face hard to read.
+Confident face
+The opponent lifts a corner of the mouth and gets ready to push the chips forward. A strong hand, or a bluff?
+Opponent
+Pot 
+My bet 
+Opponent · 
+"Let's play a five-card hand. One pair up to royal straight flush. Think you can read my face?"
+Post the base bet and the opponent posts the same chips. Then call, raise or fold, and the winner takes the whole pot.
+>♠️ Chips 
+ · my bet 
+ chips · opponent's bet 
+🤝 Call (showdown)
+🏳️ Fold (give up)
+>⬆️ Raise +
+If the opponent accepts, the pot grows
+>🔥 Raise +
+Press hard · a bluff is possible too
+>🤝 Call +
+You folded. The pot goes to the opponent.
+You folded to the opponent's raise.
+Sensitivity's face reading
+That confidence — the hand really does look good.
+That face smells of a bluff somewhere.
+'s face
+My hand is 
+. Call, raise, or fold?
+🏳️ Fold
+My hand
+Pot
+Not enough chips to raise
+Chip raise!
+ is looking at the cards again…
+"I'll take it." 
+ pushed 
+ chips in. Showdown!
+🏆 Opponent folds · win!
+ accepted the raise and covered the cards. You take the whole pot.
+ (the opponent was bluffing)
+Pot collected
+ pushed more chips in. "Raise." 
+That confidence… real, or a bluff?
+The face does not waver.
+Call for a showdown, or fold?
+🤝 Call. Both players turn their cards over…
+Not enough chips to call
+🤝 Call! Pot 
+ chips, showdown…
+Opponent's hand
+ (it was a bluff)
+🏆 Showdown win!
+ — you won and take the whole pot.
+Showdown lost
+Draw · the pot split
+Same hand and same values, so the pot was split.
+Player
+Win for a profit equal to your bet
+Banker
+5% commission · a little more likely to win
+Tie
+Big odds if you call the draw
+"Player and banker: nearer 9 wins. If the total passes 10, subtract 10 and count."
+ on 
+ chips bet
+My bet: 
+ · pays 
+Player 
+ · banker 
+ — natural! No third card.
+ — the third-card rule applies…
+The player 
+ and took a third card. Player 
+The player stands on 
+. The banker's turn…
+The banker took a third card by the rule. Banker 
+The banker stands on 
+.
+🏆 Tie hit! 8:1 big odds!
+ vs banker 
+ — you called the draw!
+Tie · betting chips returned
+ — a draw, your betting chips returned.
+ win · hit!
+ side is nearer 9.
+Banker paid 0.95:1 (5% commission).
+ win · miss
+ side won.
+My bet
+Player / Banker
+🏘️ Village fame 
+ (Legendary Lady · audience +2 · shop -10%)
+ (Pride of the Village · audience +2 · shop -6%)
+ (Familiar Face · audience +1 · shop -3%)
+ (discounts and audience bonus from 20)
+Archery · market haggling blackjack · rune memory · fencing · cooking contest
+Private gambling hall · blackjack, poker, baccarat
+Underground alley of the night village · blackjack, poker, baccarat · chips held 
+ · reputation 
+On a streak
+ · low, middle and high tables
+Enter
+ in progress!
+ entered
+ can enter
+ · limited 
+Go to the festival
+'s request: 
+ · client 
+ · reward 
+Report
+New request: 
+Objective 
+">Accept]
+ — enter that adventure region to open the duel.
+Spoils 
+ · expected 
+Sell to a merchant
+🧑‍🤝‍🧑 NPC closeness: 
+30 gifts and discounts · 50 stat bonus +5 · 60 exclusive event and fame · 90 bonus +12
+The Castle · Audience Chamber
+The Temple
+The Academy, "Shrine of the Stars"
+The Magic Tower · Library
+The Busy Quarter · Shops
+The Dress Shop, "Star Room"
+The Adventurers' Guild
+Bram's Forge
+The Night Tavern · Inn
+Lea's Mansion
+Kailyn's Lodgings
+Luna's Study
+Our manor · my room
+The Academy, "Library of the Stars"
+This building
+ month · outings 
+ left · village fame 
+ · 📜 request in progress
+ Enter 
+⚖️ Trade price board (specialty buying and selling)
+📰 Starlight Capital Newspaper
+📔 Illustrated Growing-Up Diary
+Speak to  (closeness 
+📜 Report the request
+">📜 Take the request: 
+🎒 Sell spoils (
+Speak to  (affection 
+">⚔️ Promise an adventure duel]
+🎣 Go fishing
+🎒 Harvest and fish
+🌱 Tend the garden and flowerbed
+🎒 Sell or gift the harvest
+⛰️ Climb to the lookout
+🐾 Pet ranch · exchange
+ Enter 
+☀️ Return to day
+🌙 Go out for a night walk
+🌠 Wish on a meteor shower
+Other villages · map
+🏠 Return to the manor
+🔒 A firmly closed underground door
+🎴 Enter the private gambling hall (blackjack, poker, baccarat)
+🎴 Open the suspicious underground door
+Building
+ is nearby.
+Under the lantern, through the gap of the unmarked underground door, the sound of shuffling and low laughter leaks out.
+This underground door is shut fast. It seems it will open when the night grows deep.
+Hello! You've come to play in the village again.
+Hello. The village is lively today.
+Welcome. Today is a good day too.
+The villager smiled and waved.
+The villager greeted her gladly.
+The villager bowed politely.
+Say hello
+Exchange greetings
+Greeting them made me feel good!
+It was a short greeting, but my heart warmed.
+Polite greetings were exchanged.
+Ask the village news
+Ask for the village news
+I heard a fun story!
+I heard what has been happening in the village lately.
+She heard the village's news calmly.
+The prince can be met in the square from twelve
+You can talk with the bartender from seventeen
+The magic teacher opens lessons from Intellect 40 or Artistry 30
+You cannot meet them now
+The hill path behind the village
+The pond · fishing spot
+The garden and flowerbed
+The residential quarter
+The castle square
+🔒 The night village
+⛲ The square before the castle
+🎴 The gambling hall
+🎴 The suspicious door
+Back
+where the arrow keys would not answer
+it will not move when pressed
+when it shows on the screen
+Pray at the altar
+Greet the starlight statue
+Look at the starlight crystal
+Light an incense candle
+The incense smoke drifts slowly toward the altar.
+Examine the candlestick
+Wax has hardened layer on layer on the old candlestick.
+Look at the holy water jar
+A point of starlight floats on the water.
+Examine the flowers on the altar
+White flowers bloom even in the altar's shade.
+Sit on the prayer cushion
+Examine the scripture shelf
+A thick prayer book stands there, faded.
+Examine the offering shelf
+A thank-you letter someone left is tucked between the books.
+Stand before the full-length mirror (change outfit)
+Look through the wardrobe
+Choose cloth at the cutting table
+Open the fabric cabinet
+Silk, wool and star-embroidered cloth lie neat by colour.
+Look at the ribbon box
+Ribbons and buttons are sorted into little compartments.
+Light the candle
+The candle by the sewing table lights the thread.
+Look at the flowers on the workbench
+Madame puts fresh flowers out for each customer.
+Sit in the customer's chair
+The backrest supports her waist straight.
+Open the fabric crate
+The new winter cloth is wrapped in paper.
+Search the shelves
+Sign up for a lesson at the lectern
+Spin the globe
+Examine the pile of exercise books
+Unnamed exercise books are stacked neatly.
+Light the classroom lamps
+The lamps were lit early for the evening lesson.
+Sit on the lesson cushion
+Examine the writing tools
+An ink bottle and quill lie in order.
+Look at the window planter
+The leaves lean a little toward the sun.
+Examine the spellbook shelf
+Examine the constellation shelf
+Examine the old-book shelf
+A well-thumbed old book is chained to the shelf.

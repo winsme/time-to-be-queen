@@ -1,0 +1,241 @@
+It was a forgery. She paid not so much a price as a lesson.
+It was fake · Fame -1 · Morals -2
+I'd like to look once more
+Just one more place
+One more look at the shelves
+I'll go back now
+Prince's affection +
+ · bond 
+They talked.
+I'd like to look at one more place
+I'd like to walk a little more
+One more place, if I may
+I'll go home
+That's enough for today
+I'll return to the manor
+She finished the talk and returned.
+She returned to the manor.
+Charm +6
+Strength +6
+Grace +6
+Faith
+Faith +6 · Fatigue -10
+Morals +6
+Intellect +6
+Intellect +5 · Sensitivity +3
+Stamina +8
+Sensitivity +6
+Village fame level up! Fame +
+ · audiences easier and shop discounts wider
+ · shop discounts begin
+ · closeness 
+'s gift: 
+ exclusive event! Fame +1
+ — best friends! 
+ bonus +12 (counts toward the ending too)
+Merchant father -5%
+Merchant best friend -10%
+Merchant close -5%
+Village fame -10%
+Village fame -6%
+Village fame -3%
+Blackjack haggling win -
+Clothes
+Weapons
+Supplies
+Accessories
+📈 Market prices this month: 
+Discount applied: 
+🔮 The merchant father's eye — next month's prices: 
+Spring Festival
+Flower lanterns hang in the square and the fountain turns pink.
+Bouquet contest
+Spring song contest
+Guess the flower's meaning
+Spring flower wreath
+A midsummer night market where lanterns flow like a river.
+Floating lanterns
+Street performance
+Art
+Watermelon eating race
+Lantern fan
+Autumn Harvest Festival
+Sacks of grain and apple cider fill the square.
+Feats of strength
+Cooking contest
+Harvest dance
+Golden wheat ear
+Ice sculpture, campfires and the smell of warm cocoa spread through the square.
+Ice sculpture contest
+Dancing on ice
+Constellation tales
+Snowflake brooch
+It is not a festival month (April, July, October, December)
+Festival events are real mini-games. You can enter once in the festival month, and your stats add a little to the score. Limited items are sold only in festival months.
+ · 
+ bonus. Do well for gold, fame and village fame!
+Entered
+">Enter]
+Limited · 
+" data-act="vboard" data-id="festitem">Buy]
+🏆 Victory! 
+ — she was utterly dominant.
+🥈 Podium! 
+ — she earned the applause.
+ — she did well.
+ — she joined in and had fun.
+ (mini-game 
+ points + 
+ bonus 
+Could not load the mini-game
+Not enough gold (need 
+ bought · 
+Clearing the Forest Bandits
+The instructor says, "Bandits on the forest road are preying on village merchants. Break through the wood on an adventure and I'll see you rewarded."
+Break through the Windwood
+Monsters in the Cave
+Bram strikes iron. "Cave monsters are blocking the ore carts. Break through the cave and I'll repay you in good steel."
+Break through the Crystal Cave
+Treasure of the Desert Ruins
+The merchant whispers. "There is a rumour of treasure in the desert ruins… break through and I'll buy it dear."
+Break through the Desert Ruins
+The Pilgrim's Road
+The priest asks, "Open the old temple's pilgrim road. Break through the temple and I will give you a blessing."
+Break through the Ancient Temple
+Recovering the Relic of Darkness
+The magic teacher says, "A relic in the dark wood is waking dangerously. Break through and bring it back."
+Break through the Dark Wood
+Records of the Snowfield
+The archivist opens a book. "I need the records of the snowfield tower. Please break through the snowfield."
+Break through the Snowfield
+Material for a New Song
+The minstrel takes up his lute. "Show me three performances in the square. I'll make a song of the story."
+Three square performances
+A Basket of Herbs
+The nun asks, "Pray three times at the temple. When the heart gathers, the herbs grow well too."
+Three prayers at the temple
+A Festival with the Prince
+The prince says, "Show well at the next festival. Your story is going round the court too."
+Enter a festival mini-game
+Collecting Night Rumours
+The informant smiles. "Three nights of stargazing and I'll tell you one secret of the night sky."
+Three nights of stargazing
+📜 Request accepted: 
+ (while a request is open you may enter that region one year early)
+📜 Request complete! 
+ — go back and report to: 
+📜 Request progress 
+You have not finished the request yet
+📜 Request done: 
+ affection +
+A bandit's purse of silver
+A fragment of the temple's relic
+A raw crystal
+The ruins' golden mask
+A dark magic stone
+An ice jewel of the snowfield
+A lava core of the volcano
+A star shard of the sky island
+There are no spoils to sell
+🧳 Spoils sold: 
+⚔️ Promised duel! 
+ at the entrance of 
+ against 
+ won · +200G · Fame +1
+ narrowly lost · Fatigue +3
+ (me 
+🎒 Spoils gained: 
+ (can be sold to village merchants)
+🎉 A celebration is being prepared in the village. Go and see!
+ breakthrough celebration! Cheers burst out in the square · Fame +1 · +150G
+📜 Request in progress: 
+) — when done, report to 
+-
+⚔️ Rival promise: 
+ — 
+Enter the region to open the duel
+🎒 Spoils 
+ held — can be sold to village merchants
+They say consumables will cost more next month. Buying now is a gain.
+They say prices will fall next month. Better to put the big shopping off a little.
+They say prices will stay quiet for a while.
+ has something to ask of someone. Go and see.
+ season! Don't miss the mini-games and limited items.
+The next festival is in 
+.
+The night village opens from fifteen, or earlier if she explores a great deal.
+Stargazing in the night village raises sensitivity and eases fatigue. There are secret events now and then.
+You can hear cards being shuffled under the back alley. There is no sign, but the underground door by the lantern is a private gambling hall, they say. Blackjack, poker and baccarat.
+A boss breakthrough celebration will be held in the square!
+The closer you are to a merchant, the better the price for spoils.
+Square performance
+Song and dance for gold and village fame
+Hear rumours
+Market, festival and request news + sensitivity
+Bet gold and face the merchant over rune cards · win for a discount
+Sell spoils
+Sell adventure spoils to a merchant
+Pray
+Fatigue -18 · Faith +2
+Magic lesson
+Intellect +3 · Sensitivity +1 (20G)
+Martial training
+Strength +3 · Stamina +1
+Spar with a rival
+Arrange a match with Kailyn
+Underground alley · blackjack, poker, baccarat · chip counter and tables by stake
+Stargazing
+Sensitivity +3 · Fatigue -8 · secret events
+Back-alley shop
+Rare night-only goods
+A blessing once a month
+The Starlight Temple
+You have already done this in this part. Try again next part
+🙏 Prayer finished · Fatigue -18 · Faith +2
+Not enough for the 20G lesson fee
+🔮 Magic lesson done · Intellect +3 · Sensitivity +1 · -20G
+⚔️ Martial training done · Strength +3 · Stamina +1
+🎤 Square performance done · +
+👂 Rumour: 
+ · Sensitivity +2
+🌌 Stargazing done · Sensitivity +3 · Fatigue -8
+ · ✨ Secret event! She picked up a fallen star shard +120G · Sensitivity +2
+You already have 
+ — a promise is set. Go to that adventure region
+Windwood
+Old Temple
+Dark Wood
+Snowfield
+Volcano
+Sky Island
+ — promise! 
+ Enter the adventure to open the duel
+With rune cards, 
+. Hit, stand, double down or surrender; the dealer stands on 17 or more. 
+A blackjack — 21 on the first two cards — pays 3:2
+ (2:1 at the highest reputation).
+Poker
+A five-card hand duel
+. From one pair to royal straight flush. Read the opponent NPC's 
+face
+ and choose call, raise or fold. Even with a weak hand they will 
+bluff
+. Win and you take the whole pot.
+Baccarat
+Player / Banker / Tie
+: bet on whichever comes nearer 9. If the card total passes 10, subtract 10, and the third-card rule applies automatically. Player 1:1 · Banker 0.95:1 (5% commission) · 
+Tie pays 8:1
+The low table · candle seat
+Boris, the merchant dealer
+An old pilgrim woman
+Laughter under the candles is light. Even a first guest sits here at ease.
+Welcome. The candle seat is for easy play. You changed your chips at the counter, I hope?
+The middle table · lantern seat
+Silas, the informant dealer
+Each time the lantern sways the shadows of the chip stacks grow longer. Players of few words.
+You have taken the lantern seat. Here one look is worth hundreds of chips.
+The high table · black glove seat
+Lucian of the black gloves
+A masked noble
+The black-gloved dealer shuffles without a word. Here one chip is a month's living.
+Welcome to the black glove seat. Only those whose reputation reaches may sit here.

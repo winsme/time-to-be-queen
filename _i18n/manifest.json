@@ -1,0 +1,316 @@
+[
+ {
+  "name": "c01",
+  "n": 199,
+  "chars": 3824,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c02",
+  "n": 155,
+  "chars": 3893,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c03",
+  "n": 115,
+  "chars": 4070,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c04",
+  "n": 212,
+  "chars": 3800,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c05",
+  "n": 216,
+  "chars": 3786,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c06",
+  "n": 296,
+  "chars": 3614,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c07",
+  "n": 202,
+  "chars": 3842,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c08",
+  "n": 134,
+  "chars": 3939,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c09",
+  "n": 227,
+  "chars": 3903,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c10",
+  "n": 193,
+  "chars": 3843,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c11",
+  "n": 179,
+  "chars": 3852,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c12",
+  "n": 172,
+  "chars": 3863,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c13",
+  "n": 210,
+  "chars": 3786,
+  "files": [
+   "game.js"
+  ]
+ },
+ {
+  "name": "c14",
+  "n": 244,
+  "chars": 3713,
+  "files": [
+   "game.js",
+   "village.js"
+  ]
+ },
+ {
+  "name": "c15",
+  "n": 152,
+  "chars": 3917,
+  "files": [
+   "village.js"
+  ]
+ },
+ {
+  "name": "c16",
+  "n": 159,
+  "chars": 3886,
+  "files": [
+   "village.js"
+  ]
+ },
+ {
+  "name": "c17",
+  "n": 189,
+  "chars": 3835,
+  "files": [
+   "village.js"
+  ]
+ },
+ {
+  "name": "c18",
+  "n": 241,
+  "chars": 3767,
+  "files": [
+   "village.js"
+  ]
+ },
+ {
+  "name": "c19",
+  "n": 259,
+  "chars": 3689,
+  "files": [
+   "village.js"
+  ]
+ },
+ {
+  "name": "c20",
+  "n": 275,
+  "chars": 3661,
+  "files": [
+   "interior.js",
+   "village.js"
+  ]
+ },
+ {
+  "name": "c21",
+  "n": 288,
+  "chars": 3666,
+  "files": [
+   "interior.js",
+   "npc_dialog.js"
+  ]
+ },
+ {
+  "name": "c22",
+  "n": 130,
+  "chars": 3969,
+  "files": [
+   "npc_dialog.js"
+  ]
+ },
+ {
+  "name": "c23",
+  "n": 149,
+  "chars": 3908,
+  "files": [
+   "npc_dialog.js",
+   "scenes.js"
+  ]
+ },
+ {
+  "name": "c24",
+  "n": 128,
+  "chars": 3986,
+  "files": [
+   "scenes.js"
+  ]
+ },
+ {
+  "name": "c25",
+  "n": 202,
+  "chars": 3796,
+  "files": [
+   "explore.js",
+   "scenes.js"
+  ]
+ },
+ {
+  "name": "c26",
+  "n": 243,
+  "chars": 3727,
+  "files": [
+   "explore.js"
+  ]
+ },
+ {
+  "name": "c27",
+  "n": 262,
+  "chars": 3703,
+  "files": [
+   "explore.js",
+   "life.js",
+   "living.js"
+  ]
+ },
+ {
+  "name": "c28",
+  "n": 154,
+  "chars": 3892,
+  "files": [
+   "living.js"
+  ]
+ },
+ {
+  "name": "c29",
+  "n": 210,
+  "chars": 3821,
+  "files": [
+   "living.js",
+   "towns_extra.js"
+  ]
+ },
+ {
+  "name": "c30",
+  "n": 214,
+  "chars": 3787,
+  "files": [
+   "stage2.js",
+   "towns_extra.js"
+  ]
+ },
+ {
+  "name": "c31",
+  "n": 304,
+  "chars": 3600,
+  "files": [
+   "stage2.js"
+  ]
+ },
+ {
+  "name": "c32",
+  "n": 142,
+  "chars": 3968,
+  "files": [
+   "stage2.js"
+  ]
+ },
+ {
+  "name": "c33",
+  "n": 158,
+  "chars": 3887,
+  "files": [
+   "stage2.js"
+  ]
+ },
+ {
+  "name": "c34",
+  "n": 199,
+  "chars": 3818,
+  "files": [
+   "early_hook.js",
+   "stage2.js"
+  ]
+ },
+ {
+  "name": "c35",
+  "n": 267,
+  "chars": 3705,
+  "files": [
+   "early_hook.js",
+   "festival.js",
+   "pet.js",
+   "sharecard.js",
+   "street.js"
+  ]
+ },
+ {
+  "name": "c36",
+  "n": 237,
+  "chars": 3740,
+  "files": [
+   "room_fill.js",
+   "sea.js",
+   "street.js",
+   "town_extra.js"
+  ]
+ },
+ {
+  "name": "c37",
+  "n": 11,
+  "chars": 130,
+  "files": [
+   "pixel.js",
+   "town_extra.js"
+  ]
+ }
+]

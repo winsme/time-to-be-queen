@@ -1,0 +1,267 @@
+ 🏠 The first ornament was placed in my room.
+The Starlight Capital Newspaper · Front Page
+View the front page
+What the village calls her · 
+Starlight Capital's New Star
+The child whose name is called in the square
+The Child of the Square
+The child who has only just begun to walk
+ month · what the village calls her 
+The first page is still blank. Do one small thing and a reporter comes running.
+〈Page 1〉 
+ month · Starlight Capital Newspaper
+Other pages
+Starlight Capital Newspaper
+Her path is already decided
+Duel
+Match
+Contest
+Ball
+Poetry contest
+The Knights
+Verna
+Mercenary
+Lowen
+The Gate Watch
+The Ducal House
+Ethan
+Mirelle
+Court Painter
+Me
+Undecided
+This stage's entrants
+ · rival
+Four take the stage. Two semi-finals, then the final. This stage's benchmark score is 
+Semi-final A
+Semi-final B
+Final
+Winner A
+Semi-final A winner
+Winner B
+Semi-final B winner
+A one-on-one duel on stage — whoever takes the other's HP to zero first wins.
+A scoreboard from three judges — the higher total wins.
+Take the final stage
+Take the semi-final stage
+Semi-final
+ win
+ defeated.
+ gave up the stage.
+To the final
+Finish the stage
+Next
+ climbed onto the stage. The crowd holds its breath.
+💥 Special skill
+💗 Recover
+💗 Recover 
+She can recover no more.
+She caught her breath and bound her wounds — Stamina +
+She took a defensive stance. She will block the next attack.
+The special skill missed! The crowd sighs.
+Special skill — 
+'s strike!
+'s cheering — Stamina +
+, the crowd cheers
+'s support strike! +
+'s counter! 
+Impact 
+ rounds — match decided.
+Her stamina gave out first.
+On the harvest festival stage
+The crowd's roar called her name. The stage lights were blinding, but I was smiling. I trembled only as much as I had practised.
+Defeat…
+ — three judges give their scores.
+Kingdom Artist
+Guild Master Craftsman
+Court Noble
+The stage lights came on. The judges raise their scoreboards.
+Beat
+Centre
+Focus on the stage
+Perfect timing! The judge nods.
+That was a good beat.
+A decent stage.
+A little late. But the stage goes on.
+Next judge
+The next judge raises the scoreboard.
+Opponent 
+ — judge 
+'s score 
+Judge total 
+ (tie — rival takes it)
+🏆 Victory
+🥈 Runner-up
+🎗 Entry
+The stage lights gathered on her. The stands rose.
+She reached the final. Half a step apart.
+This stage ended here. She will look to the next.
+Bracket result
+Won the final
+Lost the final
+Lost the semi-final
+ · record 
+Time to Be Queen
+” · age 18
+Age 18 · the last day
+Daughter illustration
+No illustration
+Closeness
+The Best Father
+A Dependable Father
+A Clumsy but Warm Father
+A Busy Father
+Father's Report Card
+Overall 
+Overall rating
+Past run · what remains
+The last scene of a past run
+© 2026 Heukpungdongja (wins1983). All rights reserved.
+🖼️ Hall of Fame · Share card
+💾 Save image
+📤 Share
+Press and hold the image to save
+Drawing the card…
+Daughter
+ · Hall of Fame share card
+Press and hold the image to save it
+There is no record to share yet
+The card could not be drawn.
+TimeToBeQueen_HallOfFame_
+Saving the image
+Time to Be Queen · Hall of Fame
+Crimson Hatchling Dragon
+Martial · Fire
+Breathes flame to melt the enemy's hard defence. Its temper resembles a child with a gift for combat.
+Flame Breath
+Star Fox
+Magic · Charm
+Gathers mana with its starlit tail. It resembles a child whose charm and magic shine.
+Starlight Song
+Silver Wolf Pup
+Adventure · Agility
+Sniffs out hidden treasure and traps. It resembles a child with good agility and a sense of adventure.
+Moonlight Tracking
+Moonlight Owl
+Wisdom · Healing
+Keeps its eyes open at night and guards knowledge. It resembles a child of high intellect.
+Moonlight Healing
+Coral Otter
+Sea · Luck
+Follows the smell of the waves and finds treasure. It can only be befriended in a sea village.
+Coral Wave
+Mountain · Healing
+Appears when the hot-spring steam rises. Wraps the body warm and eases fatigue.
+Mist Bath
+Desert · Sensitivity
+Hears the wind with its large ears on the oasis sand. It can only be befriended in a desert village.
+Sand Step
+Sky · Wisdom
+A small cat that walks between clouds. It shows itself only near the star observatory.
+Cloud Step
+Starlight Unicorn
+Special · Hidden
+Wakes only from the starlight egg in the hidden cave. A familiar that wraps everyone in an aurora.
+Aurora Blessing
+Hatchling
+Growing
+Awakened
+Pet
+ grew into a new form! 
+Wings and light grow in.
+Its body grew a handspan.
+ evolved!
+Today it became 
+ form. It weighed warmer than yesterday, and I was a little proud of that.
+ bond +
+ and
+Owl
+There is no starlight egg
+There is no egg to hatch
+The egg cracked and 
+ was born! 
+ birth!
+The day she met her first familiar
+She heard the egg crack. Something small licked her hand, and that day she felt for the first time that she was not alone.
+That's enough stroking for today. Let's again tomorrow
+ is happy · bond 
+You have already given today's treat
+Not enough silver for a treat (20G)
+'s tasty treat! bond 
+💎 She found a starlight egg! She can hatch it at the manor
+🥚 She found a mysterious egg! She can hatch it at the manor
+'s Flame Breath! Melts the defence and 
+'s Starlight Song — mana +
+, the enemy's spirit broke
+'s Moonlight Tracking — struck the weak spot (+
+, the next attack is more accurate)
+'s Moonlight Healing — Stamina +
+, the wound closes
+'s Aurora Blessing — Stamina +
+, starlight pierced the enemy (-
+Partner pet · mysterious egg — tap to manage
+Partner pet 
+ · bond 
+ / 100 — tap to manage
+The egg glows faintly. They say a familiar resembling the child's own temper will wake.
+🥚 Hatch the egg
+🥚 Mysterious egg × 
+ — hatching swaps with the pet you already keep.
+💎 Starlight egg × 
+ — a special egg from the hidden cave. A hidden familiar wakes.
+A hatched pet follows the daughter through adventures and the village, and helps in battle with its own skill.
+🥚 Mysterious Egg
+✏️ A new name 
+ · up to 10 characters
+" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Pet's new name">
+Save
+Cancel
+The name may be 10 characters of Korean, English or digits. Leaving it empty will not save.
+✏️ Partner pet · naming
+Bond 
+ / 100 · victory support 
+>🤲 Stroke (
+>🍖 Give a treat (20G)
+✏️ Name it
+🥚 Hatch another egg (
+💎 Hatch the starlight egg (
+Friends who grew up together
+">Swap]
+💡 It evolves at bond 28 and 
+, and at 66 to 
+. Filling bond to 100 opens a special title and an ending line.
+🐾 Partner pet
+Please write at least one character for a name
+Named it · 
+\n\nTo the very end, 
+ was beside her. 
+On the brightest night of starlight, two shadows walked at the same pace.
+Small footsteps stayed longer than the sound of a crown.
+ was waiting at the door even on the last day.
+The stray cat
+A cat came out of the alley and sat at her feet. It wraps its tail once and looks up at me.
+🤲 Stroke it
+The cat closed its eyes. A tiny purr stayed at her fingertips.
+A pedlar's taster
+A busy-quarter merchant held out a freshly baked piece of pie and laughed, "You're my first customer today."
+🍴 Take a bite
+It was warm. He would not take money, so she smiled for him instead.
+A note blown by the wind
+A note rolled across the square and stuck to her foot. It looks like someone's shopping list.
+👀 Pick it up and read
+"Two candles, eight silver coins…" and at the end, small: "a ribbon for my daughter".
+A corner musician
+At the corner a minstrel let a phrase loose. Two passers-by slowed a little.
+👏 Applaud
+"Oh, applause is a first. Let's count that as today's payment."
+A seagull
+A gull on the pier railing tilts its head and sweeps her with its eyes. Eyes waiting for something.
+🍞 Share breadcrumbs
+The gull cried once and flew up. The whole pier seemed briefly brighter.
+The smell of grilling fish
+Fish are being grilled at a stall. The owner lifts a fan and says, "Want a bite?"
+🔥 Take a bite
+Hot and salty. And exactly what hunger needed.
+A note wet with water
+A note the waves pushed in sticks at the foot of the railing. The writing is half blurred.
+👀 Unfold and read
+"The next voyage will be…" The rest could not be read. At the end a single star was drawn.

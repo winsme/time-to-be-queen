@@ -1,0 +1,805 @@
+준비됐어요	Ready
+← 저택	← Manor
+걸어서 둘러보세요	Walk around
+마을 지도	Village map
+광장 분수에서 시작합니다. 건물에 다가가면 들어갈 수 있고, 마차 정류장에서 다른 마을로 갈 수 있어요.	You start at the fountain in the square. Walk up to a building to go inside, and the carriage stop takes you to other villages.
+📜 의뢰 · 축제 · 시장	📜 Requests · Festival · Market
+중	Medium
+표준	Standard
+시작 복장 · 	Starting outfit · 
+집 · 	Home · 
+Language / 언어	Language
+의 목표	 goal
+상점 · 양장점과 장신구점	Shop · Boutique and Accessories
+모험	Adventure
+흥정	Haggle
+옷 	Clothes 
+중 · 표준	Medium · Standard
+왕실 알현	Royal Audience
+생각이 깊고 성실한 편	Calm and diligent
+장신구는 머리·얼굴·목에 얹힙니다. 같은 자리에는 하나만 착용할 수 있습니다.	Accessories sit on the head, face or neck. Only one can be worn in the same place.
+의상과 장신구는 결말 판정과 수확제 점수에도 그대로 더해집니다.	Outfits and accessories also count toward the ending check and the harvest festival score.
+베팅금을 걸고, 이기면 할인+회수, 지면 베팅금을 잃고 정가.	Bet gold; win and you get a discount and your stake back, lose and the stake is gone at full price.
+기품이 	grace is 
+기품가 	grace is 
+기품은 	grace 
+기품는 	grace 
+기품을 	grace 
+기품를 	grace 
+도덕성이 	morals is 
+도덕성가 	morals is 
+도덕성은 	morals 
+도덕성는 	morals 
+도덕성을 	morals 
+도덕성를 	morals 
+신앙심이 	faith is 
+신앙심가 	faith is 
+신앙심은 	faith 
+신앙심는 	faith 
+신앙심을 	faith 
+신앙심를 	faith 
+신앙이 	faith is 
+신앙가 	faith is 
+신앙은 	faith 
+신앙는 	faith 
+신앙을 	faith 
+신앙를 	faith 
+지력이 	intellect is 
+지력가 	intellect is 
+지력은 	intellect 
+지력는 	intellect 
+지력을 	intellect 
+지력를 	intellect 
+근력이 	strength is 
+근력가 	strength is 
+근력은 	strength 
+근력는 	strength 
+근력을 	strength 
+근력를 	strength 
+체력이 	stamina is 
+체력가 	stamina is 
+체력은 	stamina 
+체력는 	stamina 
+체력을 	stamina 
+체력를 	stamina 
+매력이 	charm is 
+매력가 	charm is 
+매력은 	charm 
+매력는 	charm 
+매력을 	charm 
+매력를 	charm 
+예술성이 	artistry is 
+예술성가 	artistry is 
+예술성은 	artistry 
+예술성는 	artistry 
+예술성을 	artistry 
+예술성를 	artistry 
+감수성이 	sensitivity is 
+감수성가 	sensitivity is 
+감수성은 	sensitivity 
+감수성는 	sensitivity 
+감수성을 	sensitivity 
+감수성를 	sensitivity 
+피로도이 	fatigue is 
+피로도가 	fatigue is 
+피로도은 	fatigue 
+피로도는 	fatigue 
+피로도을 	fatigue 
+피로도를 	fatigue 
+피로이 	fatigue is 
+피로가 	fatigue is 
+피로은 	fatigue 
+피로는 	fatigue 
+피로을 	fatigue 
+피로를 	fatigue 
+명성이 	fame is 
+명성가 	fame is 
+명성은 	fame 
+명성는 	fame 
+명성을 	fame 
+명성를 	fame 
+골드이 	gold is 
+골드가 	gold is 
+골드은 	gold 
+골드는 	gold 
+골드을 	gold 
+골드를 	gold 
+친밀도이 	closeness is 
+친밀도가 	closeness is 
+친밀도은 	closeness 
+친밀도는 	closeness 
+친밀도을 	closeness 
+친밀도를 	closeness 
+소지금이 	gold is 
+소지금가 	gold is 
+소지금은 	gold 
+소지금는 	gold 
+소지금을 	gold 
+소지금를 	gold 
+지혜이 	wisdom is 
+지혜가 	wisdom is 
+지혜은 	wisdom 
+지혜는 	wisdom 
+지혜을 	wisdom 
+지혜를 	wisdom 
+민첩이 	agility is 
+민첩가 	agility is 
+민첩은 	agility 
+민첩는 	agility 
+민첩을 	agility 
+민첩를 	agility 
+마력이 	mana is 
+마력가 	mana is 
+마력은 	mana 
+마력는 	mana 
+마력을 	mana 
+마력를 	mana 
+용기이 	courage is 
+용기가 	courage is 
+용기은 	courage 
+용기는 	courage 
+용기을 	courage 
+용기를 	courage 
+유대이 	bond is 
+유대가 	bond is 
+유대은 	bond 
+유대는 	bond 
+유대을 	bond 
+유대를 	bond 
+출발	Go
+선택	Choose
+입기	Wear
+입는 중	Wearing
+구매	Buy
+벗기	Take off
+착용	Wear
+착용 중	Wearing
+보유	Owned
+지난달	Last month
+왕성	Royal Palace
+가능	Available
+불가	Unavailable
+완료	Done
+진행	In progress
+닫기	Close
+열기	Open
+저장	Save
+불러오기	Load
+새로 시작	New game
+이어하기	Continue
+별무리 데일리 원피스	Everyday Star-cluster Dress
+저택에서 입는 소박하지만 단정한 원피스. 언제나 입을 수 있다.	A modest, neat dress worn at the manor. Can be worn any time.
+금장식 벨벳 귀족 드레스	Velvet Noble Dress
+아빠 직업 시작 복장 · 금자수·벨벳·레이스가 있는 화려한 중세 귀족 드레스.	Father's starting outfit · A lavish medieval noble dress of gold embroidery, velvet and lace.
+기사 가문의 갑주복	Knight House Armour Dress
+아빠 직업 시작 복장 · 은빛 흉갑과 견갑이 있는 중세 기사복.	Father's starting outfit · A medieval knight's attire with a silver breastplate and pauldrons.
+별자수 마법사 로브	Star-embroidered Mage Robe
+아빠 직업 시작 복장 · 금빛 별자수가 놓인 남보라색 마법사 로브.	Father's starting outfit · A deep violet mage robe with golden constellations.
+실용적인 상인 옷	Practical Merchant Clothes
+아빠 직업 시작 복장 · 가죽 조끼와 동전 주머니가 있는 실용적인 중세 상인 옷.	Father's starting outfit · Practical medieval merchant clothes with a leather vest and coin purse.
+헝겊 패치와 가죽 갑옷	Cloth Patch and Leather Armour
+아빠 직업 시작 복장 · 헝겊 패치·소박한 앞치마에 낡은 가죽 갑옷 조끼와 보호대를 더한 가난한 옷.	Father's starting outfit · Cloth patches and a plain apron with a worn leather armour vest and guards.
+성광의 발키리 갑주	Valkyrie Armour of Holy Light
+날개 장식 견갑과 금장 흉갑, 층층이 흐르는 갑주 스커트. 검을 쥔 손이 가벼워진다.	Winged pauldrons, a gold-trimmed breastplate and a layered armour skirt. The sword hand grows light.
+금빛 꽃잎 드레스	Golden Petal Dress
+꽃잎이 흩날리듯 겹겹이 쌓인 실크 드레스. 서 있는 것만으로 품위가 생긴다.	A silk dress layered like drifting petals. Standing still is enough to look refined.
+별빛 로열 케이프	Starlight Royal Cape
+별자리를 수놓은 남색 케이프와 슬림한 원피스. 먼 길에도 기품이 흐른다.	A navy cape embroidered with constellations and a slim dress. Grace flows even on a long road.
+리조트 세일러 원피스	Resort Sailor Dress
+세일러 칼라와 리본, 하늘거리는 플리츠 스커트의 여름 원피스. 볼레로를 걸쳤다.	A summer dress with a sailor collar, ribbon and flowing pleated skirt, worn with a bolero.
+별빛 마공학 슈트	Starlight Magitech Suit
+흰색과 남색 판금 위로 금빛 선이 흐르는 전신 마공학 슈트. 높은 깃과 긴 소매, 노출 없는 단단한 한 벌. 별의 동력로가 가슴에서 은은히 빛난다.	A full magitech suit with gold lines flowing over white and navy plating. High collar, long sleeves, a firm piece with no exposure. Its star reactor glows softly at the chest.
+왕립 아카데미 제복	Royal Academy Uniform
+남색 재킷에 금빛 브레이드, 체크 플리츠 스커트의 왕립 아카데미 제복. 단정한 리본 타이까지 갖췄다.	A royal academy uniform of navy jacket with gold braid and a check pleated skirt, finished with a neat ribbon tie.
+석양빛 무희 드레스	Sunset Dancer's Dress
+오렌지와 코랄이 겹겹이 물든 실크 드레스. 치맛자락마다 금장 실이 흐르고, 돌 때마다 노을이 따라온다.	A silk dress layered in orange and coral. Gold thread runs through every hem, and the sunset follows her as she turns.
+눈꽃 축제 코트 드레스	Snowflake Festival Coat Dress
+깊은 청록 울 드레스에 흰 털 장식과 금빛 눈꽃 자수, 짧은 케이프까지. 겨울 축제의 주인공이 되는 옷.	A deep teal wool dress with white fur trim, gold snowflake embroidery and a short cape. Clothes that make her the star of the winter festival.
+별빛 궁정 드레스	Starlight Court Dress
+남색과 은빛이 겹겹이 흐르는 궁정 드레스. 치맛자락의 별자리 자수가 걸을 때마다 반짝인다. 나이대마다 자수가 조금씩 달라진다.	A court dress of layered navy and silver. The constellation embroidery on the hem glitters with every step, and changes a little by age.
+별꽃 화관	Starflower Wreath
+들꽃과 작은 별빛 구슬로 엮은 화관. 머리 위에 살짝 얹힌다.	A wreath woven from wildflowers and small starlight beads, resting lightly on the head.
+월광 티아라	Moonlight Tiara
+달빛을 닮은 가느다란 띠와 작은 보석. 궁정에서도 부끄럽지 않다.	A slender band like moonlight with small jewels. Not out of place even at court.
+성운 리본	Nebula Ribbon
+별 실로 짠 리본. 머리카락 한 갈래를 묶는다.	A ribbon woven from star thread, tying back a strand of hair.
+지혜의 안경	Glasses of Wisdom
+얇은 은테 안경. 글씨가 또렷해진다.	Thin silver-rimmed glasses. Letters come into focus.
+진주 목걸이	Pearl Necklace
+작은 진주를 꿴 목걸이. 목선이 단정해진다.	A necklace strung with small pearls. It neatens the neckline.
+별빛 루비 귀걸이	Starlight Ruby Earrings
+귀에서 가느다란 사슬로 떨어지는 루비. 빛이 닿으면 안쪽에서 별이 하나 돈다.	A ruby falling from the ear on a fine chain. When light touches it, a star turns inside.
+왕실 황금 브로치	Royal Golden Brooch
+왕실 문장을 새긴 금빛 브로치. 깃에 달면 어깨가 절로 펴진다.	A golden brooch engraved with the royal crest. Pinned to a collar, the shoulders straighten on their own.
+벨벳 베레모	Velvet Beret
+짙은 자주빛 벨벳 베레모. 살짝 기울여 쓰면 손끝이 근질거린다.	A deep plum velvet beret. Worn at a tilt, her fingers itch to make something.
+나비 머리핀	Butterfly Hairpin
+금장 나비가 앉은 머리핀. 움직일 때마다 날개가 떨린다.	A hairpin with a gold butterfly. Its wings tremble with every movement.
+눈꽃 머리핀	Snowflake Hairpin
+은빛 눈꽃 결정이 반짝이는 머리핀. 겨울 축제 드레스와 잘 어울린다.	A hairpin with a glinting silver snowflake. It suits the winter festival dress.
+별빛 귀걸이	Starlight Earrings
+작은 금별이 사슬 끝에서 흔들리는 귀걸이. 밤하늘을 귀에 단 것 같다.	Earrings with a small gold star swaying at the end of a chain. Like wearing the night sky at her ear.
+초승달 목걸이	Crescent Necklace
+은빛 초승달 펜던트가 달린 목걸이. 별빛 궁정 드레스와 한 벌처럼 어울린다.	A necklace with a silver crescent pendant. It matches the starlight court dress like a set.
+장미 코르사주	Rose Corsage
+붉은 장미와 잎사귀를 엮은 가슴 장식. 무도회 전날 밤에 달면 좋다.	A chest ornament of red roses and leaves. Best worn the night before a ball.
+깊은 청록 울 드레스에 흰 털 장식과 금빛 눈꽃 자수, 짧은 케이프까지. 겨울 축제의 주인공이 되는 한 벌. 나이대마다 모습이 달라진다.	A deep teal wool dress with white fur trim, gold snowflake embroidery and a short cape — the piece that makes her the star of the winter festival. It changes a little by age.
+남색과 은빛이 겹겹이 흐르는 궁정 드레스. 치맛자락의 별자리 자수가 걸을 때마다 반짝인다. 나이대마다 모습이 달라진다.	A court dress of layered navy and silver. The constellation embroidery on the hem glitters with every step. It changes a little by age.
+옷을 갈아입으면 방 안의 모습이 실제로 바뀌고, 능력치가 조금 보정됩니다.	Changing her clothes actually changes how she looks in the room, and slightly adjusts her stats.
+아빠 직업 시작 복장	Father's starting outfit
+베팅을 걸고 상인과 룬 카드 대결. 이기면 이번 달 상점 할인, 지면 베팅을 잃고 정가.	Stake gold and face the merchant at rune cards. Win and this month's shop is discounted; lose and the stake is gone at full price.
+베팅을 걸고 상인과 룬 카드 대결. 이기면 이번 달 상점 할인, 지면 베팅을 잃고 정가.	Stake gold and face the merchant at rune cards. Win and this month's shop is discounted; lose and the stake is gone at full price.
+베팅을 걸고 상인과 룬 카드 대결. 이기면 이번 달 상점 할인, 지면 베팅금을 잃고 정가입니다.	Stake gold and face the merchant at rune cards. Win and this month's shop is discounted; lose and the stake is gone at full price.
+베팅을 걸고 상인과 룬 카드 대결 · 이기면 이번 달 상점 할인, 지면 베팅을 잃고 정가.	Stake gold and face the merchant at rune cards · win and this month's shop is discounted, lose and the stake is gone at full price.
+베팅을 걸고 상인과 룬 카드 대결 · 이기면 이번 달 상점 할인, 지면 베팅금을 잃고 정가.	Stake gold and face the merchant at rune cards · win and this month's shop is discounted, lose and the stake is gone at full price.
+베팅을 걸고 	Stake gold and 
+상인과 룬 카드 대결. 	duel the merchant at rune cards. 
+이기면 	Win and 
+이번 달 	this month 
+상점 할인, 	the shop is discounted; 
+지면 	if you lose, 
+베팅을 잃고 	the stake is gone 
+정가.	at full price.
+베팅을 걸고	Stake gold and
+신비한 알	Mystery Egg
+의 목표	 Goal
+베팅을	Bet
+ 걸고 	 and 
+ 잃고 	is lost, 
+베팅금을 걸고 상인과 룬 카드 대결. 이기면 이번 달 상점 할인, 지면 베팅금을 잃고 정가입니다.	Stake gold and face the merchant at rune cards. Win and this month's shop is discounted; lose and the stake is gone at full price.
+새로 시작하기	New Game
+새로 시작하기 · 가문 유산 계승	New Game · Carry the House Legacy
+← 이전	← Prev
+다음 →	Next →
+엔딩 도감	Ending Collection
+엔딩 도감 · 	Ending Collection · 
+엔딩 도감 · 32종	Ending Collection · 32
+엔딩 도감·업적·칭호·갤러리	ending collection, achievements, titles and gallery
+검과 성문 · 근력·체력	Path of the Blade · Strength + Stamina
+검과 성문 · 근력·체력 · 선물 훈련용 단검	Path of the Blade · Strength + Stamina · Gift: Training Dagger
+무대와 응접실 · 예술성·기품	Stage and Salon · Artistry + Grace
+무대와 응접실 · 예술성·기품 · 선물 작은 하프	Stage and Salon · Artistry + Grace · Gift: Small Harp
+길과 시장 · 감수성·소지금	Roads and Markets · Sensitivity + Gold
+길과 시장 · 감수성·소지금 · 선물 길을 떠날 주머니 (260G)	Roads and Markets · Sensitivity + Gold · Gift: Traveler’s Purse (260G)
+검술 기사의 길	The Path of the Sword Knight
+예술 · 사교의 길	The Path of Art and Society
+모험 · 상인의 길	The Path of Adventure and Trade
+ · 선물 	 · Gift: 
+의 첫 반응	 meets it for the first time
+파트너	Partner
+🤲 쓰다듬기 (#/#)	🤲 Pet (#/#)
+🍖 간식 주기 (20G)	🍖 Feed Treat (20G)
+유대 # / 100 · 승리 지원 #회	Bond # / 100 · Victory Assist #
+ · 지금	 · Current
+· 지금	· Current
+교대	Swap
+새 이름	New name
+✏️ 파트너 펫 · 이름 짓기	✏️ Partner Pet · Name
+이름은 한글·영문·숫자로 10자까지. 비워 두면 저장되지 않습니다.	Up to 10 letters or digits. Saving a blank name is not allowed.
+이름을 한 글자 이상 적어 주세요	Please write at least one letter.
+펫의 새 이름	New partner pet name
+이름을 지었다 · 	Named it · 
+🥚 신비한 알 × # — 부화시키면 이미 기르는 펫과 교대할 수 있다.	🥚 Mystery Egg × # — hatching it lets you swap with the pet you already raise.
+💎 별빛 알 × # — 숨은 동굴에서 얻은 특별한 알. 히든 환수가 깨어난다.	💎 Starlight Egg × # — a rare egg from the hidden cave. A secret beast awakens.
+부화한 펫은 무사수행과 마을에서 딸의 뒤를 따라다니고, 전투에서 고유 스킬로 돕습니다.	A hatched pet follows your daughter through adventures and villages, and helps in battle with its own skill.
+🥚 다른 알 부화 (#)	🥚 Hatch another egg (#)
+💎 별빛 알 부화 (#)	💎 Hatch a starlight egg (#)
+🥚 알 부화시키기	🥚 Hatch the egg
+알이 희미하게 빛난다. 아이의 기질을 닮은 환수가 깨어난다고 한다.	The egg glows faintly. They say a beast that mirrors the child’s nature will hatch.
+💡 유대 28에서 	💡 It grows at bond 28 into 
+파트너 펫 · 신비한 알 — 눌러서 관리	Partner pet · mystery egg — tap to manage
+파트너 펫 	Partner pet 
+🥚 신비한 알	🥚 Mystery Egg
+🐾 파트너 펫	🐾 Partner Pet
+승리 지원 	Victory Assist 
+사설 도박장 내부	Inside the Gambling Den
+전부 환전	Cash Out All
+#판 · #승	# hands · # wins
+#판 #승	# hands · # wins
+#판	# hands
+#칩	# chips
+베팅 # ~ #칩	Bet #–# chips
+연승 기록 #/# · 도전 #회	Win streak #/# · attempts #
+“어서 오세요, 카드꾼님. 오늘은 어느 테이블에 앉으시겠습니까?”	“Welcome, card sharp. Which table will you take today?”
+놀기	Play
+0판 0승	0 hands · 0 wins
+이번 달 매입 #/#개	Bought this month #/#
+ · 품목당 #개 · 마을당 #개	 · # per item · # per village
+남은 매입 품목 # · 마을 # · 이달 #개	Left: # of this item · # in this village · # this month
+#개	#
+1개	1
+2개	2
+3개	3
+이 품목 한도 소진 (품목당 #개)	Limit reached for this item (# per item)
+이번 달 매입 한도 소진 (#개)	Monthly purchase limit reached (#)
+이 마을 한도 소진 (마을당 #개)	Village limit reached (# per village)
+짐칸이 가득 찼습니다 (#칸)	The hold is full (# slots)
+보유 #개	Owned #
+ · 최대 #개	 · Max #
+총 	Total 
+장비 중	Equipped
+ 수량 줄이기	 quantity −
+ 수량 늘리기	 quantity +
+ 구매 수량	 purchase quantity
+고급 영약	Fine Elixir
+고급 영약 	Fine Elixir 
+무기를 바꾸면 전투의 검격과 주문이 함께 강해집니다. 텐트는 무사수행 중 모닥불을 피울 때 한 번씩 씁니다.	Changing your weapon strengthens both her strikes and her spells. A tent is used each time you light a campfire on an adventure.
+모험용품 · 수량을 정해 한 번에 여러 개 살 수 있어요 (수량 1개면 개별구매와 같아요)	Adventure supplies · pick a quantity to buy several at once (a quantity of 1 is the same as buying one).
+전투 중 체력을 #% 회복합니다. · 최대 #개	Restores #% stamina in battle. · Max #
+무사수행 중 모닥불을 피워 기력과 체력을 크게 회복합니다. 한 번 쓰면 사라집니다. · 최대 #개	Light a campfire on an adventure to restore a lot of energy and stamina. Used up after one use. · Max #
+전투 중 기력을 가득 채우고 체력을 절반 회복합니다. · 최대 #개	Fills energy and restores half her stamina in battle. · Max #
+여기에 저장	Save here
+⚜️ 지난 회차 기록 · #회	⚜️ Past Runs · #
+⚜️ 지난 회차 기록	⚜️ Past Runs
+명예의 전당 공유 카드	Hall of Fame Card
+🖼️ 카드	🖼️ Card
+명예의 전당	Hall of Fame
+편지 #통	Letters #
+축제 전적 #승 #패	Festival record: # wins, # losses
+#점	# pts
+🌱 텃밭과 꽃밭	🌱 Vegetable and Flower Beds
+1.5배	1.5×
+#개월 · 함께한 시간 #회 · 대화 #회 · 배움 #회	# months · # together · # talks · # lessons
+@세 ~월 · 외출 #회 남음 · 마을 명성 #	Age @ · ~ · # outings left · village fame #
+이번 달 외출 #회 남음	# outings left this month
+중(표준)	Medium (Standard)
+하(여유)	Easy (Relaxed)
+상(도전)	Hard (Challenging)
+피로가 쌓였습니다	Fatigue has built up
+이번 달 보상은 이미 받았습니다	This month’s reward has already been claimed
+아빠가 물려준 것은 이름이 아니라 저택과 규율이었다.	What her father left was not a name but a manor and its discipline.
+\n\n아빠가 물려준 것은 이름이 아니라 저택과 규율이었다. 그것으로 충분했다.	\n\nWhat her father left was not a name but a manor and its discipline. It was enough.
+카일린	Kailyn
+노희	Nohui
+새로 시작하기	New Game
+새로 시작하기 · 가문 유산 계승	New Game · Carry the House Legacy
+← 이전	← Prev
+다음 →	Next →
+엔딩 도감	Ending Collection
+엔딩 도감 · 	Ending Collection · 
+엔딩 도감 · 32종	Ending Collection · 32
+엔딩 도감·업적·칭호·갤러리	ending collection, achievements, titles and gallery
+검과 성문 · 근력·체력	Path of the Blade · Strength + Stamina
+검과 성문 · 근력·체력 · 선물 훈련용 단검	Path of the Blade · Strength + Stamina · Gift: Training Dagger
+무대와 응접실 · 예술성·기품	Stage and Salon · Artistry + Grace
+무대와 응접실 · 예술성·기품 · 선물 작은 하프	Stage and Salon · Artistry + Grace · Gift: Small Harp
+길과 시장 · 감수성·소지금	Roads and Markets · Sensitivity + Gold
+길과 시장 · 감수성·소지금 · 선물 길을 떠날 주머니 (260G)	Roads and Markets · Sensitivity + Gold · Gift: Traveler’s Purse (260G)
+검술 기사의 길	The Path of the Sword Knight
+예술 · 사교의 길	The Path of Art and Society
+모험 · 상인의 길	The Path of Adventure and Trade
+ · 선물 	 · Gift: 
+의 첫 반응	 meets it for the first time
+파트너	Partner
+🤲 쓰다듬기 ({N}/{N})	🤲 Pet ({N}/{N})
+🍖 간식 주기 (20G)	🍖 Feed Treat (20G)
+유대 {N} / {N} · 승리 지원 {N}회	Bond {N} / {N} · Victory Assist {N}
+ · 지금	 · Current
+· 지금	· Current
+교대	Swap
+새 이름	New name
+✏️ 파트너 펫 · 이름 짓기	✏️ Partner Pet · Name
+이름은 한글·영문·숫자로 10자까지. 비워 두면 저장되지 않습니다.	Up to 10 letters or digits. Saving a blank name is not allowed.
+이름을 한 글자 이상 적어 주세요	Please write at least one letter.
+펫의 새 이름	New partner pet name
+이름을 지었다 · 	Named it · 
+🥚 신비한 알 × {N} — 부화시키면 이미 기르는 펫과 교대할 수 있다.	🥚 Mystery Egg × {N} — hatching it lets you swap with the pet you already raise.
+💎 별빛 알 × {N} — 숨은 동굴에서 얻은 특별한 알. 히든 환수가 깨어난다.	💎 Starlight Egg × {N} — a rare egg from the hidden cave. A secret beast awakens.
+부화한 펫은 무사수행과 마을에서 딸의 뒤를 따라다니고, 전투에서 고유 스킬로 돕습니다.	A hatched pet follows your daughter through adventures and villages, and helps in battle with its own skill.
+🥚 다른 알 부화 ({N})	🥚 Hatch another egg ({N})
+💎 별빛 알 부화 ({N})	💎 Hatch a starlight egg ({N})
+🥚 알 부화시키기	🥚 Hatch the egg
+알이 희미하게 빛난다. 아이의 기질을 닮은 환수가 깨어난다고 한다.	The egg glows faintly. They say a beast that mirrors the child’s nature will hatch.
+💡 유대 28에서 	💡 It grows at bond 28 into 
+파트너 펫 · 신비한 알 — 눌러서 관리	Partner pet · mystery egg — tap to manage
+파트너 펫 	Partner pet 
+🥚 신비한 알	🥚 Mystery Egg
+🐾 파트너 펫	🐾 Partner Pet
+승리 지원 	Victory Assist 
+사설 도박장 내부	Inside the Gambling Den
+전부 환전	Cash Out All
+{N}판 · {N}승	{N} hands · {N} wins
+{N}판 {N}승	{N} hands · {N} wins
+{N}판	{N} hands
+{N}칩	{N} chips
+베팅 {N} {MON} {N}칩	Bet {N}–{N} chips
+연승 기록 {N}/{N} · 도전 {N}회	Win streak {N}/{N} · attempts {N}
+“어서 오세요, 카드꾼님. 오늘은 어느 테이블에 앉으시겠습니까?”	“Welcome, card sharp. Which table will you take today?”
+놀기	Play
+0판 0승	0 hands · 0 wins
+이번 달 매입 {N}/{N}개	Bought this month {N}/{N}
+ · 품목당 {N}개 · 마을당 {N}개	 · {N} per item · {N} per village
+남은 매입 품목 {N} · 마을 {N} · 이달 {N}개	Left: {N} of this item · {N} in this village · {N} this month
+{N}개	{N}
+1개	1
+2개	2
+3개	3
+이 품목 한도 소진 (품목당 {N}개)	Limit reached for this item ({N} per item)
+이번 달 매입 한도 소진 ({N}개)	Monthly purchase limit reached ({N})
+이 마을 한도 소진 (마을당 {N}개)	Village limit reached ({N} per village)
+짐칸이 가득 찼습니다 ({N}칸)	The hold is full ({N} slots)
+보유 {N}개	Owned {N}
+ · 최대 {N}개	 · Max {N}
+총 	Total 
+장비 중	Equipped
+ 수량 줄이기	 quantity −
+ 수량 늘리기	 quantity +
+ 구매 수량	 purchase quantity
+고급 영약	Fine Elixir
+고급 영약 	Fine Elixir 
+무기를 바꾸면 전투의 검격과 주문이 함께 강해집니다. 텐트는 무사수행 중 모닥불을 피울 때 한 번씩 씁니다.	Changing your weapon strengthens both her strikes and her spells. A tent is used each time you light a campfire on an adventure.
+모험용품 · 수량을 정해 한 번에 여러 개 살 수 있어요 (수량 1개면 개별구매와 같아요)	Adventure supplies · pick a quantity to buy several at once (a quantity of 1 is the same as buying one).
+전투 중 체력을 {N}% 회복합니다. · 최대 {N}개	Restores {N}% stamina in battle. · Max {N}
+무사수행 중 모닥불을 피워 기력과 체력을 크게 회복합니다. 한 번 쓰면 사라집니다. · 최대 {N}개	Light a campfire on an adventure to restore a lot of energy and stamina. Used up after one use. · Max {N}
+전투 중 기력을 가득 채우고 체력을 절반 회복합니다. · 최대 {N}개	Fills energy and restores half her stamina in battle. · Max {N}
+여기에 저장	Save here
+⚜️ 지난 회차 기록 · {N}회	⚜️ Past Runs · {N}
+⚜️ 지난 회차 기록	⚜️ Past Runs
+명예의 전당 공유 카드	Hall of Fame Card
+🖼️ 카드	🖼️ Card
+명예의 전당	Hall of Fame
+편지 {N}통	Letters {N}
+축제 전적 {N}승 {N}패	Festival record: {N} wins, {N} losses
+{N}점	{N} pts
+🌱 텃밭과 꽃밭	🌱 Vegetable and Flower Beds
+1.5배	1.5×
+{N}개월 · 함께한 시간 {N}회 · 대화 {N}회 · 배움 {N}회	{N} months · {N} together · {N} talks · {N} lessons
+{AGE}세 {MON}월 · 외출 {N}회 남음 · 마을 명성 {N}	Age {AGE} · {MON} · {N} outings left · village fame {N}
+이번 달 외출 {N}회 남음	{N} outings left this month
+중(표준)	Medium (Standard)
+하(여유)	Easy (Relaxed)
+상(도전)	Hard (Challenging)
+피로가 쌓였습니다	Fatigue has built up
+이번 달 보상은 이미 받았습니다	This month’s reward has already been claimed
+아빠가 물려준 것은 이름이 아니라 저택과 규율이었다.	What her father left was not a name but a manor and its discipline.
+\n\n아빠가 물려준 것은 이름이 아니라 저택과 규율이었다. 그것으로 충분했다.	\n\nWhat her father left was not a name but a manor and its discipline. It was enough.
+카일린	Kailyn
+노희	Nohui
+짐칸 	Hold 
+내력은 	and her family line is 
+베팅 {N} ~ {N}칩	Bet {N}–{N} chips
+일만 시키지 않고 쉬게 해 준 건 최고였어. 이제 내가 아빠를 챙길 차례야. 그동안 고마웠어, 아빠.	Not just work — letting me rest was the best. Now it is my turn to look after you. Thank you for all of it, Dad.
+아빠는 돈은 잘 벌었지만, 나랑 놀아준 시간은 조금 부족했어.	You earned money well, Dad, but we had a little too little time to play.
+바쁜 와중에도 나랑 시간을 내 줘서 고마웠어.	Thank you for making time for me even when you were busy.
+매번 말 걸어 주고 챙겨 줘서 늘 든든했어.	You spoke to me and looked after me every time, and that always made me feel safe.
+말을 조금만 더 걸어 줬으면 했어. 나는 아빠 목소리가 좋아.	I wish you had spoken to me a little more. I like your voice, Dad.
+일만 너무 많이 시켰어. 그땐 조금 힘들었어. …그래도 아빠도 힘들었겠지.	You made me work too much. It was hard then. …But it must have been hard for you too, Dad.
+일만 시키지 않고 쉬게 해 준 건 최고였어.	Not just work — letting me rest was the best.
+아빠가 아팠을 때 내가 간호한 거, 아빠는 기억해? 나는 그날이 제일 어른 같았어.	Do you remember me nursing you when you were ill? That was the day I felt most grown up.
+첫 월급으로 산 목도리, 아직도 아빠 서랍에 있지?	The scarf I bought with my first pay is still in your drawer, isn't it?
+13살 때 내가 스케줄을 바꿨을 때, 믿어 줘서 고마웠어.	Thank you for trusting me when I changed my schedule at thirteen.
+그때 혼난 건 좀 서운했어. 그래도 아빠 말이 맞았어.	Being scolded then hurt a little. Still, you were right, Dad.
+아빠가 드신 내 죽, 짰는데도 다 드셨잖아.	You finished the porridge I made even though it was too salty.
+물수건 네 번 갈아 드린 거, 나는 안 잊었어.	I haven't forgotten changing your towel four times.
+손 잡고 이야기해 준 밤, 아빠 목소리가 아직 기억나.	I still remember your voice from the night you held my hand and told me stories.
+내 일기 몰래 본 건… 아직도 조금 서운해. 그래도 이제 괜찮아.	Reading my diary without asking… I'm still a little hurt. But it's all right now.
+내 일기 몰래 본 거, 사실 알고 있었어. 모른 척해 줬어.	I knew you read my diary, actually. I just pretended not to notice.
+마을 사람들이 아빠 이야기를 하면 나는 조금 자랑스러워.	When the village people talk about you, Dad, I feel a little proud.
+도박장 이야기는… 아빠한테만 하는 거야. 엄마한테는 말하지 마.	The gambling den is… something I only tell you, Dad. Don't tell Mother.
+…고마웠어. 이런 말 잘 안 하는데. 진짜야.	…Thank you. I don't say this often. It's true.
+아빠, 나 아직 아빠가 제일 좋아!	Dad, you're still my favourite!
+아빠, 그동안 고마웠어.	Thank you for everything, Dad.
+어서 오세요.	Welcome.
+촛불 자리는 가볍게 즐기는 곳입니다.	The candle seat is for easy play.
+칩은 교환소에서 바꿔 오셨지요?	You changed your chips at the counter, I hope?
+등불 자리에 앉으셨군요.	So you have taken the lamp seat.
+여기서는 표정 하나가 칩 수백 개 값입니다.	Here a single expression is worth hundreds of chips.
+검은 장갑 자리에 오신 것을 환영합니다.	Welcome to the black glove seat.
+평판이 닿는 분만 앉을 수 있는 테이블입니다.	This is a table only those with the standing may take.
+여긴 블랙잭, 포커, 바카라 세 가지만 합니다.	We only play three games here: blackjack, poker and baccarat.
+먼저 교환소에서 칩을 바꿔 오세요.	Change some chips at the counter first.
+처음 오셨군요.	First time here?
+왕성의 문은 기품과 이름을 봅니다.	The palace gates look at grace and at your name.
+알현은 한 순을 씁니다.	An audience uses one part of the day.
+한 해의 끝을 장식하는 무대입니다.	A stage that crowns the end of the year.
+무술 대회·왕궁 무도회·마법 시험 중 하나를 고르면, 나이대가 끝날 때까지 세 고비를 쫓으며 보상과 라이벌 장면이 이어집니다.	Choose one of a martial tournament, a palace ball or a magic examination, and three hurdles follow until the age range ends, each with rewards and a rival scene.
+마차 정류장에서 다른 마을로 갈 수 있어요.	From the carriage stop you can go to another village.
+이제 내가 아빠를 챙길 차례야.	Now it is my turn to look after you.
+나는 아빠 목소리가 좋아.	I like your voice, Dad.
+말을 조금만 더 걸어 줬으면 했어.	I wish you had spoken to me a little more.
+그동안 고마웠어, 아빠.	Thank you for everything, Dad.
+일만 시키지 않고 쉬게 해 준 건 최고였어. 이제 내가 아빠를 챙길 차례야.	Not just work — letting me rest was the best. Now it is my turn to look after you.
+품목당 {N}개 · 마을당 {N}개	{N} per item · {N} per village
+품목당 {N} · 마을당 {N}	{N} per item · {N} per village
+ · 품목당 {N}개 · 마을당 {N}개	 · {N} per item · {N} per village
+💡 유대 28에서 	💡 It grows at bond 28 into 
+, 66에서 	, at 66 into 
+으로 진화합니다. 유대 100을 채우면 특별한 칭호와 결말 문장이 열립니다.	. Filling bond to 100 opens a special title and an ending line.
+새 이름 	New name 
+새 이름	New name
+지금 {N}자	{N} characters
+✏️ 새 이름 	✏️ New name 
+✏️ 새 이름	✏️ New name
+월 	 
+배정	Assign
+휴식	Rest
+까지 {N}회	{N} more
+배정됨	Assigned
+월 월간 결과 요약	 Monthly Summary
+월간 결과 요약	Monthly Summary
+ 결과 요약	 Results
+ 편성하기	 plan
+은(는) 	moves on 
+으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.	 — the three parts are gathered on one page.
+함께한 시간	Time Together
+대화·다정함	Talk & Warmth
+배움 응원	Lessons Cheered
+쉼의 균형	Rest Balance
+선물·배려	Gifts & Care
+# 2026-12-14 활동 장면(#sceneLayer) 영문 보강 — 스케줄 장면이 다시 보이면서 드러난 빈틈
+알바	Job
+숙련	Skill
+숙련 {N}회 · 다음 단계까지 {N}회	Skill {N} · {N} more to the next level
+숙련 {N}회 · 최고 단계	Skill {N} · max level
+다음 단계까지	more to the next level
+최고 단계	max level
+힘듦	Struggling
+오른쪽 위 버튼으로 장면 건너뛰기	Skip with the button at top right
+장면 건너뛰기	Skip scene
+화면을 눌러 계속	Tap the screen to continue
+피로가 조금 풀렸습니다.	Some of her fatigue has eased.
+알현이 끝나고, 이름이 조금 더 알려졌습니다.	The audience ends and her name is a little better known.
+왕국이 그녀의 이름을 기억합니다.	The kingdom remembers her name.
+다음 무대가 기다립니다.	The next stage awaits.
+다시 이를 갑니다.	She grits her teeth and tries again.
+오늘의 급여 {N}G	Today's pay {N}G
+내 점수 {N}점 · 기준 {N}점	My score {N} · needed {N}
+기준	needed
+라이벌	Rival
+라이벌 · 	Rival · 
+— 휴식과 알바를 번갈아 짜야 하는 기본 난이도.	— The standard difficulty: balance rest and part-time work.
+레아를 이기려면 집중 육성이 필요합니다.	Beating Lea takes focused training.
+
+살핀다	Scan
+도망	Flee
+공격	Attack
+스킬	Skill
+방어	Guard
+아이템	Item
+예고 대응	Guard!
+2페이즈	Phase 2
+약점	Weak
+반감	Resisted
+방어막	Barrier
+선제	Ambush
+치명타!	Critical!
+독	Poison
+화상	Burn
+빙결	Freeze
+기절	Stun
+물리	Physical
+화염	Fire
+빙결	Frost
+번개	Lightning
+성광	Holy
+암흑	Dark
+화염 참격	Flame Slash
+빙결 창	Frost Lance
+번개 연쇄	Chain Lightning
+성광 베기	Radiant Cut
+강타	Heavy Blow
+물어뜯기	Bite
+우렁찬 울부짖음	Loud Howl
+도약 습격	Pouncing Raid
+비수 찌르기	Dagger Stab
+속임수 베기	Feint Slash
+연막	Smoke Screen
+기습 강타	Ambush Strike
+돌주먹 내리치기	Stone Fist
+몸 굳히기	Harden
+대지 강타	Earth Slam
+수액 튀기기	Sap Splash
+빨아들이기	Drain
+몸 터뜨리기	Burst
+창 찌르기	Spear Thrust
+돌 던지기	Rock Throw
+날뛰기	Frenzy
+차가운 손길	Cold Touch
+비명	Wail
+원혼의 저주	Wraith Curse
+대검 베기	Greatsword Slash
+방패 세우기	Shield Up
+돌진 참격	Charging Slash
+녹슨 검 휘두르기	Rusted Sword
+뼈 던지기	Bone Throw
+분쇄 강타	Crushing Blow
+빛의 화살	Light Arrow
+봉인의 사슬	Seal Chains
+주문 폭발	Spell Burst
+할퀴기	Claw
+요술	Hex
+암흑 쐐기	Dark Spike
+불꽃 깨물기	Flame Bite
+달려들기	Lunge
+화염 분출	Flame Burst
+불씨 날리기	Ember Toss
+재안개	Ash Veil
+불기둥	Fire Pillar
+발톱 낙하	Talon Drop
+돌풍	Gust
+급강하	Dive
+빛무리	Light Wisp
+고요한 빛	Calm Light
+심판의 광휘	Judgment Light
+뿔 들이받기	Horn Ram
+숲의 포효	Forest Roar
+돌진 뿔격	Charging Horns
+대리석 주먹	Marble Fist
+봉인 조이기	Tighten Seal
+신전 붕괴	Temple Collapse
+수정 파편	Crystal Shards
+결정 세우기	Raise Crystal
+수정창 폭풍	Crystal Storm
+모래 발톱	Sand Claw
+모래 폭풍	Sandstorm
+왕좌의 심판	Throne's Judgment
+흑검 강타	Blackblade Strike
+그림자 결박	Shadow Bind
+암흑 참격	Dark Slash
+서리 발톱	Frost Claw
+눈보라	Blizzard
+빙룡 강림	Frost Wyrm's Descent
+용암 주먹	Magma Fist
+불의 숨결	Breath of Fire
+화산 분출	Volcanic Eruption
+육익 베기	Six-Wing Slash
+광휘의 창	Spear of Light
+천공의 심판	Sky Judgment
+파멸의 일격	Doom Strike
+파멸의 일격 · 진	Doom Strike · True
+ 준비! 다음 턴 방어로 받아내면 반격할 수 있다.	 is winding up! Guard next turn to strike back.
+ 예고 — 방어!	 incoming — guard!
+ — 기세가 올라간다! 공격이 강해졌다.	 — its power rises!
+ — 몸을 단단히 굳혔다 (방어막 2)	 — hardened its body (barrier 2)
+ — 상처가 아문다 (+	 — its wounds close (+
+ — 기절해 움직이지 못한다!	 — stunned and cannot move!
+ — 화상으로 타들어간다	 — burns in flame
+ — 공격을 흘려냈다! (살피면 확실히 맞힌다)	 — slipped past your attack! (Scan to aim true)
+ — 본모습을 드러낸다! 공격이 거세지고 패턴이 바뀐다.	 — shows its true form! Its attacks harden and its patterns shift.
+ 상태이상으로 피해를 입었다 —	 Status damage —
+ 독이 스며든다	 poisoned
+ 불이 옮겨붙었다	 burning
+ 손이 얼어붙었다 (MP -2)	 hands frozen (MP -2)
+ 몸이 굳었다	 body stiffened
+ 생명을 빨아들인다 (+	 drains life (+
+ 방패로 받아내고 반격했다 (+	 blocked and countered (+
+의 강공격을 흘리고 반격 — 	's heavy blow turned aside — 
+이(가) 쓰러졌다!	 goes down!
+방패를 세우고 숨을 골랐다. (방어 자세 · MP +2)	You raise your shield and catch your breath. (Guard · MP +2)
+물약을 마셨다 — 체력 +	You drink a potion — HP +
+물약이 없다!	No potions left!
+MP가 부족하다	Not enough MP
+이미 충분히 살폈다.	You've already studied it.
+약점은 	Weakness: 
+이다.	.
+뚜렷한 약점이 없다.	No clear weakness.
+ 다음 공격이 노려 맞는다.	 Your next strike will land true.
+의 피해!	 damage!
+의 피해	 damage
+에게 	 on 
+ 전투 승리	Victory
+보스 격파	Boss defeated
+은화 	Silver 
+를 얻었다.	earned.
+이번에는 장비가 떨어지지 않았다.	No equipment dropped this time.
+계속	Continue
+장비 확인	Check gear
+쓰러졌다…	You fall…
+눈앞이 어두워졌다. 누군가 저택까지 데려다준 모양이다.	Everything goes dark. Someone must have carried you home.
+눈을 뜬다	Open your eyes
+가까스로 빠져나왔다 (기력 -3)	You barely escape (stamina -3)
+도망치지 못했다!	You couldn't get away!
+보스에게서는 도망칠 수 없다!	You can't flee from a boss!
+등 뒤에서 덮쳤다! 	Ambush from behind! 
+이(가) 미처 돌아보지 못했다 — 선제공격!	 never saw it coming — first strike!
+이(가) 앞을 막아섰다!	 blocks your path!
+ · 지역 보스	 · Area Boss
+ · 우두머리	 · Leader
+이(가) 	 
+기분이 좋아 보인다	She looks happy
+조금 지쳐 보인다	She looks tired
+몸이 좋지 않아 보인다	She looks unwell
+편안해 보인다	She looks at ease
+아빠! 어서 와요, 기다렸어요!	Dad! You're here — I was waiting!
+아빠! 마침 잘 왔어요!	Dad! Good timing!
+아빠! 나 지금 아빠 생각하고 있었어요!	Dad! I was just thinking about you!
+기분이 아주 좋아요!	I feel really good!
+오늘은 평범한 하루였어요	It was an ordinary day
+그럭저럭 괜찮은 하루였어요	It was a decent enough day
+평온한 하루였습니다	It was a peaceful day
+오늘은 좀 피곤해요…	I'm a bit tired today…
+요즘 조금 지쳐 있어요	I've been a little worn out lately
+요즘은 조금 지쳐 있습니다	I have been a little weary lately
+나 오늘 목이 좀 아파요…	My throat hurts a little today…
+몸이 좀 안 좋아서 누워 있었어요	I was lying down because I didn't feel well
+오늘은 조금 앓아 누워 있었습니다	I was a little unwell today
+아빠는 오늘 어땠어요?	How was your day, Dad?
+아빠는 오늘 어떠셨습니까?	How was your day, Father?
+오늘 하루 어땠어?	How was your day?
+스케줄 짜자	Let's plan the schedule
+이번 달 계획 보여줘	Show me this month's plan
+쉬는 날도 넣어	Put in some rest days too
+ 차림이에요! 어때요?	 — how do I look?
+ 차림이에요. 제가 봐도 괜찮아요.	. I think it looks fine.
+나아갈 수 있습니다 (지금 	
+오늘 어땠어?	How was today?
+지금 어땠어?	How is it now?
+12세부터 나아갈 수 있습니다 (지금 	You can advance from age 12 (now 
+목표를 정하세요	set a goal
+이름을 알리는 해 · 목표를 정하세요	The Year Her Name Travels · set a goal
+첫 무대 · 목표를 정하세요	First Stage · set a goal
+왕관에 닿는 길 · 목표를 정하세요	The Road to the Crown · set a goal
+무술 대회 · 무도회 · 마법 시험 중 선택	Martial Tournament · Royal Ball · Magic Exam
+확인하기	Check
+목표 고르기	Choose a goal
+세 고비 완료	All three milestones met
+달성	Done
+기다리는 일	Waiting
+ · 칸을 눌러 활동을 고르고 	 · tap a slot to choose an activity, then 
+ · 빈 칸은 자유 휴식	 · empty slots become Free Rest
+지난달 편성으로 실행	Run last month's plan
+3개월 연속 편성	3-month plan
+장면	Scenes
+입어보기	Try on
+입어보는 중	Trying on
+미리 입어보기	Preview
+입어보기 그만두기 · 지금 모습으로 돌아가기	Stop the preview · back to the current look
+착용 중	Worn
+이미 만남	Already met
+조건 미달	Locked
+보상	Reward
+단계	Stage
+체중 유지	Weight steady
+체중 +	Weight +
+체중 −	Weight −
+비용 없음	No cost
+몸무게	Weight
+키	Height
+표준	Standard
+체형	Figure
+앓아누움	Bedridden
+건강	Healthy
+알현은 한 순을 씁니다. 단계를 올릴수록 궁정의 문이 넓어지고, 인맥은 특별한 결말의 조건이 됩니다.	An audience takes one part of the month. Each stage opens more of the court, and the connections you make become the condition for a special ending.
+한 순(10일)마다 자동으로 지출되는 식사입니다. 식단은 키와 체중, 체형에도 천천히 영향을 줍니다.	Meals are paid for automatically every part (10 days). The menu slowly shapes her height, weight and figure.
+뒷골목	back alley
+🎩 집사 알프레드	🎩 Alfred the Butler
+집사 · 알프레드	Alfred · Butler
+따뜻한 차 한 잔 부탁해요	May I have a warm cup of tea?
+피로 -9 · 친밀도 +2 (달에 한 번)	Fatigue -9 · Closeness +2 (once a month)
+이번 달은 이미 차를 마셨습니다	You already had tea this month
+아버지의 이야기를 듣는다	Ask about Father
+이달의 조언을 듣는다	Hear this month's advice
+피로·질병·축제·생일·목표를 짚어 드립니다	He reviews fatigue, illness, festivals, birthdays and goals
+오늘 아침 신문이 도착했습니다	The morning paper has arrived
+별빛 왕도 신문 1면 보기	Read the Starlight Capital front page
+← 방으로 돌아가기	← Back to the room
+🍵 차 한 잔	🍵 A Cup of Tea
+🕯️ 아버지 · 옛 가문의 이름	🕯️ Father · The Old Family Name
+🕯️ 아버지 · 성문을 지킨 사람	🕯️ Father · The One Who Guarded the Gate
+🕯️ 아버지 · 별을 읽은 사람	🕯️ Father · The One Who Read the Stars
+🕯️ 아버지 · 여덟 번 바다를 건넌 사람	🕯️ Father · The One Who Crossed the Sea Eight Times
+🕯️ 아버지 · 끝까지 지킨 약속	🕯️ Father · A Promise Kept to the End
+아침 신문을 편다	Open the morning paper
+꾸미기 수첩을 편다	Open the decorating notebook
+비밀섬 별장	Secret Island Cottage
+포근한 침대에 누워 낮잠을 잔다	Lie down for a nap in the cozy bed
+바다 테라스에서 열대 차를 마신다	Drink tropical tea on the sea terrace
+👑 왕자를 별장에 초대한다	👑 Invite the Prince to the cottage
+👑 별장에서의 노을	👑 Sunset at the Cottage
+왕자 · 별빛 왕가의 첫째	The Prince · First of the Starlight Royal House
+이번 달의 별장 초대는 이미 마쳤습니다. 다음 달에 다시 불러 보세요.	You already had this month's invitation. Try again next month.
+친밀도는 왕성 알현과 광장에서의 대화로 쌓입니다.	Closeness grows through royal audiences and talks in the square.
+아직은 이 초대를 건넬 수 없습니다.	You cannot send this invitation yet.
+🏝️ 비밀섬 별장 들어가기	🏝️ Enter the Secret Island Cottage
+🎣 백사장 끝에서 낚시한다	🎣 Fish at the end of the beach
+🏝️ 비밀 산호섬으로 바로 출항	🏝️ Sail straight to the Secret Coral Island
+⛵ 비밀 산호섬으로 바로 출항	⛵ Sail straight to the Secret Coral Island
+저택의 집사 · 알프레드가 맞이합니다	The manor's butler Alfred greets you
+🕯️ 아버지 · 옛 가문의 이름	🕯️ Father · The Old Family Name
+🕯️ 아버지 · 성문을 지킨 사람	🕯️ Father · The One Who Guarded the Gate
+🕯️ 아버지 · 별을 읽은 사람	🕯️ Father · The One Who Read the Stars
+🕯️ 아버지 · 여덟 번 바다를 건넌 사람	🕯️ Father · The One Who Crossed the Sea Eight Times
+🕯️ 아버지 · 끝까지 지킨 약속	🕯️ Father · A Promise Kept to the End
+15세 이상 · 왕자 친밀도 30 이상이면 함께 별장에 올 수 있습니다	You can bring the prince here together once you are 15 or older and his closeness is 30 or more
+현재	Now
+친밀도	Closeness

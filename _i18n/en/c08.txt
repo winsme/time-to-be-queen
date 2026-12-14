@@ -1,0 +1,134 @@
+Adventure through eight regions: Starlight Wood, the Ancient Temple, the Crystal Cave, the Desert Ruins, the Demon Lord's Realm, the Frozen Peaks, the Volcano and the Floating Sky Citadel. Move with the large D-pad, the arrow keys, tapping a square or swiping; the gold dotted line on the minimap is the road to the boss room. ✕ is impassable and ⚠ is a trap, and each region has its own terrain: slipping on ice, sand, heat, wind and limited sight. Defeat the boss or reach 35% explored to break through at the return portal.
+Harvest Festival
+Held in mid-October each year. Enter the martial, arts or beauty contest and your stats decide the placing.
+Battle
+Pressing Spell lets you choose from six elemental spells: Fireball, Ice Lance, Chain Lightning, Light of Healing, Protective Ward and Star Slash. Buying a weapon in the shop makes both your blade and your spells stronger.
+Tent
+Buying a tent in the shop lets her light a campfire during an adventure and recover a lot of energy. Monsters may come at night.
+Night Work
+Night jobs open from seventeen. The pay is very high, but morals and grace suffer and there are risks such as raids and rumours.
+Walking the Village
+Pressing the Village button lets you move Sera yourself around the square, the market, the temple, the tower, the barracks and the night village. You can use the D-pad, swipe or tap to move, and in front of buildings or NPCs the options to enter or speak appear. The "🐎 Other villages · Map" button below takes you to the port, the hot spring, the desert and the sky village.
+Village NPCs
+Talking with the merchant, the minstrel, the prince, the blacksmith, the priest, the magic teacher or the barracks instructor raises closeness. Growing close brings gifts, discounts, exclusive events and stat bonuses, and counts toward the ending.
+Seasonal Festivals
+The April spring festival, the July summer night market, the October harvest festival and the December winter snow festival open only in their own month. The contests are real mini-games, and there are limited items to buy.
+Monthly Events
+One choice event comes every month. Guests, rumours, scenes with rivals and the like change her stats, gold and bonds depending on your choice. You can also let them pass lightly.
+Mid-game Goals
+For each age range — 10–12, 13–15, 16–18 — you choose one goal among a martial tournament, a palace ball and a magic examination. Each of the three hurdles brings a reward and a scene with a rival.
+Five Mini-games
+Archery (a moving target and wind), market haggling blackjack (bet gold and face a merchant over rune cards), rune memory (remember the order), fencing (block the direction and counter) and a cooking contest (recipe order and heat control). Each game pays a reward once a month, and you can practise any time. Open them from Record > Mini-games.
+Market Prices
+Shop prices change every month. A merchant's child sees next month's prices in advance and gets an extra discount. Village fame and closeness with the merchant lower prices, and winning at market haggling blackjack adds a discount for the month.
+Rumours · Requests
+Hear rumours in the square and take requests from NPCs. Requests lead to unlocking adventure regions and boss fights, and the spoils can be sold to village merchants. Beating a boss brings a celebration in the village.
+Night Village
+The night market and back alleys open from fifteen, or earlier if she explores a great deal. There are rare night-only goods, stargazing and secret events. Beneath the back alley hides an unmarked private gambling hall with blackjack, poker (hand ranking, bluffing, reading faces) and baccarat (player, banker or tie, with tie at 8:1). At the chip counter you change game gold (G) into chips and play the low, middle and high tables, building a win streak and a reputation. No real money is involved.
+The autosave and three manual slots are separate. In the save slots of the Record menu you can see the name, age, month and save time, and save, load or delete.
+The schedule's quick plans (Balanced, Focused, Earnings, Recovery) fill all three slots at once, and you can run next month with the same plan or run three months in a row. In Record > Settings you can also choose Show all, Fast or Skip scenes.
+Gallery · Titles
+In the gallery of the Record menu you collect backgrounds, expressions, outfits and ending illustrations. Achieving things unlocks titles, which you can choose on the achievements screen.
+Gambling Endings
+A special ending can also be reached through the gambling hall's reputation, your running wins and losses, and your bond with rivals. Hints for hidden endings open step by step in the ending book.
+On the last day of December at eighteen, her stats and connections bring her to one of 
+ endings. Hints for endings you have not found can be opened step by step in the book.
+If this is your first time, reading this much is enough.
+Your bond with the three rivals. Training together brings you closer and competing drives you apart. At best friends (60 or more) she gives up half a step at the festival; at bad blood (-40 or below) she comes at you harder.
+Letters 
+Letters
+Festival record 
+ wins 
+ losses
+Bonds with rivals
+She has not finished a year yet.
+Missed the harvest festival
+ · Year 
+ years
+Stamina 
+ · Strength 
+ · Intellect 
+Art 
+ · Faith 
+ · Morals 
+ · Sensitivity 
+Her diary · A record of the starlit years
+Achievements 
+ · Achievements bring gold and fame together.
+Her current title is 
+. Tap an unlocked title to change it.
+ months met
+Yet
+Achievements · Titles
+Royal route
+Raise grace, charm and intellect together and complete a royal audience.
+Needs roughly Grace 650, Charm 550, Intellect 450, fame 3 or more and audience stage 3.
+Knight route
+Push strength and stamina to the end.
+Needs roughly Strength 750, Stamina 550 and fame 2 or more.
+Scholar route
+Build on intellect and add sensitivity.
+Needs roughly Intellect 750 and Sensitivity 350.
+Clergy route
+Build faith and morals together.
+Needs roughly Faith 750 and Morals 550.
+Art route
+Dig deep into artistry and sensitivity.
+Needs roughly Artistry 700 and Sensitivity 450.
+Art · Society route
+Raise artistry and charm together.
+Needs roughly Artistry 520 and Charm 380.
+Royal connections route
+Keep going to audiences and build grace and fame.
+Needs audience stage 2 or more, roughly Grace 450 and fame 4.
+Court service route
+Raise grace and morals steadily.
+Needs roughly Grace 600 and Morals 480.
+Merchant route
+Focus on gathering money.
+Simply finish with 6,000G or more.
+Adventure route
+Raise strength and sensitivity and make her name through adventures.
+Needs roughly Strength 450, Sensitivity 380 and fame 1.
+Swordsman route
+Build on strength and support it with stamina.
+Needs roughly Strength 520 and Stamina 300.
+Teaching route
+Raise intellect and morals together.
+Needs roughly Intellect 400 and Morals 300.
+Raise strength and stamina in balance.
+Needs roughly Strength 400 and Stamina 350.
+Raise intellect steadily.
+Roughly Intellect 420 is enough to reach it.
+Society route
+Raise charm and grace together.
+Needs roughly Charm 380 and Grace 300.
+An ending that needs rest
+This is the ending reached by leaving fatigue alone too long.
+Fatigue 80 or more, stamina 45 or less, or falling ill in the last winter will do it.
+Ordinary days
+An ending met with no special conditions.
+If no other ending's conditions are met, this is the one.
+Night route
+Build up night work and rumours while morals fall. Charm matters.
+Needs morals 30 or less, eight or more night jobs, roughly Charm 420 and 3 rumours.
+Chancellor route
+Bring together intellect, grace, audiences and statecraft.
+Needs Intellect 700, Grace 520, audience stage 3, fame 5 and intermediate statecraft or better.
+Bond with the prince route
+Build a deep bond with the prince and raise grace and charm.
+Needs roughly the prince's affection 70, Grace 480 and Charm 520.
+Alchemy route
+Needs intellect, sensitivity and advanced alchemy lessons.
+Needs roughly Intellect 720, six alchemy lessons and Sensitivity 300.
+Legendary adventure route
+Defeat the bosses of many regions and raise strength and sensitivity.
+Needs four or more regions cleared, roughly Strength 560 and Sensitivity 420.
+Gambling route · hidden ending
+Build your reputation to the top in the underground hall of the night village and finish while ahead.
+Needs gambling-hall reputation 110 (Legendary Gambler) or more, 30 or more games and a positive running total.
+Become a guest of honour at the hall, with both money and charm.
+Needs gambling-hall reputation 60 or more, 8,000G or more and roughly Charm 380.
+This is the ending reached by losing heavily at the hall and finishing empty-handed.
+30 or more games, a running loss of 3,000 chips or more, and finishing with 800G or less.
+Rival route

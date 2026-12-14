@@ -1,0 +1,210 @@
+Under the lamps the stack of chips glittered. Tonight's contest starts now.
+Say she will only watch tonight
+Just reading the faces of the big players was a lesson.
+Politely decline and go home
+Morals · Grace ↑ · Fatigue ↓
+"One who knows when to stop is the true gambler." The dealer bowed.
+Rumours at the Table
+Word came that her nickname was going around the underground salon. The story was not of the hands she won but of the hand she folded.
+Enjoy the rumour and play one more hand
+Charm ↑ · gambling-hall reputation ↑ · Fatigue ↑
+Onlookers gathered. Her nickname grew firmer tonight.
+Go and find where the rumour came from
+Sensitivity · Intellect ↑
+The source was a noble who had lost to her. Knowing it felt hollow.
+Quietly cash in her chips and leave
+Morals ↑ · Gold ↑
+The coins at the counter sounded cheerful. That was enough for today.
+Lea's Fan
+In the corridor of the ballroom Lea closed her fan and spoke. "I'll be looking forward to the next stage. …That dress suits you."
+Smile and return the compliment
+Charm · Grace ↑ · closer to Lea
+Lea's eyes went round for a moment. "…Hmph, you have a way with words." Her ears were a little red.
+Answer, "See you on the next stage"
+Grace ↑ · rivalry ↑
+Lea smiled. "Very well. I'll make you regret saying that."
+Bow as etiquette requires and pass by
+It was a bow with nothing to find fault in. Lea watched her over the fan for a long while.
+Lea's Trouble
+Lea was sitting alone on a garden bench. The shoulders that were always so proud hung a little low today. "…It's nothing."
+Sit beside her and stay quietly
+Sensitivity ↑ · closer to Lea
+After a while Lea said quietly. "…Thank you. This is the first time for something like this."
+Offer her a cup of tea
+Lea wrapped both hands around the cup. "No one at the ducal house does this for me."
+Pass by as if she had not seen
+For someone with that much pride, that may be the kindness.
+Kailyn's Wooden Sword
+In the training yard Kailyn tossed her a wooden sword. "Take it. No going easy today."
+Accept the fencing match
+Fencing mini-game · match against Kailyn
+She took the wooden sword and faced her. Kailyn's eyes shone.
+Practise the basic stance together
+Strength · Stamina ↑ · closer
+"Your stance isn't bad." Kailyn's praise was always short.
+Back off, saying next time
+"Scared?" Kailyn laughed and lowered her wooden sword.
+Kailyn's Wound
+There was a graze on the back of Kailyn's hand. She waved it as if it were nothing. "I get these every day."
+Wrap it with a handkerchief
+Morals ↑ · closer
+Kailyn started to pull her hand away and stopped. "…I'm not used to this sort of thing."
+Joke, "Don't lose next time"
+Charm ↑ · closer
+Kailyn laughed out loud. "All right, I'll remember that."
+Ask about her training methods
+Strength ↑
+Kailyn, delighted, showed her the stances one by one.
+Luna's Question
+In the library Luna pushed a book across to her. "Can you solve this? It was on the tower examination."
+Show her skill with rune memory
+Rune memory mini-game · match against Luna
+Luna pushed up her glasses. "Good. Let's begin."
+Put their heads together and solve it
+Intellect · Sensitivity ↑ · closer
+When the answer came out Luna nodded slightly. "…Faster than alone."
+Say honestly that it is difficult
+Luna explained the solution with unexpected kindness.
+Luna's Star
+Under the night sky Luna pointed at a star. "Do you know that one's name? …I could teach you."
+Learn the star's name
+Luna's voice only speeded up a little when she talked about stars.
+Tell her a story woven around the star
+Artistry · Charm ↑ · closer
+Luna closed her book. "…I've never heard that story. Go on."
+Say it is cold and go in first
+Luna stayed alone and finished counting the stars.
+ · Gold is 
+G short
+Let it pass (Fatigue -3)
+Month's event · 
+Month's Event
+ — let it pass.
+.\n\nShe decided to let today pass quietly. Fatigue -3
+ — faced the alliance of five.
+ — went out to the square.
+Read the moving target and the wind and shoot at the right moment. Five arrows.
+The target moves left and right. 
+Shoot
+Press it and the arrow flies, pushed sideways by the wind shown. The nearer the centre, the higher the score. Higher stamina slows the target a little.
+Market Haggling Blackjack
+One round of rune-card blackjack with a merchant. Place a bet: win for a discount and your money back, lose for your bet and full price.
+Bet gold (G) and use sword, cup, coin and staff rune cards to get 
+as close to 21 as you can
+. Going over 21 loses as a bust, and the merchant stands on 17 or more. You can hit, stand, double down or surrender, and a blackjack — 21 on the first two cards — brings a big discount. Win: discount plus your bet back and a prize. Lose: your bet and full price. Draw: your bet back. A merchant father adds a 3% bonus to the discount!
+Rune Spell Memory
+Memorise the order in which the runes glow and press them the same way. Three rounds, each longer.
+Watch the order as the runes light one by one. When it ends, press them in the same order. One mistake ends that round. Higher intellect slows the glowing a little.
+Read the direction of your opponent's attack and block it, then counter. Eight exchanges.
+Watch which way your opponent leans and press 
+Block the same way
+. If you block, the 
+Counter
+ button lights up. The faster you counter, the higher the score. Higher strength gives you more reaction time.
+Memorise the recipe order, add the ingredients and finish by timing the heat.
+The recipe shows briefly and is hidden. Press the ingredients 
+in order
+, and at the end stop the moving heat needle in the green band. Higher sensitivity shows the recipe longer.
+Short games to enjoy at festivals, the market and the training yard. 
+Each game rewards once a month
+ only, and you can practise any time. Higher stats make the games a little easier.
+Best 
+ points · 
+rank
+No record yet
+Reward available this month
+Reward taken this month · practice available
+Recent record
+🎲 Mini-games · Goals
+You are entering as a festival event. Your score decides the festival reward.
+A challenge that came from this month's event.
+ — a match with her. Do well and your bond grows closer.
+You can take this month's reward.
+You have already taken this month's reward. Practise for a record.
+ — start
+She decided to stop for today. She can try again next time.
+Shop prices this month -
+% off!
+The shop is at full price this month · money left 
+Village fame +
+ — bond +
+Saved as a practice record. You can take the reward again next month.
+Mini-game
+ points (
+ rank)
+Perfect work!
+Excellent!
+Well done
+Not quite
+You can do better next time
+ points — 
+Best record 
+ points · total 
+Once more (practice)
+Finish
+Read the wind and shoot when the target is in the centre
+🏹 Shoot
+No wind
+Wind → 
+Wind ← 
+Arrows 
+Score 
+Record 
+Aim for the first shot
+Aim
+🎯 Dead centre! A perfect shot!
+Excellent! Right near the centre
+A good shot
+Hit the target
+Just barely hit
+Missed… watch the wind
+ points)
+Arrow record 
+ — your eye for the wind has grown.
+Next arrow. The wind has changed
+Sword
+Cup
+Coin
+Staff
+Jack
+Knight
+King
+Ace
+" alt="Merchant">
+Haggling with the market merchant
+"Let's settle the price with rune cards, young lady. Make 21 and you pay less and get your bet back. Lose, and the bet is mine and the price is full."
+An ace is 1 or 11 · face cards are 10 · the merchant stands on 17 or more
+21 on your first two cards is a 
+blackjack
+ — the discount becomes 1.5 times
+Practice coins
+Bet
+Win for a discount of 
+ (merchant father +3%)
+You have already taken this month's reward. This is a practice round, so money and discounts do not change.
+Gold 
+ · bet up to 
+G. Win: your bet back plus the same amount. Draw: your bet back.
+Sensitivity's hint
+ — shows how many high cards remain.
+G bet, take a card
+Reset bet
+Both blackjack…!
+Blackjack! Your first two cards make 21!
+The merchant's blackjack…!
+The merchant's first card is 
+. Hit or stand?
+Tens left: about 
+Blackjack 21
+ bust
+ (soft)
+Bet 
+ (doubled)
+Practice round
+Over 21 busts and loses
+Merchant (dealer)
+🂡 Hit (take a card)
+✋ Stand (stop)
+>⚖️ Double down]
+Double the bet · one card only
+>🏳️ Surrender]

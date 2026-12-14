@@ -1,0 +1,3042 @@
+[
+ {
+  "file": "game.js",
+  "ko": "상점 &gt; 모험 탭에서 회복 물약·휴대용 텐트·고급 영약을 한 번에 여러 개 살 수 있습니다. −/+ 버튼이나 숫자를 직접 입력해 수량을 정하면 총 가격과 소지금으로 살 수 있는 최대 개수가 함께 표시됩니다.",
+  "en": "Shop &gt; 모험 탭 at Healing Potion·Portable Tent·Fine 영약을 한 번에 여러 개 살 수 있습니다. −/+ 버튼이나 숫자를 직접 입력해 수량을 정하면 총 가격과 Gold으로 살 수 있는 Maximum 개수가 함께 표시됩니다."
+ },
+ {
+  "file": "festival.js",
+  "ko": "<div class=\"fest-hp\"><span>나</span><div class=\"fest-gauge\"><b id=\"fsMe\"></b></div><span id=\"fsMeN\">0</span></div>",
+  "en": "<div class=\"fest-hp\"><span>나</span><div class=\"fest-gauge\"><b id=\"fsMe\"></b></div><span id=\"fsMeN\">0</span></div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "<div style=\"font-family:var(--font-num,monospace);font-size:10px;color:#b9a888;margin:2px 0 4px\">장착 중</div>",
+  "en": "<div style=\"font-family:var(--font-num,monospace);font-size:10px;color:#b9a888;margin:2px 0 4px\">Equip] 중</div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "<div style=\"font-family:var(--font-title,serif);font-size:13px;color:#ffe6a8\" id=\"pxbFoeName\">적</div>",
+  "en": "<div style=\"font-family:var(--font-title,serif);font-size:13px;color:#ffe6a8\" id=\"pxbFoeName\">적</div>"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "<p class=\"sheet-note\">산지에서 사서 <b>다른 마을</b>에서 파는 교역입니다. 값은 달마다 바뀌고, 그 마을이 그 물건을 얼마나 찾는지에 따라 오르내립니다. ",
+  "en": "<p class=\"sheet-note\">Buy where it is made and sell in <b>another village</b> at 파는 교역. 값은 달마다 바뀌고, 그 Village이 그 물건을 얼마나 찾는지에 따라 오르내립니다. "
+ },
+ {
+  "file": "game.js",
+  "ko": "<canvas class=\"mini-canvas\" id=\"arCanvas\" width=\"640\" height=\"360\" aria-label=\"활쏘기 과녁\"></canvas>",
+  "en": "<canvas class=\"mini-canvas\" id=\"arCanvas\" width=\"640\" height=\"360\" aria-label=\"Archery 과녁\"></canvas>"
+ },
+ {
+  "file": "village.js",
+  "ko": "<div class=\"bj-line\" style=\"margin:2px 0 0\">에이스 1 또는 11 · 그림 카드 10 · 히트/스탠드/더블 다운/항복(반환 ",
+  "en": "<div class=\"bj-line\" style=\"margin:2px 0 0\">Ace 1 또는 11 · 그림 카드 10 · 히트/스탠드/더블 다운/Surrender(반환 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "\"열 살이면 처음으로 스스로 묻는 나이야. 나는 뭐가 될까. 어디로 갈까. 누구와 갈까.\\n한 가지만 골라 봐. 오늘의 대답이 네 첫 소절이 될 테니.\"",
+  "en": "\"열 살이면 처음으로 스스로 묻는 나이야. 나는 뭐가 될까. 어디로 갈까. 누구와 갈까.\n한 가지만 골라 봐. 오늘's 대답이 네 첫 소절이 될 테니.\""
+ },
+ {
+  "file": "game.js",
+  "ko": "<p class=\"sheet-note\" style=\"margin-top:8px\">이야기와 그림, 음악은 모두 이 게임을 위해 새로 만든 것입니다.</p>",
+  "en": "<p class=\"sheet-note\" style=\"margin-top:8px\">Story]와 그림, 음악은 모두 이 게임을 위해 새로 만든 것.</p>"
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": "<div class=\"sheet-btns\"><button class=\"go wide\" data-t2s=\"buy\">📜 1,500G에 사들인다 (보유 ",
+  "en": "<div class=\"sheet-btns\"><button class=\"go wide\" data-t2s=\"buy\">📜 1,500G에 사들인다 (Owned "
+ },
+ {
+  "file": "village.js",
+  "ko": "<div class=\"row\"><div class=\"ico\">📜</div><div class=\"txt\"><div class=\"nm\">새 의뢰: ",
+  "en": "<div class=\"row\"><div class=\"ico\">📜</div><div class=\"txt\"><div class=\"nm\">새 의뢰: "
+ },
+ {
+  "file": "village.js",
+  "ko": "<div class=\"row\"><div class=\"ico\">📜</div><div class=\"txt\"><div class=\"nm\">의뢰: ",
+  "en": "<div class=\"row\"><div class=\"ico\">📜</div><div class=\"txt\"><div class=\"nm\">의뢰: "
+ },
+ {
+  "file": "village.js",
+  "ko": "<div class=\"row\"><div class=\"ico\">🎒</div><div class=\"txt\"><div class=\"nm\">전리품 ",
+  "en": "<div class=\"row\"><div class=\"ico\">🎒</div><div class=\"txt\"><div class=\"nm\">전리품 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<button class=\"pq\" data-act=\"fun\" data-id=\"repeatRun\">지난달 편성으로 바로 실행</button>",
+  "en": "<button class=\"pq\" data-act=\"fun\" data-id=\"repeatRun\">Last month's plan]으로 바로 Run</button>"
+ },
+ {
+  "file": "game.js",
+  "ko": "<button class=\"btn btn-main wide plan-run\" data-act=\"locked\" data-lock=\"골드가 ",
+  "en": "<button class=\"btn btn-main wide plan-run\" data-act=\"locked\" data-lock=\"Gold가 "
+ },
+ {
+  "file": "explore.js",
+  "ko": "<p class=\"rg-note\">장착하면 능력치에 실제로 반영됩니다. 감정하지 못한 장비는 이름과 성능이 가려져 있습니다.</p>",
+  "en": "<p class=\"rg-note\">Equip]하면 Stats에 실제로 반영됩니다. Unappraised Gear는 이름과 성능이 가려져 있습니다.</p>"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "</div><p class=\"sheet-note\" style=\"margin-top:2px\">지금 고르지 않으면 이달 말에 ",
+  "en": "</div><p class=\"sheet-note\" style=\"margin-top:2px\">Right now 고르지 않으면 이달 말에 "
+ },
+ {
+  "file": "village.js",
+  "ko": ">🏳️ 항복<small style=\"display:block;font-size:10px;font-weight:400\">칩 ",
+  "en": ">🏳️ Surrender]<small style=\"display:block;font-size:10px;font-weight:400\">칩 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div class=\"lines\" style=\"margin-top:8px\"><span class=\"pill\">왕자 호감 ",
+  "en": "<div class=\"lines\" style=\"margin-top:8px\"><span class=\"pill\">The Prince 호감 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 톤</b>으로 말해요. 10세는 높고 밝고 경쾌하게, 나이가 들수록 조금씩 낮아지고 차분해집니다.</div></div>",
+  "en": " 톤</b>. At ten it is high, bright and light; as she grows it lowers and settles.</div></div>"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "<p class=\"sheet-note\">아직 이 이야기를 들을 만큼 가까워지지 않았습니다.<br>필요한 것 · 친밀도 ",
+  "en": "<p class=\"sheet-note\">You are not yet close enough to hear this story.<br>필요한 것 · Closeness "
+ },
+ {
+  "file": "village.js",
+  "ko": "<p class=\"mini-note\">칩이 부족합니다. 교환소에서 게임 돈(G)을 칩으로 바꿔 오세요. (보유 칩 ",
+  "en": "<p class=\"mini-note\">칩이 부족합니다. 교환소 at 게임 돈(G)을 칩으로 바꿔 오세요. (Chips held "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " 별빛 광장에서 빛나는 알을 주웠습니다. 신전의 사제는 \"빛을 품은 아이는 밤에 길을 잃지 않는다\"고 말했습니다. ",
+  "en": " Starlight 광장 at 빛나는 알을 주웠습니다. The Temple's The Priest는 \"빛을 품은 A child는 밤에 길을 잃지 않는다\"고 말했습니다. "
+ },
+ {
+  "file": "village.js",
+  "ko": "<button class=\"den-sub\" id=\"denCashLeave\">칩 환전하고 나가기</button>",
+  "en": "<button class=\"den-sub\" id=\"denCashLeave\">Chips 환전하고 Leave</button>"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "<button type=\"button\" data-op=\"up\" aria-label=\"위\">▲</button>",
+  "en": "<button type=\"button\" data-op=\"up\" aria-label=\"위\">▲</button>"
+ },
+ {
+  "file": "game.js",
+  "ko": "\\\"우리 가문은 왕의 대관식에서 촛불을 들던 집안이란다.\\\" 딸은 처음 듣는 이름을 조용히 따라 불렀다.",
+  "en": "\\\"우리 house은 왕's 대관식 at Candle을 들던 집안이란다.\\\" 딸은 처음 듣는 이름을 조용히 따라 불렀다."
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n마을 사람들은 그녀의 이름을 오래 기억했다. 광장의 분수 앞에서는 지금도 그녀 이야기가 오간다.",
+  "en": "\n\nA Villager들은 그녀's 이름을 오래 Memories했다. 광장's Fountain 앞에서는 지금도 그녀 Story가 오간다."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "손바닥만 한 알이었다. 껍질 안에서 아주 작은 심장이 뛰는 소리가 났다.\\n\"너도 아직 혼자인 거야?\"",
+  "en": "손Floor만 한 알이었다. 껍질 안 at 아주 작은 심장이 뛰는 소리가 났다.\n\"너도 Not yet 혼자인 거야?\""
+ },
+ {
+  "file": "game.js",
+  "ko": "<div class=\"pace-row\" role=\"group\" aria-label=\"장면 진행 속도\">",
+  "en": "<div class=\"pace-row\" role=\"group\" aria-label=\"장면 Progress 속도\">"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "<div class=\"sub\">벽지·바닥·조명과 가구·트로피·기념품으로 저택의 방을 꾸밉니다 (배치 ",
+  "en": "<div class=\"sub\">Wallpaper·Floor·Lighting과 Furniture·Trophies·Keepsakes으로 저택's 방을 꾸밉니다 (Place "
+ },
+ {
+  "file": "game.js",
+  "ko": "<p class=\"sheet-note\">왕성의 문은 기품과 이름을 봅니다. 알현은 한 순을 씁니다. ",
+  "en": "<p class=\"sheet-note\">왕성's 문은 Grace과 이름을 봅니다. Audience은 한 순을 씁니다. "
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n몰락한 가문의 이름은 그날 다시 불렸다. 아빠는 오래된 문장이 새겨진 은식기를 닦아 두었다.",
+  "en": "\n\n몰락한 house's 이름은 그날 Again 불렸다. Dad는 오래된 문장이 새겨진 은식기를 닦아 두었다."
+ },
+ {
+  "file": "game.js",
+  "ko": "<br>목표는 이 나이대가 끝날 때까지 이어지고, 고비를 넘을 때마다 골드·명성·친밀도가 옵니다. ",
+  "en": "<br>goal는 이 나이대가 끝날 때까지 이어지고, 고비를 넘을 때마다 Gold·Fame·Closeness가 옵니다. "
+ },
+ {
+  "file": "game.js",
+  "ko": " 이야기를 나눕니다. 대화는 시간을 쓰지 않지만, 한 순간에 세 번까지만 마음이 움직입니다.</p>",
+  "en": " Story를 나눕니다. Talk는 Time을 쓰지 않지만, 한 순간에  yrs, 번까지만 마음이 움직.</p>"
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n궁정의 늙은 시종이 그녀의 성을 듣고 잠시 멈춰 섰다. \\\"그 가문의 아이가 아직 있군요.\\\"",
+  "en": "\n궁정's 늙은 Jack이 그녀's 성을 듣고 잠시 멈춰 섰다. \\\"그 house's A child가 Not yet 있군요.\\\""
+ },
+ {
+  "file": "game.js",
+  "ko": "\\\"한때는 이 방에 초대받은 귀족들이 가득했지. 지금은 둘이지만 예법은 그대로 남아 있단다.\\\"",
+  "en": "\\\"한때는 이 방에 초대받은 귀족들이 가득했지. Her voice right now: 둘이지만 Etiquette은 그대로 남아 있단다.\\\""
+ },
+ {
+  "file": "game.js",
+  "ko": " 해마다 <b>4월과 10월</b>, 두 번의 무대가 열립니다. 이번 무대의 기준 점수는 <b>",
+  "en": " 해마다 <b>April and October</b>, two stages open. The benchmark for this stage is <b>"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "<div class=\"sub\">레아·카일린·루나·마리나·유나·자히라·에델 — 각 3장 · 지금 ",
+  "en": "<div class=\"sub\">Lea·Kailyn·Luna·Marina·Yuna·Zahira·Edel — 각 3 chapter · 지금 "
+ },
+ {
+  "file": "game.js",
+  "ko": "이(가) 잠시 숨을 삼키더니, 이내 고개를 숙였다. \"…다음엔 이대로 두지 않아. 축하해, ",
+  "en": " is short by 잠시 숨을 삼키더니, 이내 고개를 숙였다. \"…Next엔 이대로 두지 않아. 축하해, "
+ },
+ {
+  "file": "village.js",
+  "ko": "<p class=\"dp-sub\" style=\"margin:6px 0 2px\">상대 패 · ",
+  "en": "<p class=\"dp-sub\" style=\"margin:6px 0 2px\">Opponent 패 · "
+ },
+ {
+  "file": "living.js",
+  "ko": "<div class=\"lv-chip\"><span>🗣️</span><div><b>마을 소문 ",
+  "en": "<div class=\"lv-chip\"><span>🗣️</span><div><b>Village 소문 "
+ },
+ {
+  "file": "game.js",
+  "ko": "G). 수강료가 낮은 활동으로 바꾸거나 아르바이트를 먼저 넣어 주세요\">한 달 실행 · ",
+  "en": "G). 수강료가 낮은 활동으로 바꾸거나 Part-time work를 먼저 넣어 주세요\">Run Month · "
+ },
+ {
+  "file": "village.js",
+  "ko": "<div class=\"sub\">밤 마을 뒷골목 지하 · 블랙잭·포커·바카라 · 보유 칩 ",
+  "en": "<div class=\"sub\">Back Alley of the Night Village 지하 · blackjack·Poker·Baccarat · Chips held "
+ },
+ {
+  "file": "village.js",
+  "ko": "</b><span>“21에 가깝게 만드세요. 저는 17 이상에서 멈춥니다. 블랙잭이면 ",
+  "en": "</b><span>“as close to 21 as you can 만드세요. 저는 17 or more at 멈춥니다. blackjack이면 "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 출전 전에 손을 풀고 보상도 받을 수 있습니다 (월 1회)</div></div>",
+  "en": " · 출전 전에 손을 풀고 보상도 받을 수 있습니다 (/1 uses)</div></div>"
+ },
+ {
+  "file": "game.js",
+  "ko": "월</b> · 한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. ",
+  "en": "월</b> · Plan a whole month <b>early, mid and late</b>  yrs, 칸으로 한 번에 plan합니다. "
+ },
+ {
+  "file": "explore.js",
+  "ko": "<p class=\"rg-note\">“고맙습니다… 이걸 받으세요. 그리고 조심하세요, ",
+  "en": "<p class=\"rg-note\">“고맙습니다… 이걸 받으세요. 그리고 조심하세요, "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "돌바닥에서 무언가 반짝였다.\\n내 발소리에 맞춰 빛이 한 번, 두 번 숨을 쉬었다.",
+  "en": "돌Floor at 무언가 반짝였다.\n내 발소리에 맞춰 빛이 한 번, 두 번 숨을 쉬었다."
+ },
+ {
+  "file": "game.js",
+  "ko": "<div style=\"margin-top:3px;color:#a44c3a\">단, ",
+  "en": "<div style=\"margin-top:3px;color:#a44c3a\">단, "
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n아빠가 물려준 것은 이름이 아니라 저택과 규율이었다. 그것으로 충분했다.",
+  "en": "\n\nDad가 물려준 것은 이름이 아니라 저택과 규율이었다. 그것으로 충분했다."
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n마을의 상인과 사제, 교관들은 그녀가 지나갈 때마다 먼저 인사를 건넸다.",
+  "en": "\n\nVillage's Merchant과 The Priest, 교관들은 그녀가 지나갈 때마다 먼저 인사를 건넸다."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " 별빛 숲에서 황금 슬라임을 쫓아냈습니다. 상인들이 몸값을 부른다고 합니다.",
+  "en": " Starlight Wood at Golden Slime을 쫓아냈습니다. Merchant들이 몸값을 부른다고 합니다."
+ },
+ {
+  "file": "village.js",
+  "ko": " · ✨ 비밀 이벤트! 떨어진 별조각을 주웠습니다 +120G · 감수성 +2",
+  "en": " · ✨ 비밀 이벤트! 떨어진 Star shard을 주웠습니다 +120G · Sensitivity +2"
+ },
+ {
+  "file": "game.js",
+  "ko": " 함께 사는 아홉 해가 시작됩니다. 스케줄에서 이번 달 세 칸을 짜 주세요.",
+  "en": " 함께 사는 아홉 해가 Begin됩니다. Schedule at This 달  yrs, 칸을 짜 주세요."
+ },
+ {
+  "file": "game.js",
+  "ko": "<p class=\"sheet-note\">정말 새로 시작할까요? 자동 저장의 ",
+  "en": "<p class=\"sheet-note\">정말 Restart할까요? autosaved의 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 모습이 되었다. 어제보다 따뜻한 무게였고, 나는 그게 조금 자랑스러웠다.",
+  "en": " 모습이 되었다. 어제보다 따뜻한 무게였고, 나는 그게 조금 자랑스러웠다."
+ },
+ {
+  "file": "village.js",
+  "ko": " 돌파 축하 행사! 광장에서 환호가 터집니다 · 명성 +1 · +150G",
+  "en": " Cleared 축하 행사! 광장 at 환호가 터집니다 · fame +1 · +150G"
+ },
+ {
+  "file": "game.js",
+  "ko": "과 마주 서서 오래 훈련했다. 말없이 검이 부딪히는 소리만 났다.\\n\\n",
+  "en": "과 마주 서서 오래 Train했다. 말없이 검이 부딪히는 소리만 났다.\n\n"
+ },
+ {
+  "file": "game.js",
+  "ko": " / 100</span><span class=\"pill\">이번 순 대화 ",
+  "en": " / 100</span><span class=\"pill\">This 순 Talk "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div class=\"txt\"><div class=\"nm\">수동 슬롯 ",
+  "en": "<div class=\"txt\"><div class=\"nm\">수동 슬롯 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div class=\"talk-season\">⚜️ 이번 회차 계승 · ",
+  "en": "<div class=\"talk-season\">⚜️ This 회차 계 wins · "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " 마을 의뢰를 처음으로 해결했습니다. 의뢰판 한쪽에 이름이 적혔습니다.",
+  "en": " Village 의뢰를 처음으로 해결했습니다. 의뢰 game 한쪽에 이름이 적혔습니다."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " ×2를 실었습니다. 다른 마을에서 팔면 차익이 남습니다. (-70G)",
+  "en": " ×2를 실었습니다. another village at 팔면 차익이 남습니다. (-70G)"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "<span class=\"eh-name-tag\">마을이 부르는 이름 · ",
+  "en": "<span class=\"eh-name-tag\">Village이 부르는 이름 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "<div class=\"txt\"><div class=\"nm\">한정 · ",
+  "en": "<div class=\"txt\"><div class=\"nm\">한정 · "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "레아가 손끝으로 박수를 쳤다. \"…재능이 있네. 다음엔 초대할게.\" ",
+  "en": "Lea가 손끝으로 박수를 쳤다. \"…재능이 있네. Next엔 초대할게.\" "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 방에서 잤어. 낯선 천장을 보다가 잠들었는데, 꿈에 아빠가 나왔어.",
+  "en": " 방 at 잤어. 낯선 천장을 보다가 잠들었는데, 꿈에 Dad가 나왔어."
+ },
+ {
+  "file": "pet.js",
+  "ko": " — 숨은 동굴에서 얻은 특별한 알. 히든 환수가 깨어난다.</p>",
+  "en": " — 숨은 A cave at 얻은 특별한 알. 히든 환수가 깨어난다.</p>"
+ },
+ {
+  "file": "game.js",
+  "ko": "</div><div style=\"margin-top:2px\">보상 ",
+  "en": "</div><div style=\"margin-top:2px\">보상 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 목표는 아쉽게 닿지 못했습니다. 다음 나이대에서 다시 도전하세요",
+  "en": " goal는 아쉽게 닿지 못했습니다. Next 나이대 at Again Challenging하세요"
+ },
+ {
+  "file": "game.js",
+  "ko": "</span><span class=\"rv-sub\">지금 사이 · ",
+  "en": "</span><span class=\"rv-sub\">Right now 사이 · "
+ },
+ {
+  "file": "life.js",
+  "ko": "<p class=\"l2-note\">물이 발목을 스치고, 모래에서 ",
+  "en": "<p class=\"l2-note\">물이 발목을 스치고, 모래에서 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 기록은 사라집니다. (엔딩 도감과 수동 슬롯은 남습니다)</p>",
+  "en": " Record은 사라집니다. (Ending Book과 수동 슬롯은 남습니다)</p>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "정답! 현자의 가호를 받았다 (22걸음 · 공격/방어 상승) · ",
+  "en": "정답! 현자's 가호를 받았다 (22 steps · Attack/Guard 상승) · "
+ },
+ {
+  "file": "game.js",
+  "ko": "시장 흥정 블랙잭을 도중에 그만둬 항복 처리됐다. 베팅금 절반 ",
+  "en": "Market Haggling Blackjack을 도중에 Stop둬 Surrender 처리됐다. Bet 절반 "
+ },
+ {
+  "file": "pet.js",
+  "ko": "<div class=\"pr-l\">✏️ 새 이름 <span>지금 ",
+  "en": "<div class=\"pr-l\">✏️ A new name <span>지금 "
+ },
+ {
+  "file": "living.js",
+  "ko": " 해 봤어. …생각보다 재밌었어. 아빠가 넣어 줘서 다행이야.”",
+  "en": " 해 봤어. …생각보다 재밌었어. Dad가 넣어 줘서 다행이야.”"
+ },
+ {
+  "file": "village.js",
+  "ko": "15세부터, 또는 무사수행 탐험을 많이 하면 열립니다 (지금 ",
+  "en": "From age 15, 또는 Adventure 탐험을 많이 하면 열립니다 (지금 "
+ },
+ {
+  "file": "village.js",
+  "ko": "<button data-den-betset=\"half\">절반 ",
+  "en": "<button data-den-betset=\"half\">절반 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div style=\"margin-top:3px\">왕자 호감 ",
+  "en": "<div style=\"margin-top:3px\">The Prince 호감 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " · <span style=\"color:#8ed0ff\">버프 ",
+  "en": " · <span style=\"color:#8ed0ff\">버프 "
+ },
+ {
+  "file": "village.js",
+  "ko": " (의뢰 중에는 해당 지역을 한 살 일찍 들어갈 수 있습니다)",
+  "en": " (의뢰 중에는 해당 지역을 한 살 일찍 들어갈 수 있습니다)"
+ },
+ {
+  "file": "festival.js",
+  "ko": " — 심사위원 세 사람이 점수를 매깁니다.</p></div>",
+  "en": " — 심사위원  yrs, A person이 점수를 매깁니다.</p></div>"
+ },
+ {
+  "file": "village.js",
+  "ko": " — 해당 무사수행 지역에 들어가면 대결이 열립니다.</p>",
+  "en": " — 해당 Adventure 지역에 들어가면 Duel이 열립니다.</p>"
+ },
+ {
+  "file": "explore.js",
+  "ko": " <span class=\"rg-tag\">장착 중</span>",
+  "en": " <span class=\"rg-tag\">Equip] 중</span>"
+ },
+ {
+  "file": "village.js",
+  "ko": " 보정. 잘하면 골드·명성·마을 명성!</div></div>",
+  "en": " 보정. 잘하면 Gold·Fame·Village Fame!</div></div>"
+ },
+ {
+  "file": "village.js",
+  "ko": "<button data-den-betset=\"max\">최대 ",
+  "en": "<button data-den-betset=\"max\">최대 "
+ },
+ {
+  "file": "village.js",
+  "ko": "<button data-den-betset=\"min\">최소 ",
+  "en": "<button data-den-betset=\"min\">최소 "
+ },
+ {
+  "file": "village.js",
+  "ko": "<p class=\"sheet-note\">⚔️ 라이벌 약속: ",
+  "en": "<p class=\"sheet-note\">⚔️ rival] 약속: "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "<p class=\"sheet-note\"><b>내 짐칸 — ",
+  "en": "<p class=\"sheet-note\"><b>내 짐칸 — "
+ },
+ {
+  "file": "game.js",
+  "ko": " <span class=\"tag on\">배정됨</span>",
+  "en": " <span class=\"tag on\">Assign]됨</span>"
+ },
+ {
+  "file": "game.js",
+  "ko": ". 무술 대회·왕궁 무도회·마법 시험 중 하나를 고르면, ",
+  "en": ". Martial Tournament·Palace Ball·Magic Examination 중 하나를 고르면, "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "<p class=\"sheet-note\">열 살의 첫 봄. ",
+  "en": "<p class=\"sheet-note\"> of her tenth year첫 봄. "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "알을 품에 넣었다. 따뜻했다.\\n오늘부터 이건 내 몫이다.",
+  "en": "알을 품에 넣었다. 따뜻했다.\n오늘부터 이건 내 몫이다."
+ },
+ {
+  "file": "pet.js",
+  "ko": " — 부화시키면 이미 기르는 펫과 교대할 수 있다.</p>",
+  "en": " — 부화시키면 You already have 기르는 펫과 교대할 수 있다.</p>"
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n이제는 라이벌이라기보다, 같은 자리에 서는 친구다.",
+  "en": "\n\n이제는 rival]이라기보다, 같은 자리에 서는 Friend다."
+ },
+ {
+  "file": "game.js",
+  "ko": "<div style=\"margin-top:3px\">일솜씨 ",
+  "en": "<div style=\"margin-top:3px\">일솜씨 "
+ },
+ {
+  "file": "npc_dialog.js",
+  "ko": "<p class=\"talk-news\">📰 요즘 소문 · ",
+  "en": "<p class=\"talk-news\">📰 요즘 소문 · "
+ },
+ {
+  "file": "explore.js",
+  "ko": "<p class=\"rg-note\">— 이 지역의 소문: ",
+  "en": "<p class=\"rg-note\">— 이 지역's rumour: "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div class=\"confirm-box\"><b>슬롯 ",
+  "en": "<div class=\"confirm-box\"><b>슬롯 "
+ },
+ {
+  "file": "village.js",
+  "ko": " (전설의 아가씨 · 알현 보정 +2 · 상점 -10%)",
+  "en": " (Legendary's 아가씨 · Audience bonus +2 · Shop -10%)"
+ },
+ {
+  "file": "game.js",
+  "ko": "<div style=\"margin-top:3px\">필요 ",
+  "en": "<div style=\"margin-top:3px\">필요 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div class=\"dex-hint\"><b>해금 힌트 ",
+  "en": "<div class=\"dex-hint\"><b>Unlocked 힌트 "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "<div class=\"ranch-count\"><b>돌봄 ",
+  "en": "<div class=\"ranch-count\"><b>돌봄 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div style=\"margin-top:3px\">비용 ",
+  "en": "<div style=\"margin-top:3px\">비용 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<div style=\"margin-top:3px\">보수 ",
+  "en": "<div style=\"margin-top:3px\">보수 "
+ },
+ {
+  "file": "game.js",
+  "ko": "세</span><span class=\"pill\">친밀도 ",
+  "en": "세</span><span class=\"pill\">Closeness "
+ },
+ {
+  "file": "village.js",
+  "ko": " 뱅커 배당 0.95:1 (수수료 5%)로 정산했습니다.",
+  "en": " Banker 배당 0.95:1 (수수료 5%)."
+ },
+ {
+  "file": "living.js",
+  "ko": " 편성 · 실행하면 친밀도 보너스</i></button>",
+  "en": " Plan · Run하면 · closeness 보너스</i></button>"
+ },
+ {
+  "file": "game.js",
+  "ko": " 쪽으로 자라고 있다</span></div></div>",
+  "en": " 쪽으로 자라고 있다</span></div></div>"
+ },
+ {
+  "file": "village.js",
+  "ko": " (딜러)</b><span class=\"bj-total",
+  "en": " (딜러)</b><span class=\"bj-total"
+ },
+ {
+  "file": "village.js",
+  "ko": " 기간이에요! 미니게임과 한정 아이템을 놓치지 마세요.",
+  "en": " 기간이에요! Mini-game과 한정 A child템을 놓치지 마세요."
+ },
+ {
+  "file": "game.js",
+  "ko": " · 업적을 이루면 골드와 명성이 함께 옵니다.<br>",
+  "en": " · 업적을 이루면 Gold와 Fame must be 함께 옵니다.<br>"
+ },
+ {
+  "file": "game.js",
+  "ko": " 목표를 훌륭히 마쳤습니다 · +200G · 명성 +1",
+  "en": " goal를 훌륭히 마쳤습니다 · +200G · fame +1"
+ },
+ {
+  "file": "game.js",
+  "ko": "번의 결말이 이번 삶에 조금 남아 있다. 최고 등급 ",
+  "en": "번's Ending이 This 삶에 조금 남아 있다. Best rank "
+ },
+ {
+  "file": "game.js",
+  "ko": " 열 살 소녀와 당신의 아홉 해가 여기서 시작됩니다.",
+  "en": " 열 살 소녀와 당신's 아홉 해가 여기서 Begin됩니다."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "들개 떼가 성벽 밖으로 물러났다. 사례금을 받았다. ",
+  "en": "들개 떼가 성벽 밖으로 물러났다. 사례금을 받았다. "
+ },
+ {
+  "file": "village.js",
+  "ko": " (마을의 자랑 · 알현 보정 +2 · 상점 -6%)",
+  "en": " (Village's 자랑 · Audience bonus +2 · Shop -6%)"
+ },
+ {
+  "file": "pet.js",
+  "ko": "<p class=\"pet-note\">💎 별빛 알 × ",
+  "en": "<p class=\"pet-note\">💎 Starlight 알 × "
+ },
+ {
+  "file": "living.js",
+  "ko": " · 다음 달 반항기가 일어나기 쉬워졌습니다.</p>",
+  "en": " · Next 달 반항기가 일어나기 쉬워졌습니다.</p>"
+ },
+ {
+  "file": "village.js",
+  "ko": " (익숙한 얼굴 · 알현 보정 +1 · 상점 -3%)",
+  "en": " (익숙한 얼굴 · Audience bonus +1 · Shop -3%)"
+ },
+ {
+  "file": "game.js",
+  "ko": "앗, 순서가 틀렸어요. 다시 떠올려 보세요 (실수 ",
+  "en": "앗, 순서가 틀렸어요. Again 떠올려 보세요 (실수 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 목표의 첫 고비를 넘긴 채 마쳤습니다 · +90G",
+  "en": " goal's First Hurdle를 넘긴 채 마쳤습니다 · +90G"
+ },
+ {
+  "file": "game.js",
+  "ko": ".\\n\\n오늘은 조용히 지나가기로 했다. 피로 -3",
+  "en": ".\n\n오늘은 조용히 Pass by로 했다. Fatigue -3"
+ },
+ {
+  "file": "game.js",
+  "ko": "\" style=\"margin-top:8px\">힌트 ",
+  "en": "\" style=\"margin-top:8px\">힌트 "
+ },
+ {
+  "file": "village.js",
+  "ko": "<span class=\"vg-gain\">기대 · ",
+  "en": "<span class=\"vg-gain\">기대 · "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 소액/중액/고액 테이블</div></div>",
+  "en": " · 소액/중액/고액 테이블</div></div>"
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</b></span><span>내 베팅 <b>",
+  "en": "칩</b></span><span>My bet <b>"
+ },
+ {
+  "file": "village.js",
+  "ko": "<p class=\"sheet-note\">지금은 ",
+  "en": "<p class=\"sheet-note\">지금은 "
+ },
+ {
+  "file": "living.js",
+  "ko": " 아빠 얼굴이 좀 안 좋아 보여. 오늘은 쉬어.",
+  "en": " Dad 얼굴이 좀 안 좋아 보여. 오늘은 쉬어."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "\"의 이름이 시인의 노래에 한 줄 올랐습니다. ",
+  "en": "\"'s 이름이 시인's 노래에 한 줄 올랐습니다. "
+ },
+ {
+  "file": "game.js",
+  "ko": " — 편성 전에 먼저 확인해 보세요.</div>",
+  "en": " — plan 전에 먼저 확인해 보세요.</div>"
+ },
+ {
+  "file": "village.js",
+  "ko": "<br>🔮 상인 아빠의 눈 — 다음 달 물가: ",
+  "en": "<br>🔮 Merchant Dad's 눈 — Next 달 물가: "
+ },
+ {
+  "file": "game.js",
+  "ko": "을(를) 세 고비까지 끌어올리면 보상과 라이벌 ",
+  "en": "을(를)  yrs, 고비까지 끌어올리면 보상과 rival] "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "이 품목은 이번 달 한도까지 샀습니다 (품목당 ",
+  "en": "이 품목은 This 달 한도까지 샀습니다 (품목당 "
+ },
+ {
+  "file": "game.js",
+  "ko": "18세 12월 마지막 날, 능력치와 인맥으로 ",
+  "en": "Age 18 12/마지막 날, Stats와 Connections으로 "
+ },
+ {
+  "file": "living.js",
+  "ko": " …요즘 아빠랑 말이 잘 안 통하는 것 같아.",
+  "en": " …요즘 Dad랑 말이 잘 안 통하는 것 같아."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "리아가 노래 중간에 네 이름을 넣어 불렀다. ",
+  "en": "Ria가 노래 중간에 네 이름을 넣어 불렀다. "
+ },
+ {
+  "file": "game.js",
+  "ko": "<span class=\"pill\">축제 전적 ",
+  "en": "<span class=\"pill\">Festival 전적 "
+ },
+ {
+  "file": "village.js",
+  "ko": "<span>감수성 힌트 · 남은 10짜리 약 ",
+  "en": "<span>Sensitivity Hint · 남은 10짜리 약 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " · 다음 공격은 강력하다! 방어로 받아내라",
+  "en": " · Next Attack은 강력하다! Guard로 받아내라"
+ },
+ {
+  "file": "living.js",
+  "ko": " 그리고… 아빠, 지난번에 말한 거 기억해?",
+  "en": " 그리고… Dad, 지난번에 말한 거 Memories해?"
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": "이 마을에도 내 방이 생겼다. 창문을 열면 ",
+  "en": "this village에도 My Room이 생겼다. 창문을 열면 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "이 마을 매입 한도를 다 썼습니다 (마을당 ",
+  "en": "this village Buy 한도를 다 썼습니다 (Village당 "
+ },
+ {
+  "file": "game.js",
+  "ko": "온천 요양은 450G·2순이라 지금 소지금 ",
+  "en": "Hot-spring recuperation은 450G·2순이라 Right now Gold "
+ },
+ {
+  "file": "village.js",
+  "ko": " (카드꾼)부터 앉을 수 있습니다 · 지금 ",
+  "en": " (Card Sharp)부터 앉을 수 있습니다 · now "
+ },
+ {
+  "file": "village.js",
+  "ko": "처음 두 장이 21, 블랙잭입니다! 배당 ",
+  "en": "처음 두 장이 21, blackjack.! 배당 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 마지막 날에도 문가에서 그녀를 기다렸다.",
+  "en": " 마지막 날에도 문가 at 그녀를 기다렸다."
+ },
+ {
+  "file": "stage2.js",
+  "ko": " 산지 특산품 — 매입</b> · 품목당 ",
+  "en": " 산지 특산품 — 매입</b> · 품목당 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<span class=\"pill\">편지 ",
+  "en": "<span class=\"pill\">편지 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " · 최대 10자</span></div>",
+  "en": " · Maximum 10자</span></div>"
+ },
+ {
+  "file": "game.js",
+  "ko": "이번 달 상점은 정가입니다 · 남은 돈 ",
+  "en": "This 달 Shop은 정가. · Money left "
+ },
+ {
+  "file": "game.js",
+  "ko": "세부터 걸어 들어갈 수 있습니다 (지금 ",
+  "en": " (지금 "
+ },
+ {
+  "file": "village.js",
+  "ko": " — 내추럴! 세 번째 카드는 없습니다.",
+  "en": " — 내추럴!  yrs, th 카드는 없습니다."
+ },
+ {
+  "file": "scenes.js",
+  "ko": " · 이번 달의 기록</b><span>",
+  "en": " · This 달's Record</b><span>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "불을 등지고 앉아 손을 녹였다. 기력 ",
+  "en": "불을 등지고 앉아 손을 녹였다. energy "
+ },
+ {
+  "file": "village.js",
+  "ko": " 보너스 +12 (결말 판정에도 반영)",
+  "en": " 보너스 +12 (Ending 판정에도 반영)"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "\\n덤으로 작은 알 하나를 주웠습니다.",
+  "en": "\n덤으로 작은 알 하나를 주웠습니다."
+ },
+ {
+  "file": "game.js",
+  "ko": "12세부터 나아갈 수 있습니다 (지금 ",
+  "en": "From age 12 나아갈 수 있습니다 (지금 "
+ },
+ {
+  "file": "pet.js",
+  "ko": "<div class=\"ph-s\">유대 ",
+  "en": "<div class=\"ph-s\">유대 "
+ },
+ {
+  "file": "life.js",
+  "ko": " — 방치하면 수확 등급이 떨어집니다.",
+  "en": " — 방치하면 수확 rank이 떨어집니다."
+ },
+ {
+  "file": "stage2.js",
+  "ko": "광장에 다섯 명이 나란히 서 있었다. ",
+  "en": "광장에 다섯 명이 나란히 서 있었다. "
+ },
+ {
+  "file": "village.js",
+  "ko": "개를 더 밀어 넣었다. “레이즈.” ",
+  "en": "개를 더 밀어 넣었다. “레이즈.” "
+ },
+ {
+  "file": "village.js",
+  "ko": " 무사수행에 들어가면 대결이 열립니다",
+  "en": " Adventure에 들어가면 Duel이 열립니다"
+ },
+ {
+  "file": "village.js",
+  "ko": " · 알현이 쉬워지고 상점 할인 확대",
+  "en": " · Audience이 쉬워지고 Shop 할인 확대"
+ },
+ {
+  "file": "scenes.js",
+  "ko": "관측 일지를 넘긴다. “이 계절에는 ",
+  "en": "관측 일지를 넘긴다. “이 계절에는 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " 🏠 내 방에 첫 장식이 놓였습니다.",
+  "en": " 🏠 My room에 첫 장식이 놓였습니다."
+ },
+ {
+  "file": "game.js",
+  "ko": "과 눈인사만 나누고 헤어졌다.\\n\\n",
+  "en": "과 눈인사만 나누고 헤어졌다.\n\n"
+ },
+ {
+  "file": "village.js",
+  "ko": " · 이 마을의 꾼</b><span>",
+  "en": " · this village's 꾼</b><span>"
+ },
+ {
+  "file": "festival.js",
+  "ko": "점</b>입니다.</p></div>",
+  "en": "점</b>.</p></div>"
+ },
+ {
+  "file": "pet.js",
+  "ko": "회</div></div></div>",
+  "en": "회</div></div></div>"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "<div class=\"sub\">칩 ",
+  "en": "<div class=\"sub\">칩 "
+ },
+ {
+  "file": "living.js",
+  "ko": " 요즘 아빠랑 있으면 마음이 놓여.",
+  "en": " 요즘 Dad랑 있으면 마음이 놓여."
+ },
+ {
+  "file": "village.js",
+  "ko": " — 세 번째 카드 규칙을 봅니다…",
+  "en": " —  yrs, th 카드 규칙을 봅니다…"
+ },
+ {
+  "file": "game.js",
+  "ko": "세부터 입장할 수 있습니다 (지금 ",
+  "en": " or older (지금 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " 예법과 대화로 이름을 남겼습니다.",
+  "en": " Etiquette과 Talk로 이름을 남겼습니다."
+ },
+ {
+  "file": "village.js",
+  "ko": " (마을 상인에게 팔 수 있습니다)",
+  "en": " (Village Merchant — 팔 수 있습니다)"
+ },
+ {
+  "file": "game.js",
+  "ko": " — 바람을 읽는 눈이 늘었습니다.",
+  "en": " — Wind을 읽는 눈이 늘었습니다."
+ },
+ {
+  "file": "living.js",
+  "ko": "의 일기장</b><span>지금 ",
+  "en": "'s Diary</b><span>지금 "
+ },
+ {
+  "file": "village.js",
+  "ko": "승</small></button>",
+  "en": "승</small></button>"
+ },
+ {
+  "file": "life.js",
+  "ko": "💝 선물을 건넸습니다 · 친밀도 ",
+  "en": "💝 선물을 건넸습니다 · Closeness "
+ },
+ {
+  "file": "game.js",
+  "ko": "궁정 인맥이 넓어졌습니다 (알현 ",
+  "en": "궁정 Connections이 넓어졌습니다 (Audience "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 차를 따라 줍니다 · 피로 -3",
+  "en": " 차를 따라 줍니다 · fatigue -3"
+ },
+ {
+  "file": "explore.js",
+  "ko": " 기운을 빨아들인다 (MP -3)",
+  "en": " 기운을 빨아들인다 (MP -3)"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "소원을 빌자 마을이 조용해졌다. ",
+  "en": "소원을 빌자 Village이 조용해졌다. "
+ },
+ {
+  "file": "living.js",
+  "ko": " 편성 — 실행하면 친밀도 보너스",
+  "en": " Plan — Run하면 · closeness 보너스"
+ },
+ {
+  "file": "game.js",
+  "ko": " — 잠시 적의 공격을 막아 낸다",
+  "en": " — 잠시 적's Attack을 막아 낸다"
+ },
+ {
+  "file": "village.js",
+  "ko": " (카드꾼)부터 앉을 수 있습니다",
+  "en": " (Card Sharp)부터 앉을 수 있습니다"
+ },
+ {
+  "file": "pet.js",
+  "ko": "의 화염 브레스! 방어를 녹이며 ",
+  "en": "'s Flame Breath! Guard를 녹이며 "
+ },
+ {
+  "file": "village.js",
+  "ko": " (상대는 블러핑 중이었습니다)",
+  "en": " (Opponent는 bluff 중이었습니다)"
+ },
+ {
+  "file": "explore.js",
+  "ko": " 방패로 받아내고 반격했다 (+",
+  "en": " 방패로 받아내고 Counter했다 (+"
+ },
+ {
+  "file": "game.js",
+  "ko": "세부터 할 수 있습니다 (지금 ",
+  "en": " or older 할 수 있습니다 (지금 "
+ },
+ {
+  "file": "game.js",
+  "ko": "월을 이어서 진행합니다 (남은 ",
+  "en": "월을 이어서 Progress합니다 (남은 "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 세 고비를 모두 넘었습니다",
+  "en": " ·  yrs, 고비를 모두 넘었습니다"
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</b></div></div>",
+  "en": "칩</b></div></div>"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "끈적한 금가루가 손에 묻었다. ",
+  "en": "끈적한 금가루가 손에 묻었다. "
+ },
+ {
+  "file": "game.js",
+  "ko": "가 남았습니다 (남은 기간 약 ",
+  "en": "가 남았습니다 (남은 기간 약 "
+ },
+ {
+  "file": "game.js",
+  "ko": "취한 손님과 실랑이가 붙었다. ",
+  "en": "취한 손님과 실랑이가 붙었다. "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "이 품목 한도 소진 (품목당 ",
+  "en": "이 품목 Limit 소진 (품목당 "
+ },
+ {
+  "file": "pet.js",
+  "ko": "\\n\\n그녀의 곁에는 끝까지 ",
+  "en": "\n\n그녀's 곁에는 끝까지 "
+ },
+ {
+  "file": "sea.js",
+  "ko": "⛵ 암초에 부딪혔다 · 선체 ",
+  "en": "⛵ 암초에 부딪혔다 · Hull "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " · 10세 1월 · 첫 산책",
+  "en": " · Age 10 1/첫 산책"
+ },
+ {
+  "file": "explore.js",
+  "ko": "의 강공격을 흘리고 반격 — ",
+  "en": "'s 강Attack을 흘리고 Counter — "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "개</button></div>",
+  "en": "개</button></div>"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "이 마을 한도 소진 (마을당 ",
+  "en": "this village Limit 소진 (Village당 "
+ },
+ {
+  "file": "village.js",
+  "ko": " (20부터 할인·알현 보정)",
+  "en": " (20부터 할인·Audience 보정)"
+ },
+ {
+  "file": "living.js",
+  "ko": " 했어! 봤지? 나 잘했지?”",
+  "en": " 했어! 봤지? 나 잘했지?”"
+ },
+ {
+  "file": "village.js",
+  "ko": "최고 단계에 올랐습니다 · ",
+  "en": "Best Level에 올랐습니다 · "
+ },
+ {
+  "file": "explore.js",
+  "ko": " (강타 — 철벽을 뚫는다)",
+  "en": " (강타 — Iron Wall을 뚫는다)"
+ },
+ {
+  "file": "interior.js",
+  "ko": " 얼굴을 기억합니다 (방값 ",
+  "en": " 얼굴을 Memories합니다 (방값 "
+ },
+ {
+  "file": "sharecard.js",
+  "ko": " · 명예의 전당 공유 카드",
+  "en": " · 명예's 전당 공유 카드"
+ },
+ {
+  "file": "game.js",
+  "ko": "</span> 피해, 적이 ",
+  "en": "</span> damage, 적이 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " (마법 — 철벽을 녹인다)",
+  "en": " (Magic — Iron Wall을 녹인다)"
+ },
+ {
+  "file": "pet.js",
+  "ko": " / 100 · 승리 지원 ",
+  "en": " / 100 · win 지원 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " / 100 — 눌러서 관리",
+  "en": " / 100 — 눌러서 관리"
+ },
+ {
+  "file": "game.js",
+  "ko": " · 다음 고비까지 <b>+",
+  "en": " · Next 고비까지 <b>+"
+ },
+ {
+  "file": "game.js",
+  "ko": "항복 처리 · 베팅금 절반 ",
+  "en": "Surrender 처리 · Bet 절반 "
+ },
+ {
+  "file": "living.js",
+  "ko": "부두 노무자들 사이에서 — ",
+  "en": "부두 노무자들 사이 at — "
+ },
+ {
+  "file": "village.js",
+  "ko": "개 전부 환전 · 남은 돈 ",
+  "en": "개 전부 exchange · Money left "
+ },
+ {
+  "file": "living.js",
+  "ko": "광장에서 들리는 이야기 — ",
+  "en": "광장 at 들리는 Story — "
+ },
+ {
+  "file": "game.js",
+  "ko": "G</b> · 베팅은 최대 ",
+  "en": "G</b> · 베팅은 최대 "
+ },
+ {
+  "file": "living.js",
+  "ko": "회</span></div>",
+  "en": "회</span></div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "낡은 비석 아래에서 은화 ",
+  "en": "An old monument Down at 은화 "
+ },
+ {
+  "file": "game.js",
+  "ko": "패</span></div>",
+  "en": "패</span></div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": " (마법은 흘리기 어렵다)",
+  "en": " (Magic은 흘리기 어렵다)"
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</span></div>",
+  "en": "칩</span></div>"
+ },
+ {
+  "file": "village.js",
+  "ko": "골드가 부족합니다 (필요 ",
+  "en": "Not enough gold (필요 "
+ },
+ {
+  "file": "village.js",
+  "ko": "📈 이번 달 시장 물가: ",
+  "en": "📈 This 달 시장 물가: "
+ },
+ {
+  "file": "game.js",
+  "ko": " — 5인 연합과 맞섰다.",
+  "en": " — 5인 연합과 맞섰다."
+ },
+ {
+  "file": "life.js",
+  "ko": " 씨앗을 심었습니다 (밭 ",
+  "en": " 씨앗을 심었습니다 (밭 "
+ },
+ {
+  "file": "village.js",
+  "ko": "에게 돌아가 보고하세요: ",
+  "en": " — 돌아가 보고하세요: "
+ },
+ {
+  "file": "village.js",
+  "ko": " 참가하기</button>",
+  "en": " Entry하기</button>"
+ },
+ {
+  "file": "game.js",
+  "ko": "의 기록을 불러왔습니다. ",
+  "en": "'s Record을 불러왔습니다. "
+ },
+ {
+  "file": "game.js",
+  "ko": " 시작하기</button>",
+  "en": " Begin하기</button>"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "종</span></div>",
+  "en": "종</span></div>"
+ },
+ {
+  "file": "game.js",
+  "ko": " 단계여야 합니다 (지금 ",
+  "en": " Level여야 합니다 (지금 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<span>지금 사이 · ",
+  "en": "<span>Right now 사이 · "
+ },
+ {
+  "file": "village.js",
+  "ko": " 획득 · 무기 숙련 +1",
+  "en": " 획득 · Weapons 숙련 +1"
+ },
+ {
+  "file": "explore.js",
+  "ko": "모닥불이 타오른다. 기력 ",
+  "en": "모닥불이 타오른다. energy "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "개</b> · 짐칸 <b>",
+  "en": "개</b> · hold <b>"
+ },
+ {
+  "file": "village.js",
+  "ko": " 전용 이벤트! 명성 +1",
+  "en": " 전용 이벤트! Fame +1"
+ },
+ {
+  "file": "game.js",
+  "ko": "<span>시작 복장 · ",
+  "en": "<span>Begin 복장 · "
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": "을(를) 물리쳤습니다 · ",
+  "en": "을(를) 물리쳤습니다 · "
+ },
+ {
+  "file": "festival.js",
+  "ko": " (동점 — 라이벌 우선)",
+  "en": " (동 points — Rival 우선)"
+ },
+ {
+  "file": "game.js",
+  "ko": "G<br>저장 시각 · ",
+  "en": "G<br>Save 시각 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "세부터 열립니다 (지금 ",
+  "en": " or older 열립니다 (지금 "
+ },
+ {
+  "file": "village.js",
+  "ko": "🔒 고액 테이블은 평판 ",
+  "en": "🔒 고액 테이블은 평판 "
+ },
+ {
+  "file": "explore.js",
+  "ko": "비석의 글을 읽었다 — ",
+  "en": "Monument's 글을 읽었다 — "
+ },
+ {
+  "file": "game.js",
+  "ko": "점</b>입니다.</p>",
+  "en": "점</b>.</p>"
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</div></div>",
+  "en": "칩</div></div>"
+ },
+ {
+  "file": "game.js",
+  "ko": "단속이 들어왔다. 잔금 ",
+  "en": "단속이 들어왔다. 잔금 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 독이 스며든다 (-2)",
+  "en": " 독이 스며든다 (-2)"
+ },
+ {
+  "file": "explore.js",
+  "ko": "피가 제단을 적셨다 — ",
+  "en": "피가 제단을 적셨다 — "
+ },
+ {
+  "file": "game.js",
+  "ko": "남은 10짜리 카드 약 ",
+  "en": "남은 10짜리 카드 약 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 쪽이 9에 가깝습니다.",
+  "en": " 쪽이 9에 가깝습니다."
+ },
+ {
+  "file": "stage2.js",
+  "ko": " · 다음 장: 친밀도 ",
+  "en": " · Next 장: Closeness "
+ },
+ {
+  "file": "game.js",
+  "ko": "을(를) 불러왔습니다. ",
+  "en": "을(를) 불러왔습니다. "
+ },
+ {
+  "file": "village.js",
+  "ko": "을(를) 마셨습니다 · ",
+  "en": "을(를) 마셨습니다 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "</b><span>베팅 ",
+  "en": "</b><span>베팅 "
+ },
+ {
+  "file": "living.js",
+  "ko": "시장 천막 그늘에서 — ",
+  "en": "시장 천막 그늘 at — "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " · 짐칸에 특산물 1개",
+  "en": " ·  in the hold 특산물 1]"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "』의 길을 골랐습니다. ",
+  "en": "』The road of 을 골랐습니다. "
+ },
+ {
+  "file": "village.js",
+  "ko": "항복 처리 · 베팅 칩 ",
+  "en": "Surrender 처리 · bet 칩 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 저주로 방어가 약해진다",
+  "en": " 저주로 Guard가 약해진다"
+ },
+ {
+  "file": "game.js",
+  "ko": " · 도감에서 힌트 확인",
+  "en": " · 도감 at Hint 확인"
+ },
+ {
+  "file": "living.js",
+  "ko": "온천탕 처마 밑에서 — ",
+  "en": "Hot spring탕 처마 밑 at — "
+ },
+ {
+  "file": "game.js",
+  "ko": " 연습이 도움이 됩니다.",
+  "en": " 연습이 도움이 됩니다."
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</b> · 내 베팅 ",
+  "en": "칩</b> · My bet "
+ },
+ {
+  "file": "village.js",
+  "ko": " 개최 중!</div>",
+  "en": " 개최 중!</div>"
+ },
+ {
+  "file": "game.js",
+  "ko": "G로 가장 좋습니다. ",
+  "en": "G로 가장 좋습니다. "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 손이 얼어 MP -2",
+  "en": " 손이 얼어 MP -2"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "⚖️ 교역 시세판 · ",
+  "en": "⚖️ 교역 시세 game · "
+ },
+ {
+  "file": "explore.js",
+  "ko": "희귀 장비를 찾았다! ",
+  "en": "Rare Gear를 찾았다! "
+ },
+ {
+  "file": "game.js",
+  "ko": " 연습</button>",
+  "en": " 연습</button>"
+ },
+ {
+  "file": "game.js",
+  "ko": "G 모자랍니다 (지금 ",
+  "en": "G short (지금 "
+ },
+ {
+  "file": "game.js",
+  "ko": " + 마을 명성 보정 ",
+  "en": " + Village fame 보정 "
+ },
+ {
+  "file": "village.js",
+  "ko": "개 교환 · 보유 칩 ",
+  "en": "개 교환 · Chips held "
+ },
+ {
+  "file": "game.js",
+  "ko": " …좋아요, 계속하세요",
+  "en": " …좋아요, Continue하세요"
+ },
+ {
+  "file": "village.js",
+  "ko": "을(를) 샀습니다 · ",
+  "en": "을(를) 샀습니다 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "에게 말 걸기 (친밀 ",
+  "en": " — 말 걸기 (친밀 "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 📜 의뢰 진행 중",
+  "en": " · 📜 Request progress 중"
+ },
+ {
+  "file": "game.js",
+  "ko": " · 보상 골드와 명성",
+  "en": " · Reward Gold와 Fame"
+ },
+ {
+  "file": "pet.js",
+  "ko": " 맛있는 간식! 유대 ",
+  "en": " 맛있는 간식! 유대 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "레아의 살롱에 초대된 ",
+  "en": "Lea's 살롱에 초대된 "
+ },
+ {
+  "file": "game.js",
+  "ko": " — 광장으로 나갔다.",
+  "en": " — 광장으로 나갔다."
+ },
+ {
+  "file": "explore.js",
+  "ko": " 상처를 아물린다 (+",
+  "en": " 상처를 아물린다 (+"
+ },
+ {
+  "file": "game.js",
+  "ko": "G로는 첫 순 식비가 ",
+  "en": "G you are 첫 순 식비가 "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</b></span>",
+  "en": "칩</b></span>"
+ },
+ {
+  "file": "game.js",
+  "ko": " 완성 · 재료 실수 ",
+  "en": " 완성 · 재료 실수 "
+ },
+ {
+  "file": "scenes.js",
+  "ko": "밤에 별지기 선생님과 ",
+  "en": "밤에 The stargazer 선생님과 "
+ },
+ {
+  "file": "village.js",
+  "ko": "개</b></span>",
+  "en": "개</b></span>"
+ },
+ {
+  "file": "village.js",
+  "ko": "<span>베팅 한도 ",
+  "en": "<span>Bet 한도 "
+ },
+ {
+  "file": "village.js",
+  "ko": "에게 말 걸기 (호감 ",
+  "en": " — 말 걸기 (호감 "
+ },
+ {
+  "file": "game.js",
+  "ko": "순</b> · 피로 ",
+  "en": "순</b> · Fatigue "
+ },
+ {
+  "file": "village.js",
+  "ko": "판</b></div>",
+  "en": "판</b></div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "등 뒤에서 덮쳤다! ",
+  "en": "등 뒤 at 덮쳤다! "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "/5 · 연합 전적 ",
+  "en": "/5 · 연합 전적 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 모자랍니다 (지금 ",
+  "en": " 모자랍니다 (지금 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<br>새 기록 · ",
+  "en": "<br>새 Record · "
+ },
+ {
+  "file": "game.js",
+  "ko": "더블 다운! 베팅금 ",
+  "en": "더블 다운! Bet "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 상점 할인 시작",
+  "en": " · Shop 할인 Begin"
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "🤲 함께 놀았다 · ",
+  "en": "🤲 함께 놀았다 · "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 다음 단계까지 ",
+  "en": " · Next Level까지 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<p>기존 기록 · ",
+  "en": "<p>기존 Record · "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 관련 미니게임 ",
+  "en": " · 관련 Mini-game "
+ },
+ {
+  "file": "village.js",
+  "ko": "21을 넘겼습니다. ",
+  "en": "21을 넘겼습니다. "
+ },
+ {
+  "file": "game.js",
+  "ko": "회</p></div>",
+  "en": "회</p></div>"
+ },
+ {
+  "file": "game.js",
+  "ko": " — 가볍게 넘겼다.",
+  "en": " — 가볍게 넘겼다."
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "리아의 첫 소절 — ",
+  "en": "Ria's 첫 소절 — "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 기뻐한다 · 유대 ",
+  "en": " 기뻐한다 · 유대 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 모습으로 자랐다! ",
+  "en": " 모습으로 자랐다! "
+ },
+ {
+  "file": "village.js",
+  "ko": "<br>할인 적용: ",
+  "en": "<br>할인 적용: "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</b> · 배당 ",
+  "en": "칩</b> · 배당 "
+ },
+ {
+  "file": "game.js",
+  "ko": "\" alt=\"라이벌 ",
+  "en": "\" alt=\"라이벌 "
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": " · 오늘 값 지불됨",
+  "en": " · Today it became 값 지불됨"
+ },
+ {
+  "file": "village.js",
+  "ko": " 환전<small>+",
+  "en": " 환전<small>+"
+ },
+ {
+  "file": "village.js",
+  "ko": "회</b></div>",
+  "en": "회</b></div>"
+ },
+ {
+  "file": "interior.js",
+  "ko": " 난로 앞으로 갑니다",
+  "en": " 난로 앞으로 갑니다"
+ },
+ {
+  "file": "village.js",
+  "ko": "\">📜 의뢰 받기: ",
+  "en": "\">📜 의뢰 받기: "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 남은 기간 약 ",
+  "en": " · 남은 기간 약 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " · 올해 참가 완료",
+  "en": " · 올해 entered"
+ },
+ {
+  "file": "game.js",
+  "ko": " 불러오기 완료 · ",
+  "en": " 불러오기 Done · "
+ },
+ {
+  "file": "village.js",
+  "ko": " (블러핑이었습니다)",
+  "en": " (bluff이었습니다)"
+ },
+ {
+  "file": "living.js",
+  "ko": "구름 정거장에서 — ",
+  "en": "A cloud 정거장 at — "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 얼굴을 기억합니다",
+  "en": " 얼굴을 Memories합니다"
+ },
+ {
+  "file": "game.js",
+  "ko": "순</button>",
+  "en": "순</button>"
+ },
+ {
+  "file": "scenes.js",
+  "ko": "별지기 선생님이랑 ",
+  "en": "The stargazer 선생님이랑 "
+ },
+ {
+  "file": "village.js",
+  "ko": "⚔️ 약속 대결! ",
+  "en": "⚔️ 약속 Duel! "
+ },
+ {
+  "file": "village.js",
+  "ko": "으로 겨룹니다 · ",
+  "en": "으로 겨룹니다 · "
+ },
+ {
+  "file": "game.js",
+  "ko": "⏩ 같은 편성으로 ",
+  "en": "⏩ 같은 plan으로 "
+ },
+ {
+  "file": "game.js",
+  "ko": "</b> / 기준 ",
+  "en": "</b> / 기준 "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 초기 은화 +",
+  "en": " · 초기 Silver +"
+ },
+ {
+  "file": "explore.js",
+  "ko": " 생명을 빨아들인다",
+  "en": " 생명을 빨아들인다"
+ },
+ {
+  "file": "explore.js",
+  "ko": " — 장비에서 확인",
+  "en": " — Gear at 확인"
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": " · 타지 시세 +",
+  "en": " · 타지 시 yrs, +"
+ },
+ {
+  "file": "game.js",
+  "ko": "상인의 첫 카드는 ",
+  "en": "Merchant's 첫 카드는 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " (정확히 노렸다)",
+  "en": " (정확히 노렸다)"
+ },
+ {
+  "file": "game.js",
+  "ko": "일</option>",
+  "en": "일</option>"
+ },
+ {
+  "file": "village.js",
+  "ko": " 테이블에 앉기 (",
+  "en": " 테이블에 앉기 ("
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "동행 중 · 유대 ",
+  "en": "Walking together · 유대 "
+ },
+ {
+  "file": "village.js",
+  "ko": "🧳 전리품 판매: ",
+  "en": "🧳 Spoils 판매: "
+ },
+ {
+  "file": "village.js",
+  "ko": "딜러의 첫 카드는 ",
+  "en": "딜러's 첫 카드는 "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩 · 상대 베팅 ",
+  "en": "Chips · Opponent 베팅 "
+ },
+ {
+  "file": "village.js",
+  "ko": "더블 다운! 베팅 ",
+  "en": "더블 다운! 베팅 "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "번의 승리를 거둔 ",
+  "en": "번's 승리를 거둔 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 쪽이 이겼습니다.",
+  "en": " 쪽이 이겼습니다."
+ },
+ {
+  "file": "village.js",
+  "ko": "항복해 베팅 칩의 ",
+  "en": "Surrender해 bet 칩의 "
+ },
+ {
+  "file": "living.js",
+  "ko": "“아빠! 나 오늘 ",
+  "en": "“Dad! 나 오늘 "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</button>",
+  "en": "칩</button>"
+ },
+ {
+  "file": "game.js",
+  "ko": "회 · 최고 등급 ",
+  "en": "회 · Best rank "
+ },
+ {
+  "file": "game.js",
+  "ko": " 라이벌 · 사이 ",
+  "en": " Rival · 사이 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " (철벽 — 반감)",
+  "en": " (Iron Wall — 반감)"
+ },
+ {
+  "file": "explore.js",
+  "ko": "덤불을 베어 은화 ",
+  "en": "덤불을 베어 은화 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "이 물건의 산지는 ",
+  "en": "이 물건's 산지는 "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "마을 밖 동굴에서 ",
+  "en": "Village 밖 A cave에서 "
+ },
+ {
+  "file": "game.js",
+  "ko": "에 저장 완료 · ",
+  "en": "에 Save Done · "
+ },
+ {
+  "file": "village.js",
+  "ko": "🎒 전리품 획득: ",
+  "en": "🎒 Spoils 획득: "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "회</button>",
+  "en": "회</button>"
+ },
+ {
+  "file": "pet.js",
+  "ko": "이름을 지었다 · ",
+  "en": "이름을 지었다 · "
+ },
+ {
+  "file": "game.js",
+  "ko": "월</option>",
+  "en": "월</option>"
+ },
+ {
+  "file": "interior.js",
+  "ko": " · 은화 부족 (",
+  "en": " · Silver 부족 ("
+ },
+ {
+  "file": "village.js",
+  "ko": "마차·비행선 삯 ",
+  "en": "마차·비행선 삯 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<br>고비 · ",
+  "en": "<br>고비 · "
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n내 점수 ",
+  "en": "\n\n내 점수 "
+ },
+ {
+  "file": "game.js",
+  "ko": "룬 카드 블랙잭 ",
+  "en": "룬 카드 blackjack "
+ },
+ {
+  "file": "village.js",
+  "ko": " — 비겼습니다.",
+  "en": " — 비겼습니다."
+ },
+ {
+  "file": "village.js",
+  "ko": ") — 완료하면 ",
+  "en": ") — Done하면 "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 먼저 알아봅니다",
+  "en": " 먼저 알아봅니다"
+ },
+ {
+  "file": "village.js",
+  "ko": "와(과) 약속! ",
+  "en": " — 약속! "
+ },
+ {
+  "file": "village.js",
+  "ko": "</b>와(과) ",
+  "en": "</b>와(과) "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "🎾 훈련했다 · ",
+  "en": "🎾 Train했다 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "<span>한도 ",
+  "en": "<span>한도 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 승리 · 적중!",
+  "en": " 승리 · 적중!"
+ },
+ {
+  "file": "village.js",
+  "ko": "📜 의뢰 달성! ",
+  "en": "📜 의뢰 Achieved! "
+ },
+ {
+  "file": "village.js",
+  "ko": " 승리 · 빗나감",
+  "en": " 승리 · 빗나감"
+ },
+ {
+  "file": "village.js",
+  "ko": " — 이겼습니다!",
+  "en": " — 이겼습니다!"
+ },
+ {
+  "file": "scenes.js",
+  "ko": "이 잘 보여요. ",
+  "en": "이 잘 보여요. "
+ },
+ {
+  "file": "village.js",
+  "ko": "📜 의뢰 수락: ",
+  "en": "📜 의뢰 수락: "
+ },
+ {
+  "file": "village.js",
+  "ko": "</b> (최고 ",
+  "en": "</b> (최고 "
+ },
+ {
+  "file": "game.js",
+  "ko": "을(를) 탐험률 ",
+  "en": "을(를) 탐험률 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "남은 매입 품목 ",
+  "en": "남은 Buy 품목 "
+ },
+ {
+  "file": "game.js",
+  "ko": " (이제 괜찮다)",
+  "en": " (이제 괜찮다)"
+ },
+ {
+  "file": "interior.js",
+  "ko": " 불이 켜졌습니다",
+  "en": " 불이 켜졌습니다"
+ },
+ {
+  "file": "interior.js",
+  "ko": " · 왕국 명성 ",
+  "en": " · 왕국 Fame "
+ },
+ {
+  "file": "game.js",
+  "ko": "종</b>입니다.",
+  "en": "종</b>."
+ },
+ {
+  "file": "game.js",
+  "ko": " 으로 시작합니다",
+  "en": " 으로 Begin합니다"
+ },
+ {
+  "file": "scenes.js",
+  "ko": "오늘의 축복 · ",
+  "en": "오늘's Blessing · "
+ },
+ {
+  "file": "pet.js",
+  "ko": "알이 갈라지고, ",
+  "en": "알이 갈라지고, "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 획득 (체력 -",
+  "en": " 획득 (Stamina -"
+ },
+ {
+  "file": "village.js",
+  "ko": "개 · 남은 돈 ",
+  "en": "개 · Money left "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " · 업적 보상",
+  "en": " · Achievements 보상"
+ },
+ {
+  "file": "village.js",
+  "ko": "/5 · 평판 ",
+  "en": "/5 · 평판 "
+ },
+ {
+  "file": "village.js",
+  "ko": "개 · 소지금 ",
+  "en": "개 · Gold "
+ },
+ {
+  "file": "village.js",
+  "ko": "와(과) 겨뤄 ",
+  "en": " — 겨뤄 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 방어를 뚫는다",
+  "en": " Guard를 뚫는다"
+ },
+ {
+  "file": "living.js",
+  "ko": "건</b><i>",
+  "en": "건</b><i>"
+ },
+ {
+  "file": "village.js",
+  "ko": "방문한 승부장 ",
+  "en": "visited한 승부장 "
+ },
+ {
+  "file": "explore.js",
+  "ko": "궤짝에서 은화 ",
+  "en": "궤짝 at 은화 "
+ },
+ {
+  "file": "explore.js",
+  "ko": "감정이 필요한 ",
+  "en": "감정이 필요한 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "개 · 마을당 ",
+  "en": "개 · Village당 "
+ },
+ {
+  "file": "festival.js",
+  "ko": " — 심사위원 ",
+  "en": " — 심사위원 "
+ },
+ {
+  "file": "village.js",
+  "ko": "📜 의뢰 진행 ",
+  "en": "📜 의뢰 Progress "
+ },
+ {
+  "file": "game.js",
+  "ko": " 대신 휴식 (",
+  "en": " 대신 휴식 ("
+ },
+ {
+  "file": "village.js",
+  "ko": " — 졌습니다.",
+  "en": " — 졌습니다."
+ },
+ {
+  "file": "village.js",
+  "ko": "🤝 콜! 판돈 ",
+  "en": "🤝 콜! Pot "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "G · 순이익 ",
+  "en": "G · 순이익 "
+ },
+ {
+  "file": "living.js",
+  "ko": " · 스트레스 ",
+  "en": " · 스트레스 "
+ },
+ {
+  "file": "game.js",
+  "ko": "<br>라이벌 ",
+  "en": "<br>라이벌 "
+ },
+ {
+  "file": "game.js",
+  "ko": "골드가 모자라 ",
+  "en": "Gold is 모자라 "
+ },
+ {
+  "file": "scenes.js",
+  "ko": "🔭 망원경으로 ",
+  "en": "🔭 망원경으로 "
+ },
+ {
+  "file": "game.js",
+  "ko": " (남은 체력 ",
+  "en": " (남은 Stamina "
+ },
+ {
+  "file": "game.js",
+  "ko": "이 시작됐다. ",
+  "en": "이 Begin됐다. "
+ },
+ {
+  "file": "game.js",
+  "ko": "」이 한 순에 ",
+  "en": "」이 한 순에 "
+ },
+ {
+  "file": "village.js",
+  "ko": "번째 승부 · ",
+  "en": "th 승부 · "
+ },
+ {
+  "file": "explore.js",
+  "ko": "감정 완료 — ",
+  "en": "감정 Done — "
+ },
+ {
+  "file": "game.js",
+  "ko": "지금 난이도는 ",
+  "en": "Right now Difficulty는 "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "월</i><p>",
+  "en": "월</i><p>"
+ },
+ {
+  "file": "game.js",
+  "ko": " 라이벌</b>",
+  "en": " 라이벌</b>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "요정의 샘 — ",
+  "en": "요정's 샘 — "
+ },
+ {
+  "file": "village.js",
+  "ko": "이번 달 외출 ",
+  "en": "This 달 외출 "
+ },
+ {
+  "file": "explore.js",
+  "ko": "감정하지 못한 ",
+  "en": "감정하지 못한 "
+ },
+ {
+  "file": "game.js",
+  "ko": "통</span>",
+  "en": "통</span>"
+ },
+ {
+  "file": "game.js",
+  "ko": "G / 순 · ",
+  "en": "G / 순 · "
+ },
+ {
+  "file": "game.js",
+  "ko": "여는 법 · ",
+  "en": "여는 법 · "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 골드가 ",
+  "en": " · Gold가 "
+ },
+ {
+  "file": "village.js",
+  "ko": "이(가) 칩 ",
+  "en": " is short by 칩 "
+ },
+ {
+  "file": "living.js",
+  "ko": "회 · 대화 ",
+  "en": "회 · Talk "
+ },
+ {
+  "file": "game.js",
+  "ko": "G, 할인율 ",
+  "en": "G, 할인율 "
+ },
+ {
+  "file": "living.js",
+  "ko": "랑 놀았어. ",
+  "en": "랑 놀았어. "
+ },
+ {
+  "file": "game.js",
+  "ko": "), 내력은 ",
+  "en": "), 내력은 "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 불을 끕니다",
+  "en": " 불을 끕니다"
+ },
+ {
+  "file": "village.js",
+  "ko": "개 · 평판 ",
+  "en": "개 · 평판 "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 의뢰인 ",
+  "en": " · 의뢰인 "
+ },
+ {
+  "file": "life.js",
+  "ko": " · 타지 +",
+  "en": " · 타지 +"
+ },
+ {
+  "file": "explore.js",
+  "ko": "기사가 유물 ",
+  "en": "Knight가 Relics "
+ },
+ {
+  "file": "game.js",
+  "ko": "점 · 누적 ",
+  "en": " points · 누적 "
+ },
+ {
+  "file": "game.js",
+  "ko": "년</div>",
+  "en": "년</div>"
+ },
+ {
+  "file": "game.js",
+  "ko": "세 · 별력 ",
+  "en": " · 별력 "
+ },
+ {
+  "file": "living.js",
+  "ko": "회</div>",
+  "en": "회</div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "우두머리 · ",
+  "en": "우두머리 · "
+ },
+ {
+  "file": "game.js",
+  "ko": "예법 수업이 ",
+  "en": "Etiquette Lessons이 "
+ },
+ {
+  "file": "game.js",
+  "ko": "장면 진행을 ",
+  "en": "장면 Progress을 "
+ },
+ {
+  "file": "village.js",
+  "ko": "다음 축제는 ",
+  "en": "Next Festival는 "
+ },
+ {
+  "file": "game.js",
+  "ko": "벌 · 물약 ",
+  "en": "벌 · Potion "
+ },
+ {
+  "file": "game.js",
+  "ko": "G / 필요 ",
+  "en": "G / 필요 "
+ },
+ {
+  "file": "village.js",
+  "ko": "월 · 외출 ",
+  "en": "/외출 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 태어났다! ",
+  "en": " 태어났다! "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "저택의 환수 ",
+  "en": "저택's 환수 "
+ },
+ {
+  "file": "village.js",
+  "ko": "개</div>",
+  "en": "개</div>"
+ },
+ {
+  "file": "explore.js",
+  "ko": " · 우두머리",
+  "en": " · 우두머리"
+ },
+ {
+  "file": "explore.js",
+  "ko": " (흘려냈다)",
+  "en": " (흘려냈다)"
+ },
+ {
+  "file": "sea.js",
+  "ko": "G · 화물 ",
+  "en": "G · 화물 "
+ },
+ {
+  "file": "living.js",
+  "ko": "회 · 배움 ",
+  "en": "회 · 배움 "
+ },
+ {
+  "file": "village.js",
+  "ko": "」까지 평판 ",
+  "en": "」까지 평판 "
+ },
+ {
+  "file": "game.js",
+  "ko": "\\n\\n점수 ",
+  "en": "\n\n점수 "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩 · 딜러 ",
+  "en": "Chips · 딜러 "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 배당 ",
+  "en": " · 배당 "
+ },
+ {
+  "file": "game.js",
+  "ko": "최근 상담 ",
+  "en": "최근 상담 "
+ },
+ {
+  "file": "village.js",
+  "ko": "플레이어는 ",
+  "en": "Player는 "
+ },
+ {
+  "file": "life.js",
+  "ko": " · 해충 ",
+  "en": " · 해충 "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 한정 ",
+  "en": " · 한정 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 입구에서 ",
+  "en": " 입구에서 "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 기준 ",
+  "en": " · 기준 "
+ },
+ {
+  "file": "game.js",
+  "ko": "남은 칸을 ",
+  "en": "남은 칸을 "
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": " 들어온다.",
+  "en": " 들어온다."
+ },
+ {
+  "file": "game.js",
+  "ko": " 목표까지 ",
+  "en": " goal까지 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " · 유대 ",
+  "en": " · 유대 "
+ },
+ {
+  "file": "village.js",
+  "ko": "“받지.” ",
+  "en": "“받지.” "
+ },
+ {
+  "file": "scenes.js",
+  "ko": "의 밤 · ",
+  "en": "'s 밤 · "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": "수확제에서 ",
+  "en": "Harvest Festival에서 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 확정 · ",
+  "en": " 확정 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "🎒 전리품 ",
+  "en": "🎒 전리품 "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 보상 ",
+  "en": " · 보상 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 있었다. ",
+  "en": " 있었다. "
+ },
+ {
+  "file": "explore.js",
+  "ko": " · 탐험 ",
+  "en": " · 탐험 "
+ },
+ {
+  "file": "game.js",
+  "ko": "지난 회차 ",
+  "en": "지난 회차 "
+ },
+ {
+  "file": "festival.js",
+  "ko": "심사 합계 ",
+  "en": "심사 합계 "
+ },
+ {
+  "file": "game.js",
+  "ko": "심사 점수 ",
+  "en": "심사 점수 "
+ },
+ {
+  "file": "village.js",
+  "ko": "플레이어가 ",
+  "en": "Player가 "
+ },
+ {
+  "file": "village.js",
+  "ko": " · 예상 ",
+  "en": " · 예상 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 대 뱅커 ",
+  "en": " 대 Banker "
+ },
+ {
+  "file": "game.js",
+  "ko": " (소프트)",
+  "en": " (소프트)"
+ },
+ {
+  "file": "stage2.js",
+  "ko": " · 평판 ",
+  "en": " · 평판 "
+ },
+ {
+  "file": "game.js",
+  "ko": "비어 있던 ",
+  "en": "비어 있던 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " · 이달 ",
+  "en": " · 이달 "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 불을 켠다",
+  "en": " 불을 켠다"
+ },
+ {
+  "file": "game.js",
+  "ko": "G, 회수 ",
+  "en": "G, 회수 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 남음 · ",
+  "en": " 남음 · "
+ },
+ {
+  "file": "village.js",
+  "ko": ">♠️ 칩 ",
+  "en": ">♠️ 칩 "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 사이 ",
+  "en": " · 사이 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " · 선물 ",
+  "en": " · 선물 "
+ },
+ {
+  "file": "living.js",
+  "ko": "딸이 고른 ",
+  "en": "딸이 고른 "
+ },
+ {
+  "file": "game.js",
+  "ko": " (두 배)",
+  "en": " (두 배)"
+ },
+ {
+  "file": "game.js",
+  "ko": "<p>힌트 ",
+  "en": "<p>힌트 "
+ },
+ {
+  "file": "village.js",
+  "ko": "👂 소문: ",
+  "en": "👂 소문: "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 지금 ",
+  "en": " · 지금 "
+ },
+ {
+  "file": "village.js",
+  "ko": "🥈 입상! ",
+  "en": "🥈 입상! "
+ },
+ {
+  "file": "pet.js",
+  "ko": "파트너 펫 ",
+  "en": "파트너 펫 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " · 손본다",
+  "en": " · 손본다"
+ },
+ {
+  "file": "village.js",
+  "ko": "연합 배틀 ",
+  "en": "연합 배틀 "
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": "비행선 삯 ",
+  "en": "비행선 삯 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 선제공격!",
+  "en": " 선제Attack!"
+ },
+ {
+  "file": "village.js",
+  "ko": " (소프트)",
+  "en": " (소프트)"
+ },
+ {
+  "file": "town_extra.js",
+  "ko": " · 유대 ",
+  "en": " · 유대 "
+ },
+ {
+  "file": "game.js",
+  "ko": " / 필요 ",
+  "en": " / 필요 "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 영약 ",
+  "en": " · 영약 "
+ },
+ {
+  "file": "living.js",
+  "ko": "반항기 · ",
+  "en": "반항기 · "
+ },
+ {
+  "file": "living.js",
+  "ko": " 같은 것도",
+  "en": " 같은 것도"
+ },
+ {
+  "file": "game.js",
+  "ko": " · 별력 ",
+  "en": " · 별력 "
+ },
+ {
+  "file": "village.js",
+  "ko": "의 선물: ",
+  "en": "'s 선물: "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 감수 ",
+  "en": " · 감수 "
+ },
+ {
+  "file": "interior.js",
+  "ko": " 불을 끈다",
+  "en": " 불을 끈다"
+ },
+ {
+  "file": "festival.js",
+  "ko": "특기 — ",
+  "en": "특기 — "
+ },
+ {
+  "file": "life.js",
+  "ko": " · 산지",
+  "en": " · 산지"
+ },
+ {
+  "file": "game.js",
+  "ko": "이(가) ",
+  "en": "이(가) "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 룬 ",
+  "en": " · 룬 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": " 두 상자",
+  "en": " 두 상자"
+ },
+ {
+  "file": "game.js",
+  "ko": " (기준 ",
+  "en": " (기준 "
+ },
+ {
+  "file": "festival.js",
+  "ko": "의 점수 ",
+  "en": "'s 점수 "
+ },
+ {
+  "file": "game.js",
+  "ko": "은(는) ",
+  "en": "은(는) "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "개</p>",
+  "en": "개</p>"
+ },
+ {
+  "file": "explore.js",
+  "ko": "이(가) ",
+  "en": "이(가) "
+ },
+ {
+  "file": "scenes.js",
+  "ko": "별지기와 ",
+  "en": "The stargazer와 "
+ },
+ {
+  "file": "village.js",
+  "ko": " 호감 +",
+  "en": " 호감 +"
+ },
+ {
+  "file": "village.js",
+  "ko": "회</p>",
+  "en": "회</p>"
+ },
+ {
+  "file": "village.js",
+  "ko": ">🎴 칩 ",
+  "en": ">🎴 칩 "
+ },
+ {
+  "file": "village.js",
+  "ko": "🔒 평판 ",
+  "en": "🔒 평판 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "〈1면〉 ",
+  "en": "〈1면〉 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " (지금 ",
+  "en": " (지금 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " (한도 ",
+  "en": " (한도 "
+ },
+ {
+  "file": "village.js",
+  "ko": "승</b>",
+  "en": "승</b>"
+ },
+ {
+  "file": "game.js",
+  "ko": "난이도를 ",
+  "en": "Difficulty를 "
+ },
+ {
+  "file": "sea.js",
+  "ko": "📦 화물 ",
+  "en": "📦 화물 "
+ },
+ {
+  "file": "pet.js",
+  "ko": " · 지금",
+  "en": " · 지금"
+ },
+ {
+  "file": "game.js",
+  "ko": " 아가씨 ",
+  "en": " 아가씨 "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩</b>",
+  "en": "칩</b>"
+ },
+ {
+  "file": "game.js",
+  "ko": "과(와) ",
+  "en": "과(와) "
+ },
+ {
+  "file": "game.js",
+  "ko": " · 지금",
+  "en": " · 지금"
+ },
+ {
+  "file": "explore.js",
+  "ko": " 치명타!",
+  "en": " 치명타!"
+ },
+ {
+  "file": "stage2.js",
+  "ko": "세</p>",
+  "en": "세</p>"
+ },
+ {
+  "file": "village.js",
+  "ko": " (더블)",
+  "en": " (더블)"
+ },
+ {
+  "file": "village.js",
+  "ko": " 내부\">",
+  "en": " 내부\">"
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "열 살의 ",
+  "en": "열 살의 "
+ },
+ {
+  "file": "pet.js",
+  "ko": "이(가) ",
+  "en": "이(가) "
+ },
+ {
+  "file": "game.js",
+  "ko": " 수업과 ",
+  "en": " Lessons과 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 베팅 ",
+  "en": " 베팅 "
+ },
+ {
+  "file": "living.js",
+  "ko": " 했어.",
+  "en": " 했어."
+ },
+ {
+  "file": "pet.js",
+  "ko": " 진화!",
+  "en": " 진화!"
+ },
+ {
+  "file": "game.js",
+  "ko": "기품이 ",
+  "en": "Grace이 "
+ },
+ {
+  "file": "game.js",
+  "ko": "년 · ",
+  "en": "년 · "
+ },
+ {
+  "file": "pet.js",
+  "ko": " 탄생!",
+  "en": " 탄생!"
+ },
+ {
+  "file": "village.js",
+  "ko": " 보정 ",
+  "en": " 보정 "
+ },
+ {
+  "file": "early_hook.js",
+  "ko": "짐칸에 ",
+  "en": "짐칸에 "
+ },
+ {
+  "file": "village.js",
+  "ko": "점 + ",
+  "en": "점 + "
+ },
+ {
+  "file": "game.js",
+  "ko": "골드가 ",
+  "en": "Gold가 "
+ },
+ {
+  "file": "game.js",
+  "ko": "명성이 ",
+  "en": "Fame이 "
+ },
+ {
+  "file": "town_extra.js",
+  "ko": " 유대 ",
+  "en": " 유대 "
+ },
+ {
+  "file": "game.js",
+  "ko": "상인이 ",
+  "en": "Merchant이 "
+ },
+ {
+  "file": "village.js",
+  "ko": "딜러가 ",
+  "en": "딜러가 "
+ },
+ {
+  "file": "village.js",
+  "ko": "지금은 ",
+  "en": "지금은 "
+ },
+ {
+  "file": "game.js",
+  "ko": "점 · ",
+  "en": "점 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "🪙 칩 ",
+  "en": "🪙 칩 "
+ },
+ {
+  "file": "game.js",
+  "ko": "G로는 ",
+  "en": "G로는 "
+ },
+ {
+  "file": "village.js",
+  "ko": "내 패 ",
+  "en": "내 패 "
+ },
+ {
+  "file": "explore.js",
+  "ko": " 강타!",
+  "en": " 강타!"
+ },
+ {
+  "file": "village.js",
+  "ko": " (나 ",
+  "en": " (나 "
+ },
+ {
+  "file": "npc_dialog.js",
+  "ko": "함께: ",
+  "en": "함께: "
+ },
+ {
+  "file": "game.js",
+  "ko": "라운드 ",
+  "en": "라운드 "
+ },
+ {
+  "file": "game.js",
+  "ko": "피로가 ",
+  "en": "Fatigue가 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": "장 · ",
+  "en": "장 · "
+ },
+ {
+  "file": "village.js",
+  "ko": "진품! ",
+  "en": "진품! "
+ },
+ {
+  "file": "village.js",
+  "ko": " 인연 ",
+  "en": " 인연 "
+ },
+ {
+  "file": "game.js",
+  "ko": "금고가 ",
+  "en": "금고가 "
+ },
+ {
+  "file": "living.js",
+  "ko": "“오늘 ",
+  "en": "“오늘 "
+ },
+ {
+  "file": "village.js",
+  "ko": "에 칩 ",
+  "en": "에 칩 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 기준)",
+  "en": " 기준)"
+ },
+ {
+  "file": "game.js",
+  "ko": "수강료 ",
+  "en": "수강료 "
+ },
+ {
+  "file": "game.js",
+  "ko": "점 — ",
+  "en": "점 — "
+ },
+ {
+  "file": "living.js",
+  "ko": " 했어!",
+  "en": " 했어!"
+ },
+ {
+  "file": "village.js",
+  "ko": "뱅커는 ",
+  "en": "Banker는 "
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": "마차값 ",
+  "en": "마차값 "
+ },
+ {
+  "file": "game.js",
+  "ko": "급여 ",
+  "en": "급여 "
+ },
+ {
+  "file": "sharecard.js",
+  "ko": "종합 ",
+  "en": "종합 "
+ },
+ {
+  "file": "festival.js",
+  "ko": "타격 ",
+  "en": "타격 "
+ },
+ {
+  "file": "village.js",
+  "ko": ">칩 ",
+  "en": ">칩 "
+ },
+ {
+  "file": "village.js",
+  "ko": "칩, ",
+  "en": "칩, "
+ },
+ {
+  "file": "sea.js",
+  "ko": " 노트",
+  "en": " 노트"
+ },
+ {
+  "file": "stage2.js",
+  "ko": " 이상",
+  "en": " 이상"
+ },
+ {
+  "file": "game.js",
+  "ko": "최고 ",
+  "en": "최고 "
+ },
+ {
+  "file": "game.js",
+  "ko": "슬롯 ",
+  "en": "슬롯 "
+ },
+ {
+  "file": "game.js",
+  "ko": "비용 ",
+  "en": "비용 "
+ },
+ {
+  "file": "towns_extra.js",
+  "ko": "에서 ",
+  "en": "에서 "
+ },
+ {
+  "file": "life.js",
+  "ko": "잡초 ",
+  "en": "잡초 "
+ },
+ {
+  "file": "stage2.js",
+  "ko": " 외면",
+  "en": " 외면"
+ },
+ {
+  "file": "village.js",
+  "ko": " 대 ",
+  "en": " 대 "
+ },
+ {
+  "file": "life.js",
+  "ko": " 텃밭",
+  "en": " 텃밭"
+ },
+ {
+  "file": "living.js",
+  "ko": "월엔 ",
+  "en": "월엔 "
+ },
+ {
+  "file": "village.js",
+  "ko": "이미 ",
+  "en": "이미 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 대 ",
+  "en": " 대 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 회복",
+  "en": " 회복"
+ },
+ {
+  "file": "game.js",
+  "ko": "세, ",
+  "en": "세, "
+ },
+ {
+  "file": "festival.js",
+  "ko": " 승리",
+  "en": " 승리"
+ },
+ {
+  "file": "pet.js",
+  "ko": "오늘 ",
+  "en": "오늘 "
+ },
+ {
+  "file": "explore.js",
+  "ko": "은화 ",
+  "en": "은화 "
+ },
+ {
+  "file": "game.js",
+  "ko": "별력 ",
+  "en": "별력 "
+ },
+ {
+  "file": "game.js",
+  "ko": " 쪽",
+  "en": " 쪽"
+ },
+ {
+  "file": "pet.js",
+  "ko": "의 ",
+  "en": "의 "
+ },
+ {
+  "file": "game.js",
+  "ko": "의 ",
+  "en": "의 "
+ }
+]

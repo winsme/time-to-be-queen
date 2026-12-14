@@ -1,0 +1,288 @@
+Touch the mana crystal
+Sign up for a magic lesson
+Examine the reading desk
+A red thread lies as a bookmark in an open book.
+Examine the confiscated shelf
+Some books are shelved upside down. It means do not read them.
+Examine the map shelf
+Light the reading lamp
+The oil reservoir is full.
+Turn the star globe
+Sit on the reading cushion
+A cushion where the back aches less even after sitting a while.
+The window cushion catches the sun well.
+Open the archivist's book box
+A few unreturned books are inside.
+Haggle the price (blackjack)
+Sort out the spoils
+Look over the shelves
+Open the sales crate
+Crates with price tags are stacked in layers.
+Examine the salt jar
+Opening the lid, a sharp salty smell rises.
+Look at the spice jars
+Each jar has a different coloured lid.
+Examine the stall cloth
+The striped cloth sways a little in the wind.
+Examine the fruit crate
+Apples poke up over the edge of the crate.
+Look at the delivery boxes
+Boxes for another village have name tags on them.
+Look at the jar on the counter
+A small jar holding change.
+Strike the training dummy (martial training)
+Ask for a sparring match
+Examine the weapon rack
+Look at the weapon hooks
+Spears, swords and shields hang side by side.
+Open the armour chest
+Look at the training straw bales
+Several arrows are stuck in the straw.
+Examine the water barrel
+Sit on the bench and rest
+Look at the knights' statue
+The worn places on the statue's hands speak of long years.
+Look at the training yard fence
+Training records are written on the fence in chalk.
+Light the furnace
+Have gear inspected at the anvil
+Open the material chest
+Examine the quenching barrel
+The water is lukewarm. Someone quenched iron just now.
+Open the coal chest
+Full of black coal. Hands go black.
+Examine the pile of ore
+Iron ore and copper pieces are mixed together.
+Look at the tool board
+Tongs, hammer and file hang there, well worn.
+Look at the weapon rack
+A blade hangs there waiting to be tempered.
+Examine the tool shelf
+Light the work lamp
+The light shows every scratch on the anvil.
+Turn the grindstone
+The wheel turns and sharpens the blade.
+Look at the finished-goods barrel
+The barrel is full of nails.
+Sit at the bar
+Examine the bed
+Look at the stars
+The box in the back alley
+Examine the barrel of drink
+Opening the lid, a sharp smell stings the nose.
+An old barrel has a name tag on it.
+Examine the table
+Glasses and dice lie scattered.
+Pluck the harp
+Examine the empty barrel
+A barrel that was rolling on the floor stands upright.
+Light the wall lamps
+The lamps shake the shadows on the wall.
+Sit in the corner seat
+The quietest seat. The guests leave it empty on purpose.
+Sit by the window
+Stars show beyond the window.
+Examine the cushion
+A cushion that keeps its place even deep in the night.
+Request an audience
+Look at the royal statues
+Look at the statues of past kings
+Flowers are laid at the statues' feet.
+Check her fame
+Look at the starlight lamp
+Crystal lamps light the whole hall softly.
+Look at the audience chamber door
+The royal crest is carved on both sides of the door.
+Beyond the door the sound of a clerk pacing.
+Light the candlesticks
+Long candlesticks line both sides.
+The candlelight sways gold.
+Sit on the guest cushion
+A seat for waiting on an audience. The backrest is high.
+The owner of the next seat has not come yet.
+Look at the flowerpot in the hall
+A greenhouse flower that blooms even in winter.
+The castle gardener tends it every day.
+Examine the stage costume
+Open the costume chest
+Leaf through the sheet music
+Pluck the harp
+Look at the trophy
+Sit in the reception chair
+Examine the music shelf
+Sheet music in Lea's own handwriting is shelved there.
+Light the stage lamps
+Practice stage lights hang on the wall.
+Look at the flowers
+Look at the reception table
+Two teacups are set facing each other.
+Sort the training gear
+Take up the training sword
+Look at the practice record
+Open the armour cabinet
+Tidy the bed
+Open the bandage box
+Kailyn's sword and shield hang neatly.
+Sit on the bench
+Every seat is stained with use.
+Take out the constellation book
+Examine the shelves
+Examine the notebook
+Look at the starlight crystal
+Tidy the bed
+A blue glow lingers long on the shelf.
+Look at the observation log shelf
+Every volume has the same star drawn, but its position shifts a little.
+Sit on the observation cushion
+A seat where the sky is directly ahead through the window.
+Go out to the village
+Leave
+Come closer to talk
+She lit a fresh flame where the wax had hardened.
+Every seat is worn where people sat.
+A small light lights the room evenly.
+A good seat to sit quietly.
+Examine the barrel
+Opening the lid brings the smell of the sea.
+Examine the box
+Yard goods from the harbour are inside.
+Light the lamp
+Warm light mixes with the steam.
+Sit on the cushion
+Warmth rises when she sits.
+Examine the jar
+Opening the lid, spice smell catches at her nose.
+Sit on the cushions
+Sitting brings the smell of sand.
+Light the star lamp
+A blue light lies calmly on the floor.
+Examine the crystal
+It rings softly when touched.
+Water is ready for after training.
+Crates with price tags are stacked in layers.
+Fruit heaps up over the top of the crate.
+Look at the corner seat
+Incense smoke drifts toward the altar.
+Examine the prayer cushion
+The place where knees rest is worn.
+Look at the customer chair
+The backrest holds her waist straight.
+Look at the lesson cushion
+Look at the reading cushion
+The back aches less even after sitting a while.
+Examine the reading lamp
+Look at the guest cushion
+The candlelight sways gold — see entry above.
+Look at the reception chair
+The seat closest to the stage.
+Look at the training gear
+Wooden sword and bandages tied together.
+A towel is laid on the barrel.
+Look at the observation cushion
+The sky is directly ahead through the window.
+You can go up to furniture and decor, or change it with room decoration
+You can go up to the furniture and look
+Madame the dressmaker
+The lighthouse keeper
+The fishmonger
+Marina
+The innkeeper
+The mountain herbalist
+Yuna
+Zahira
+Edel
+The station keeper
+An old sailor at the table
+An old serving man at the table
+Rashid at the table
+Sever at the table
+Take a room and sleep
+🛏️ Take the upstairs room and sleep
+The upstairs room
+🛏️ Take a guest room and sleep
+The guest room
+🛏️ Take the cloud room and sleep
+The cloud room
+🛏️ Take the tent room and sleep
+The tent room
+Bartender
+Bram
+Merchant
+This place
+🏮 Regular 
+ visit · 
+-
+-
+ remembers your face (room 
+G off)
+🍵 Regular 
+ remembers your face
+✨ Regular 
+ knows you first
+🏠 Sleep in my own room in the annex · free
+ · not enough silver (
+ (regular -
+🍵 You have already had this month's regular tea
+🍵 A regular's warm cup of tea · Fatigue -3 (once a month)
+ pouring the tea · Fatigue -3
+Not enough silver (
+room
+🛏️ Heading to my own room in the annex
+ taken · -
+🌅 Morning has come · Fatigue -26 · Stamina +3
+She slept well… today feels a little different.
+The inn
+slept at. The blanket smelled of the stove. Getting up in the morning, her legs were light.
+room. She fell asleep looking at an unfamiliar ceiling, and her father came into the dream.
+a night at. Before sleeping she listened a long while to the sounds of that village.
+A night at 
+Before sleeping she folded away tomorrow's worries one by one. In the morning half of them were gone.
+Fireplace
+Candle
+Lamp
+Lantern
+Star lamp
+Incense burner
+Well
+Fountain
+ turn off the light
+ turn on the light
+Talk with 
+🚪 Go out to the village
+ light is on
+ go to the fireplace
+🔥 The fireplace is lit
+ turn the light off
+She looked at it quietly.
+Village fame 
+ · Kingdom fame 
+Bandaged · Fatigue -8 · Stamina +2
+Read the score · Art +1
+Winter
+Spring
+Summer
+Autumn
+Basic dress
+Knight's armour
+Travelling cloak
+Resort dress
+Formal wear
+Academy uniform
+Dancer's dress
+Noble dress
+Knight family armour
+Mage robe
+Merchant's clothes
+Worn mercenary clothes
+Dress
+"Back again. …I heard you run through the castle corridors. I can't do that sort of thing."
+"That little thing follows you around. Even a dog needs permission at the castle. I envy you."
+"Honestly, matching myself against you is the most fun these days. Don't tell anyone that."
+"Your name went round the square so many times at the harvest festival. Even the royal clerk came to hear."
+"Coming out into the square in armour. …I'd like to learn that kind of confidence."
+"Castle manners are dull. Still, it's a little less boring when you come."
+Ask about the castle
+"The next audience is after the twelfth bell. The barons will be queuing, but you'd step over the order."
+Audiences are quiet late in the afternoon
+Ask about Lea
+"Lea isn't only strong on the stage. …If you win, I'll clap quietly."

@@ -1,0 +1,130 @@
+Make a joke
+"Ha, haha. …Ahem. Hearing that from someone else lets the laugh slip out."
+"A young customer has a growing body, so cutting is difficult. I'll leave a handspan of room."
+"That dress is one I mended. So the hem flows like that when you move."
+"Winter cloth must be heavy to be warm. I've lined it softly instead."
+"Clothes don't change a person. They only bring out what was hidden."
+Have a dress made
+"Waist this much, shoulders this much. …Good. This is fitted not to your body but to your walk."
+Consult her on colour
+"Purple is grace, pale pink is society, ink black is resolve. Choose by the stage."
+Ask about the current fashion
+"These days the noble houses favour star-embroidered hems. Shall I add them to your clothes next season?"
+"Your name comes up often in the castle records. In a good way."
+"Bringing a familiar to the audience chamber. The prince would like it; the clerk would not."
+"A young guest walking the audience corridor so confidently. I should straighten my back too."
+"Audiences have a set order. But for someone whose name is known, the order gets a little shorter."
+Ask about the audience order
+"After the second bell of the afternoon is quietest. Come then and the clerk will smile too."
+Late afternoon is better for audiences
+Ask the castle news
+"The north frontier's magistrate sent a letter to the castle recently. Its contents… will be more than I know."
+Thank the attendant
+"I rarely hear such words. Today I'll leave the door a little wider open."
+"Your dress… not bad. Next time don't dress prettier than me."
+"That animal, seeing it beside you, is quite tame. …Shall I keep one too."
+"We only compete on the stage. Here… it's all right just to talk, isn't it?"
+"The flower lanterns went up in the square. An honest light, more than stage lights. …I thought of you somehow."
+"A dancer's dress… I've worn one too, but you don't beat that dress — you bring it alive."
+"I won't give up the next stage. Before that, if it's a short talk, I'll listen."
+Bring up the stage
+"The stage isn't a place to win but a place to be remembered. …If you know that, you're frightening."
+Praise her sincerely
+"…Don't say things like that outright. I'll blush."
+Ask lightly about her feelings
+"Sometimes… when no one is watching, I imagine how my name will be spoken. It frightens me, and I envy you, and it's strange."
+Talks with Lea continue after the stage
+"Are you eating properly? …You look like nothing but training. Here, I'll share this one loaf."
+"Your hands will be cold and the hilt will hurt. Wrap your wrists. That's skill too."
+"I hear you caught something big in the cave. …Rumours travel fast. Next time go with someone."
+"That one guarded your back in the fight, didn't it. A good companion. …I mean in a real fight."
+"Words short. Training long."
+Ask for a training secret
+"The same sword ten times every day. Then once, differently. That one time changes you."
+Martial lesson efficiency +20%
+Ask for gear advice
+"Choose light. A heavy shield slows your feet when you run."
+Look at her injuries
+"…So this is what makes a person look weak. I don't mind it, though."
+"This book is a little hard for your level. But it has many pictures. Take it."
+"Stars are clearest on winter nights. Read the constellations and you won't lose the way. I wish hearts could be read the same."
+"Talking with you adds two pages to my notebook. …I'll say thank you here."
+"That familiar eats starlight, it seems. Could I put that in my notebook?"
+"An exact question brings an exact answer. That's why I fix the question first."
+Ask for magic study advice
+"Connecting matters more than memorising. Link constellations, festivals and people and it lasts longer than magic."
+Ask about her constellation fortune
+"Your star sits in the meeting place this month. Move and it grows; stay still and it cools.
+This month favours audiences and outings."
+Thank her for the help so far
+"…I'll put that in my notebook. I'm sure I won't erase it."
+"I seem to hear a young soul climbing the steps. The temple is always open."
+"There is a deep shadow on your face. Noon prayer alone will not untangle everything, but at least you can catch your breath."
+"The festival's names are written in the sky, a person's name in the heart. To gather both is a blessing of people."
+"Your name showed in the gatekeeper's old records. The stars shift their places little by little."
+"They say the bell of the Starlight Temple has not truly rung until it rings three times."
+Ask about the starlight myth
+"They say one who inherits the starlight gains not a crown but a road. Look back at the last step and you will see the traces."
+The ending depends on how the roads connect
+I'd like to pray a while
+"Close your eyes. Hearing tomorrow is prayer."
+Offer a prayer
+"The starlight will take your hand."
+"Welcome. You must like flowers — there are leaves on the temple steps."
+"Resting your breath is prayer too. There's no need to hurry."
+"That child is smiling. Animals notice the fatigue people hide. Rest a little."
+"Spring flowers leave their scent even as they fade. People too."
+"I hope you won't drive yourself so hard today either."
+Ask for a cup of tea
+"Have something warm. A tired heart must be warmed slowly."
+"I can't give you an answer. But I can sit with you a little."
+Share a small loaf of bread
+"Even this… the children will be glad. Blessings on you."
+"Hey, little one. A sword is still early. Want to make a nail instead? The hands must remember."
+"So you broke something in the cave? Aim for the cracks in a stone golem first. Watching only the shiny parts costs you."
+"Don't skimp on armour straps. If the shoulder pinches you can't lift a sword."
+"Iron breaks easily in winter too. Keep your gear somewhere warm before you use it."
+"Fire is honest. Get it wrong and you're burned at once."
+Ask for fighting tips
+"Watch the feet of a man with a shield. Watch the breath of a man with a heavy sword. That's all."
+The iron-wall kind is weak to heavy blows and magic
+Have gear checked
+"…Look at this mark. You've used it carefully. I'll true it for free today."
+Hear about weapons
+"I tended the royal arms when I was young. One sword I made then is still travelling somewhere, they say."
+"A young customer, first time. A first customer gets half off… a joke. Half off is a loss."
+"At harvest time seed prices rise. Buying now would pay, you know?"
+"When you come I can't inflate prices. …My real profit came from you."
+"Your purse looks light. This one's on credit. Pay me next time."
+"Good goods don't cling to stock, they cling to people."
+Ask about prices
+"Leather will fall, seed will rise. What you need, buy now."
+This month's price information is updated
+Ask about suspicious rumours
+"They say the back-alley door of the night village opens. Only when your purse is heavy."
+Beg for a discount
+"Haah… In front of you a merchant has no face left. Five percent only!"
+"Spring songs need short melodies. Long ones and spring runs away."
+"There's a rhythm when you're with your companions. Shall I make a tune of it?"
+"When your name rang from the stage I played the major key. People don't know that."
+"Shall I let you hear a whole song? It has no title yet. …I won't put your name in it. I'd be embarrassed."
+"Stories become songs, and songs become the city's memory."
+Ask for a song
+He played an old piece. A familiar tune, but the last phrase is different.
+Hear a story
+"Once there was a child who stole a star. The child returned the star and learned the rules of the night sky instead."
+Constellations are hints about bloodline and fate
+Guess the end of his song
+"Gah, I've never sung that last line to anyone!"
+"Is magic too early for ten? Geniuses always start early."
+"In winter static carries mana. Mistakes multiply too. Be careful."
+"When you come to the tower the paper smells different. In a good way."
+"Magic is turning a wish into a command. That's why words are hardest."
+I want to learn magic
+"Flame small, precise. Mana dislikes ornament."
+Ask about the tower's theory
+"In every spell position matters more than name. Where you stand changes the outcome.
+Position and angle affect the outcome in battle."
+Ask for a story of mistakes
+"Once I called a storm on a chair. The chair never came back."
+"Your hand is still clumsy at turning pages. That's all right — those who cut themselves turning pages read better."

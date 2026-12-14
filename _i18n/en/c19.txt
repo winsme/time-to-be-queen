@@ -1,0 +1,259 @@
+Starlight Capital · Underground alley
+Below the unmarked door, candles and three green felt tables.
+The Owner · Night Bartender
+First time here? We only play three games: blackjack, poker and baccarat. Change some chips at the counter first.
+Welcome, {tier}. Which table will you take today?
+Silas the Informant
+"Here a face is a hand. …Yours still reads easily."
+The Sailors' Cabin Table
+Blue Harbour · beyond the tavern's back door
+A creaking cabin, an oil lamp, the sound of waves. Sailors spread out dice and cards.
+Master of the cabin · tavern bartender
+A game you can't play on land. Here on the ship, the winner takes the tiller.
+Back again, {tier}? The waves are calm today. The cards, who knows.
+Old sailor Doyle
+"The sea doesn't lie. Only people do."
+The Tatami Secret Room
+Misty Hot Spring · the ryokan attic
+Bamboo walls, steam beyond the paper door, rune cards on a low table.
+Master of the attic · ryokan keeper
+The spring warms the body; here we warm the head. Sit slowly.
+The water's still warm. And {tier}'s hands haven't cooled either.
+Old man Mura of the attic
+"Cards flow like steam. Reach for them and they vanish."
+The Velvet Tent Lounge
+Golden Desert · inside the tent market
+Red velvet cushions, brass candlesticks, dice on a carpet.
+Mistress of the tent · spice merchant
+In the desert rumour costs more than water. Sit here and you wager both.
+{tier}, which side will you take today? The sun, or the shadow.
+Rashid
+"Dice are honest. It's the throwing hand that's the problem."
+The Starlight Crystal Salon
+Sky Village · Edel's mansion
+Clouds beneath the glass floor, a crystal chandelier, silver cards.
+The salon steward
+Above the clouds there's no ground underfoot. That makes the game look more honest.
+{tier}, the stars are fine tonight. One round?
+Sever
+"I learned when to stop before I learned how to win."
+The deck seat · low stakes
+The helmsman, dealer
+An old sailor
+The navigator
+Cards slip each time the anchor rope creaks.
+Sit. The ship has already left.
+The cabin seat · middle stakes
+The first mate, dealer
+The captain
+A trader
+When the lamp sways the shadows lengthen. The sea seems to be peeking at the table.
+Win here and it'll count on land too.
+The captain's cabin seat · high stakes
+The blindfolded dealer
+A masked shipowner
+The captain's cabin door is locked. They say a whole ship changes hands in one hand.
+No lives are staked. Names are.
+The low tatami table · low stakes
+The ryokan keeper
+The old man of the attic
+The tea-house keeper
+Cards are set down with steaming tea.
+Sit while it's warm. Stiff hands make stiff cards.
+The steam room · middle stakes
+The keeper of the spring
+An herbalist
+Water sounds beyond the paper door. No one cares who comes in.
+One round before the water, one after. That's the order.
+The secret hand room · high stakes
+A masked broker
+Inside the cupboard, scrolls of hand rankings are stacked.
+The names written here don't leave the room.
+The cushion seat · low stakes
+The tent dealer
+The spice merchant
+Sitting on the cushions, sand and spice smells mix.
+Sit easy. The desert dislikes people in a hurry.
+The carpet seat · middle stakes
+The caravan master
+The ruins keeper
+The carpet's pattern unfolds like cards. The candlelight sways gold.
+At this seat the dice come before promises.
+Inside the velvet · high stakes
+A masked magnate
+The tent drapes hang in layers and no sound comes from outside. Only the game is left.
+What you lose here is not gold but your name.
+The glass table · low stakes
+The stargazer
+Clouds flow beneath the glass. The cards seem to float.
+No ground underfoot, but there are plates. Sit at ease.
+The crystal room · middle stakes
+The crystal dealer
+The chandelier light breaks small on the cards.
+The stars are fine tonight. The game should be too.
+The starlight hall · high stakes
+The masked salon mistress
+A masked noble
+The quietest room above the sky. Only the chips fall like stars.
+Here we lower our voices. The stars are listening.
+A Stranger
+A Regular
+The table's guest of honour
+High card
+One pair
+Two pair
+Three of a kind
+Straight
+Flush
+Full house
+Four of a kind
+Straight flush
+Royal straight flush
+🔒 This underground door is shut fast. It opens at fifteen, when the night village opens, or earlier if she explores a great deal
+You cannot leave the seat before the hand is over
+She came out into the back alley
+Surrender · betting chips 
+ returned
+Fold · the pot went to the other side
+🎲 Gambling-hall reputation up! Now “
+”
+"Ooh, quick hands!" An admiring gasp from the next seat.
+The table rustled at the sound of chips being swept in.
+"Luck's on you today." The old woman nodded.
+"Oh dear…" A short sigh leaked from the next seat.
+The dealer silently gathered the chips.
+"There's always the next hand." Someone muttered low.
+"A draw, a draw." The table let out a flat laugh.
+The chips came back as they were. Time to breathe.
+"Blackjack!" The whole table stirred.
+Even the black-gloved dealer raised an eyebrow.
+Chips held
+Current streak
+streak
+Best streak
+🎲 Gambling-hall reputation · 
+Next stage “
+” at reputation 
+ left · 
+Reached the highest stage · 
+From regular (15) surrender returns 55%, from card sharp (30) the high table opens, from guest of honour (60) surrender returns 60%, from legendary gambler (110) blackjack pays 2:1
+🪙 Chip counter
+Game gold 
+1G = 1 chip
+. Chips can be changed back to G any time, and leftover chips are kept for your next visit. No real money is involved.
+>Chips +
+G paid
+>Chips 
+ exchange
+>Exchange all
+🪙 
+ chips exchanged · chips held 
+ · money left 
+Not enough chips to exchange
+ exchanged · +
+G · money left 
+🏆 Gambling record
+Total games
+ games
+Wins / losses / draws
+Win rate
+Biggest single win
+Running net
+chips
+ game 
+"> 
+Blackjack · poker · baccarat — all played with game gold (G) and chips. 
+No cash, no exchange for real money
+ · this village's players
+🎲 Choose a game
+ hands · 
+Bet 
+🔒 Reputation 
+ (card sharp) to sit here · now 
+ Take a table (
+ chips)
+🌙 Leave the gambling room
+🏆 The Legendary Gamblers' Union
+The players of five villages gather in one place to stake their names. As your reputation grows they come to find you first.
+Gambling rooms visited 
+/5 · reputation 
+/50 · entry 300 chips · win all five for the “Legendary Gambler” medal
+Streak 
+/5 · challenge 
+🎴 Join the union battle (entry 300 chips)
+🔒 Opens with reputation 50 and four or more gambling rooms
+The union has not called you yet (reputation 50 · four rooms)
+Not enough entry chips (300). Change some at the counter
+You went over 21. 
+ shook his head.
+My hand 
+ · theirs 
+bust
+ — you won!
+ — a draw.
+ — you lost.
+The Legendary Gamblers' Union
+The players of five villages gathered at one table. When the last card was turned, they rose quietly and looked at me straight.
+🏆 Legendary Gamblers' Union · 
+wins! Chips +1,200 · reputation +40
+Union battle 
+lost · victory reward chips +
+ · reputation +6
+ stood before the table. (
+ wins / 
+ losses)
+🏆 Legendary Gambler
+Tap to close
+← Lobby
+ th game · 
+ wins · chips 🪙 
+" alt="The table of five players">
+Dealing the cards. As near to 21 as you can, without going over.
+My hand · 
+ (bust)
+ blackjack!
+Their hand · 
+🎴 Take the cards
+Leave the seat
+🂠 One more
+✋ Stand
+Deal again
+Next game
+To the lobby
+🔒 The high table opens at reputation 
+ (card sharp)
+Bet limit 
+ chips · dealer 
+Chips held 
+Streak 
+ (best 
+Reputation 
+Betting chips 
+Limit 
+Not enough chips. Change game gold (G) into chips at the counter. (chips held 
+ · gold 
+Minimum 
+Half 
+Maximum 
+🎴 One more hand
+Change table · to the lobby
+Cash in chips and leave
+Next hand. Place your chips.
+ exchanged all · money left 
+Betting chips
+Chips returned
+Streak / best streak
+streak / 
+Gambling-hall reputation
+ (doubled)
+"Get as near 21 as you can. I stand on 17 or more. With a blackjack I'll count it as "
+"."
+Ace 1 or 11 · face cards 10 · hit/stand/double down/surrender (returns 
+>🎴 Chips 
+bet, take a card
+Sensitivity hint · about of ten-value cards left: 
+ (dealer)
+🎴 Hit (take a card)
+Chips 
+% returned
+Not enough chips. Change some at the counter

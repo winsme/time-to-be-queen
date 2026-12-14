@@ -1,0 +1,189 @@
+Just sitting here eases my heart.
+She left gold instead of her name. The temple accepts that too.
+The Spring of Healing
+Dad, the water is so clear! I can see my whole face!
+I put my hand in the spring and my fingertips went cool. Poking at it, people looked at me strangely.
+The spring is called both holy water and medicine water. At least, the story that it cured illness here is old.
+The water curls tickling around her fingertips.
+The smell of water and iron comes in together. It seems unwise to stand here long.
+No one has yet dipped their head at the spring. She will be the first.
+Play with her hands in the water
+Wash her face in the spring water
+Drink and pray
+It's cool and I feel good!
+After washing, my head is clear. I think I'll concentrate well today.
+Drinking the water and sitting a while, the heat in her body sank.
+Just pass by
+Watch from a distance
+The water was very pretty. I'll come again.
+The spring was shining quietly.
+The temple's water is not used carelessly. Seeing it from outside is enough.
+Dad, that old man called me a "shining child"!
+The pilgrim looked at my shoulder and muttered something. It was a little frightening.
+The pilgrim's staff tip pointed at her shadow. His face was not smiling.
+"You will follow stars, not a crown. But you must choose, and once chosen you cannot come back."
+"It is not prophecy but a road. Poor or noble, the door opens only once."
+"Choose the prettiest road. The young lady is young, but there is not much time."
+Say she is curious
+Say she wants to ask more
+Ask exactly what it means
+I didn't understand, but my heart pounded.
+I did not understand half of the explanation. But I don't think I'll forget it.
+It was a more frightening thing than an examination or a marriage. There will probably come a time when it is decided again.
+Only look at the staff
+Smile, bow and come out
+Be curious but ask no more
+I don't think it was a bad thing to say!
+It was frightening and strange, so I only bowed and came out.
+Not asking further into a prophecy is safe. But time passes.
+Dad, it's night here but there are so many people! That merchant's smiling face is scary.
+The night market is brighter than day. Strange lanterns hang, and everyone talks fast.
+The night market has things you never see by day. To bargain you must first show your hands.
+"There are things we don't sell by day. For a little one… I'll show you specially."
+"This is the sort that gets held at customs by daylight. Will you take it?"
+"This one is a bottle with writing on it. The meaning belongs to the buyer. I'll name the price."
+The Nameless Informant
+Dad, that person is talking about us. I'm scared.
+I heard my name in the alley. When I turned there was no one.
+The mouths of the alley use her name and the rumours of night work in the same sentence.
+"Quiet. The child heard everything."
+"Young lady, rumours are cheap. Today I'll sell at half price."
+"Night talk is not used by day. Especially on a night with a name in it."
+Tell her father the truth
+Repeat exactly what she heard
+Try to trace where it came from
+Her father held her tight. It was less frightening.
+Saying it made her heart heavy, but it was better than hiding it.
+She traced the path her name was travelling in reverse. The danger shrank but did not vanish.
+Pretend not to know and go back
+Ignore it and pass by
+Step out of the alley
+I just walked quickly. I was scared.
+I pretended nothing happened. But I kept looking back.
+Rumours pass. But night words stay long.
+Dad, that man keeps laughing while saying he's talking about me!
+The bartender set a glass before me. It was juice, but the mood was strange.
+The bartender set the glass down the moment she sat. This house's trust has a price.
+"Drink water. The child's seat is over there."
+"Here we don't sell names, only who has been coming. Do you want to hear that?"
+"Court people don't come here often. When they do there is usually a reason."
+Hear the information
+Ask today's rumours
+Ask for the regulars' stories
+I overheard the grown-ups' talk. I don't understand half of it.
+The bartender picked today's rumours to tell me. It wasn't rude.
+She bought a noble house's debts, the court's tastes and one dangerous name, cheaply.
+Just sit there
+Only touch the glass and get up
+Pay and leave
+The music was good! Some people were dancing!
+The mood was strange, but I didn't want to stay long.
+Those who sit long in this house usually have nothing left to drink.
+A Commotion in the Alley
+Dad! I think they're fighting over there!
+There was a noise deeper in the alley. People stepped aside quickly.
+Fists and bottles go back and forth deeper in the alley. Common enough on this street.
+A hand wrapped around her and covered her shoulder. Soon the patrol's whistle sounds.
+The men fall and the patrol runs in. What is left is a broken glass and a strange man.
+Even while a fight is being broken up prices change hands. One of them looked half fake.
+Hold her father's hand tight
+Step back a pace and wait
+Tell the patrol
+Her father's hand was warm, so she was not afraid.
+It was frightening, but next time she thinks she will be all right alone.
+The patrol arrived soon. That is how quickly the alley is cleared.
+Look a little longer
+Watch closely
+Look into why they are fighting
+It's frightening and strange to see people angry.
+I wondered why they fought. Next time I'll stop it.
+The cause of the fight was a name, not money. On this street the two are worth the same.
+The Teal Elixir of Wisdom
+Intellect +3 (permanent)
+The Golden Elixir of Grace
+Grace +3 (permanent)
+The Pink Elixir of Charm
+Charm +3 (permanent)
+The White Jade Elixir of Health
+Stamina +3 · Strength +1
+A special fatigue tonic
+Fatigue -30 (at once)
+Ashen Silver Dagger
+Weapon mastery +1 (stronger attacks and spells)
+Accessory · Charm +7 · Grace +4
+Moonlight Tiara
+Accessory · Grace +10 · Charm +5
+Royal Gold Brooch
+Accessory · Grace +8 · Morals +4
+Elixir of Immortality
+All stats +1
+Rusted Silver Candlestick
+Four times the value if genuine
+Faded Locket Necklace
+An old family relic if genuine
+Unnamed Medal
+Fame rises if genuine
+A half-burnt old map
+Hidden roads show if genuine
+Moonlight Elixir
+Sensitivity +5 · Charm +2 (night only)
+A shard of the shadow cloak
+Weapon mastery +1 (night only)
+A secret star map
+Intellect +4 · Sensitivity +3 (night only)
+📜 Village Board
+Move
+🐎 By carriage or airship to 
+another village
+. Moving villages does not change your outings, and the fare is charged once a month.
+👑 Starlight Capital
+⛵ Blue Harbour
+♨️ Misty Hot Spring
+🐪 Golden Desert
+🛩️ Sky Village
+Carriage · airship fare 
+Fare paid today · leave at once
+. Choose a village above, or return from the carriage stop.
+🐎 Other villages · Village map
+Go out to the district
+Expected · 
+Can go out now
+Go straight to a building
+Go to the door
+Each district brings different people and events. Even in the same place, different things happen with age and stats.
+You have used this month's outings. You can go out again next part
+Outings this month: 
+ left
+A Villager
+Hello. You've come to the village again today.
+Have a talk
+Return to the village
+① Elixirs
+② Rare gear and accessories
+③ Of doubtful origin
+Haggled price
+⚠ Of doubtful origin · haggling makes it cheaper but more likely a fake
+Buy
+Not enough gold
+You have already haggled
+Haggle the price (30% off · more risk of a fake)
+The merchant lowered the price in a low voice
+Just leave
+ — drunk · 
+It smelled sweet! My body is warm!
+My throat tingles a little. It feels like something inside is changing.
+The medicine moves slowly through her body. Now it is a change that cannot be undone.
+I got something shiny! Is it real?
+This… wasn't in the shop. When shall I use it?
+It is genuine. Even the appraisal is attached.
+ received and worn at once
+My blade is stronger! It's a frightening sword!
+I've never used anything like this. My hand feels light.
+The edge is different. It is worth its price.
+ acquired · weapon mastery +1
+They say this is real treasure! I'll boast to Dad!
+Genuine? Can I really be this lucky?
+The appraisal comes to several times the price. A good trade.
+Genuine! 
+The man left smiling. Strange…
+They say it's fake. The money stings and so does the shame.

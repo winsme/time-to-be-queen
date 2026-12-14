@@ -1,0 +1,262 @@
+Continue
+Check gear
+She collapsed…
+Everything went dark. Someone seems to have carried her back to the manor.
+Open her eyes
+She only just got out (energy -3)
+Treasure
+Campsite
+Monster
+Exit
+⛺ Pitch a tent and rest (
+⛺ No tent · buy one in the shop
+No tent. Buy a portable tent at Shop > Adventure
+No tent · Shop > Adventure
+The tent is up · 
+The campfire burns. Energy 
+count
+She rested by the campfire (energy +
+ · Fatigue -8)
+Sitting with her back to the fire she warmed her hands. Energy 
+Slept in the tent until morning (energy restored · Fatigue -16)
+Morning sunlight came through the tent cloth. Energy is full.
+Rainbow Trout
+small
+Silver Carp
+a good size
+Starlight Eel
+slippery
+Golden Carp
+gleaming
+Silver Bream
+a good fight
+Starlight Squid
+slick
+Blue Tuna
+heavy
+Pearl Oyster
+tightly shut
+Sailfish
+swift
+Deep-sea Lanternfish
+glows
+Golden Pearl
+dazzling
+River Char
+cold
+Sweetfish
+fragrant
+Golden Salamander
+warm
+Mist Carp
+hazy
+Sand Lungfish
+smells of mud
+Oasis Cichlid
+golden-scaled
+Glass-eye Fish
+transparent
+Sunscale Carp
+almost too hot to hold
+Cloud Carp
+swims clouds rather than water
+Starlight Fry
+glittering
+Mist Lanternfish
+glows softly
+Aurora Fry
+Radish
+Pumpkin
+Tomato
+Starlight Tulip
+Rose
+Lavender
+Lily of the Valley
+Sea Mandarin
+Coral Rose
+Coral
+Camellia
+Wild Ginseng
+Citron
+Bamboo Shoot
+Date Palm
+Cactus Fruit
+Desert Rose
+Sunflower
+Cloud Berry
+Star Honey
+Moonlight Flower
+Sky Orchid
+nothing happens
+Usable when you go out to the village
+She missed the bite… the float bobs alone
+The line is taut… and snapped in the end
+The line went slack… the fish got away
+ caught! (
+A big fish
+What leaped above the water was heavier than expected. She looked a long while at the scales left in her hand.
+Boat fishing
+Sea fishing
+Valley fishing
+Pond fishing
+Stop
+She swings the rod and casts over the water… the float trembles and stops when there is a bite.
+Casting…
+The float sits on the water. 
+When a bite comes the screen reddens and the reel button opens.
+Waiting…
+A bite! Reel now!
+🎣 Reel!
+Fish
+ · Wind the reel and keep the tension in the green band. Wind too hard and the line snaps.
+🌀 Reel in (hold)
+Waiting for the next bite…
+In a moment…
+Fishing is finished. Fish caught can be sold or gifted from the pantry.
+No bites today. Come again another time.
+🎒 View the harvest
+Superb
+You must first buy the annex and land in this village (broker)
+ garden
+Garden and flowerbed
+The squares are fully grown. Harvesting grades them by the care given.
+Weeds 
+ · Pests 
+ — left alone, the harvest grade falls.
+Plant seeds at the bed; water, weed and pick off pests each month for superb crops.
+🌱 Plant
+💧 Water
+🌿 Weed
+🐛 Pests
+💩 Fertiliser (12G per square)
+🧺 Harvest
+🎒 Sell
+🌱 Choose seeds
+Back
+Only seeds that grow in this village can be planted. With a high care score when grown, they become superb (golden) crops.
+There is no empty bed. Harvest first
+Not enough for the seeds (
+ planted the seed (bed 
+There is no bed to water
+Watered the square · Fatigue -2
+There are no weeds to pull
+Weeded the square
+There are no pests to catch
+Caught the pests on the square
+No bed for fertiliser, or not enough gold (12G per square)
+Fertilised the square (-
+No crop is fully grown yet
+ harvested
+ · superb golden crop 
+!
+G worth)
+Golden crop
+The fingertips that touched the soil turned yellow. The superb crop differed in both size and colour.
+Cheap where it is grown, dear in a far village. Counted at this village's prices.
+Nothing gathered yet. Try the fishing spots and the garden.
+💰 Sell all (+
+🎁 Give as a gift
+🎒 Harvest and catch
+ · home region
+ · elsewhere +
+Nothing to sell
+G — sold everything.
+Who will she give it to? Gifts raise bonds and closeness.
+ to
+No pet with her
+Nothing to give
+ ate it gladly · bond +5
+💝 Gift given · closeness 
+She cannot climb the hill path now
+⛰️ The hill path behind the village
+Go down
+She climbs the stone steps to the lookout. Her pet follows.
+⛰️ The Lookout
+The whole village lies below. The wind carries the smell of grass, and she gathered a handful of herbs.
+🌿 Wild Herbs · gathered
+🌬 Fatigue -14 · Sensitivity +2
+She has already been up this month. The clouds drift slowly by. (Fatigue -4)
+🐚 Walk on the beach
+A small pearl
+A piece of coral
+A golden pearl oyster
+The water brushes her ankles, and in the sand she found 
+. (Fatigue -6 · Sensitivity +1)
+She has already walked the beach this month. She only listens to the waves.
+♨️ Open-air hot spring
+Steam wraps her face. Bathing greatly lowers fatigue and raises charm and stamina. (30G)
+♨️ Soak in the water (30G)
+Not enough silver (30G)
+♨️ She soaked in the spring · Fatigue -26 · Stamina +3 · Charm +1
+Misty Hot Spring
+As the water wrapped her body the sounds drew away. It felt like the quietest place in the world.
+🦝 A mist raccoon sits by the water · you can meet it at the pet ranch
+Mist Raccoon
+A small raccoon poked its face out of the steam. It dipped only a toe, as if testing whether the water was hot.
+♨️ Hot Spring
+Steam rises. Fatigue eases away as if seeping out.
+🌬 Fatigue -26
+❤️ Stamina +3
+✨ Charm +1
+Starlight Capital
+Blue Harbour
+Golden Desert
+Sky Village
+Rest
+Dad, aren't you asleep yet? I just woke up too…
+If you're awake at this hour, I wake up too.
+Dad slept late again, didn't you? It's still dark outside.
+Seeing you awake at dawn… I worry a little.
+Dad, it's dawn. Let's drink some water and sleep.
+Staying up this late makes you tired again in the morning, Dad.
+Dad, the sky's gone red! Look out the window with me.
+I woke to the sound of dawn. Did you hear it too?
+Did you see the sunrise? Was I up early today?
+The dawn air is cold. Take your coat, Dad.
+The light at daybreak is always the same and always different. Let's start slowly today, Dad.
+Dad, morning! What am I learning today?
+I like it when you wake me. Good morning!
+…Morning. Have you eaten? I'm still sleepy.
+Dad, this morning is quiet. I like it.
+Dad, morning. What's the plan today?
+Good morning. I opened the window — the wind is nice today.
+Dad, I'm working my hardest right now!
+What are you doing, Dad? I like the morning best.
+It's only morning and I'm already tired… aren't you, Dad?
+Dad, my head works well in the morning.
+I concentrate better in the morning. Don't overdo it either, Dad.
+Dad, have you had lunch? I had bread!
+Lunchtime! I wish I could eat with you.
+Did you eat lunch? I skipped… make sure you eat, Dad.
+Dad, rest a little at this hour. You can't only work.
+Have you eaten lunch? I haven't yet — shall we eat together?
+Dad, it's afternoon! Can I play now?
+The afternoon sun makes my heart lift.
+Time goes strangely fast in the afternoon. How about you, Dad?
+Dad, can you spend a little of the afternoon with me?
+The afternoon sun is lovely. Dad, will you sit by the window a while?
+Dad, it's evening! How was your day?
+Talking with you in the evening is my favourite.
+It's evening. …Today wasn't great. How about yours?
+Dad, let's talk over dinner.
+The day is closing. Dad, well done today.
+Dad, good night! Let's play together tomorrow too.
+It's night. Dad, did you lock the door?
+Not asleep yet? I'm going to bed now. …You sleep too.
+I don't like being alone at night. You don't either, do you?
+Dad, another day is over. Good night.
+The night air is cold. Cover up well when you sleep, Dad.
+You came again today! I've been waiting since a while ago.
+I saw you again! Seeing your face makes me happy.
+You're here again? …Well, I am glad, honestly.
+I saw you just before. …What will you do if you come again?
+You came back. I'm always here.
+We met again. Twice today, so I'm happy.
+It's been a day! I missed you, Dad.
+You didn't come yesterday. I was waiting!
+It's been a day. …I didn't wait much. A little.
+You didn't come yesterday. Well, you must have been busy.
+You came after a day. I'm well — and you, Dad?
+The day was long. But you came, so it's fine.
+It's been days! I've talked about nothing but you.
+It's been so long! I drew a picture because I missed you.

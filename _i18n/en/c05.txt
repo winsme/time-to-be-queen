@@ -1,0 +1,216 @@
+Luna's Notebook
+Without a word Luna pushed a notebook across to her. On the first page were her own name and constellation.
+Inseparable
+Deep trust
+Friend
+Rivalry
+Bad blood
+ and 
+Best friends
+Competition
+They met in the corridor of the ballroom. She closed her fan and looked this way.
+She opened the carriage window and spoke. "I'll be looking forward to the next stage."
+She was waiting in front of the gate. "Shall we try once, together, here?"
+They met in the training yard. A wooden sword hung over her shoulder. "One round?"
+She stood on the wall with her arms crossed. "That sword hasn't broken yet?"
+She raised a hand in greeting on the street. Her palm was full of calluses.
+They met in the library. She looked down at a book over her glasses.
+They met on the tower stairs. A small star floated at her fingertips. "Have you read it?"
+She stopped testing a spell in the square and looked this way. "Care to try me once?"
+ rival (
+ rival]
+Bond now · 
+Accept a one-on-one match
+Test your skill against her. Win and you gain fame and gold; lose and you gain a spur.
+Rivalry route · your bond grows a little distant
+Duel
+Have a talk
+A short scene unfolds. Your bond and stats shift with your choices.
+Talk
+Compete in a mini-game
+Fencing match
+Rune memory
+Archery
+ to test your skill. Do well and your bond grows closer.
+Compete
+Train together
+Sweat side by side. Your bond grows closer and your stats rise.
+Friendship route · becoming best friends opens a co-op event
+Train
+Pass by with a smile
+A light greeting and you part. The bond stays as it is.
+Pass by
+ and parted with only a glance.\n\n
+ rival · bond ]
+ and stood face to face for a long training session. Only the sound of swords meeting broke the silence.\n\n
+\n\nNow, more than rivals, they are friends who stand in the same place.
+ became best friends
+Harvest Festival Victory
+ defeated!
+ defeated you.
+\n\nMy score 
+The King's Summons
+👑 Royal Audience
+A messenger from the castle knocked at the manor door. When she entered the hall the king raised his hand. "Your name has come to me several times. I want to hear from you what you have been doing."
+Answer with careful courtesy
+The king nodded. "Manners are in your bones. That is rare."
+Answer honestly, though your voice shakes
+The king smiled for a moment. "Honesty is expensive. Today I have bought some."
+Take a step back and say nothing
+The hall went quiet. The king waved a hand. "Enough. I will call on you again."
+The Queen's Tea
+👑 The Queen's Room
+The queen invited her to a small tea. There were only two cups on the table. "Let's not talk about etiquette today. Just sit with me."
+Pour the tea quietly and listen
+The queen laughed for a long while. "The court ought to have one child like this."
+Ask carefully about the kingdom's worries
+Instead of answering, the queen looked out of the window. "I needed someone who would ask that."
+Meeting the Prince
+🌙 A Chance Encounter
+A stranger stood by the roses in the garden. His clothes were plain, but his shoes were not. He closed his book and said, "Is this your first time in this garden?"
+Walk the garden with him
+They walked for an hour and the talk never ran out, so that neither could say who began it. When they parted he did not ask her name.
+Bow and withdraw
+He opened his eyes wide for a moment. "You know your manners. We shall meet again."
+Offer a joke
+He could not hold back his laughter. The gardener turned his head.
+The Prince's Letter
+💌 A Letter
+A letter arrived with a wax seal. It was short, and only the last line had blurred ink. "Next month, in the same garden."
+She folded the letter and put it between the pages of a book. Her fingers trembled for a long while.
+Street Scout
+🎩 A Strange Offer
+A stranger spoke to her in the square. "You've stood on a stage before, haven't you? We have a place open in our troupe."
+Hear him out
+She signed the contract and stood on a small stage. The applause stayed with her longer than she expected.
+Decline politely
+"I have work to do now." The man left a card and went.
+Suspicious Merchant
+🕯️ The Merchant in the Alley
+At the end of the alley a hooded merchant opened his cart. "Potions, tents, cheaper than the market. Only, no receipts."
+Buy a potion (60G)
+She received a bottle of potion. There was scribbling on the cap.
+Buy a tent (90G)
+She received a folded tent. It looked light and sturdy.
+Buy nothing
+The merchant shrugged and vanished down the alley.
+Street Minstrel
+🎻 A Song in the Square
+In the middle of the square an old minstrel was singing. The words carried a familiar family name.
+She set down coins and heard the whole song. The song did not praise that house to the end. That was why it stayed with her longer.
+A Child in the Street
+🧺 The Mouth of the Alley
+A child stood in the alley holding an empty basket. Her feet looked frozen.
+She gave the child bread and coins. Instead of thanks the child ran off. The next day a small stone lay at the door.
+">Select]
+:-1">Understood]
+Not enough gold
+Pocket Money Envelope
+For a birthday, this is the one. The thickness of the envelope speaks for the heart.
+Golden Petal Dress
+A silk dress of layered petals. The moment she puts it on, her shoulders straighten.
+A Book of Her Own
+A thick book suited to her age. The cover is a little worn, which makes it better.
+Starlight Ruby Earrings
+A small ruby hanging on a chain from the ear. When light touches it, a star turns.
+A Cake Made by Hand
+The shape is a little crooked, but the cream was spread with care.
+Wow, an envelope! Can I think about what to buy with it?
+…Are you sure you should give me this much? I'll use it well.
+I'm not sure I should accept something like this. But thank you.
+Oh, it's pretty! May I try it on now?
+I've never had a dress like this. Did you choose it, Dad?
+In this, I wouldn't be ashamed to stand in the square.
+This looks fun! I'll finish it tonight.
+A book… that's just like you, Dad. I'll read it with thanks.
+Thank you. I'll put it in the study and read it slowly.
+So sparkly! Do such things really exist?
+You wear it on your ear? …It's a little embarrassing, but pretty.
+Earrings like these must be costly. I'll accept them with thanks.
+I helped with the cake! Let's eat it together!
+You made it yourself, Dad? A little crooked, but… I think it will taste good.
+You made this yourself. I've never had a birthday like this.
+'s 
+th birthday
+ · 
+ · closeness 
+It is your daughter's birthday. What gift will you give her? Each gift moves her heart in a different direction.
+Owned
+G · closeness +
+Let this birthday pass quietly
+Birthday · 
+The birthday passed quietly.
+ took the gift and looked at it for a long while.
+Thank you, my daughter.
+Birthday · Gift
+Year 
+ came to a close.
+House of Starlight
+House of the Crown
+House of Silver
+The house that won back its name
+The house that rises again
+These are the records left by past runs. When the same house continues, a little of it carries into the new life.
+⚜️ Inherited this run · 
+house
+ · ending 
+ runs · base stats +
+There are no runs left behind yet. Raise her to eighteen and they will gather here, one card at a time.
+⚜️ Past Runs
+Close
+Ending
+ · fame 
+ · grace 
+ · charm 
+" type="button" aria-label="Hall of Fame share card">🖼️ Card]
+⚜️ Past Runs · 
+ runs
+⚜️ House Legacy in effect
+Ending 
+ runs · best rank 
+ · starting silver +
+G · base stats +
+⚜️ View past runs
+Start anew · carry the house legacy
+Start anew
+Area Boss
+Encounter
+ blocked the way!
+ charged at her.
+Potions 
+ · Elixirs 
+Bare Hands
+Fight without a weapon. It costs nothing, but the limits are clear.
+Training Dagger
+A light, quick dagger. It suits swordsmanship lessons.
+Knight's Longsword
+A well-balanced longsword. It does not waver even at the gate.
+Starlight Greatsword
+A greatsword with stardust running along the blade. It uses sword and magic together.
+Scholar's Staff
+A staff with a crystal at its tip. The power of spells rises.
+Tome of the Arcane
+A tome held open in one hand. The light at her fingertips doubles.
+Sceptre of the Nebula
+The tower's last relic. Even the sky citadel no longer frightens her.
+Fireball
+Hurls flame and burns
+Ice Lance
+Drives an ice spear in and slows the enemy's attack
+Chain Lightning
+Strikes twice in succession
+Light of Healing
+Covers her wounds and restores her
+Protective Ward
+Reduces the damage taken by a barrier
+Star Slash
+Gathers starlight into one edge and cuts
+ energy
+❄ Her body froze and she could not move!
+'s barrier took part of the shock
+'s fist
+ damage
+Not enough energy to cast the spell.
+ recovery
+ — blocks the enemy's attack for a moment
+The ice caught the enemy's movement (enemy attack -2)

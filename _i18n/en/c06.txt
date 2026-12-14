@@ -1,0 +1,296 @@
+Combo)
+She caught her breath and lowered her stance.
+No potion.
+Drank a potion — 
+Drank a fine elixir — energy restored · 
+You cannot flee from a boss!
+She turned and fled.
+She could not escape!
+ defeated.
+Poison Fang
+Cursing Touch
+Life Drain
+Freezing Breath
+Flame Breath
+Ward Barrier
+Double Strike
+ damage, poisoned (3 turns)
+ damage, her energy dims
+ damage, the enemy 
+ damage, she froze
+ damage, her skirt caught fire
+ surrounds itself and blocks the next blow
+'s attack — 
+☠ The poison spreads — 2 damage
+ turns left)
+ (it has passed)
+🔥 The fire spreads — 3 damage
+Everything went dark…
+ opens at age 
+-
+She is too exhausted. She must rest first.
+Treasures ×
+-
+Battles 
+ won
+ steps
+'s boss and broke through, then returned.
+ explored to 
+% and returned. The boss still remains.
+Breathless, she returned to the manor.
+When she came to, she was in her bed at the manor. Someone must have carried her.
+👑 Area Cleared
+Boss
+ defeated
+'s name is a little more rooted in this frontier.
+ · battles 
+ won.
+Unlocked
+Reward 
+G · boss 
+However, 
+ or older (now 
+">Enter]
+Wait until it matures
+That's all for today
+You have broken through all eight regions. All that remains is the kingdom's final stage.
+Go back
+Area Cleared
+Lea
+Lea Arden · only daughter of a ducal house, called first among her peers
+Lea Arden · the young lady of the ducal house, who stood at the top of the stage every year
+Lea Arden · now the rival the kingdom acknowledges, always waiting half a step ahead
+ Each year 
+April and October
+, two stages open. The benchmark for this stage is 
+ points
+.
+" alt="Rival 
+Rival · 
+She will enter this stage as well. If the scores tie, she wins.
+Warm up with a festival mini-game
+Cooking contest
+ · Loosen up before you enter, and earn a reward too (once a month)
+">Play]
+Expected score 
+ / benchmark 
+">Enter]
+ swallowed for a moment, then bowed her head. "…I won't leave it like this next time. Congratulations, 
+ came over and said, "So close. Half a step. See you at the next stage."
+ never once looked her way from the stage. That hurt the most.
+ Victory!
+ Runner-up
+ Entry
+The stands rose. The whole kingdom shouted her name.
+A pity, but a stage worth having. People remembered her.
+This time she did not shine. She promised herself the next one from below the stage.
+Victory
+Runner-up
+Entry
+ has begun. 
+The stage lights gathered on her.
+The air on the stage sank cold.
+Judges' score 
+ · benchmark 
+ · rival 
+\n\nScore 
+ (benchmark 
+ · Year 
+ · 
+Childhood · 10–12
+Girlhood · 13–15
+In Bloom · 16–18
+">Fatigue 
+Show a brief status
+Show a detailed status
+She is ill in bed!
+Fatigue is high
+Treatment · hot spring
+Fame
+STA
+STR
+INT
+GRA
+CHA
+MOR
+FAI
+ART
+SEN
+FAM
+ title="Next rank: +
+ more
+Status · Tap to see more or less
+Hospital!
+Hospital
+The requirements are not met yet
+Check requirements
+Run
+. Talk costs no time, but her heart can be moved only three times in one part of the month.
+Talks this part 
+You have used all three talks for this part of the month. Please talk again next part
+Gold is 
+G short (now 
+G / need 
+Birthday 
+Meals are paid for automatically every part of the month (10 days). Right now it is 
+. 
+Diet slowly affects her height, weight and figure.
+Maintain weight
+Cost 
+G per part · 
+No cost · 
+Current gold 
+G is not enough for the first part's meals — 
+G. Without enough gold she returns to standard meals
+Current
+Weight now 
+ (standard 
+Diet
+Parts past
+Empty
+Pay 
+Tuition 
+Free
+Fatigue
+Done
+Sent elsewhere
+No record
+Tap to assign
+This
+✉️ There is something waiting
+ — check it before you plan the month.
+Check now
+ · Plan a whole month 
+early, mid and late
+ in three slots at once. 
+Tap a slot to choose an activity, then press 
+Run Month
+ below and three scenes play in turn. One choice event comes every month, so even the same month unfolds differently.
+Fill with early-month activity
+>Last month's plan]
+Clear
+Expected tuition · costs
+Expected pay
+Expected fatigue
+Gold after the run
+ short. Change to a cheaper activity or you cannot run this now.
+If fatigue passes 86 she may fall ill before the month ends.
+Empty slots are filled with 
+ when you run the month.
+Scene pace · now 
+. Show all plays three scenes slowly, Fast keeps them short, and Skip scenes goes straight to the summary.
+<button class="btn btn-main wide plan-run" data-act="locked" data-lock="Gold is 
+G short). Change to a cheaper activity or add a part-time job first">Run Month · 
+Run Month · 
+Run last month's plan right away
+Same plan for 3 months
+Going out on an adventure or to a royal audience uses that part of the month, and the rest continues as planned. A three-month run pauses for festivals, birthdays and goal choices, and monthly events are gathered and shown together at the end.
+: choose an activity. 
+All 3 slots
+ fills the remaining slots with the same activity at once.
+class:Lessons
+job:Part-time
+rest:Rest
+← Back to the plan
+No cost
+ · to the next level 
+ · highest level
+Work skill 
+ uses)
+Assigned
+">Assign]
+">All 3]
+Fill 6 or 15 lessons and it moves up to intermediate or advanced, raising both effect and tuition.
+Schedule
+Schedule · 
+ plan
+Month-end summary
+The Festival Stage
+She is bedridden. Please plan again after she recovers
+G short. Please trim the plan a little
+The empty
+ slots were filled with free rest
+She fell ill and could not finish the month
+She opened her eyes under the covers. Outside the window the next part of the month had already passed…
+ replaced by rest (
+Not enough gold, so 
+ rests
+⏩ Continuing with the same plan for 
+ months (
+ left)
+ Month Summary
+, early part. Here are the three parts on one page.
+" alt="Alfred the Butler">
+Butler · 
+Gold
+No change
+Gold change
+Fatigue change
+ · now 
+Closeness · Fame
+Total stat change this month · 
+Check this before you move to next month. Your choices change her stats and her bonds.
+Plan the month
+Run next month with the same plan
+🎲 Mini-games · Goals
+Month summary
+First Boss Defeated
+Opened the frontier gate for the first time
+Stage Regular
+Left her name at the festival three times
+All-Rounder
+All eight stats passed 60
+Friend to Three
+Passed bond 60 with all three rivals
+Keeper of the Purse
+Saved up 5,000G
+First Step into the Night
+Took a night job for the first time
+Royal Library Pass
+Reached Intellect 80
+Court Etiquette
+Reached Grace 80
+Festival Master
+Earned an S rank in a mini-game
+Five Skills
+Tried all five mini-games
+Goal Achiever
+Cleared the last hurdle of the mid-game goals
+A Year Full of Stories
+Lived through 12 monthly events
+First Underground Win
+Won for the first time in the private gambling hall
+Card Sharp
+Reached gambling-hall reputation 30 and the high-stakes table opened
+A Hand That Knows When to Stop
+Won five in a row at the gambling hall
+Reached gambling-hall reputation 110 and took the legendary seat
+Passed bond 70 with Lea, Kailyn and Luna
+A Special Bond
+Passed bond 80 with one rival
+Won the festival four times
+Village Best Friend
+Passed closeness 90 with one village NPC
+A Life Full of Stories
+Lived through 36 monthly events
+Full Wardrobe
+Collected eight outfits
+Sparkling Collector
+Collected five accessories
+Ending Collector
+Collected five endings in the ending book
+A Handspan Friend
+Passed bond 60 with a partner pet
+Companion of Starlight
+Filled the bond with a partner pet to 100
+Daughter of a Fallen House
+From the beginning
+Young Lady of the Starlight Manor
+3 achievements
+Little Star of the Village
+6 achievements
+Festival Regular
+4 festival wins or 9 achievements
+The Card-Playing Lady
+Gambling-hall reputation 30
+Friend of Three Rivals

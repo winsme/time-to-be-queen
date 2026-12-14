@@ -1,0 +1,142 @@
+This item is made in 
+.
+You have used this month's purchase limit (
+You have used this village's purchase limit (per village 
+You have bought this item up to its monthly limit (per item 
+ bought · -
+ (limit 
+There is nothing to sell
+At the production area they will not pay for this. Sell it in another village
+ sold · +
+G · profit 
+You have already rested in this part
+🛏️ Rested a while · Fatigue -14 · Stamina +2
+"With you the desert feels small. …That's a good thing."
+"I'm the fastest on this sand. Even faster than a camel?"
+"The desert taught me how to use water sparingly. People are the same, I found."
+Hear the story of the oasis
+"This well was here in my grandmother's grandmother's time. No one knows who dug it or why it never runs dry."
+Suggest a game of dice
+"All right. But if I win, you drink date-palm tea in my tent."
+"The stage is nothing much. Competing on the sand is the real thing."
+Hear more of Zahira's stories
+"Above the clouds there's no sound. That's why your voice is clearer."
+"The winter sky brings the stars closer. It feels as if I could reach out and touch them."
+"The people of this village live forgetting the ground underfoot. That's why they're kind."
+Ask her to teach the constellations
+"That star is called 'the road home'. They say the lost find their way home when they see it."
+Ask for a song on the harp
+"Just one. …You don't have to clap. Just come and listen again next time."
+"If we meet on a stage, I won't hold back then."
+Hear more of Edel's stories
+"On a stormy night, just before the boat capsized, I cut the sail. After that I learned to cut my cards too."
+Ask about the cabin gambling room
+"Go down through the tavern's back door. If you hear the bow creaking, you've come to the right place."
+Share tea
+"This attic used to be where herbs were dried. Now it dries people's hearts."
+Ask about the attic gambling room
+"Second floor of the ryokan, left stairs. The door isn't locked. Only, once inside, keep your words few."
+Hear the story of the tent
+"Five houses raised this tent together. So no one wins alone here."
+Ask about the velvet lounge
+"Inside the tent market, the red curtain. Smile going in, be quiet coming out."
+Hear about the sky
+"These islands float on the pull of stars. Cards have pull too. They draw on each other, and that makes a game."
+Ask about the crystal salon
+"Inside Edel's salon, the crystal door. Here people stake names instead of chips."
+"Spice is worth more for its scent than its weight. So are people."
+"There is nothing the tent market hasn't seen. The only thing missing is a price."
+Open the trading post ledger
+"Buy where it is made and sell far. This village's dates are double in the sky."
+Ask for a discount
+"Haha, wouldn't buying be more profit than cutting the price?"
+"In summer the sand swallows the temple. In winter it spits it back."
+"Under the temple there are rooms not yet dug. One of them gives raw amber."
+Learn how to dig relics
+"Don't push the sand with your hands. Sweep with your feet. The stone speaks first."
+Ask about the sun faith
+"The sun does not rise from the same place each day. So we pray daily."
+"Have you ridden a camel? I haven't yet. I'm not tall enough."
+Play with them
+"Your laugh sounds like one of ours!"
+"The desert is quiet. That's what makes your thoughts loud."
+"Half a day north, at the place where three stars gather, turn right. That's all."
+"An airship can't lie. If the wind is bad it doesn't rise."
+"This station links all five villages. Twice a day."
+Ask how to get to another village
+"The fare is once a day. If you've paid today, just board."
+Ask about living above the clouds
+"At first everyone looks at their feet. In a week they look at the sky. That's what makes you one of this village."
+"Winter stars are cold and clear. Especially tonight."
+"The observation log is thirteen volumes already. Mostly the same sky, but each day it looks different."
+Watch the stars together
+"There, a star showing for the first time today. Will you name it?"
+Look at the star map
+"This line isn't a road but time. It joins the places the stars have moved through."
+"Clouds turn to water when you touch them! Really!"
+Chase the clouds together
+"Got it! …Oh, it's gone."
+ — hear more stories 
+Lea Behind the Stage
+After the stage, Lea stood in the doorway of the dressing room. Her makeup was off but the rims of her eyes were still red. "…You clapped today too, didn't you?"
+Answer honestly
+"I did. Because you were the best." Lea caught her breath for a moment. "…Saying that off stage is cheating."
+Brush it off with a joke
+"My hands hurt too much to remember." Lea gave a short laugh. "Liar."
+The Shadow of the Ducal House
+The corridor of Lea's mansion was quiet. Portraits of generations hung on the wall. "My house does not forgive losing on a stage. …What about yours?"
+"Even losing is my choice"
+Lea looked at me a long while. "I envy that. Truly."
+"What if we both win?"
+"Both?" Lea fought back a smile. "I've never heard that before."
+Two Curtain Calls
+The final stage of the harvest festival. Lea and I agreed to sing the last song together. Before the lights went out she held out her hand. "This time you go first."
+Take her hand
+The audience went quiet. We walked to each other's rhythm. That day's applause belonged to no one.
+Lea and I sang the last song together. On stage, for the first time, it was not a contest.
+Give her the stage
+"Tonight is your stage." Lea shook her head. "…Thank you. But next time I won't go easy."
+How to Lay Down a Sword
+Kailyn was alone in the training yard. Her wooden sword lay on the ground. "Not today. …Sit."
+Sit beside her
+For a long while neither spoke. Then Kailyn spoke first. "Why do you want to be strong?"
+Suggest training
+"If the body moves first the heart follows." Kailyn smiled. "That's my line."
+A Night Outside the Gate
+She met Kailyn on gate duty. The night wind was cold. "No one notices this work. But someone has to do it."
+Give her something warm
+Kailyn wrapped both hands around it. "This is the first time for something like this. …Thank you."
+Stand guard with her
+They stood side by side until dawn. Kailyn said quietly, "You're harder than I thought."
+The Broken Wooden Sword
+During a match Kailyn's wooden sword broke. She tried to laugh and failed. "This one, my father carved it."
+Give her her own wooden sword
+"Use this. But later we'll carve new ones together." Kailyn held the grip for a long while. "…Promise."
+The day Kailyn's wooden sword broke, I gave her mine. The next week we carved wood together.
+Mend it together
+They bound it with cord and cloth. Ugly, but both of them laughed. "This is my best sword."
+The Empty Page
+The last page of Luna's notebook was blank. "I haven't written anything here yet. …May I write your name?"
+"You may"
+Luna wrote the name very small and very carefully. "Now this notebook belongs to two people."
+"I'll write it"
+I wrote her name. Luna stopped breathing for a moment. "…That's cheating."
+The Night the Stars Went Out
+Mist covered the observation deck and not one star showed. Luna lifted her eyes from the telescope. "On nights like this, I'm most afraid."
+"The stars are above the mist. They're only hidden." Luna squeezed her hand tight. "…You're the first to say that to me."
+Tell her a story
+Instead of constellations she told an old story. When the mist cleared Luna was smiling. "Come again on a misty day next time."
+The night before the tower's final examination. Luna pointed at a point in the sky. "That star has no name yet. It isn't on the kingdom's star map either."
+Name it together
+After a long while we gave it a small name. Our handwriting remained side by side on the star map.
+Luna and I gave a name to the sky. No one knows that star, but we do.
+Name it after Luna
+"Luna. That star is Luna." She shook her head. "…Then that star is alone forever." And she smiled.
+How to Raise an Anchor
+Marina was polishing an old anchor in front of her cabin. "This belongs to our family's first boat. We haven't put it out yet."
+Polish it with her
+Her hands went black. Marina laughed. "You're more useful than I thought?"
+Ask the boat's name
+"It doesn't have one yet. …Will you name it?" I said a small name. Marina repeated it twice.
+The Night the Lighthouse Went Out
+On the night the storm came the lighthouse went dark. Marina ran up the stairs with the keeper. "You stay inside!"

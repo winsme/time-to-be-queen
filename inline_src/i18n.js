@@ -1,0 +1,601 @@
+/* ================= 여왕이 되는 시간 — i18n.js =================
+   한국어(기본) / English 전환.
+   - 화면에 닿는 마지막 순간에 번역한다: DOM 텍스트·속성, 캔버스 fillText/measureText,
+     document.title, alert/confirm/prompt, navigator.share.
+   - 게임 로직이 쓰는 문자열(저장 데이터·조건 비교)은 건드리지 않는다. 그래서 한국어 모드는
+     글자 하나도 달라지지 않고, 영어 모드에서만 화면에 나가는 글자가 바뀐다.
+   - 사전: window.RG_EN_DICT (i18n_dict.js). 없으면 그대로 한국어가 나간다.
+   ================================================================ */
+(function () {
+  'use strict';
+
+  var HANG = /[\uAC00-\uD7A3]/;
+  var LS = 'lang_v1';
+  var DICT = window.RG_EN_DICT || {};
+
+  function readLang() {
+    var v = 'ko';
+    try { v = localStorage.getItem(LS) || 'ko'; } catch (e) {}
+    return v === 'en' ? 'en' : 'ko';
+  }
+  var lang = readLang();
+  window.LANG = lang;
+
+  /* ---------------- 사전 색인 ---------------- */
+  var byFirst = Object.create(null);
+  var maxKey = 1;
+  for (var dk in DICT) {
+    if (!Object.prototype.hasOwnProperty.call(DICT, dk)) continue;
+    if (!dk) continue;
+    if (dk.length > maxKey) maxKey = dk.length;
+    if (dk.length < 2) continue; /* 한 글자 키는 통째 일치에만 쓴다 (조각 맞추기에서 엉뚱한 글자를 물어가지 않게) */
+    var f0 = dk.charAt(0);
+    (byFirst[f0] || (byFirst[f0] = [])).push(dk);
+  }
+  for (var f1 in byFirst) byFirst[f1].sort(function (a, b) { return b.length - a.length; });
+
+  var cache = new Map();
+  var misses = new Map();
+  window.__I18N_MISSES = misses;
+
+  function logMiss(src, out) {
+    if (misses.size > 6000) return;
+    var rec = misses.get(src);
+    if (rec) { rec.n++; return; }
+    misses.set(src, { n: 1, out: String(out || '').slice(0, 120) });
+  }
+
+  /* ---------------- 날짜·나이·숫자 도우미 ---------------- */
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var PART = { '상순': 'early', '중순': 'mid', '하순': 'late' };
+  var SEASON_EN = { 1: '❄ Winter', 2: '❄ Winter', 3: '🌸 Spring', 4: '🌸 Spring', 5: '🌸 Spring',
+    6: '☀ Summer', 7: '☀ Summer', 8: '☀ Summer', 9: '🍂 Autumn', 10: '🍂 Autumn', 11: '🍂 Autumn', 12: '❄ Winter' };
+
+  /* 동적으로 조립되는 흔한 표기 — 사전보다 먼저 적용한다 */
+  var RULES = [
+    /* 표지 이어하기 버튼 한 줄: '이어하기 · 세라 10세 1월 상순 · 900G · 12월 11일 14:22' */
+    [/^이어하기 · (.+?) (\d{1,2})세 (\d{1,2})월 (상순|중순|하순) · (.+)$/, function (m) {
+      var tail = m[5].replace(/(\d{1,2})월 (\d{1,2})일/g, function (mm, mo, dy) {
+        return (MON[+mo - 1] || mo) + ' ' + (+dy);
+      });
+      return 'Continue · ' + tr(m[1]) + ' · Age ' + m[2] + ' · ' + (MON[+m[3] - 1] || m[3]) +
+        ' (' + (PART[m[4]] || m[4]) + ') · ' + tail;
+    }],
+    /* '· ' 불릿이 붙은 안내문: 불릿만 떼고 안쪽을 옮긴다 */
+    [/^[·•]\s+([\s\S]+)$/, function (m) { return '· ' + tr(m[1]); }],
+    /* 나이 · 달 표기: '16세 · 6월' */
+    [/^(\d{1,2})세 · (\d{1,2})월$/, function (m) { return 'Age ' + m[1] + ' · ' + (MON[+m[2] - 1] || m[2]); }],
+    /* 해변에서 주운 것: '물이 발목을 스치고, 모래에서 🌺 산호 조각을(를) 주웠습니다.' */
+    [/^물이 발목을 스치고, 모래에서 (.+?)[을를]\(를\) 주웠습니다\.$/, function (m) {
+      return 'The water brushes her ankles, and in the sand she found ' + tr(m[1]) + '.';
+    }],
+    [/^물이 발목을 스치고, 모래에서 (.+?)을\(를\) 주웠습니다\.$/, function (m) {
+      return 'The water brushes her ankles, and in the sand she found ' + tr(m[1]) + '.';
+    }],
+    /* '○○가 열렸습니다.' 가 이름과 따로 붙는 자리 */
+    [/^가 열렸습니다\.$/, function () { return ' has opened.'; }],
+    [/^이 열렸습니다\.$/, function () { return ' has opened.'; }],
+    /* 펫 이름 짓기 줄: '지금 별여우 · 최대 10자' */
+    [/^지금 (.+?) · 최대 (\d{1,2})자$/, function (m) { return 'now ' + tr(m[1]) + ' · max ' + m[2] + ' characters'; }],
+    /* 활동 장면 결과 줄: '숙련 3회 · 다음 단계까지 4회' / '숙련 3회 · 최고 단계' */
+    [/^숙련\s*(\d{1,3})\s*회\s*·\s*다음 단계까지\s*(\d{1,3})\s*회$/, function (m) {
+      return 'Skill ' + m[1] + ' · ' + m[2] + ' more to the next level';
+    }],
+    [/^숙련\s*(\d{1,3})\s*회\s*·\s*최고 단계$/, function (m) { return 'Skill ' + m[1] + ' · max level'; }],
+    /* 활동 장면 일솜씨 별 표기: '일솜씨 ★★★☆☆' */
+    [/^일솜씨\s*([★☆]+)$/, function (m) { return 'Work skill ' + m[1]; }],
+    /* 숙련 표기: 'Beginner · Next Level까지 6회' */
+    [/^(.+?)까지 (\d{1,2})회$/, function (m) { return tr(m[1]) + ' · ' + m[2] + ' more'; }],
+    /* 월간 결과 요약 머리: '세라은(는) 16세 7월 상순으로 넘어갑니다. …' */
+    [/^(.+?)은\(는\) (\d{1,2})세 (\d{1,2})월 상순으로 넘어갑니다\. 세 순의 결과를 한 장으로 정리했어요\.$/, function (m) {
+      return tr(m[1]) + ' moves on to Age ' + m[2] + ' · ' + (MON[+m[3] - 1] || m[3]) + ' (early). The three parts are gathered on one page.';
+    }],
+    /* 진화 단계 표기: '새끼 · 지금' */
+    [/^(.+?) · 지금$/, function (m) { return tr(m[1]) + ' · Current'; }],
+    /* 대화 시트 첫 줄: '세라와 이야기를 나눕니다. 대화는 …' */
+    [/^(.+?)(?:와|과) 이야기를 나눕니다\. 대화는 시간을 쓰지 않지만, 한 순간에 세 번까지만 마음이 움직입니다\.$/, function (m) {
+      return 'Talk with ' + tr(m[1]) + '. Conversation costs no time, but her heart can be moved only three times in one part of the day.';
+    }],
+    /* 엔딩 도감 시트 제목: '엔딩 도감 · 32종' */
+    [/^엔딩 도감 · (\d{1,3})종$/, function (m) { return 'Ending Collection · ' + m[1]; }],
+    /* 이달의 변수 카드 부제: '10세 1월에만 열리는 기회' */
+    [/^(\d{1,2})세 (\d{1,2})월에만 열리는 기회$/, function (m) {
+      return 'Exclusive Event · Age ' + m[1] + ', ' + (MON[+m[2] - 1] || m[2]) + ' Only';
+    }],
+    /* 10세 1월 상순 / 10세 1월 */
+    [/^(\d{1,2})\s*세\s*(\d{1,2})\s*월\s*(상순|중순|하순)$/, function (m) {
+      return 'Age ' + m[1] + ' · ' + (MON[+m[2] - 1] || m[2]) + ' (' + (PART[m[3]] || m[3]) + ')';
+    }],
+    [/^(\d{1,2})\s*세\s*(\d{1,2})\s*월$/, function (m) {
+      return 'Age ' + m[1] + ' · ' + (MON[+m[2] - 1] || m[2]);
+    }],
+    [/^별력\s*(\d{1,2})\s*년\s*·\s*(\d{1,2})\s*월\s*(상순|중순|하순)$/, function (m) {
+      return 'Year ' + m[1] + ' · ' + (MON[+m[2] - 1] || m[2]) + ' (' + (PART[m[3]] || m[3]) + ')';
+    }],
+    [/^별력\s*(\d{1,2})\s*년$/, function (m) { return 'Year ' + m[1]; }],
+    [/^(\d{1,2})\s*월\s*(상순|중순|하순)$/, function (m) {
+      return (MON[+m[1] - 1] || m[1]) + ' (' + (PART[m[2]] || m[2]) + ')';
+    }],
+    [/^(\d{1,2})\s*월$/, function (m) { return MON[+m[1] - 1] || m[1]; }],
+    [/^(\d{1,2})\s*세$/, function (m) { return 'Age ' + m[1]; }],
+    [/^(\d{1,3})\s*개월$/, function (m) { return m[1] + ' months'; }],
+    [/^(\d{1,3})\s*년$/, function (m) { return m[1] + ' years'; }],
+    [/^(\d{1,3})\s*일$/, function (m) { return m[1] + ' days'; }],
+    [/^(\d{1,3})\s*시간$/, function (m) { return m[1] + ' hours'; }],
+    [/^(\d{1,3})\s*분$/, function (m) { return m[1] + ' min'; }],
+    [/^(\d{1,3})\s*초$/, function (m) { return m[1] + 's'; }],
+    [/^(\d{1,3})\s*개$/, function (m) { return m[1]; }],
+    [/^(\d{1,3})\s*명$/, function (m) { return m[1] + ' people'; }],
+    [/^(\d{1,3})\s*번$/, function (m) { return m[1]; }],
+    [/^(\d{1,3})\s*회$/, function (m) { return m[1] + ' times'; }],
+    [/^(\d{1,3})\s*칸$/, function (m) { return m[1] + ' slots'; }],
+    [/^(\d{1,3})\s*벌$/, function (m) { return '×' + m[1]; }],
+    [/^(\d{1,3})\s*살$/, function (m) { return 'age ' + m[1]; }],
+    [/^(\d{1,3})\s*종$/, function (m) { return m[1] + ' kinds'; }],
+    [/^(\d{1,3})\s*권$/, function (m) { return m[1] + ' vols'; }],
+    /* --- 팝업 시트 개편(2026-12-14): 조립되는 짧은 표기 --- */
+    [/^(\d{1,2})세 · 1순$/, function (m) { return 'Age ' + m[1] + ' · 1 part'; }],
+    [/^(\d{1,3})순$/, function (m) { return m[1] + ' part'; }],
+    [/^(\d{1,3})G \/ 순$/, function (m) { return m[1] + 'G / part'; }],
+    [/^(\d{1,3})단계$/, function (m) { return 'Stage ' + m[1]; }],
+    [/^기품 (\d{1,3}) 부족$/, function (m) { return 'Grace ' + m[1] + ' short'; }],
+    [/^기품 (\d{1,3}) 충족$/, function (m) { return 'Grace ' + m[1] + ' met'; }],
+    [/^명성 (\d{1,3}) 부족$/, function (m) { return 'Fame ' + m[1] + ' short'; }],
+    [/^명성 (\d{1,3}) 충족$/, function (m) { return 'Fame ' + m[1] + ' met'; }],
+    [/^예법 (.+?) 필요$/, function (m) { return 'Etiquette ' + tr(m[1]) + ' needed'; }],
+    [/^예법 (.+?) 충족$/, function (m) { return 'Etiquette ' + tr(m[1]) + ' met'; }],
+    [/^(\d{1,3})세 필요$/, function (m) { return 'Age ' + m[1] + ' required'; }],
+    [/^(\d{1,3})세 이상$/, function (m) { return 'Age ' + m[1] + '+'; }],
+    [/^피로 (\d{1,3}) → (\d{1,3})$/, function (m) { return 'Fatigue ' + m[1] + ' → ' + m[2]; }],
+    [/^(체력|매력|지력|기품|감수성|도덕성|신앙심|예술성|근력|피로) (-?\d+)~(-?\d+)$/, function (m) {
+      return tr(m[1]) + ' ' + m[2] + '~' + m[3];
+    }],
+    [/^(무술 대회|왕궁 무도회|마법 시험) · (\d{1,3})%$/, function (m) { return tr(m[1]) + ' · ' + m[2] + '%'; }],
+    [/^기다리는 일 (\d{1,3})건$/, function (m) { return m[1] + ' waiting'; }],
+    [/^피로 (\d{1,3}) \/ 100$/, function (m) { return 'Fatigue ' + m[1] + ' / 100'; }],
+    [/^(\d{1,2})세부터 할 수 있습니다 \(지금 (\d{1,2})세, (\d{1,3})년 남음\)$/, function (m) {
+      return 'From age ' + m[1] + ' (now ' + m[2] + ', ' + m[3] + ' years left)';
+    }],
+    [/^18세 12월 마지막 날, 능력치와 인맥으로 (\d{1,3})가지 결말 중 하나에 닿습니다\. 미발견 결말은 도감에서 힌트를 단계별로 열 수 있습니다\.$/, function (m) {
+      return 'On the last day of December at age 18, her stats and connections lead her to one of ' + m[1] +
+        ' endings. Undiscovered endings open their hints step by step in the Ending Collection.';
+    }]
+  ];
+
+  function applyRules(s) {
+    for (var i = 0; i < RULES.length; i++) {
+      var m = RULES[i][0].exec(s);
+      if (m) return RULES[i][1](m);
+    }
+    return null;
+  }
+
+  /* '·' 로 시작하는 조각 키('· 도덕' 등)는 긴 키 우선 탐욕 분해에서 정상 단어('도덕성')를
+     가로챈다. 그래서 1차로 그런 키를 빼고 맞춰 보고, 그래도 한글이 남으면 2차에 포함해 다시 맞춘다. */
+  function walkDict(s, allowSep) {
+    var out = '', i = 0, n = s.length;
+    while (i < n) {
+      var list = byFirst[s.charAt(i)];
+      var hit = null, hk = null;
+      if (list) {
+        for (var j = 0; j < list.length; j++) {
+          var key = list[j];
+          if (!allowSep && (key.charAt(0) === '\u00b7' || (key.charAt(0) === ' ' && key.charAt(1) === '\u00b7'))) continue;
+          if (key.length <= n - i && s.substr(i, key.length) === key) { hit = DICT[key]; hk = key; break; }
+        }
+      }
+      if (hit != null && hit !== '') {
+        /* 두 조각이 맞닿아 단어가 붙는 것 방지: 'Sword Knight' + 'The road of' -> 'Sword Knight The road of' */
+        if (out && /[A-Za-z0-9)%\]]$/.test(out) && /^[A-Za-z0-9(\[]/.test(hit)) out += ' ';
+        out += hit; i += hk.length;
+      }
+      else if (hit === '') { i += hk.length; }
+      else { out += s.charAt(i); i++; }
+    }
+    return out;
+  }
+
+  /* 숫자가 섞인 조립 문자열: '쓰다듬기 (2/3)' -> 사전의 '쓰다듬기 (#/#)'.
+     @ = 나이(16세), ~ = 달 이름(6월), # = 그 밖의 수. 사전에 그 틀이 있으면 수를 되돌린다. */
+  function trMask(s) {
+    if (!/[0-9]/.test(s)) return null;
+    if (/\{AGE\}|\{MON\}|\{N\}/.test(s)) return null;
+    var ages = [], mons = [], nums = [];
+    var mask = s.replace(/(\d{1,2})\s*세/g, function (m, d) { ages.push(d); return '{AGE}세'; })
+                .replace(/(\d{1,2})\s*월/g, function (m, d) { mons.push(d); return '{MON}월'; })
+                .replace(/[0-9][0-9,]*(?:\.[0-9]+)?/g, function (m) { nums.push(m); return '{N}'; });
+    if (!Object.prototype.hasOwnProperty.call(DICT, mask)) return null;
+    var tpl = DICT[mask];
+    if (tpl == null || tpl === '') return null;
+    if ((tpl.match(/\{AGE\}/g) || []).length !== ages.length) return null;
+    if ((tpl.match(/\{MON\}/g) || []).length !== mons.length) return null;
+    if ((tpl.match(/\{N\}/g) || []).length !== nums.length) return null;
+    var ai = 0, mi = 0, ni = 0;
+    return tpl.replace(/\{AGE\}|\{MON\}|\{N\}/g, function (ch) {
+      if (ch === '{AGE}') return ages[ai++];
+      if (ch === '{MON}') { var mv = mons[mi++]; return MON[+mv - 1] || mv; }
+      return nums[ni++];
+    });
+  }
+
+  function trCore(s) {
+    if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+    var ruled = applyRules(s);
+    if (ruled != null) return ruled;
+    var masked = trMask(s);
+    if (masked != null) return masked;
+    var out = walkDict(s, false);
+    if (HANG.test(out)) {
+      var alt = walkDict(s, true);
+      if (!HANG.test(alt) || alt.length < out.length) out = alt;
+    }
+    return out;
+  }
+
+  /* 문장 한 덩이 번역 — 통짜 사전(줄바꿈 포함) → 규칙 → 숫자 마스크 → 줄 단위 → 조각 */
+  function trFull(s) {
+    var lead = '', trail = '', t = s;
+    var tt = s.trim();
+    if (tt !== s) {
+      var i0 = s.indexOf(tt);
+      lead = s.slice(0, i0); trail = s.slice(i0 + tt.length); t = tt;
+    }
+    if (Object.prototype.hasOwnProperty.call(DICT, t)) return lead + DICT[t] + trail;
+    /* 따옴표로 감싼 대사: “…” 안쪽만 사전에 있으면 따옴표는 그대로 두고 안을 옮긴다 */
+    var qm = /^[“‘"']([\s\S]+)[”’"']$/.exec(t);
+    if (qm) {
+      if (Object.prototype.hasOwnProperty.call(DICT, qm[1])) {
+        return lead + t.charAt(0) + DICT[qm[1]] + t.charAt(t.length - 1) + trail;
+      }
+      var qmk = trMask(qm[1]);
+      if (qmk != null) return lead + t.charAt(0) + qmk + t.charAt(t.length - 1) + trail;
+    }
+    var r = applyRules(t);
+    if (r != null) return lead + r + trail;
+    var mk = trMask(t);
+    if (mk != null) return lead + mk + trail;
+    if (t.indexOf('\n') >= 0) {
+      return lead + t.split('\n').map(function (line) { return line ? tr(line) : line; }).join('\n') + trail;
+    }
+    /* 문장 여러 개를 이어 붙인 줄(코멘트·결말 문장)은 문장 단위로 옮긴다 */
+    if (/[.!?…]\s/.test(t)) {
+      var parts = null;
+      try { parts = t.split(/(?<=[.!?…])\s+/); } catch (e) { parts = null; }
+      if (parts && parts.length > 1) {
+        var outs = parts.map(function (x) { return tr(x); });
+        if (!outs.some(function (x) { return HANG.test(x); })) return lead + outs.join(' ') + trail;
+      }
+    }
+    /* 사전에 통짜 문장이 있으면 날짜 치환보다 먼저 시도한다.
+       (예: '12세부터 나아갈 수 있습니다 (지금 10세)' — 'N세부터' 치환이 앞서면 문장 키가 깨진다) */
+    var raw = walkDict(t, false);
+    if (!HANG.test(raw)) return lead + raw + trail;
+    /* 날짜 조각이 문장 안에 섞인 자리 — 조각 번역 전에 날짜 표기로 바꿔 둔다 */
+    var t2 = t.replace(/(\d{1,2})\s*월\s*(상순|중순|하순)/g, function (m, d, p) {
+        return (MON[+d - 1] || d) + ' (' + (PART[p] || p) + ')';
+      })
+      .replace(/(\d{1,2})\s*월/g, function (m, d) { return MON[+d - 1] || d; })
+      .replace(/(\d{1,2})\s*세\s*부터/g, 'From age $1')
+      .replace(/(\d{1,2})~\s*(\d{1,2})\s*세/g, 'Ages $1–$2')
+      .replace(/결말\s*(\d{1,2})\s*회/g, function (m, d) { return (+d === 1 ? '1 run' : d + ' runs'); })
+      .replace(/별력\s*(\d{1,2})\s*년/g, 'Year $1')
+      .replace(/(\d{1,2})\s*세/g, 'Age $1');
+    var o = walkDict(t2, false);
+    if (HANG.test(o)) {
+      var alt = walkDict(t2, true);
+      if (!HANG.test(alt) || alt.length < o.length) o = alt;
+    }
+    return lead + o + trail;
+  }
+
+  function tr(s) {
+    if (lang !== 'en' || typeof s !== 'string' || !s) return s;
+    if (!HANG.test(s)) return s;
+    if (s.indexOf('\u00a0') >= 0) s = s.replace(/\u00a0/g, ' ');   /* 줄바꿈 없는 공백은 보통 공백으로 */
+    var c = cache.get(s);
+    if (c !== undefined) return c;
+    var out = trFull(s);
+    /* 마지막 청소: 번역문에 붙어 남은 한국어 조사만 떼어 낸다 (Bet을 걸고 -> Bet and) */
+    if (HANG.test(out)) {
+      out = out.replace(/([A-Za-z0-9)%\]!?.])[을를이가은는의과와도만]\s/g, '$1 ');
+    }
+    /* 구두점 앞 공백 제거 — 조각 번역이 ' , and…' / ' .' 처럼 시작해 생기던 것 */
+    out = out.replace(/\s+([,.;:!?])/g, '$1');
+    cache.set(s, out);
+    if (HANG.test(out)) logMiss(s, out);
+    return out;
+  }
+
+  /* 문장 조립용: t('{0}이(가) 쓰러졌다!', name) — 영어 문장은 사전/규칙이 만든다 */
+  function tf(fmt, args) {
+    if (lang !== 'en') {
+      var ko = String(fmt);
+      (args || []).forEach(function (a, i) { ko = ko.split('{' + i + '}').join(String(a)); });
+      return ko;
+    }
+    return tr(String(fmt)).replace(/\{(\d)\}/g, function (m, d) {
+      var v = (args || [])[+d];
+      return v == null ? m : String(v);
+    });
+  }
+
+  /* ---------------- DOM ---------------- */
+  var ATTRS = ['aria-label', 'placeholder', 'title', 'alt', 'data-tip', 'value'];
+  var origText = new WeakMap();     /* Text -> {ko, en} */
+  var origAttr = new WeakMap();     /* Element -> {attr: {ko,en}} */
+  var origHtml = new WeakMap();     /* Element -> {ko,en}  data-i18n-html */
+  var SKIP = /^(script|style|noscript|textarea|code|pre)$/i;
+  var busy = false;
+
+  function skipEl(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (SKIP.test(el.tagName || '')) return true;
+    if (el.getAttribute && el.getAttribute('data-noi18n') != null) return true;
+    if (el.classList && (el.classList.contains('no-i18n') || el.classList.contains('lang-toggle'))) return true;
+    return false;
+  }
+
+  var ORD = { 1: 'st', 2: 'nd', 3: 'rd', 21: 'st', 22: 'nd', 23: 'rd', 31: 'st' };
+  function ordinalDay(v) {
+    var m = /^(\d{1,2})\s*일$/.exec(v.trim());
+    if (!m) return null;
+    var d = +m[1];
+    if (d < 1 || d > 31) return null;
+    return d + (ORD[d] || 'th');
+  }
+
+  function setTextNode(node) {
+    var v = node.nodeValue;
+    if (!v || !HANG.test(v)) return;
+    /* 생일·날짜 선택지: '14일' -> '14th' */
+    var pe = node.parentElement;
+    if (pe && (pe.tagName === 'OPTION' || pe.tagName === 'LI' || pe.closest && pe.closest('select'))) {
+      var od = ordinalDay(v);
+      if (od) {
+        var rc = origText.get(node);
+        if (!rc) { origText.set(node, { ko: v, en: od }); }
+        busy = true; node.nodeValue = od; busy = false;
+        return;
+      }
+    }
+    var o = tr(v);
+    if (o === v) return;
+    var rec = origText.get(node);
+    if (!rec) { rec = { ko: v, en: o }; origText.set(node, rec); }
+    busy = true;
+    node.nodeValue = o;
+    busy = false;
+  }
+
+  function setAttrs(el) {
+    if (!el.getAttribute) return;
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i], v = el.getAttribute(a);
+      if (!v || !HANG.test(v)) continue;
+      var o = tr(v);
+      if (o === v) continue;
+      var box = origAttr.get(el);
+      if (!box) { box = {}; origAttr.set(el, box); }
+      if (!box[a]) box[a] = { ko: v, en: o };
+      el.setAttribute(a, o);
+    }
+  }
+
+  /* data-i18n-html="<b>영문 HTML</b>" — 문장이 <b>·<span> 으로 쪼개져 조립 순서가 어긋나는 자리는
+     영문 HTML 한 벌을 그대로 쓴다. 한국어로 되돌릴 때는 원래 innerHTML 로 복원한다. */
+  function setHtmlEl(el) {
+    if (!el.getAttribute) return false;
+    var v = el.getAttribute('data-i18n-html');
+    if (!v) return false;
+    var rec = origHtml.get(el);
+    if (!rec) { rec = { ko: el.innerHTML, en: v }; origHtml.set(el, rec); }
+    else if (rec.en !== v) { rec.en = v; }
+    if (el.innerHTML !== v) {
+      busy = true;
+      el.innerHTML = v;
+      busy = false;
+    }
+    return true;
+  }
+
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { setTextNode(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) {
+      if (skipEl(root)) return;
+      setAttrs(root);
+      if (setHtmlEl(root)) return;
+    }
+    var kids = root.childNodes;
+    if (!kids) return;
+    for (var i = 0; i < kids.length; i++) walk(kids[i]);
+  }
+
+  function restore(root) {
+    /* 한국어로 되돌릴 때: 우리가 바꾼 글자만 원래대로 */
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var rec = origText.get(root);
+      if (rec && root.nodeValue === rec.en) root.nodeValue = rec.ko;
+      return;
+    }
+    if (root.nodeType === 1) {
+      var box = origAttr.get(root);
+      if (box) for (var a in box) { if (root.getAttribute(a) === box[a].en) root.setAttribute(a, box[a].ko); }
+      var rh = origHtml.get(root);
+      if (rh && root.innerHTML === rh.en) { root.innerHTML = rh.ko; }
+    }
+    var kids = root.childNodes;
+    if (!kids) return;
+    for (var i = 0; i < kids.length; i++) restore(kids[i]);
+  }
+
+  var observer = null;
+  function startObserver() {
+    if (observer || typeof MutationObserver === 'undefined') return;
+    observer = new MutationObserver(function (muts) {
+      if (lang !== 'en' || busy) return;
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === 'childList' || m.type === 'attributes') { translateInputs(); }
+        if (m.type === 'characterData') { setTextNode(m.target); continue; }
+        if (m.type === 'attributes') { setAttrs(m.target); continue; }
+        for (var j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+      }
+    });
+    observer.observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS.concat(['hidden'])
+    });
+  }
+
+  /* ---------------- 캔버스 ---------------- */
+  function patchCanvas() {
+    var proto = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+    if (!proto || proto.__rgI18n) return;
+    proto.__rgI18n = true;
+    var ft = proto.fillText, st = proto.strokeText, mt = proto.measureText;
+    proto.fillText = function (t, x, y, mw) { return ft.call(this, typeof t === 'string' ? tr(t) : t, x, y, mw); };
+    proto.strokeText = function (t, x, y, mw) { return st.call(this, typeof t === 'string' ? tr(t) : t, x, y, mw); };
+    proto.measureText = function (t) { return mt.call(this, typeof t === 'string' ? tr(t) : t); };
+  }
+
+  /* ---------------- 기타 문자열 통로 ---------------- */
+  function patchMisc() {
+    if (window.__rgI18nMisc) return;
+    window.__rgI18nMisc = true;
+    try {
+      var al = window.alert, cf = window.confirm, pr = window.prompt;
+      window.alert = function (m) { return al.call(window, typeof m === 'string' ? tr(m) : m); };
+      window.confirm = function (m) { return cf.call(window, typeof m === 'string' ? tr(m) : m); };
+      window.prompt = function (m, d) { return pr.call(window, typeof m === 'string' ? tr(m) : m, d); };
+    } catch (e) {}
+    try {
+      if (navigator.share) {
+        var sh = navigator.share.bind(navigator);
+        navigator.share = function (d) {
+          if (d && typeof d === 'object') {
+            if (d.title) { try { d.title = tr(d.title); } catch (e) {} }
+            if (d.text) { try { d.text = tr(d.text); } catch (e) {} }
+          }
+          return sh(d);
+        };
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- 언어 바꾸기 ---------------- */
+  var listeners = [];
+  function applyDocLang() {
+    var isEn = lang === 'en';
+    try { document.documentElement.setAttribute('lang', isEn ? 'en' : 'ko'); } catch (e) {}
+    try {
+      document.documentElement.setAttribute('translate', 'no');
+      document.documentElement.classList.add('notranslate');
+      document.body.setAttribute('translate', 'no');
+      document.body.classList.add('notranslate');
+    } catch (e) {}
+    try { document.documentElement.setAttribute('data-lang', isEn ? 'en' : 'ko'); } catch (e) {}
+    try { document.title = isEn ? 'Time to Be Queen' : '여왕이 되는 시간'; } catch (e) {}
+    var tgl = document.getElementById('langToggle');
+    if (tgl) {
+      var bs = tgl.querySelectorAll('[data-lang]');
+      for (var i = 0; i < bs.length; i++) {
+        if (bs[i].getAttribute('data-lang') === lang) bs[i].classList.add('on');
+        else bs[i].classList.remove('on');
+      }
+    }
+    var em = document.querySelector('.tb-age em');
+    if (em) { em.setAttribute('data-noi18n', ''); em.textContent = isEn ? ' yrs' : '세'; }
+  }
+
+  function setLang(next, quiet) {
+    next = next === 'en' ? 'en' : 'ko';
+    if (next === lang) { applyDocLang(); return; }
+    lang = next;
+    window.LANG = lang;
+    try { localStorage.setItem(LS, lang); } catch (e) {}
+    if (lang === 'ko') restore(document.body);
+    applyDocLang();
+    if (lang === 'en') {
+      walk(document.body); translateInputs();
+      var _ti = 0, _tmr = setInterval(function () { translateInputs(); if (++_ti > 30) clearInterval(_tmr); }, 300);
+    }
+    if (window.RG && window.RG.renderAll && window.RG.S) { try { window.RG.renderAll(); } catch (e) {} }
+    if (window.RG_VILLAGE && window.RG_VILLAGE.redraw) { try { window.RG_VILLAGE.redraw(); } catch (e) {} }
+    for (var i = 0; i < listeners.length; i++) { try { listeners[i](lang); } catch (e) {} }
+    if (!quiet) {
+      try { document.dispatchEvent(new CustomEvent('rg-lang', { detail: { lang: lang } })); } catch (e) {}
+    }
+  }
+
+  function markTouched(e) {
+    var t = e.target;
+    if (t && t.tagName === 'INPUT') { try { t.dataset.i18nTouched = '1'; } catch (er) {} }
+  }
+  if (typeof document !== 'undefined') document.addEventListener('input', markTouched, true);
+
+  function translateInputs() {
+    var ins = document.querySelectorAll('input');
+    for (var i = 0; i < ins.length; i++) {
+      var inp = ins[i];
+      if (!inp || inp.type === 'hidden') continue;
+      if (inp.dataset && inp.dataset.i18nTouched) continue;   /* 사용자가 직접 고친 값은 두 손대지 않는다 */
+      if (typeof inp.value === 'string' && HANG.test(inp.value) && document.activeElement !== inp) {
+        var o = tr(inp.value);
+        if (o !== inp.value) { inp.value = o; inp.defaultValue = o; }
+      }
+    }
+  }
+
+  function boot() {
+    patchCanvas();
+    patchMisc();
+    applyDocLang();
+    startObserver();
+    if (lang === 'en') { walk(document.body); translateInputs(); }
+    var tgl = document.getElementById('langToggle');
+    if (tgl) tgl.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      setLang(b.getAttribute('data-lang'));
+    });
+    /* 설정 시트의 언어 줄도 같은 규칙으로 */
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.lang-pick') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      setLang(b.getAttribute('data-lang'));
+    }, true);
+  }
+
+  var API = {
+    get lang() { return lang; },
+    get isEn() { return lang === 'en'; },
+    setLang: setLang,
+    toggle: function () { setLang(lang === 'en' ? 'ko' : 'en'); },
+    t: tr,
+    tf: tf,
+    fmt: function (fmt, args) { return tf(fmt, args); },
+    date: function (age, month, slot) {
+      if (lang !== 'en') return null;
+      var part = PART[['상순', '중순', '하순'][slot || 0]] || '';
+      return 'Age ' + age + ' · ' + (MON[(month || 1) - 1] || month) + (part ? ' (' + part + ')' : '');
+    },
+    month: function (m) { return MON[(m || 1) - 1] || String(m); },
+    part: function (s) { return PART[s] || s; },
+    season: function (m) { return SEASON_EN[m] || ''; },
+    misses: misses,
+    on: function (fn) { listeners.push(fn); },
+    dict: DICT
+  };
+  window.RG_I18N = API;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

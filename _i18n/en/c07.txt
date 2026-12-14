@@ -1,0 +1,202 @@
+Bond 70 with three rivals
+A name the kingdom watches
+14 achievements
+Gambling-hall reputation 110
+The child a star came down for
+20 achievements
+Pet bond 100
+🏅 Achievement · 
+Court · Royal
+Lately I'm learning court manners, but when I look people in the eye I sometimes can't breathe. Am I doing well?
+To me you have a face that puts people at ease. That is not something you can learn.
+Manners are not a cloak that hides the heart but a vessel that shows it.
+Scholar · Magic
+Books are fun, but I don't know whether studying is what I want. Am I just running away?
+Someone running away does not run with a book in hand. You already know the answer.
+Learning outlasts a crown. But if you never show anyone what you learned, it means nothing.
+Knight · Warrior
+I want to be strong. But I'm afraid that if I am, people will be scared of me.
+Not everyone strong is frightening. The frightening ones are those trying to become strong.
+Use the blade to protect. Then no one will be afraid of you.
+Artist
+I love singing, but could it be a profession? What do you think, Dad?
+I've seen people go quiet when you sing. That is the answer.
+Art is done even when you're hungry, but it goes better when you're full.
+Society · Courtly
+When I stand in front of people they all smile, but I can't tell if the smiles are real.
+Wanting to know if a smile is real means you want the real thing that much.
+Charm doesn't shrink when you use it; it grows as you share it.
+Clergy · Temple
+Praying eases my heart, but I can't tell whether that is faith or just being tired.
+A heart that prays out of weariness is real faith too. Those who stand before others that way do not waver.
+Faith stays in your manner more than in your answers. How you treat others — that is faith.
+Service · Healing
+Everyone looks only at higher places. I want to help people; is that greedless of me?
+It's not greedless. It's the hardest kind of greed. That is what makes you human.
+Anyone who wants to help others must look after their own health. Then they can help for a long time.
+'s Worry
+ · 
+ — that is how she is growing.
+"Dad, 
+How will you answer?
+Encourage her — You're doing well
+Give advice — Try it this way
+Just listen — Tell me more
+Future · 
+ +2 · Charm +1 · Fatigue -3 · Closeness +6
+ +4 · Morals +1 · Fatigue +2 · Closeness +3
+I'm happy you listened to me, Dad. I'll tell you the rest later.
+Thank you for listening. It feels a little lighter now that I've said it.
+Thank you for hearing me out. Saying it aloud sorted it out.
+Fatigue -6 · Sensitivity +1 · Closeness +8
+I understand, my daughter.
+Future · Talk
+Unlocks after defeating the boss of “
+”
+This uses one part of the month (10 days). You walk the 64×48 map yourself, looking for treasure and the boss. Defeat the boss or reach 35% explored to break through at the return portal. 
+Cleared
+Locked
+G · Fatigue +
+ · Boss 
+ or older (now 
+She cannot set out with fatigue over 92. Let her rest first
+">Set out]
+" alt="Adventure" style="display:block;width:100%;height:auto">
+Adventure
+" alt="The Castle" style="display:block;width:100%;height:auto">
+The castle's doors weigh grace and name. An audience uses one part of the month. 
+Grace now 
+ · audience stage 
+Grace 
+Etiquette 
+From age 12
+Need 
+None
+Reward 
+Connections
+Already met
+Requirements unmet
+Audience
+Building connections through audiences opens the door to a special ending.
+Royal Audience
+Examination and treatment
+Cures illness at once and lowers fatigue by 40.
+Hot-spring recuperation
+Two days of rest in a warm spring, lowering fatigue by 70 and raising stamina a little.
+Right now 
+ is bedridden.
+She is healthy now. Even so, a check-up is always possible.
+Fatigue now 
+ / 100 · Gold 
+part
+Recuperate
+Treat
+G). Please earn some first with part-time work or an adventure]
+Treatment and recuperation take time, so pressing them asks once for the cost and time needed.
+: proceed?
+ (gold 
+Time needed 
+ part
+ · fatigue 
+ Confirm · 
+Cancel and return to the hospital
+Hospital · Confirm
+Record
+Settings
+Save slots
+The autosave and three manual slots are separate. Each slot shows the name, age, month and save time.
+Autosave 
+Load the autosave
+Save now
+Manual slot 
+">Save here]
+">Load]
+">Delete]
+From the title you can only load. During a game you can save manually in the save slots of the Record menu.
+: overwrite?
+Existing · 
+New · 
+">Overwrite and save]
+: load it?
+Loading this also replaces the autosave. To keep your current progress, save it to another slot first.
+">Confirm load]
+: delete it?
+">Confirm delete]
+Cancel and return to the slots
+Save slots · Confirm
+Difficulty · Her father's past
+The difficulty is 
+), and the family history is 
+Change
+Scene pace 
+Choose from Show all, Fast and Skip scenes. Even on skip, the monthly summary comes as one page.
+Music and effects
+They are off now.
+They are on now. (Music and effects together)
+Tutorial again
+Watch the tutorial guidance again. Normally it appears only once at the start.
+View
+Restart
+Erase the autosave and start from the beginning. (The ending book and manual slots stay.)
+New game
+The story, pictures and music were all made new for this game.
+ yrs old
+ parts in
+Title · 
+Mini-games · Mid-game goals
+Archery, market haggling blackjack, rune memory, fencing and cooking contests, with progress on the age-range goals.
+Open
+Ask the butler for advice
+Alfred points out fatigue, illness, festivals, birthdays, her future path and early income.
+Listen
+The autosave and three manual slots are managed separately.
+Last autosave · 
+)
+Yearly records, the results of both festivals and her growing body.
+Her Diary
+Her month's activities and private thoughts pile up. You can peek at it (she will be very hurt if she finds out).
+Open
+Hear village rumours
+See how what she did at the gambling hall, the temple, adventures and festivals travels through the five villages.
+Father's condition
+Push too hard and he collapses. Condition now 
+Rest
+Game guide
+A short explanation of how it plays, stats, lesson mastery, audiences and endings.
+Ending Book
+See the endings you have met and hints for each unlock step. All 
+ of them.
+Gallery
+Collect backgrounds, expressions, outfits and ending illustrations. They open as she grows and you gather clothes.
+Her worries · Her path
+She wants to talk now (
+Last talk at 
+ path
+Again
+Achievements and titles
+Achievements earned 
+ · reward gold and fame
+The Three Rivals
+Prince's affection 
+Gear and adventure
+ · tents 
+ · potions 
+Shop
+Change difficulty, scene pace, sound, voice and the tutorial.
+Progress
+Each month is spent in three parts: early, mid and late. From January at ten to December at eighteen, 108 months in all.
+Open the schedule and the month's three slots appear. Tap a slot to assign lessons, part-time work or rest, then press 
+ and the early, mid and late scenes play in turn. You can check expected tuition, pay and fatigue before running.
+Lessons
+Mastery rises from beginner to intermediate to advanced. Take the same lesson 6 or 15 times and the level rises, raising both tuition and gains.
+Part-time work
+Do the same work three times and her work rating (★) rises. A higher rating brings better pay and makes her name known.
+Buy outfits and accessories to wear. Stats rise a little and the room really changes.
+Bulk buying
+In Shop > Adventure you can buy healing potions, portable tents and fine elixirs several at a time. Set the quantity with −/+ or by typing a number, and the total price and the most you can afford are shown together.
+Her voice
+Her voice and way of speaking change across three ranges: 10–12, 13–15 and 16–18. Turn it on or off and set the volume in the Record menu, and preview each age range.
+As grace and fame rise she can meet the castle's gate captain, the ministers and the royal family. Connections are the condition for special endings.
+Diet · Body
+Weight changes with diet and activity, and height grows with age. Her figure affects charm and stamina a little.
+Above 80 her body suffers, and continuing above 88 puts her to bed. She needs the hospital or rest.

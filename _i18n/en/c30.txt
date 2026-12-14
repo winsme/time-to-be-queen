@@ -1,0 +1,214 @@
+At the end of the sea, look where the lighthouse light goes out
+Ask for help with the voyage
+"All right, I'll watch the boat. In return, come back with that same face."
+"Winter sea light is short. That's why the lighthouse must be long."
+"I raise the same fire every day. That is how I keep the world."
+Check the lighthouse flame
+"If fingerprints settle on the lens the light blurs. They are the marks of people passing."
+Ask about the sea at night
+"The lighthouse shows before the stars. It means someone is coming home."
+"Trade comes from distance, not price. Buy where it is made and sell far, and that is the margin."
+"Goods travel by smell. That is why things from far away cost more."
+Ask about prices in other villages
+"When flowers rise in Starlight Capital they are double here. Take sea goods the other way and the court asks first."
+Buy where it is made and sell in another village
+Propose a trade contract
+"Start a contract small. One ship with one trust aboard, and that is already a route."
+"The tuna came in big today. Blue-backed for sashimi, the flesh for salt."
+"Sell the catch in the morning while the price is alive. Once the sun is up the smell cuts the money first."
+Learn how to fillet
+"The knife pushes, it doesn't press. …Now it's your turn."
+"All right, I'll pay honestly. Next time bring a bigger one."
+"Steam is on your face. The ryokan room is always kept empty for you. That's the order."
+"The hot spring is not a place to wash but a place to wait."
+Dine in the guest room
+"It's a soup with root ash. Eat it and tomorrow's worries come a little later."
+Ask which open-air bath he recommends
+"Sunset is best. The red glow sits on the water first."
+"The water is a little hot today. A deep breath every ten seconds."
+"The spring is tea the earth gave. Warm the heart before the body."
+Soak in the water
+"The steam closes your eyes. That is the most honest rest."
+Share hot-spring eggs
+"Half-boiled is the truth. The fatigue peels away as you peel the shell."
+"In autumn you dig the roots. The leaves all run away in winter."
+"Wild ginseng shows itself first to those who are not looking for it."
+"This one for fatigue, that one for the face. Leave them both there and take one."
+Learn to tell herbs apart
+"Look at the leaf. When the leaf is angry, the root is smiling."
+"The tables in this house are red wood. Even when the tea cools your hands don't hurt."
+"Tea turns bitter if you hurry. That's why people too must be treated slowly."
+"The first cup is scent, the second temperature, the third the person."
+Ask about the mountain view
+"When the mist lifts you can see the village breathe the mountain in."
+"Have you been on a boat? …You don't have to say. Your eyes tell me."
+"I'm going to be the fastest kid in the square! Want to run with me?"
+"Standing at the harbour a long time, I only think of islands I may never see."
+Let's go on a boat together
+"All right! I have an old boat in my cabin. It doesn't have a name yet."
+Show her the shells you gathered
+"This pattern… you're a good finder. This one is the same as mine. Shall we split it in half?"
+Bring up the harvest festival
+"On a stage you might beat me. But at sea I win."
+"Your hands are still warm. Warmer than the spring water."
+"On a snowy day the open-air bath makes every sound vanish. I like that."
+"If this village lacks one thing, it's that the smiling faces never change. …You're different, and I like it."
+Ask about the spring's secret
+"Where the water is deepest the sound is deep too. Whatever you hear there, tell no one."
+Share hot-spring eggs
+"Yours are warmer than the ones I boiled. Strange."
+Let's both enter the harvest festival
+"On stage I won't lose. But afterwards you buy the tea."
+A child
+"Have you seen the biggest ship in this harbour? It only comes in at evening."
+"There are so many fun things around here!"
+"In our village the wind is different in every spot. That's the fun of it."
+ · prices elsewhere +
+First Hatching
+The egg cracked and something small licked my hand.
+The crowd's roar called my name, and the laurel felt a little heavy.
+The dark lifted and all that was left was the sound of my friend's breathing and mine.
+A Night of Stars
+It was a night of pouring stars.
+Memories
+© 2026 Heukpungdongja (wins1983). All rights reserved. Unauthorized copying and commercial redistribution prohibited
+The Moment of First Hatching
+The egg cracked and something small licked my hand. That day I learned I was not alone.
+Examine the lighthouse lens
+Fill the lamp with oil
+Examine the mended net
+The torn places have been stitched tight.
+Examine the lighthouse oil can
+Half the oil remains. Plenty for tonight.
+Open the navigation tool chest
+Compass and charts folded neatly.
+Look at the spare helm
+A handle taken from an old ship.
+Look at the emergency rations chest
+Hardtack and a waterskin.
+Look at the lighthouse teapot
+Strong tea for night watches has gone cold.
+Open the price ledger (trading post)
+Examine the trade cargo
+Open the salt jar
+Look at the dried-fish net
+Examine the import chest
+A chest stamped at a distant harbour.
+Look at the oil jars
+A price tag is stuck on the lid.
+Look at the sample shelf
+Cloth scraps and spice bags side by side.
+Look at the hold barrels
+Barrels loaded for the sailors' share.
+Look at the contract desk
+A contract lies open, waiting for a signature.
+She drew the lamp closer so the ledger showed clearly.
+Look at the helm on the wall
+Knock on the cabin door (gambling room)
+Examine the saltwater barrel
+Salt crystals cling white to the lid.
+Look at the wall net
+Shells and glass beads caught in the net.
+Look at the corner table
+Cards scattered carelessly.
+Light the bar lamps
+The oil lamp reddens the glasses.
+Look at the sailor's chest
+An old chest of travelling gear.
+Look at the window seat
+The night sea shows beyond the window.
+Sit on an empty barrel
+The barrel creaks a little when she sits.
+Sort the nets
+Examine the cleaning table
+Examine the ice barrel
+Fish tails show between the ice.
+Open the catch crate
+Salted fish lie in rows.
+Look at the salt jar
+Light the dawn lamp
+A lamp for the dawn auction.
+Mend the net
+She is stitching a torn net.
+Examine the empty barrel
+Today's stock has all gone.
+Look at the shipping crate
+A crate to be sent out by harbour boat.
+Open the voyage chest
+Sit on the bed
+She sets a small light with her back to the sound of the waves.
+Look at the small helm
+A handle taken from her first boat.
+Look at the piece of coral
+Turn the chart around
+Look at the shell jar
+Full of shells with different patterns.
+Fold the yukata
+Pick up a hot-spring egg
+Examine the reed blind
+Only where the wind passes is a little open.
+Look at the water jar
+A barrel for cooling hot water.
+Light the stone lamp
+Steam makes the lamp hazy.
+Examine the towels
+Warm-warmed towels are folded.
+Look at the planter by the pool
+Leaves that like steam shine.
+Look at the wash shelf
+As many small ladles as guests.
+Lift her feet a little
+The mountain wind outside comes through her toes.
+Sit on the rest cushion
+Drink tea in the guest room
+Unfold the bedding
+Go up the attic stairs (gambling room)
+Choose a yukata
+Each has a different pattern.
+Look at the teacup shelf
+Small teacups in neat order.
+Light the room lamp
+A paper lantern lights the room softly.
+Look at the flowers in the room
+A spare flower with a single stem.
+Sit on the window cushion
+Hot-spring steam drifts to the window.
+Look at the travel chest
+A chest the last guest left behind.
+Look at the moonlight globe
+The moon's position is set to tonight.
+Ask for the infused tea
+Examine the planter
+Examine the drying rack
+Bundles of dried herbs hang there.
+Look at the herb jars
+Each lid has an herb name.
+Look at the preparation table
+Mortar and sieve side by side.
+Open the hay chest
+The smell of hay is faint.
+Light the lamp
+Turned bright so the herbs' colour shows.
+Look at the infusion jar
+The boiled herb water has cooled.
+Open the seed drawer
+Each small drawer holds a seed packet.
+Look at the small harp
+Look at the tea-leaf jars
+Each jar seems to hold leaves from a different mountain.
+Light the tea-house lamp
+Warm light spreads through the tea water.
+Look at the window table
+The mist outside reflects like glass.
+Look at the flowers on the table
+One seasonal flower is set there.
+Look at the teacup jar
+Cups for guests to choose themselves.
+Look at the corner cushion
+A pot for catching tea water.
+Examine the yukata
+Fold the bedding
+Look at her feet
+Hot-spring steam seeps between her toes.
+Water that warms her fingertips.
+Yuna's favourite cup sits at the very front.

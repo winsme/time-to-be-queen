@@ -41029,8 +41029,8 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
           var jq = (now - jf.t0) / (jf.dur || 1050);
           if (jq >= 1) { LIFE.jump = null; jq = 1; }
           else {
-            var toX = hasDad ? (handX + dadHandX) / 2 : handX;
-            var toY = hasDad ? Math.min(handY, dadHandY) - 8 : handY - 4;
+            var toX = hasDad ? (handX + dadHandX) / 2 : handX + 4;
+            var toY = hasDad ? Math.min(handY, dadHandY) - 26 : handY - 30;
             var arcH = 44 + Math.min(1, (jf.f.price || 40) / 420) * 26;
             function leap(q) {
               var e = q < 0.5 ? 2 * q * q : -1 + (4 - 2 * q) * q;

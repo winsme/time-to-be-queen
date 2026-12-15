@@ -5799,6 +5799,14 @@
       var bs = $('btnStart');
       if (bs) bs.addEventListener('click', function () { sfx.ok(); startGame($('nameInput').value); });
     }
+    /* 세부 설정을 접어 두었으면 「바로 시작」 하나만 보이게 한다 */
+    if (more && box) {
+      if (!more.__onb) {
+        more.__onb = 1;
+        more.addEventListener('toggle', function () { box.hidden = !more.open; });
+      }
+      box.hidden = !more.open;
+    }
     syncQuickNote();
   }
 

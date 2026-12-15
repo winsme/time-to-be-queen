@@ -564,7 +564,7 @@ body{
   width:100%;padding:12px 14px;border-radius:12px;text-align:center;
   background:rgba(255,255,255,.05);border:1px solid rgba(201,162,83,.45);
   color:#f7ecd6;font-family:var(--font-title);font-size:17px;letter-spacing:.08em;
-  outline:none;
+  outline:none;margin-bottom:12px;
 }
 .intro-input:focus{border-color:rgba(239,215,155,.8);box-shadow:0 0 0 3px rgba(201,162,83,.14)}
 .intro-btns{display:flex;gap:8px;margin-top:12px}
@@ -3966,10 +3966,6 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
       <label class="intro-label" for="nameInput">아이의 이름</label>
       <input class="intro-input" id="nameInput" type="text" maxlength="8" value="세라" autocomplete="off" spellcheck="false">
 
-      <label class="intro-label">아빠의 과거 <em>가문의 내력이 시작값을 바꿉니다</em></label>
-      <div class="intro-origin" id="introOrigin"></div>
-      <p class="intro-sign" id="introOriginNote"></p>
-
       <label class="intro-label" for="bdM">생일 <em>수호 별자리가 정해집니다</em></label>
       <div class="intro-row">
         <select class="intro-sel" id="bdM"></select>
@@ -3985,6 +3981,10 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
         <button class="bl" data-blood="AB">AB형</button>
       </div>
       <p class="intro-sign" id="introBloodNote">차분하고 성실 · 도덕성 +4 · 기품 +3</p>
+
+      <label class="intro-label">아빠의 과거 <em>가문의 내력이 시작값을 바꿉니다</em></label>
+      <div class="intro-origin" id="introOrigin"></div>
+      <p class="intro-sign" id="introOriginNote"></p>
 
       <label class="intro-label">난이도 <em>레아와 왕국의 무게가 달라집니다</em></label>
       <div class="intro-diff" id="introDiff">

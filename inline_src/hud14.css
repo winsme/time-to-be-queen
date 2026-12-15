@@ -347,28 +347,9 @@ html[data-lang="en"] .chip{font-size:9.5px}
 }
 
 /* =========================================================================
-   2026-12-16 초반 단순화 — 이름 짓기 화면 접기 · 1줄 스포트라이트 팁
+   2026-12-16 초반 단순화 — 1줄 스포트라이트 팁 · 초반 1~2개월차 메뉴 개방
+   (이름 짓기 화면은 예전처럼 모든 항목을 펼쳐 둔다 — 12-16 사용자 지시)
    ========================================================================= */
-#introLayer .intro-skip{display:none !important}
-#introLayer .intro-quick{
-  width:100%;margin:12px 0 0;padding:14px 12px;font-size:15px;letter-spacing:.01em;
-  border-radius:13px;border:1px solid rgba(239,215,155,.7);
-  background:linear-gradient(180deg,#f0d79c,#c9a253);color:#2a1c0a;font-weight:800;
-  box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
-}
-#introLayer .intro-quick:active{transform:translateY(1px)}
-#introLayer .intro-quick-note{margin:7px 2px 10px;font-size:10.5px;line-height:1.5;color:#a8946f;text-align:center}
-#introLayer .intro-more{border-top:1px dashed rgba(201,162,83,.28);padding-top:8px;margin-top:2px}
-#introLayer .intro-more>summary{
-  list-style:none;cursor:pointer;font-family:var(--font-num);font-size:10.5px;letter-spacing:.06em;
-  color:#bda478;padding:7px 2px;display:flex;align-items:center;gap:6px;
-}
-#introLayer .intro-more>summary::-webkit-details-marker{display:none}
-#introLayer .intro-more>summary::before{content:"▸";font-size:9px;color:#c9a253}
-#introLayer .intro-more[open]>summary::before{content:"▾"}
-#introLayer .intro-more>summary em{font-style:normal;color:#8b7a5c;font-size:9.5px}
-#introLayer .intro-more[open]>summary{margin-bottom:4px}
-
 /* 1줄 스포트라이트 팁 */
 .spot-tip{
   position:fixed;z-index:52;padding:8px 11px;border-radius:11px;pointer-events:none;

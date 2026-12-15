@@ -5471,14 +5471,12 @@
   var pickedBlood = 'A';
   function syncSign() {
     var m = $('bdM'), d = $('bdD');
-    try { syncQuickNote(); } catch (eQ) {}
     if (!m || !d) return;
     var z = zodiacOf(m.value, d.value);
     var el = $('introSign');
     if (el) el.innerHTML = z.ico + ' <b>' + z.n + '</b> · ' + z.trait + '<br>' + fxText(z.fx) + ' 으로 시작합니다';
   }
   function syncBlood() {
-    try { syncQuickNote(); } catch (eQ2) {}
     var b = bloodOf(pickedBlood);
     var el = $('introBloodNote');
     if (el) el.innerHTML = b.trait + ' · ' + fxText(b.fx);
@@ -5494,7 +5492,6 @@
 
   /* ---- title: 난이도 / 아빠의 내력 ---- */
   function syncDiff() {
-    try { syncQuickNote(); } catch (eQ3) {}
     var box = $('introDiff');
     if (box && box.children) {
       for (var i = 0; i < box.children.length; i++) {
@@ -5515,7 +5512,7 @@
         var o = ORIGINS[ORIGIN_ORDER[i]];
         h += '<button class="og" data-origin="' + o.id + '"><img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
           '<span class="og-txt"><b>' + o.ico + ' ' + esc(o.n) + '</b><span>' + esc(o.perk) + '</span>' +
-          '<span>시작 소지금 · <b>' + fmt(startGoldOf(o.id)) + 'G</b>' + (o.id === 'drifter' ? ' · 텐트 1개' : '') + '</span>' +
+          '<span>시작 소지금 <b>' + fmt(startGoldOf(o.id)) + 'G</b>' + (o.id === 'drifter' ? ' · 텐트 1개' : '') + '</span>' +
           '<span>시작 복장 · ' + esc(o.outfitName) + '</span></span></button>';
       }
       box.innerHTML = h;
@@ -5716,26 +5713,6 @@
     }
     lastOnbStage = st;
   }
-  function syncQuickNote() {
-    var el = $('introQuickNote');
-    if (!el) return;
-    var I18 = window.RG_I18N || null;
-    var T = (I18 && I18.t) ? I18.t : function (x) { return x; };
-    var nm = safeName(($('nameInput') && $('nameInput').value) || '세라');
-    var m = $('bdM'), d = $('bdD');
-    var mm = m && m.value ? +m.value : 3;
-    var dd = d && d.value ? +d.value : 14;
-    var z = zodiacOf(mm, dd);
-    var df = DIFFS[pickedDiff] || DIFFS.normal;
-    var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
-    var DIFF_EN = { easy: 'Easy', normal: 'Standard', hard: 'Hard' };
-    if (I18 && I18.isEn) {
-      el.textContent = nm + ' · ' + I18.month(mm) + ' ' + dd + ' · ' + T(z.n) + ' · ' +
-        T(pickedBlood + '형') + ' · ' + T('난이도') + ' ' + (DIFF_EN[pickedDiff] || df.n) + ' · ' + T(og.short);
-      return;
-    }
-    el.textContent = nm + ' · ' + mm + '월 ' + dd + '일 ' + z.n + ' · ' + pickedBlood + '형 · 난이도 ' + df.n + ' · ' + og.short;
-  }
 
   /* ---- 오프닝 표지 / 이야기 만들기 (같은 배경이 이어진다) ---- */
   function savedGame() {
@@ -5784,30 +5761,13 @@
     syncOrigin();
     paintLegacy();
     if ($('nameInput')) $('nameInput').value = '세라';
-    var more = $('introMore');
-    if (more) more.open = false;
-    var qi = $('nameInput');
-    if (qi && !qi.__onb) {
-      qi.__onb = 1;
-      qi.addEventListener('input', syncQuickNote);
-    }
-    var qb = $('btnQuickStart');
-    if (qb) qb.onclick = function () { sfx.ok(); startGame(($('nameInput') && $('nameInput').value) || '세라'); };
     var box = $('introBtns');
     if (box) {
-      box.innerHTML = '<button class="btn btn-main" id="btnStart">고른 설정으로 시작</button>';
+      box.hidden = false;
+      box.innerHTML = '<button class="btn btn-main" id="btnStart">육성 시작</button>';
       var bs = $('btnStart');
       if (bs) bs.addEventListener('click', function () { sfx.ok(); startGame($('nameInput').value); });
     }
-    /* 세부 설정을 접어 두었으면 「바로 시작」 하나만 보이게 한다 */
-    if (more && box) {
-      if (!more.__onb) {
-        more.__onb = 1;
-        more.addEventListener('toggle', function () { box.hidden = !more.open; });
-      }
-      box.hidden = !more.open;
-    }
-    syncQuickNote();
   }
 
   /* 다른 곳에서 부르는 옛 이름 — 이제 표지로 돌아간다 */

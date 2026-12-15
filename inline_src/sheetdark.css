@@ -556,3 +556,28 @@ html[data-lang="en"] #sheetWrap .tab,html[data-lang="en"] #sheetWrap .menu-tabs 
   #sheetWrap .pb-dot{animation:none}
   #sheetWrap .bg-pin{transition:none}
 }
+
+/* =========================================================================
+   2026-12-16 백업 · 복원 (세이브 코드 / .json 파일) — 저장 슬롯 시트 하단
+   ========================================================================= */
+#sheetWrap .bk-sec{margin-top:10px;padding:10px 10px 11px;border-radius:13px;border:1px solid var(--sh-hair);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(0,0,0,.2))}
+#sheetWrap .bk-h{font-family:var(--font-title);font-size:12.5px;color:var(--gold);margin:0 0 5px}
+#sheetWrap .bk-sec .sheet-note{margin:0 0 7px;font-size:10px;line-height:1.5}
+#sheetWrap .bk-tip{margin:0 0 7px;padding:6px 9px;border-radius:9px;font-size:10.4px;line-height:1.45;color:#ffe9bd;background:rgba(201,162,83,.16);border:1px solid rgba(201,162,83,.42)}
+#sheetWrap .bk-btns{display:flex;gap:7px;margin:0 0 7px}
+#sheetWrap .bk-btn{flex:1 1 0;min-width:0;padding:9px 6px;border-radius:10px;border:1px solid rgba(201,162,83,.42);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));color:var(--txt);font-family:var(--font-body);font-size:10.6px;font-weight:700;line-height:1.25;white-space:normal}
+#sheetWrap .bk-btn:active{transform:translateY(1px)}
+#sheetWrap .bk-btn.main{width:100%;flex:none;margin-top:7px;background:linear-gradient(180deg,#eccd8d,#c9a253);color:#2c1e0c;border-color:rgba(239,215,155,.75);font-size:12px}
+#sheetWrap .bk-code{margin:0 0 8px}
+#sheetWrap .bk-code textarea{width:100%;height:64px;resize:none;padding:7px 9px;border-radius:10px;border:1px solid rgba(201,162,83,.35);background:rgba(0,0,0,.36);color:#f0e3c9;font-family:var(--font-num);font-size:9.4px;line-height:1.45;word-break:break-all;outline:none;-webkit-user-select:text;user-select:text}
+#sheetWrap .bk-code textarea:focus{border-color:rgba(239,215,155,.7)}
+#sheetWrap .bk-note{margin:4px 1px 0;font-size:9.5px;line-height:1.5;color:var(--dim)}
+#sheetWrap .bk-paste{margin:0 0 6px}
+#sheetWrap .bk-paste textarea{width:100%;height:50px;resize:none;padding:7px 9px;border-radius:10px;border:1px dashed rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:#f0e3c9;font-family:var(--font-num);font-size:9.6px;line-height:1.45;word-break:break-all;outline:none;-webkit-user-select:text;user-select:text}
+#sheetWrap .bk-paste textarea::placeholder{color:#8d7d69}
+#sheetWrap .bk-err{margin:6px 0 0;padding:7px 9px;border-radius:9px;border:1px solid rgba(226,116,96,.45);background:rgba(180,70,55,.18);color:#ffd9cf;font-size:10.2px;line-height:1.5}
+#sheetWrap .bk-file-row{display:flex;align-items:center;gap:7px;margin-top:8px}
+#sheetWrap .bk-file-lb{flex:0 0 auto;font-size:9.5px;color:var(--dim);font-family:var(--font-num)}
+#sheetWrap .bk-file-row input[type=file]{flex:1 1 0;min-width:0;font-size:9.6px;color:var(--dim);padding:6px 8px;border-radius:9px;border:1px dashed rgba(255,255,255,.18);background:rgba(0,0,0,.22)}
+#sheetWrap .bk-file-row input[type=file]::file-selector-button{margin-right:7px;padding:5px 8px;border-radius:8px;border:1px solid rgba(201,162,83,.4);background:rgba(255,255,255,.08);color:var(--txt);font-family:var(--font-body);font-size:9.8px}
+html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}

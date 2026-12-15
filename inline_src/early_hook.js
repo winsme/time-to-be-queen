@@ -783,25 +783,15 @@
     HOLD = false;
     var st = RG.settings || {};
     var nm = (S() && S().name) || '세라';
-    var first = !st.tutorialSeen;
     setGuide('이번 달 세 칸을 짜고 <b>한 달 보내기</b>를 누르면 달이 흐릅니다.');
+    /* 2026-12-16 — 이달의 변수 팝업과 5장 튜토리얼 대신 인사말 한 줄만.
+       (튜토리얼은 설정의 「튜토리얼 다시 보기」에 남아 있다) */
+    st.tutorialSeen = true;
+    try { RG.store.set(RG.K.SET, st); } catch (e3) {}
     var list = [];
-    /* 이달의 변수 → (첫 플레이) 튜토리얼 → 인사말. 튜토리얼의 마지막 장은
-       game.js가 인사말을 넣으므로 첫 플레이에서는 여기서 또 말하지 않는다. */
     list.push(function () {
-      try { ensureMonthVar(false); openMonthVar(); } catch (e) {}
+      say(nm + '의 열 살이 시작됐다. 광장에서 주운 알이 품 안에서 아직 따뜻하다. 스케줄에서 이번 달 세 칸을 짜 보자.');
     });
-    if (first) {
-      list.push(function () {
-        st.tutorialSeen = true;
-        try { RG.store.set(RG.K.SET, st); } catch (e) {}
-        try { RG.sheetTutorial(0); } catch (e2) {}
-      });
-    } else {
-      list.push(function () {
-        say(nm + '의 열 살이 시작됐다. 광장에서 주운 알이 품 안에서 아직 따뜻하다. 스케줄에서 이번 달 세 칸을 짜 보자.');
-      });
-    }
     DEFER = { list: list, i: 0, timer: 0 };
     deferStep(340);
   }
@@ -869,9 +859,6 @@
     if (it.type === 'fork') {
       if (E().fork) { Q.shift(); return; }
       Q.shift(); openFork(); return;
-    }
-    if (it.type === 'mv') {
-      Q.shift(); openMonthVar(); return;
     }
   }
 
@@ -1133,67 +1120,14 @@
     var idx = (age * 12 + month) % MVS.length;
     return MVS[idx];
   }
-  function ensureMonthVar(showIt) {
-    var e = E(), s = S();
-    if (!e || !s) return;
-    var k = monthKey(s);
-    if (e.mv.k === k) {
-      if (showIt && !e.mv.used) queue('mv');
-      return;
-    }
-    var m = mvFor(s.age, s.month);
-    e.mv = { k: k, id: m.id, used: 0 };
-    /* 이전 달 변수는 저절로 사라진다 */
-    if (showIt !== false) queue('mv');
-    try { RG.save(); } catch (er) {}
-  }
+  /* 2026-12-16 — '이달의 변수'(매달 자동으로 뜨던 팝업 + 스케줄 위 카드)를 없앴다.
+     예전 세이브의 e.mv 값은 지우지 않고 그대로 둔다(읽기만, 화면에는 쓰지 않는다). */
+  function ensureMonthVar(showIt) { return; }
   function mvById(id) {
     for (var i = 0; i < MVS.length; i++) if (MVS[i].id === id) return MVS[i];
-    return MVS[0];
+    return null;
   }
-  function openMonthVar() {
-    css();
-    var e = E(), s = S();
-    if (!e || !s) return;
-    var m = mvById(e.mv.id);
-    if (!m) return;
-    var used = !!e.mv.used;
-    var h = '<div class="eh-mv-top"><span class="eh-mv-ico">' + m.ico + '</span><div>' +
-      '<b>이달의 변수 · ' + esc(m.n) + '</b><span>' + s.age + '세 ' + s.month + '월에만 열리는 기회</span></div></div>' +
-      '<div class="eh-mv-tag">' + (used ? '이번 달 기회는 이미 썼습니다' : '이번 달 한 번') + '</div>' +
-      '<p class="eh-mv-body">' + esc(m.d) + '</p>' +
-      '<div class="sheet-btns" style="margin-top:10px">' +
-      (used ? '' : '<button class="go wide" type="button" data-mv="act">' + esc(m.btn) + '</button>') +
-      '<button class="go alt wide" type="button" data-mv="close">' + (used ? '닫기' : '이번 달은 넘긴다') + '</button>' +
-      '</div>' +
-      '<p class="sheet-note" style="margin-top:8px">이달의 변수는 매달 바뀝니다. 스케줄 위 카드에서 언제든 다시 볼 수 있습니다.</p>';
-    RG.openSheet('🎲 이달의 변수', h, false, 'event');
-    var body = $('sheetBody');
-    if (!body) return;
-    var done = false;
-    Array.prototype.forEach.call(body.querySelectorAll('[data-mv]'), function (b) {
-      b.onclick = function () {
-        var act = b.getAttribute('data-mv');
-        if (done) return;
-        if (act === 'close') { sfx('click'); try { RG.closeSheet(); } catch (e2) {} return; }
-        done = true; e.mv.used = 1; sfx('ok');
-        var res = { t: '', b: '' };
-        try { res = m.run() || res; } catch (er) { res = { t: '아무 일도 없었다', b: '이번 달의 기회는 조용히 지나갔다.' }; }
-        try { RG.save(); } catch (er2) {}
-        var h2 = '<div class="eh-mv-top"><span class="eh-mv-ico">' + m.ico + '</span><div><b>' + esc(res.t) + '</b>' +
-          '<span>이달의 변수 · ' + esc(m.n) + '</span></div></div>' +
-          '<p class="eh-mv-body">' + esc(res.b) + '</p>' +
-          '<div class="sheet-btns" style="margin-top:10px"><button class="go wide" type="button" data-mv="close">닫기</button></div>';
-        RG.openSheet('🎲 이달의 변수', h2, false, 'event');
-        var b2 = $('sheetBody');
-        if (b2) {
-          Array.prototype.forEach.call(b2.querySelectorAll('[data-mv]'), function (bb) {
-            bb.onclick = function () { sfx('click'); try { RG.closeSheet(); } catch (e3) {} };
-          });
-        }
-      };
-    });
-  }
+  function openMonthVar() { return; }
   /* 스케줄 상단 카드 */
   function planChipHTML() {
     var e = E(), s = S();
@@ -1203,15 +1137,6 @@
       h += '<div class="eh-chip"><span class="ic">🛤️</span><div class="tx"><b>운명의 진로 갈림길</b>' +
         '<i>어떤 여왕을 키울지 아직 정하지 않았습니다</i></div>' +
         '<button type="button" data-act="early" data-id="fork">고르기</button></div>';
-    }
-    if (e.mv && e.mv.k === monthKey(s)) {
-      var m = mvById(e.mv.id);
-      if (m) {
-        h += '<div class="eh-chip' + (e.mv.used ? ' done' : '') + '"><span class="ic">' + m.ico + '</span>' +
-          '<div class="tx"><b>이달의 변수 · ' + esc(m.n) + '</b><i>' +
-          (e.mv.used ? '이번 달 기회를 썼습니다' : '이번 달 한 번, 기회를 잡을 수 있습니다') +
-          '</i></div><button type="button" data-act="early" data-id="mv">' + (e.mv.used ? '보기' : '열기') + '</button></div>';
-      }
     }
     var pend = pendingMS();
     if (pend.length) {
@@ -1417,7 +1342,6 @@
           if (E().fork) { toast('이미 진로를 정했습니다'); return; }
           openFork(); return;
         }
-        if (id === 'mv') { openMonthVar(); return; }
         if (id === 'news') { openNews(); return; }
       };
     } catch (e) {}

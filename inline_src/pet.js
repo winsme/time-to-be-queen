@@ -395,6 +395,35 @@
     document.head.appendChild(st);
   }
 
+  /* 왼쪽 기둥 정렬 — 표정 카드(미소) 바로 아래에 파트너 카드를 8px 띄워 붙인다.
+     글자 크기·언어·그림 로딩으로 표정 카드 높이가 달라져도 두 카드가 겹치지 않는다. */
+  function stackLeft() {
+    try {
+      var ex = document.getElementById('exprChip');
+      var pc = document.getElementById('petChip');
+      if (!ex || !pc) return;
+      if (pc.offsetParent === null) return;            /* 숨은 화면(집중 UI 등)에서는 그대로 둔다 */
+      var eb = ex.getBoundingClientRect();
+      if (eb.height < 8) return;
+      var pb = pc.getBoundingClientRect();
+      if (pb.height < 8) return;
+      var curTop = parseFloat(getComputedStyle(pc).top);
+      if (!isFinite(curTop)) curTop = 0;
+      var want = eb.bottom + 8;                        /* 표정 카드 아래 8px */
+      var top = Math.round(curTop + (want - pb.top));
+      if (top < 0) top = 0;
+      if (Math.abs(top - curTop) > 0.5 || !pc.style.top) pc.style.top = top + 'px';
+    } catch (e) {}
+  }
+  window.RG_STACK_LEFT = stackLeft;
+  var stackBound = false;
+  function bindStack() {
+    if (stackBound) return;
+    stackBound = true;
+    window.addEventListener('resize', function () { setTimeout(stackLeft, 60); });
+    window.addEventListener('orientationchange', function () { setTimeout(stackLeft, 200); });
+  }
+
   function chipEl() {
     var host = document.querySelector('.stage');
     if (!host) return null;
@@ -405,6 +434,7 @@
       host.appendChild(el);
       el.addEventListener('click', function (e) { e.preventDefault(); sfx('click'); renaming = false; openSheet(); });
     }
+    bindStack();
     return el;
   }
   function refresh() {
@@ -418,6 +448,7 @@
       el.innerHTML = '<img class="pc-egg-img" src="' + (window.A ? window.A('ico_egg.webp') : '') + '" alt="">' +
         '<span class="pc-t"><span class="pc-n egg-n">신비한 알</span><span class="pc-b"><b style="width:12%"></b></span></span>';
       el.setAttribute('aria-label', '파트너 펫 · 신비한 알 — 눌러서 관리');
+      stackLeft();
       return;
     }
     var d = PETS[p.id], st = stageOf(p.bond), nm = dispName(p, d);
@@ -427,6 +458,7 @@
       '<span class="pc-s">' + STAGE[st] + '</span>' +
       '<span class="pc-b"><b style="width:' + Math.max(4, p.bond) + '%"></b></span></span>';
     el.setAttribute('aria-label', '파트너 펫 ' + nm + ' · 유대 ' + p.bond + ' / 100 — 눌러서 관리');
+    stackLeft();
   }
 
   function openSheet() {

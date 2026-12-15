@@ -772,6 +772,354 @@
     return esc(s.name) + ' · ' + s.age + '세 ' + s.month + '월 ' + SLOTS[s.slot || 0] +
       ' · 소지금 ' + fmt(s.gold) + 'G<br>저장 시각 · ' + saveTimeText(s.savedAt);
   }
+
+  /* ---------------- 백업 · 복원 (세이브 코드 / .json 파일) ----------------
+     지금 진행 기록과 수동 슬롯을 한 줄 코드나 .json 파일로 내보내
+     다른 브라우저·기기에서 그대로 이어할 수 있다.
+     코드 = TTBQ1: + base64(LZW 12비트) + ':' + 검사값(FNV-1a) */
+  var BK_PREFIX = 'TTBQ1:';
+  var bkState = { code: '', copied: false, paste: '', err: '', jump: false };
+  var bkPending = null;
+  var bkOpenMark = '';
+
+  function bkToUtf8(str) {
+    if (window.TextEncoder) { try { return new TextEncoder().encode(str); } catch (e) {} }
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c < 0xdc00 && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+  function bkFromUtf8(u8) {
+    if (window.TextDecoder) { try { return new TextDecoder().decode(u8); } catch (e) {} }
+    var s2 = '', i;
+    for (i = 0; i < u8.length; i++) s2 += '%' + ('0' + u8[i].toString(16)).slice(-2);
+    try { return decodeURIComponent(s2); } catch (e2) { return ''; }
+  }
+  function bkBytesToB64(u8) {
+    var out = '', i;
+    for (i = 0; i < u8.length; i++) out += String.fromCharCode(u8[i]);
+    return btoa(out).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function bkB64ToBytes(str) {
+    var s2 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s2.length % 4) s2 += '=';
+    var bin = atob(s2), u8 = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+  function bkHash(str) {
+    var h = 0x811c9dc5, i, c;
+    function step(x) {
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+      h = (h ^ x) >>> 0;
+    }
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      step(c & 255);
+      step((c >> 8) & 255);
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  /* LZW — 12비트 고정 폭(사전이 차면 새 난수를 더 넣지 않는다). 읽기 쪽도 같은 규칙이라 안전하다. */
+  function bkLzwEncode(u8) {
+    var out = [], acc = 0, nb = 0, dict = Object.create(null), next = 256, w = '', i, c, wc;
+    function put(code) {
+      acc = (acc << 12) | code; nb += 12;
+      while (nb >= 8) { out.push((acc >> (nb - 8)) & 255); nb -= 8; }
+      acc &= (1 << nb) - 1;
+    }
+    for (i = 0; i < u8.length; i++) {
+      c = String.fromCharCode(u8[i]);
+      if (!w) { w = c; continue; }
+      wc = w + c;
+      if (dict[wc] !== undefined) { w = wc; continue; }
+      put(w.length === 1 ? w.charCodeAt(0) : dict[w]);
+      if (next < 4096) dict[wc] = next++;
+      w = c;
+    }
+    if (w) put(w.length === 1 ? w.charCodeAt(0) : dict[w]);
+    if (nb > 0) out.push((acc << (8 - nb)) & 255);
+    return new Uint8Array(out);
+  }
+  function bkLzwDecode(u8) {
+    var acc = 0, nb = 0, dict = [], next = 256, prev = null, out = [], i, k, entry;
+    for (i = 0; i < u8.length; i++) {
+      acc = (acc << 8) | u8[i]; nb += 8;
+      while (nb >= 12) {
+        k = (acc >> (nb - 12)) & 4095;
+        nb -= 12;
+        acc &= (1 << nb) - 1;
+        if (prev === null) {
+          if (k > 255) throw new Error('bad head');
+          entry = String.fromCharCode(k);
+        } else if (k < 256) {
+          entry = String.fromCharCode(k);
+        } else if (k < next && dict[k] !== undefined) {
+          entry = dict[k];
+        } else if (k === next) {
+          entry = prev + prev.charAt(0);
+        } else {
+          throw new Error('bad code');
+        }
+        out.push(entry);
+        if (prev !== null && next < 4096) dict[next++] = prev + entry.charAt(0);
+        prev = entry;
+      }
+    }
+    var str = out.join(''), res = new Uint8Array(str.length);
+    for (i = 0; i < str.length; i++) res[i] = str.charCodeAt(i) & 255;
+    return res;
+  }
+
+  function bkCurrentState() {
+    var onTitle = $('titleLayer') && !$('titleLayer').hidden;
+    if (S && S.name && !onTitle && !S.ended) return cloneState(S);
+    var sv = savedGame();
+    if (sv) return sv;
+    return (S && S.name) ? cloneState(S) : null;
+  }
+  function bkBundleJson() {
+    var cur = bkCurrentState();
+    if (!cur || !cur.name) return null;
+    var slots = manualSlots().map(function (x) { return x ? cloneState(x) : null; });
+    return JSON.stringify({ t: 'TTBQ', v: 1, at: Date.now(), auto: cur, slots: slots });
+  }
+  function bkEncode(json) {
+    return BK_PREFIX + bkBytesToB64(bkLzwEncode(bkToUtf8(json))) + ':' + bkHash(json);
+  }
+  function bkCheckPack(pack) {
+    if (!pack || pack.t !== 'TTBQ' || !pack.auto || typeof pack.auto.name !== 'string') return null;
+    function stateOk(a) {
+      return !!a && typeof a.name === 'string' && !!a.name &&
+        typeof a.age === 'number' && a.age >= 10 && a.age <= 18 &&
+        typeof a.month === 'number' && a.month >= 1 && a.month <= 12 &&
+        typeof a.gold === 'number' && isFinite(a.gold) &&
+        !!a.st && typeof a.st === 'object';
+    }
+    if (!stateOk(pack.auto)) return null;
+    var st;
+    try { st = migrate(cloneState(pack.auto)); } catch (e) { return null; }
+    if (!st || !st.name) return null;
+    var arr = [null, null, null];
+    var raw = (pack.slots && pack.slots.length) ? pack.slots.slice(0, 3) : [];
+    for (var i = 0; i < raw.length; i++) {
+      var x = raw[i];
+      if (!stateOk(x)) continue;
+      var m;
+      try { m = migrate(cloneState(x)); } catch (e2) { m = null; }
+      if (m && m.name) arr[i] = m;
+    }
+    return { auto: st, slots: arr, at: pack.at || 0 };
+  }
+  function bkParseAny(text) {
+    var raw = String(text || '').replace(/^[\s\u200b]+/, '').replace(/[\s\u200b]+$/, '');
+    if (!raw) return { err: '세이브 코드를 입력해 주세요.' };
+    if (raw.charAt(0) === '{') {
+      var pack0;
+      try { pack0 = JSON.parse(raw); } catch (e0) { return { err: '파일을 읽지 못했습니다. 이 게임에서 내보낸 JSON 파일인지 확인해 주세요.' }; }
+      var p0 = bkCheckPack(pack0);
+      return p0 ? { pack: p0 } : { err: '이 게임의 세이브 파일이 아닙니다.' };
+    }
+    if (raw.indexOf(BK_PREFIX) !== 0) return { err: '세이브 코드가 아닙니다. TTBQ1: 로 시작하는 코드를 붙여넣어 주세요.' };
+    var rest = raw.slice(BK_PREFIX.length);
+    var cut = rest.lastIndexOf(':');
+    if (cut <= 0) return { err: '코드가 짧습니다. 복사한 코드를 빠짐없이 붙여넣어 주세요.' };
+    var sum = rest.slice(cut + 1).toLowerCase();
+    if (!/^[0-9a-f]{8}$/.test(sum)) return { err: '코드 끝의 검사값이 없습니다. 코드를 처음부터 다시 복사해 주세요.' };
+    var json, bytes;
+    try {
+      bytes = bkLzwDecode(bkB64ToBytes(rest.slice(0, cut)));
+      json = bkFromUtf8(bytes);
+    } catch (e1) { return { err: '코드가 손상되었습니다. 빠지거나 바뀐 글자가 없는지 확인해 주세요.' }; }
+    if (!json || bkHash(json) !== sum) return { err: '코드가 손상되었습니다(검사값 불일치). 다시 복사해 주세요.' };
+    var pack1;
+    try { pack1 = JSON.parse(json); } catch (e2) { return { err: '코드 내용을 읽지 못했습니다. 다시 복사해 주세요.' }; }
+    var p1 = bkCheckPack(pack1);
+    return p1 ? { pack: p1 } : { err: '코드 안에 진행 기록이 없습니다.' };
+  }
+
+  function bkCopyNow(text) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    return ok;
+  }
+  function bkCodeMake() {
+    var json = bkBundleJson();
+    if (!json) { toast('내보낼 진행 기록이 없습니다'); return; }
+    var code = bkEncode(json);
+    bkState.code = code;
+    bkState.err = '';
+    bkState.copied = bkCopyNow(code);
+    bkState.jump = true;
+    sheetSaves();
+    toast(bkState.copied ? '세이브 코드를 복사했습니다 (' + code.length + '자)' : '세이브 코드를 만들었습니다 · 아래 코드를 길게 눌러 복사해 주세요');
+    if (!bkState.copied && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(code).then(function () {
+          bkState.copied = true;
+          try { sheetSaves(); } catch (e) {}
+        }, function () {});
+      } catch (e3) {}
+    }
+  }
+  function bkFileSave() {
+    var json = bkBundleJson();
+    if (!json) { toast('내보낼 진행 기록이 없습니다'); return; }
+    var d = new Date();
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    var name = 'queen-save-' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '.json';
+    var url = '';
+    try {
+      if (window.Blob && window.URL && URL.createObjectURL) url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    } catch (e) { url = ''; }
+    if (!url) url = 'data:application/json;charset=utf-8,' + encodeURIComponent(json);
+    try {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      after(4000, function () {
+        try { document.body.removeChild(a); } catch (e2) {}
+        try { if (url.indexOf('blob:') === 0) URL.revokeObjectURL(url); } catch (e3) {}
+      });
+      toast('세이브 파일을 내보냈습니다 · ' + name);
+    } catch (e4) {
+      toast('파일 저장을 시작하지 못했습니다 · 코드 복사를 이용해 주세요');
+    }
+  }
+  function bkError(msg) {
+    bkState.err = msg || '코드를 읽지 못했습니다';
+    bkState.jump = true;
+    sheetSaves();
+    toast(bkState.err);
+  }
+  function bkImportText(text) {
+    var r = bkParseAny(text);
+    if (!r.pack) { bkError(r.err); return false; }
+    bkState.err = '';
+    bkConfirm(r.pack);
+    return true;
+  }
+  function bkConfirm(pack) {
+    bkPending = pack;
+    var cur = bkCurrentState();
+    var now = cur ? (esc(cur.name) + ' · ' + cur.age + '세 ' + cur.month + '월') : '없음';
+    var line = esc(pack.auto.name) + ' · ' + pack.auto.age + '세 ' + pack.auto.month + '월 ' + SLOTS[pack.auto.slot || 0] +
+      ' · 소지금 ' + fmt(pack.auto.gold) + 'G<br>저장 시각 · ' + saveTimeText(pack.auto.savedAt);
+    var filled = [];
+    for (var i = 0; i < 3; i++) if (pack.slots[i]) filled.push('슬롯 ' + (i + 1));
+    var h = '<div class="confirm-box"><b>이 기록으로 불러올까요?</b><p>' + line + '</p>' +
+      '<p>지금 자동 저장 <b>' + now + '</b> 이 이 기록으로 바뀝니다.' +
+      (filled.length ? '<br>수동 슬롯은 비어 있는 칸에만 채웁니다 · 담긴 기록 ' + filled.join(' · ') : '<br>담긴 수동 슬롯은 없습니다.') +
+      '</p></div>' +
+      '<button class="btn btn-main wide" data-act="menu" data-id="bkDo">불러오기 확정</button>' +
+      '<button class="btn btn-ghost wide" data-act="menu" data-id="tab:saves" style="margin-top:8px">취소하고 슬롯으로 돌아가기</button>';
+    openSheet('백업 · 확인', h);
+  }
+  function bkApply(pack) {
+    if (!pack || !pack.auto) { toast('불러올 기록이 없습니다'); return; }
+    var st = migrate(cloneState(pack.auto));
+    if (!st || !st.name) { toast('기록을 복원하지 못했습니다'); return; }
+    st.savedAt = st.savedAt || Date.now();
+    var copy = {};
+    for (var k in st) copy[k] = st[k];
+    store.set(K_SAVE, copy);
+    var arr = manualSlots(), added = 0;
+    for (var i = 0; i < 3; i++) {
+      if (!arr[i] && pack.slots[i]) { arr[i] = cloneState(pack.slots[i]); added++; }
+    }
+    if (added) writeManualSlots(arr);
+    bkState = { code: '', copied: false, paste: '', err: '', jump: false };
+    bkPending = null;
+    if (st.ended) {
+      S = st;
+      showTitle();
+      toast('결말이 난 기록이라 표지에 담아 두었습니다');
+      return;
+    }
+    loadFromState(st, '백업 기록');
+    if (added) after(1400, function () { toast('수동 슬롯 ' + added + '칸도 채웠습니다'); });
+  }
+  function bkWire() {
+    var f = $('bkFile');
+    if (f && !f.__bk) {
+      f.__bk = 1;
+      f.addEventListener('change', function () {
+        var file = f.files && f.files[0];
+        if (!file) return;
+        if (file.size > 4 * 1024 * 1024) { bkError('파일이 너무 큽니다 · 4MB 이하의 .json 파일을 골라 주세요'); return; }
+        var fr = new FileReader();
+        fr.onload = function () { bkImportText(String(fr.result || '')); };
+        fr.onerror = function () { bkError('파일을 읽지 못했습니다'); };
+        try { fr.readAsText(file, 'utf-8'); } catch (e) { bkError('파일을 읽지 못했습니다'); }
+      });
+    }
+    var ta = $('bkPaste');
+    if (ta) {
+      ta.value = bkState.paste || '';
+      ta.addEventListener('input', function () { bkState.paste = ta.value; });
+    }
+    var cd = $('bkCode');
+    if (cd && !cd.__bk) {
+      cd.__bk = 1;
+      cd.addEventListener('focus', function () { try { cd.select(); } catch (e) {} });
+    }
+    if (bkState.jump) {
+      bkState.jump = false;
+      after(30, function () {
+        var sec = $('bkSec');
+        if (sec && sec.scrollIntoView) { try { sec.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      });
+    }
+  }
+  function bkSectionHtml() {
+    var h = '<div class="bk-sec" id="bkSec">' +
+      '<div class="bk-h">🔐 백업 · 복원</div>' +
+      '<p class="sheet-note">진행 기록을 코드나 JSON 파일로 내보내 다른 브라우저·기기에서 이어할 수 있습니다.</p>';
+    if (!settings.tipBackup) h += '<p class="bk-tip">💡 세이브 코드·파일로 백업할 수 있어요</p>';
+    if (bkState.code) {
+      h += '<div class="bk-code"><textarea id="bkCode" readonly="readonly" spellcheck="false" data-noi18n>' + esc(bkState.code) + '</textarea>' +
+        '<p class="bk-note">' + (bkState.copied
+          ? '클립보드에 복사했습니다 · 코드를 길게 눌러 직접 복사할 수도 있습니다.'
+          : '자동 복사가 막혀 있습니다 · 위 코드를 길게 눌러 전체 선택 후 복사해 주세요.') + '</p></div>';
+    }
+    h += '<div class="bk-btns">' +
+      '<button class="bk-btn" type="button" data-act="menu" data-id="bkCopy">📋 세이브 코드 복사</button>' +
+      '<button class="bk-btn" type="button" data-act="menu" data-id="bkFileSave">💾 파일로 저장(.json)</button>' +
+      '</div>';
+    if (!bkState.code) h += '<p class="bk-note">코드 한 줄에 지금 진행 기록이 담깁니다. 복사가 막히면 직접 고를 수 있는 입력창이 나타납니다.</p>';
+    h += '<div class="bk-paste"><textarea id="bkPaste" spellcheck="false" autocomplete="off" data-noi18n placeholder="여기에 세이브 코드를 붙여넣으세요 (TTBQ1:…)"></textarea>' +
+      '<button class="bk-btn main" type="button" data-act="menu" data-id="bkLoad">코드로 불러오기</button></div>' +
+      (bkState.err ? '<p class="bk-err">' + esc(bkState.err) + '</p>' : '') +
+      '<div class="bk-file-row"><span class="bk-file-lb">JSON 파일</span>' +
+      '<input type="file" id="bkFile" accept=".json,application/json" data-noi18n>' +
+      '</div>' +
+      '<p class="bk-note">불러오면 자동 저장이 그 기록으로 바뀌고, 수동 슬롯은 비어 있는 칸에만 채웁니다.</p>' +
+      '</div>';
+    return h;
+  }
+
   function saveToSlot(i) {
     if (!S) { toast('저장할 진행 기록이 없습니다'); return false; }
     S.savedAt = Date.now();
@@ -1121,6 +1469,7 @@
     if (lb) lb.textContent = EXPR_LABEL[e] || e;
     var chip = $('exprChip');
     if (chip) chip.dataset.expr = e;
+    if (window.RG_STACK_LEFT) window.RG_STACK_LEFT();
     if (MOTION) MOTION.onExpr(e);
     var df = $('dlgFace');
     if (df && df.getAttribute('src') !== src) df.src = src;
@@ -3655,6 +4004,7 @@
     paintExpr();
     renderCmd();
     try { if (window.RG_PET && RG_PET.refresh) RG_PET.refresh(); } catch (e5) {}
+    try { applyOnboardMenus(); } catch (eOnb2) {}
     var introOpen = $('introLayer') && !$('introLayer').hidden;
     var sheetClosed = $('sheetWrap') && $('sheetWrap').hidden;
     if (!S.ended && !batch && !introOpen && sheetClosed && !sheetLock && !busyLayer() && festivalDue() &&
@@ -3669,6 +4019,7 @@
   /* ---------------- sheets ---------------- */
   var __sheetClosed = { title: '', at: 0, n: 0 };
   function openSheet(title, html, locked, mode) {
+    spotHide();
     /* 같은 시트가 닫히자마자 다시 열리는 폭주를 막는다 —
        (문 닫기·큐 재진입이 서로 물려 같은 창이 무한히 뜨던 제보 대응) */
     if (!locked && __sheetClosed.title === title && (performance.now() - __sheetClosed.at) < 420) {
@@ -3706,6 +4057,13 @@
     $('sheetBody').scrollTop = 0;
   }
   function closeSheet() {
+    if (spotPending) after(420, spotTry);
+    try { if (S && S.onboard) applyOnboardMenus(); } catch (eOb) {}
+    if (bkOpenMark === 'show') {
+      bkOpenMark = '';
+      settings.tipBackup = true;
+      try { store.set(K_SET, settings); } catch (eT) {}
+    }
     try { __sheetClosed.title = $('sheetTitle').textContent || ''; __sheetClosed.at = performance.now(); } catch (e) {}
     $('sheetWrap').classList.remove('event-mode');
     $('sheetWrap').classList.remove('fest-mode');
@@ -4591,6 +4949,7 @@
   }
   function sheetSaves() {
     menuTab = 'saves';
+    bkOpenMark = settings.tipBackup ? '' : 'show';
     var h = menuTabsHtml();
     var onTitle = $('titleLayer') && !$('titleLayer').hidden;
     var auto = savedGame();
@@ -4612,8 +4971,10 @@
         (s ? '<button class="go locked" data-act="menu" data-id="delSlot:' + i + '">삭제</button>' : '') +
         '</div></div></div>';
     });
+    h += bkSectionHtml();
     if (onTitle) h += '<p class="sheet-note">표지에서는 불러오기만 할 수 있습니다. 게임 중에는 기록 메뉴의 저장 슬롯에서 수동 저장할 수 있어요.</p>';
     openSheet('저장 슬롯', h);
+    bkWire();
   }
   function sheetSaveConfirm(kind, i) {
     var s = manualSlots()[i];
@@ -5110,12 +5471,14 @@
   var pickedBlood = 'A';
   function syncSign() {
     var m = $('bdM'), d = $('bdD');
+    try { syncQuickNote(); } catch (eQ) {}
     if (!m || !d) return;
     var z = zodiacOf(m.value, d.value);
     var el = $('introSign');
     if (el) el.innerHTML = z.ico + ' <b>' + z.n + '</b> · ' + z.trait + '<br>' + fxText(z.fx) + ' 으로 시작합니다';
   }
   function syncBlood() {
+    try { syncQuickNote(); } catch (eQ2) {}
     var b = bloodOf(pickedBlood);
     var el = $('introBloodNote');
     if (el) el.innerHTML = b.trait + ' · ' + fxText(b.fx);
@@ -5131,6 +5494,7 @@
 
   /* ---- title: 난이도 / 아빠의 내력 ---- */
   function syncDiff() {
+    try { syncQuickNote(); } catch (eQ3) {}
     var box = $('introDiff');
     if (box && box.children) {
       for (var i = 0; i < box.children.length; i++) {
@@ -5215,6 +5579,7 @@
         }
       } catch (e) {}
     }
+    try { if (!legacyInfo()) S.onboard = 1; } catch (eOnb) {}
     save();
     $('introLayer').hidden = true;
     if ($('titleLayer')) $('titleLayer').hidden = true;
@@ -5226,19 +5591,150 @@
     var ehOpening = false;
     try { ehOpening = !!(window.EARLY && EARLY.onNewGame && EARLY.onNewGame()); } catch (ehErr) { ehOpening = false; }
     if (!ehOpening) {
-      if (!settings.tutorialSeen && !opts.skipTutorial) {
-        settings.tutorialSeen = true;
-        store.set(K_SET, settings);
-        after(450, function () { sheetTutorial(0); });
-      } else {
-        if (opts.skipTutorial) { settings.tutorialSeen = true; store.set(K_SET, settings); }
+      /* 2026-12-16 — 긴 5장 팝업 튜토리얼은 띄우지 않는다.
+         대신 스케줄 버튼에 1줄 스포트라이트 팁을 띄운다(applyOnboardMenus).
+         튜토리얼은 설정의 「튜토리얼 다시 보기」에서 언제든 볼 수 있다. */
+      settings.tutorialSeen = true;
+      store.set(K_SET, settings);
+      after(450, function () {
         say(S.name + waGwa(S.name) + ' 함께 사는 아홉 해가 시작됩니다. 스케줄에서 이번 달 세 칸을 짜 주세요.');
-      }
+      });
     }
     funBootstrap(true);
     after(700, function () { voice('greet'); });
     tone(523, 0.14, 'sine', 0.05);
     after(140, function () { tone(784, 0.22, 'sine', 0.045); });
+  }
+
+
+  /* ---------------- 초반 단순화 (2026-12-16) ----------------
+     처음 시작한 유저는 1~2개월차에 핵심 메뉴만 보고, 3개월차부터 전부 열린다.
+     긴 5장 팝업 튜토리얼 대신, 필요한 순간에 1줄 팁만 띄운다.
+     기존 세이브·2회차(S.onboard 없음)는 처음부터 전부 열린다. */
+  var lastOnbStage = 0;
+  var spotT = 0;
+
+  function onboardStage() {
+    if (!S || S.ended || !S.onboard) return 9;
+    var m = (S.age - 10) * 12 + S.month;
+    if (m <= 1) return 1;
+    if (m === 2) return 2;
+    return 9;
+  }
+  function spotHide() {
+    if (spotT) { clearTimeout(spotT); spotT = 0; }
+    var el = $('spotTip');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+    var on = document.querySelectorAll('.cmd.spot');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('spot');
+  }
+  function spotPlace(tip, target) {
+    if (!tip || !target) return;
+    var r = target.getBoundingClientRect();
+    if (r.width < 4) { spotHide(); return; }
+    var tw = Math.min(300, Math.max(150, window.innerWidth - 26));
+    tip.style.width = tw + 'px';
+    var left = Math.round(r.left + r.width / 2 - tw / 2);
+    left = Math.max(10, Math.min(left, window.innerWidth - tw - 10));
+    var th = tip.getBoundingClientRect().height || 40;
+    var top = Math.round(r.top - th - 12);
+    if (top < 64) top = Math.round(r.bottom + 12);
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function spotShow(target, text, ms, done) {
+    spotHide();
+    if (!target || !target.getBoundingClientRect) return false;
+    if (sheetBusy()) return false;
+    var r0 = target.getBoundingClientRect();
+    if (r0.width < 4 || r0.height < 4) return false;
+    var tip = document.createElement('div');
+    tip.id = 'spotTip';
+    tip.className = 'spot-tip';
+    tip.innerHTML = '<span>' + esc(text) + '</span>';
+    document.body.appendChild(tip);
+    target.classList.add('spot');
+    spotPlace(tip, target);
+    after(30, function () {
+      if (!tip.parentNode) return;
+      spotPlace(tip, target);
+      tip.classList.add('on');
+    });
+    target.addEventListener('click', function () { spotHide(); }, false);
+    spotT = setTimeout(spotHide, ms || 9000);
+    /* 2.5초 넘게 화면에 남았을 때만 '본 것'으로 친다 (시트가 덮으면 다시 띄운다) */
+    after(2500, function () {
+      if (!tip.parentNode) return;
+      if (done) { try { done(); } catch (eS) {} }
+    });
+    return true;
+  }
+  /* 팁은 시트·연출이 닫힌 뒤에만 띄운다 (갈림길 카드 위로 겹치지 않게) */
+  var spotPending = null, spotTries = 0;
+  function sheetBusy() {
+    if ($('sheetWrap') && !$('sheetWrap').hidden) return true;
+    try { if (window.EARLY && EARLY.opening && EARLY.opening()) return true; } catch (eOp) {}
+    try { return !!(busyLayer && busyLayer()); } catch (eB) { return false; }
+  }
+  function spotQueue(sel, text, ms, done) {
+    if (spotPending && spotPending.sel === sel) return;
+    spotPending = { sel: sel, text: text, ms: ms || 9000, done: done || null };
+    spotTries = 0;
+    after(60, spotTry);
+  }
+  function spotTry() {
+    if (!spotPending) return;
+    if (sheetBusy()) { if (spotTries++ < 40) after(520, spotTry); return; }
+    var el = document.querySelector(spotPending.sel);
+    if (!el || el.offsetParent === null) { if (spotTries++ < 20) after(600, spotTry); return; }
+    var p = spotPending;
+    if (!spotShow(el, p.text, p.ms, p.done)) { if (spotTries++ < 40) after(600, spotTry); return; }
+    spotPending = null;
+  }
+  function applyOnboardMenus() {
+    var root = document.documentElement;
+    var st = onboardStage();
+    if (st >= 9) {
+      if (S && S.onboard) S.onboard = 0;
+      root.removeAttribute('data-onb');
+      root.removeAttribute('data-onb-hosp');
+      lastOnbStage = 9;
+      return;
+    }
+    root.setAttribute('data-onb', String(st));
+    var needHosp = !!(S && (S.ill > 0 || (S.st && S.st.stress >= 70)));
+    if (needHosp) root.setAttribute('data-onb-hosp', '1');
+    else root.removeAttribute('data-onb-hosp');
+    if (st === 1 && !settings.spotSchedule) {
+      spotQueue('#cmdbar [data-cmd="schedule"]', '이번 달 세 칸은 여기 스케줄에서 짜요', 9000, function () {
+        settings.spotSchedule = true;
+        try { store.set(K_SET, settings); } catch (e1) {}
+      });
+    }
+    if (lastOnbStage && lastOnbStage < st && st === 2) {
+      spotQueue('#cmdbar [data-cmd="out"]', '마을이 열렸어요 · 외출·요리는 여기서', 9000, null);
+    }
+    lastOnbStage = st;
+  }
+  function syncQuickNote() {
+    var el = $('introQuickNote');
+    if (!el) return;
+    var I18 = window.RG_I18N || null;
+    var T = (I18 && I18.t) ? I18.t : function (x) { return x; };
+    var nm = safeName(($('nameInput') && $('nameInput').value) || '세라');
+    var m = $('bdM'), d = $('bdD');
+    var mm = m && m.value ? +m.value : 3;
+    var dd = d && d.value ? +d.value : 14;
+    var z = zodiacOf(mm, dd);
+    var df = DIFFS[pickedDiff] || DIFFS.normal;
+    var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
+    var DIFF_EN = { easy: 'Easy', normal: 'Standard', hard: 'Hard' };
+    if (I18 && I18.isEn) {
+      el.textContent = nm + ' · ' + I18.month(mm) + ' ' + dd + ' · ' + T(z.n) + ' · ' +
+        T(pickedBlood + '형') + ' · ' + T('난이도') + ' ' + (DIFF_EN[pickedDiff] || df.n) + ' · ' + T(og.short);
+      return;
+    }
+    el.textContent = nm + ' · ' + mm + '월 ' + dd + '일 ' + z.n + ' · ' + pickedBlood + '형 · 난이도 ' + df.n + ' · ' + og.short;
   }
 
   /* ---- 오프닝 표지 / 이야기 만들기 (같은 배경이 이어진다) ---- */
@@ -5288,12 +5784,22 @@
     syncOrigin();
     paintLegacy();
     if ($('nameInput')) $('nameInput').value = '세라';
+    var more = $('introMore');
+    if (more) more.open = false;
+    var qi = $('nameInput');
+    if (qi && !qi.__onb) {
+      qi.__onb = 1;
+      qi.addEventListener('input', syncQuickNote);
+    }
+    var qb = $('btnQuickStart');
+    if (qb) qb.onclick = function () { sfx.ok(); startGame(($('nameInput') && $('nameInput').value) || '세라'); };
     var box = $('introBtns');
     if (box) {
-      box.innerHTML = '<button class="btn btn-main" id="btnStart">육성 시작</button>';
+      box.innerHTML = '<button class="btn btn-main" id="btnStart">고른 설정으로 시작</button>';
       var bs = $('btnStart');
       if (bs) bs.addEventListener('click', function () { sfx.ok(); startGame($('nameInput').value); });
     }
+    syncQuickNote();
   }
 
   /* 다른 곳에서 부르는 옛 이름 — 이제 표지로 돌아간다 */
@@ -5417,6 +5923,17 @@
         sheetAchv(); return;
       }
       if (id === 'save') { hardSave(); sheetSaves(); return; }
+      if (id === 'bkCopy') { bkCodeMake(); return; }
+      if (id === 'bkFileSave') { bkFileSave(); return; }
+      if (id === 'bkLoad') {
+        var bpTa = $('bkPaste');
+        var bpVal = bpTa ? bpTa.value : (bkState.paste || '');
+        bkState.paste = bpVal;
+        bkState.err = '';
+        bkImportText(bpVal);
+        return;
+      }
+      if (id === 'bkDo') { var bpk = bkPending; bkPending = null; if (bpk) bkApply(bpk); return; }
       if (id === 'loadAuto') { loadFromState(savedGame(), '자동 저장'); return; }
       if (id.indexOf('saveSlotNow:') === 0) { if (saveToSlot(+id.slice(12))) sheetSaves(); return; }
       if (id.indexOf('saveSlot:') === 0) {
@@ -5555,6 +6072,11 @@
     var out = [];
     var v = statView();
     var d = diffDef();
+    if (S.onboard) {
+      var obs = onboardStage();
+      if (obs === 1) out.push({ ico: '🏛️', k: '첫 달', t: '이번 달은 스케줄에서 세 칸을 짜고, 남는 순은 휴식과 대화로 채우시면 됩니다. 마을·상점·무사수행은 달이 지나며 하나씩 열립니다.' });
+      else if (obs === 2) out.push({ ico: '🚪', k: '마을 개방', t: '이번 달부터 마을로 나가실 수 있습니다. 외출과 요리는 마을 화면에서 하십니다. 상점과 무사수행은 다음 달에 열립니다.' });
+    }
     if (S.ill > 0) out.push({ ico: '🩺', warn: true, k: '건강', t: '아가씨가 앓아누우셨습니다. 오늘은 편성을 비우시고 병원에 모셔 가십시오. 무리하시면 한 달을 잃으십니다.' });
     if (S.st.stress >= 70) out.push({ ico: '🌙', warn: true, k: '피로', t: '피로가 ' + Math.round(S.st.stress) + '입니다. 이대로 몰아붙이면 다음 순에 앓아누우실 수 있습니다. 하순 한 칸은 휴식이나 여행으로 비워 두시지요.' });
     else if (S.st.stress >= 55) out.push({ ico: '🍵', k: '피로', t: '피로가 ' + Math.round(S.st.stress) + '까지 올랐습니다. 저녁 대화나 가벼운 휴식으로 조금 덜어 두시면 다음 달이 편합니다.' });

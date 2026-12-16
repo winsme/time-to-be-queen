@@ -47,12 +47,45 @@
 
   /* ---------------- 날짜·나이·숫자 도우미 ---------------- */
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* 제목·문장에 쓰는 달 이름은 줄임말 대신 온전한 이름으로 (March Event) */
+  var MON_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'];
   var PART = { '상순': 'early', '중순': 'mid', '하순': 'late' };
   var SEASON_EN = { 1: '❄ Winter', 2: '❄ Winter', 3: '🌸 Spring', 4: '🌸 Spring', 5: '🌸 Spring',
     6: '☀ Summer', 7: '☀ Summer', 8: '☀ Summer', 9: '🍂 Autumn', 10: '🍂 Autumn', 11: '🍂 Autumn', 12: '❄ Winter' };
 
   /* 동적으로 조립되는 흔한 표기 — 사전보다 먼저 적용한다 */
   var RULES = [
+    /* --- 2026-12-16: 사건·업적 날짜 표기와 엔딩 도감 버튼 (직역 다듬기) --- */
+    /* '3월의 사건 · 갑작스러운 손님' / '🦷 3월의 사건 · 이 빠진 날' -> 'March Event · A Sudden Guest' */
+    [/^([^0-9]*?)(\d{1,2})월의 사건 · ([\s\S]+)$/, function (m) {
+      return m[1] + (MON_FULL[+m[2] - 1] || m[2]) + ' Event · ' + tr(m[3]);
+    }],
+    [/^([^0-9]*?)(\d{1,2})월의 사건$/, function (m) { return m[1] + (MON_FULL[+m[2] - 1] || m[2]) + ' Event'; }],
+    /* 업적 카드 머리: '10세 · 6월 달성' -> 'Age 10 · Jun', '10세 · 6월 달성 · 220G' -> 'Age 10 · Jun · 220G' */
+    [/^(\d{1,2})세 · (\d{1,2})월 달성([\s\S]*)$/, function (m) {
+      return 'Age ' + m[1] + ' · ' + (MON[+m[2] - 1] || m[2]) + m[3];
+    }],
+    [/^(\d{1,2})월 달성$/, function (m) { return (MON[+m[1] - 1] || m[1]) + ' achieved'; }],
+    /* 엔딩 도감 카드 부제: '세라 · 18세 12월 · 2026.12.16' */
+    [/^([\s\S]+?) · (\d{1,2})세 (\d{1,2})월 · (\d{4}\.\d{2}\.\d{2})$/, function (m) {
+      return tr(m[1]) + ' · Age ' + m[2] + ' · ' + (MON[+m[3] - 1] || m[3]) + ' · ' + m[4];
+    }],
+    /* 엔딩 도감 상세 알약: '18세 12월 달성' -> 'Age 18 · Dec', '세라 · 친밀도 70' -> 'Sera · Closeness 70' */
+    [/^(\d{1,2})세 (\d{1,2})월 달성$/, function (m) {
+      return 'Age ' + m[1] + ' · ' + (MON[+m[2] - 1] || m[2]);
+    }],
+    [/^([\s\S]+?) · 친밀도 (\d{1,3})$/, function (m) { return tr(m[1]) + ' · Closeness ' + m[2]; }],
+    /* 지난 회차 기록 줄: '세라 · 친밀도 70 · 명성 4' -> 'Sera · Closeness 70 · Fame 4' */
+    [/^([\s\S]+?) · 친밀도 (\d{1,3}) · 명성 (\d{1,3})$/, function (m) {
+      return tr(m[1]) + ' · Closeness ' + m[2] + ' · Fame ' + m[3];
+    }],
+    /* 월간 결과 시트 제목: '10월 결과 요약' -> 'October Summary' */
+    [/^(\d{1,2})월 결과 요약$/, function (m) { return (MON_FULL[+m[1] - 1] || m[1]) + ' Summary'; }],
+    /* 수집률이 붙은 도감 버튼: '엔딩 도감 · 3 / 32 (9%)' -> 'Ending Collection · 3/32 (9%)' */
+    [/^엔딩 도감 · (\d{1,3}) \/ (\d{1,3}) \((\d{1,3})%\)$/, function (m) {
+      return 'Ending Collection · ' + m[1] + '/' + m[2] + ' (' + m[3] + '%)';
+    }],
     /* 낚시 성공: '🎣 은빛 청어을(를) 낚았다! (작고 야무지다)' */
     [/^(\S+) (.+?)[을를]\(를\) 낚았다! \((.+)\)$/, function (m) {
       return m[1] + ' Caught ' + tr(m[2]) + '! (' + tr(m[3]) + ')';

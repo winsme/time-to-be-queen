@@ -3061,6 +3061,7 @@
     arr = arr.filter(function (a) { return a && a.id !== e.id; });
     arr.unshift({
       id: e.id, title: e.title, rank: e.rank, name: S.name, at: Date.now(),
+      age: S.age, month: S.month,
       st: { hp: S.st.hp, str: S.st.str, int: S.st.int, grace: S.st.grace, charm: S.st.charm, moral: S.st.moral, faith: S.st.faith, art: S.st.art, sense: S.st.sense },
       gold: S.gold, fame: S.fame, aff: S.aff,
       /* 명예의 전당 공유 카드를 나중에도 그대로 다시 뽑을 수 있게 그때 값을 통째로 남긴다 */
@@ -3835,6 +3836,8 @@
       h += '<div class="hud-alert"><span>' + (S.ill > 0 ? '앓아누웠습니다!' : '피로가 높습니다') + '</span>' +
         '<button type="button" data-stat-act="hospital">치료·온천</button></div>';
     }
+    h += goalChipHTML();
+    h += eventChipHTML();
     if (statsOpen) {
       /* 이번 달 첫 값(월초)을 기준으로 오르내린 폭만 화살표로 보여 준다.
          게임을 막 시작한 10세 1월(진행 0순)에는 비교할 과거가 없으므로 화살표를 띄우지 않는다. */
@@ -3900,6 +3903,67 @@
     }
     var btn = box.querySelector('[data-stat-act="hospital"]');
     if (btn) btn.addEventListener('click', function () { hideDialog(); sheetHospital(); });
+    var gb = box.querySelector('[data-stat-act="goal"]');
+    if (gb) gb.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      try { openGoalSheet(); } catch (eGS) {}
+    });
+    var eb = box.querySelector('[data-stat-act="event"]');
+    if (eb) eb.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      try { openMonthEvent(); } catch (eEV) {}
+    });
+  }
+
+  /* 2026-12-16 — 목표 표시를 메인 화면 1줄 칩으로 (사용자 지시).
+     칩을 누를 때만 진로·목표 상세 시트가 열린다.
+     교육·알바·일정 실행(batch) 중과 활동 장면이 열린 동안에는 띄우지 않는다. */
+  function goalChipHTML() {
+    if (!S || S.ended) return '';
+    try { if (batch) return ''; } catch (eB) {}
+    try { if (sceneOpen()) return ''; } catch (eS) {}
+    var p = null;
+    try { p = goalProgress(); } catch (eG) { p = null; }
+    var ch = 0;
+    try { ch = chapterOf(S.age); } catch (eC) {}
+    var done = false, label = '🎯 목표 정하기', num = '', pct = 0;
+    if (p && p.g && p.g.chapter === ch) {
+      done = !!p.g.done;
+      label = '🎯 ' + p.t.n + ' · ' + (LABEL[p.t.stat] || p.t.stat);
+      var need = p.next != null ? p.next : p.g.targets[p.g.targets.length - 1];
+      var abs = Math.round(p.g.base + need);
+      num = done ? '달성 🏆' : (Math.round(p.cur) + '/' + abs);
+      pct = done ? 100 : Math.round(p.pct);
+    }
+    return '<button type="button" class="hud-goal' + (done ? ' done' : '') + '" data-stat-act="goal"' +
+      ' aria-label="목표와 진로 자세히 보기">' +
+      '<span class="hg-t">' + esc(label) + '</span>' +
+      (num ? '<span class="hg-n">' + num + '</span>' : '') +
+      (num && !done ? '<span class="hg-bar"><b style="width:' + pct + '%"></b></span>' : '') +
+      '<span class="hg-go">›</span></button>';
+  }
+
+  /* 2026-12-16 (사용자 확정) — 이번 달 사건은 자동으로 화면을 덮지 않는다.
+     메인 화면의 작은 알림 칩을 눌렀을 때만 열리고, 그 달(계절 첫 달)을 넘기면 칩도 함께 사라진다. */
+  function pendingEventItem() {
+    if (!S || S.ended) return null;
+    var f;
+    try { f = fun(); } catch (eF) { return null; }
+    var keep = 'm' + curMonthKey();
+    var arr = (f && f.pending) || [];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && arr[i].type === 'event' && arr[i].key === keep) return arr[i];
+    }
+    return null;
+  }
+  function eventChipHTML() {
+    if (!S || S.ended) return '';
+    try { if (batch) return ''; } catch (eB) {}
+    try { if (sceneOpen()) return ''; } catch (eS) {}
+    if (!pendingEventItem()) return '';
+    return '<button type="button" class="hud-goal hud-event" data-stat-act="event"' +
+      ' aria-label="이번 달 사건 열기">' +
+      '<span class="hg-t">🎲 이번 달 사건 · 열기</span><span class="hg-go">›</span></button>';
   }
 
   function stageOf(age) { return age <= 12 ? 'child' : (age <= 15 ? 'teen' : 'late'); } /* 10~12 / 13~15 / 16~18 */
@@ -4227,42 +4291,23 @@
       '</button>';
   }
 
-  /* 상단 단일 배너 — 중반 목표 카드와 '기다리는 일' 카드를 한 줄로 합친다.
-     목표 선택이 대기 중이면 두 카드가 같은 말을 두 번 하던 문제가 사라진다. */
+  /* 2026-12-16 — 스케줄·결과 요약의 큰 목표 배너를 없애고, '기다리는 일'만 한 줄로 남긴다.
+     목표 진행도는 메인 화면의 1줄 칩과 「목표와 진로」 시트가 보여 준다(사용자 지시). */
   function planBannerHTML() {
-    var f = fun(), ch = chapterOf(S.age), p = goalProgress();
-    var pend = (f.pending || []).slice();
+    var f = fun();
     var kinds = [];
-    pend.forEach(function (x) {
-      var k = x.type === 'event' ? '이번 달 사건' : (x.type === 'goalPick' ? '목표 선택' :
-        (x.type === 'rival' ? '라이벌 조우' : (x.type === 'birthday' ? '생일' : '목표 달성 소식')));
+    (f.pending || []).forEach(function (x) {
+      if (x.type === 'goalPick') return;   /* 2026-12-16 — 목표 선택은 메인 1줄 칩이 맡는다 */
+      var k = x.type === 'event' ? '이번 달 사건' :
+        (x.type === 'rival' ? '라이벌 조우' : (x.type === 'birthday' ? '생일' : '목표 달성 소식'));
       if (kinds.indexOf(k) < 0) kinds.push(k);
     });
-    var chd = CHAPTERS[ch];
-    var fresh = !p || p.g.chapter !== ch;
-    var waitChip = kinds.length ? '<span class="pb-wait">기다리는 일 ' + kinds.length + '건</span>' : '';
-    var h = '<div class="plan-banner">';
-    if (fresh) {
-      h += '<span class="pb-ico">🎯</span><div class="pb-tx">' +
-        '<span class="pb-k">중반 목표 · ' + chd.ages + '</span>' +
-        '<b class="pb-t">' + chd.n + ' · 목표를 정하세요</b>' +
-        '<span class="pb-s"><span>무술 대회 · 무도회 · 마법 시험 중 선택</span>' + waitChip + '</span></div>' +
-        '<button class="pb-btn" data-act="fun" data-id="' + (kinds.length ? 'pending' : 'goalPick') + '">' +
-        (kinds.length ? '확인하기' : '목표 고르기') + '</button>';
-    } else {
-      var rival = rivalById(p.t.rival);
-      h += '<span class="pb-ico">' + p.t.ico + '</span><div class="pb-tx">' +
-        '<span class="pb-k">중반 목표 · ' + chd.ages + '</span>' +
-        '<b class="pb-t">' + p.t.n + (p.g.done ? ' · 달성' : '') + ' · ' + Math.round(p.pct) + '%</b>' +
-        '<span class="pb-s"><span>' + LABEL[p.t.stat] + ' <b>' + p.cur + '</b></span>' +
-        '<span>' + (p.next ? '다음 고비까지 <b>+' + Math.max(0, p.next - p.gained) + '</b>' : '세 고비 완료') + '</span>' +
-        '<span>' + esc(rival.n) + '</span>' + waitChip + '</span>' +
-        '<span class="pb-bar"><b style="width:' + Math.round(p.pct) + '%"></b></span></div>' +
-        '<button class="pb-btn' + (kinds.length ? '' : ' wait') + '" data-act="fun" data-id="' +
-        (kinds.length ? 'pending' : 'hub') + '">' + (kinds.length ? '확인하기' : '미니게임') + '</button>';
-    }
-    h += '</div>';
-    return h;
+    if (!kinds.length) return '';
+    return '<div class="plan-banner"><span class="pb-ico">📬</span><div class="pb-tx">' +
+      '<span class="pb-k">기다리는 일</span>' +
+      '<b class="pb-t">' + esc(kinds.join(' · ')) + '</b>' +
+      '<span class="pb-s"><span>눌러서 확인하세요</span></span></div>' +
+      '<button class="pb-btn" data-act="fun" data-id="pending">확인하기</button></div>';
   }
 
   function planOverviewHTML() {
@@ -4279,7 +4324,7 @@
       '</span><button class="plan-help-btn" data-act="planHelp" aria-label="편성 안내">?</button></div>';
     h += '<div class="plan-help" id="planHelp">' +
       '<p>한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. <b>한 달 실행</b>을 누르면 세 장면이 이어서 펼쳐집니다.</p>' +
-      '<p>매달 선택 사건이 하나씩 찾아오니, 같은 달도 매번 다르게 흘러갑니다. 비어 있는 칸은 실행할 때 <b>자유 휴식</b>으로 채워집니다.</p>' +
+      '<p>계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다. 비어 있는 칸은 실행할 때 <b>자유 휴식</b>으로 채워집니다.</p>' +
       '<p>무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다. 미니게임은 <b>기록 &gt; 미니게임</b>에서 언제든 연습할 수 있습니다.</p>' +
       '</div>';
     h += '<div class="plan-grid">';
@@ -4588,7 +4633,7 @@
     { id: 'mini_s', n: '축제의 달인', t: '미니게임에서 S등급을 받았다', gold: 240, fame: 1, ico: '🎲' },
     { id: 'mini_all', n: '다섯 가지 재주', t: '미니게임 다섯 종을 모두 해 봤다', gold: 300, fame: 2, ico: '🃏' },
     { id: 'goal_done', n: '목표를 이룬 아이', t: '중반 목표의 최종 고비를 넘었다', gold: 380, fame: 2, ico: '🎯' },
-    { id: 'event12', n: '이야기가 많은 해', t: '매달 사건을 12번 겪었다', gold: 220, fame: 1, ico: '✉️' },
+    { id: 'event12', n: '이야기가 많은 해', t: '계절 사건을 8번 겪었다', gold: 220, fame: 1, ico: '✉️' },
     { id: 'den_first', n: '지하의 첫 승리', t: '사설 도박장에서 처음 이겼다', gold: 150, fame: 1, ico: '🃏' },
     { id: 'den_rep30', n: '카드꾼', t: '도박장 평판 30에 이르러 고액 테이블이 열렸다', gold: 300, fame: 2, ico: '🎩' },
     { id: 'den_streak5', n: '멈출 줄 아는 손', t: '도박장에서 5연승을 기록했다', gold: 320, fame: 2, ico: '🔥' },
@@ -4597,7 +4642,7 @@
     { id: 'rival_80', n: '각별한 인연', t: '라이벌 한 사람과 인연 80을 넘겼다', gold: 300, fame: 2, ico: '💛' },
     { id: 'fest4', n: '축제의 여왕', t: '축제에서 네 번 우승했다', gold: 400, fame: 3, ico: '🌸' },
     { id: 'npc90', n: '마을의 절친', t: '마을 NPC 한 사람과 친밀도 90을 넘겼다', gold: 280, fame: 2, ico: '🏘️' },
-    { id: 'event36', n: '이야기가 많은 삶', t: '매달 사건을 36번 겪었다', gold: 360, fame: 2, ico: '📖' },
+    { id: 'event36', n: '이야기가 많은 삶', t: '계절 사건을 24번 겪었다', gold: 360, fame: 2, ico: '📖' },
     { id: 'wardrobe8', n: '옷장이 가득해', t: '의상을 여덟 벌 모았다', gold: 260, fame: 1, ico: '👗' },
     { id: 'acc5', n: '반짝이는 수집가', t: '장신구를 다섯 개 모았다', gold: 260, fame: 1, ico: '💎' },
     { id: 'dex5', n: '결말 수집가', t: '엔딩 도감에 다섯 가지 결말을 모았다', gold: 500, fame: 3, ico: '🏆' },
@@ -4657,7 +4702,7 @@
         Object.keys(fn.mini.best).some(function (k) { return fn.mini.best[k] >= 88; })) give('mini_s');
     if (['archery', 'haggle', 'rune', 'sword', 'cooking'].every(function (k) { return (fn.mini.plays[k] || 0) > 0; })) give('mini_all');
     if (fn.goalHistory.some(function (g) { return g.stage >= 3; }) || (fn.goal && fn.goal.done)) give('goal_done');
-    if ((fn.eventCount || 0) >= 12) give('event12');
+    if ((fn.eventCount || 0) >= 8) give('event12');   /* 2026-12-16 — 계절(3·6·9·12월) 사건 기준: 총 36번 중 8번 */
     if ((v.denWins || 0) >= 1) give('den_first');
     if ((v.denRep || 0) >= 30) give('den_rep30');
     if ((v.denBestStreak || 0) >= 5) give('den_streak5');
@@ -4666,7 +4711,7 @@
     if (Math.max(v.bondLea, v.bondKailyn, v.bondLuna) >= 80) give('rival_80');
     if ((v.festWins || 0) >= 4) give('fest4');
     if ((v.npcBest || 0) >= 90) give('npc90');
-    if ((fn.eventCount || 0) >= 36) give('event36');
+    if ((fn.eventCount || 0) >= 24) give('event36');   /* 2026-12-16 — 계절 사건 기준: 총 36번 중 24번 */
     if (S.wardrobe && (S.wardrobe.own || []).length >= 8) give('wardrobe8');
     if (S.wardrobe && (S.wardrobe.ownA || []).length >= 5) give('acc5');
     try {
@@ -5070,7 +5115,7 @@
       ['🏘️', '마을 직접 이동', '마을 버튼을 누르면 세라를 직접 움직여 광장·시장·사원·탑·병영·밤 마을을 걸어 다닙니다. D-pad·스와이프·탭 이동이 되고, 건물 앞에서는 들어가기, NPC 앞에서는 말 걸기가 뜹니다. 아래 「🐎 다른 마을 이동 · 지도」 버튼으로 항구·온천·사막·하늘 마을로 갈 수 있습니다.'],
       ['🧑‍🤝‍🧑', '마을 NPC', '상인·음유시인·왕자·대장장이·사제·마법사 선생·병영 교관 등과 대화하면 친밀도가 오릅니다. 친해지면 선물·할인·전용 이벤트와 능력치 보너스가 생기고 결말 판정에도 더해집니다.'],
       ['🎪', '계절 축제', '4월 봄 축제, 7월 여름 밤 시장, 10월 가을 수확제, 12월 겨울 눈 축제가 그 달에만 열립니다. 축제 종목은 실제 미니게임으로 겨루고, 한정 아이템도 살 수 있습니다.'],
-      ['✉️', '매달 사건', '매달 선택 사건이 하나씩 찾아옵니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라집니다. 가볍게 넘길 수도 있습니다.'],
+      ['✉️', '이번 달 사건', '계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.'],
       ['🎯', '중반 목표', '10~12세, 13~15세, 16~18세 나이대마다 무술 대회·왕궁 무도회·마법 시험 중 하나를 목표로 고릅니다. 세 고비를 넘을 때마다 보상과 라이벌 장면이 이어집니다.'],
       ['🎲', '미니게임 5종', '활쏘기(움직이는 과녁+바람), 시장 흥정 블랙잭(베팅금을 걸고 상인과 룬 카드 대결), 룬 외우기(순서 기억), 검술 대련(방향 막기+반격), 요리 대결(레시피 순서+불 조절). 보상은 한 달에 게임마다 한 번, 연습은 언제든 가능합니다. 기록 > 미니게임에서 열 수 있습니다.'],
       ['📈', '시장 가격', '상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도로 값이 내려가고, 시장 흥정 블랙잭에서 이기면 이번 달 추가 할인이 붙습니다.'],
@@ -5186,23 +5231,65 @@
     nightowner: ['밤 사교 루트', '밤일을 이어 가며 매력·기품·소지금을 쌓으세요. 도덕성이 너무 낮고 소문이 번지면 다른 밤의 결말이 먼저 옵니다.', '밤일 7회 이상, 매력 460·기품 340·소지금 3,500G 안팎이 필요합니다. 도덕성 30 이하·소문 3 이상이면 검은 왕관 쪽으로 기울어요.']
   };
   function dexHintLevel(id) { return Math.max(0, Math.min(3, settings.dexHints[id] || 0)); }
-  function sheetDex() {
+  /* ================= 엔딩 도감 수집률 (2026-12-16) =================
+     세이브(save_v1)와 따로 남는 결말 기록(archive_v1)만 센다 — 새 게임을 시작해도 도감은 그대로.
+     기록이 없어도 표지에서 열 수 있고, 미발견 결말은 실루엣과 단계별 힌트로만 보인다. */
+  function dexGot() {
     var arr = store.get(K_ARCH, []);
-    if (!Array.isArray(arr)) arr = [];
     var got = {};
-    arr.forEach(function (a) { got[a.id] = a; });
-    var gotN = ENDINGS.filter(function (e) { return got[e.id]; }).length;
-    var h = '<p class="sheet-note">발견한 결말 <b>' + gotN + '</b> / ' + ENDINGS.length +
-      '<br>미발견 결말은 카드를 눌러 힌트를 단계별로 열 수 있습니다. 처음에는 루트만, 다음에는 핵심 능력, 마지막에는 대략적인 수치를 알려줍니다.</p>';
+    (Array.isArray(arr) ? arr : []).forEach(function (a) { if (a && a.id) got[a.id] = a; });
+    return got;
+  }
+  function dexCount() {
+    var got = dexGot(), n = 0;
+    ENDINGS.forEach(function (e) { if (got[e.id]) n++; });
+    return n;
+  }
+  function dexPct(n) { return ENDINGS.length ? Math.round(n / ENDINGS.length * 100) : 0; }
+  /* 달성한 결말의 마지막 날 — 지금은 모두 18세 12월이지만, 기록에 남은 값을 먼저 쓴다 */
+  function endWhenText(g) {
+    var age = (g && g.age) ? g.age : 18, mon = (g && g.month) ? g.month : 12;
+    return age + '세 ' + mon + '월';
+  }
+  function endDateText(g) {
+    if (!g || !g.at) return '';
+    var d = new Date(g.at);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '.' + p2(d.getMonth() + 1) + '.' + p2(d.getDate());
+  }
+  /* 표지·설정·결말 화면의 「엔딩 도감」 버튼에 지금 수집률을 같이 적는다 */
+  function paintDexBtn() {
+    var n = dexCount();
+    var label = '엔딩 도감 · ' + n + ' / ' + ENDINGS.length + ' (' + dexPct(n) + '%)';
+    ['btnTitleDex', 'btnIntroDex', 'btnEndDex'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.textContent = label;
+    });
+  }
+  function sheetDex() {
+    var got = dexGot();
+    var gotN = dexCount(), pct = dexPct(gotN);
+    var h = '<p class="sheet-note">발견한 결말 <b>' + gotN + '</b> / ' + ENDINGS.length + ' <b>(' + pct + '%)</b>' +
+      '<span class="dex-rate" aria-hidden="true"><b style="width:' + pct + '%"></b></span></p>' +
+      '<p class="sheet-note">미발견 결말은 카드를 눌러 힌트를 단계별로 열 수 있습니다. 처음에는 루트만, 다음에는 핵심 능력, 마지막에는 대략적인 수치를 알려줍니다.</p>';
+    /* 달성한 결말을 앞에 모은다 — 도감을 열면 모은 것이 먼저 보이고, 미발견은 뒤에 실루엣으로 남는다.
+       같은 무리 안에서는 END_ORDER(등급 순)를 지킨다. */
+    var order = {};
+    ENDINGS.forEach(function (e, i) { order[e.id] = i; });
+    var list = ENDINGS.slice().sort(function (a, b) {
+      var ga = got[a.id] ? 0 : 1, gb = got[b.id] ? 0 : 1;
+      return ga !== gb ? ga - gb : (order[a.id] - order[b.id]);
+    });
     h += '<div class="dex-grid">';
-    ENDINGS.forEach(function (e) {
+    list.forEach(function (e) {
       var g = got[e.id];
       var hint = (END_HINTS[e.id] || ['아직 알려지지 않은 루트'])[0];
+      var when = g ? (endDateText(g) ? endWhenText(g) + ' · ' + endDateText(g) : endWhenText(g)) : '';
       h += '<button class="dex-card' + (g ? '' : ' locked') + '" data-act="dexview" data-id="' + e.id + '">' +
         '<span class="dex-art"><img src="' + e.img + '" alt="' + esc(g ? e.title : '미발견 결말') + '" loading="lazy"></span>' +
         '<span class="dex-rank">' + e.rank + '</span>' +
         '<b class="dex-name">' + (g ? esc(e.title) : '???') + '</b>' +
-        (g ? '<span class="dex-sub">' + esc(g.name) + ' · ' + (g.st ? ('기품 ' + g.st.grace + ' · 매력 ' + g.st.charm) : '') + '</span>'
+        (g ? '<span class="dex-sub">' + esc(g.name) + ' · ' + when + '</span>'
            : '<span class="dex-sub">힌트 1 · ' + esc(hint) + '</span>') +
         '</button>';
     });
@@ -5220,7 +5307,9 @@
     (Array.isArray(arr) ? arr : []).forEach(function (a) { if (a.id === id && !g) g = a; });
     var h = '<div class="dex-hero"><img src="' + e.img + '" alt="' + esc(g ? e.title : '미발견 결말') + '"></div>';
     h += '<div class="lines" style="margin-top:8px"><span class="pill">' + e.rank + '</span><span class="pill">' + (g ? '달성' : '미발견') + '</span>' +
-      (g ? '<span class="pill">' + esc(g.name) + ' · 친밀도 ' + (g.aff || 0) + '</span>' : '') + '</div>';
+      (g ? '<span class="pill">' + esc(g.name) + ' · 친밀도 ' + (g.aff || 0) + '</span>' : '') +
+      (g ? '<span class="pill">' + esc(endWhenText(g)) + ' 달성</span>' : '') +
+      (g && endDateText(g) ? '<span class="pill">' + endDateText(g) + '</span>' : '') + '</div>';
     if (g) {
       h += '<p class="sheet-note" style="margin-top:8px">' + esc(e.text) + '</p>';
     } else {
@@ -5332,8 +5421,8 @@
       b: '<b>마을</b>에서는 직접 걸어 다니며 NPC와 이야기할 수 있습니다. 친해지면 선물·할인·전용 이벤트가 열리고, 15세부터는 밤 마을과 <b>사설 도박장</b>(블랙잭·포커·바카라)도 열립니다. 실제 돈은 들어가지 않아요.',
       en: 'In the <b>village</b> you can walk around and talk to NPCs. Growing close opens gifts, discounts and exclusive events, and from fifteen the night village and the <b>private gambling den</b> (blackjack, poker, baccarat) open too. No real money is involved.' },
     { img: 'event_training.webp', t: '사건·목표·미니게임',
-      b: '매달 <b>선택 사건</b>이 찾아오고, 나이대마다 <b>목표</b>를 고릅니다. 활쏘기·흥정 블랙잭·룬 외우기·검술 대련·요리 대결 <b>미니게임 5종</b>은 기록 메뉴에서 언제든 연습할 수 있어요.',
-      en: 'Every month a <b>choice event</b> arrives, and at each age range you choose a <b>goal</b>. The <b>five mini-games</b> — archery, haggling blackjack, rune memory, fencing and a cooking contest — can be practised any time from the Record menu.' },
+      b: '계절이 바뀔 때(3·6·9·12월) <b>선택 사건</b>이 한 번 찾아오고, 나이대마다 <b>목표</b>를 고릅니다. 활쏘기·흥정 블랙잭·룬 외우기·검술 대련·요리 대결 <b>미니게임 5종</b>은 기록 메뉴에서 언제든 연습할 수 있어요.',
+      en: 'Once a season (March, June, September, December) a <b>choice event</b> arrives, and at each age range you choose a <b>goal</b>. The <b>five mini-games</b> — archery, haggling blackjack, rune memory, fencing and a cooking contest — can be practised any time from the Record menu.' },
     { img: 'bg_winter_festival.webp', t: '저장과 수집',
       b: '진행은 <b>자동 저장</b>되고, 수동 슬롯 3개도 따로 있습니다. 표지의 <b>이어하기·저장 슬롯</b>으로 언제든 돌아오세요. <b>엔딩 도감·업적·칭호·갤러리</b>에서 모으는 재미도 준비되어 있습니다. 자, 시작해 볼까요?',
       en: 'Progress is <b>autosaved</b>, and there are three manual slots as well. Come back any time with <b>Continue</b> or <b>Save Slots</b> on the title screen. The <b>ending collection, achievements, titles and gallery</b> are there to collect too. Shall we begin?' }
@@ -5389,6 +5478,15 @@
     $('endKicker').textContent = '18세 12월 · 마지막 날';
     $('endTitle').textContent = e.title;
     $('endRank').textContent = 'RANK ' + e.rank;
+    /* 다음 회차에 붙는 계승 혜택 — 결과 화면 위쪽 제목 아래에서 한눈에 보이게 */
+    var ngEl = $('endNg');
+    if (ngEl) {
+      var lgN = legacyInfo();
+      if (lgN) {
+        ngEl.hidden = false;
+        ngEl.textContent = '⚜️ 다음 회차 혜택 · 초기 은화 +' + fmt(lgN.gold) + 'G · 기본 능력치 +' + lgN.stat;
+      } else { ngEl.hidden = true; ngEl.textContent = ''; }
+    }
     var art = $('endArt');
     if (art) { art.src = A(e.img || ('end_' + e.id + '.webp')); art.alt = e.title; }
     var famTail = S.origin === 'noble'
@@ -5434,8 +5532,12 @@
     h += '<div class="es"><span>친밀도 · 명성</span><b>' + S.aff + ' · ' + S.fame + '</b></div>';
     h += '<div class="es"><span>신체</span><b>' + round1(S.body.h) + 'cm · ' + round1(S.body.w) + 'kg</b></div>';
     h += '<div class="es"><span>알현</span><b>' + (S.audienceLv || 0) + '단계</b></div>';
+    /* 이번 결말까지 남은 도감 수집률 — 아래 능력치 표에 한 줄 더 */
+    var dN = dexCount();
+    h += '<div class="es end-dex"><span>엔딩 도감</span><b>' + dN + ' / ' + ENDINGS.length + ' (' + dexPct(dN) + '%)</b></div>';
     $('endStats').innerHTML = h;
     paintEndCardBtn(e);
+    paintDexBtn();
     sfx.fanfare();
     after(900, function () { voice('ending'); });
     after(600, function () { voice(e.id === 'dark' ? 'night' : 'win'); });
@@ -5674,10 +5776,11 @@
     try { return !!(busyLayer && busyLayer()); } catch (eB) { return false; }
   }
   function spotQueue(sel, text, ms, done) {
-    if (spotPending && spotPending.sel === sel) return;
-    spotPending = { sel: sel, text: text, ms: ms || 9000, done: done || null };
-    spotTries = 0;
-    after(60, spotTry);
+    /* 2026-12-16 (사용자 지시) — 하단 버튼 위에 뜨던 1줄 스포트라이트 팁도 띄우지 않는다.
+       팁 말풍선이 상태창의 피로도 숫자와 아래 화면을 가렸다. 같은 안내는
+       시작 직후 대사창("…스케줄에서 이번 달 세 칸을 짜 주세요")과
+       설정 → 게임 안내 / 튜토리얼 다시 보기에 그대로 남아 있다. */
+    return;
   }
   function spotTry() {
     if (!spotPending) return;
@@ -5743,6 +5846,7 @@
         : '이어하기';
     }
     paintLegacy();
+    paintDexBtn();
   }
 
   function showSetup() {
@@ -5760,6 +5864,7 @@
     }
     syncOrigin();
     paintLegacy();
+    paintDexBtn();
     if ($('nameInput')) $('nameInput').value = '세라';
     var box = $('introBtns');
     if (box) {
@@ -6127,7 +6232,7 @@
   }
 
   /* ================= 재미 확장: 월간 사건 · 중반 목표 · 라이벌 장면 · 미니게임 =================
-     108개월이 반복으로 느껴지지 않도록, 매달 선택 사건이 하나씩 오고,
+     108개월이 반복으로 느껴지지 않도록, 계절마다 선택 사건이 하나씩 오고,
      나이대마다 목표를 골라 쫓고, 축제·시장·훈련장에서 실제로 손으로 하는
      미니게임 다섯 종을 즐길 수 있다. 보상은 한 달에 게임마다 한 번만
      받을 수 있어 연습은 마음껏, 농사는 못 하게 막았다. */
@@ -6258,6 +6363,7 @@
           queueFun({ type: 'goalDone', key: 'g' + g.chapter + g.track });
         }
         save();
+        try { renderStats(); } catch (eRS) {}
       }
     }
   }
@@ -6324,6 +6430,36 @@
     });
     h += '<button class="pq wide back" data-act="fun" data-id="goalLater">나중에 정하기 (스케줄에서 언제든)</button>';
     openSheet('🎯 ' + CHAPTERS[ch].n + '의 목표', h);
+  }
+  /* 2026-12-16 — 메인 1줄 목표 칩을 눌렀을 때 열리는 '진로·목표 상세' 시트(사용자 지시). */
+  function openGoalSheet() {
+    if (!S) return;
+    var f = fun();
+    var h = '';
+    try { if (window.EARLY && EARLY.forkHTML) h += EARLY.forkHTML(); } catch (eF) {}
+    h += goalCardHTML(false);
+    var note = funPendingNote();
+    if (note) h += '<p class="sheet-note" style="margin-top:8px">기다리는 일 · <b>' + esc(note) + '</b></p>';
+    if (f.goalHistory && f.goalHistory.length) {
+      h += '<p class="sheet-note" style="margin-top:10px"><b>지난 목표</b></p>';
+      f.goalHistory.slice(-3).reverse().forEach(function (g) {
+        var t2 = GOAL_TRACKS[g.track];
+        if (!t2) return;
+        h += '<div class="row"><div class="ico">' + t2.ico + '</div><div class="txt">' +
+          '<div class="nm">' + esc(t2.n) + ' · ' + (g.stage >= 3 ? '달성' : g.stage + '/3') + '</div>' +
+          '<div class="sub">' + esc(CHAPTERS[g.chapter].n) + ' · ' + g.atAge + '세</div></div></div>';
+      });
+    }
+    h += '<button class="btn btn-ghost wide" data-act="fun" data-id="goalClose" style="margin-top:10px">닫기</button>';
+    openSheet('🎯 목표와 진로', h);
+    var body = document.getElementById('sheetBody');
+    if (body) {
+      var fkb = body.querySelector('[data-fkg]');
+      if (fkb) fkb.onclick = function () {
+        closeSheet();
+        after(60, function () { try { window.EARLY.fork(); } catch (e) {} });
+      };
+    }
   }
   function openGoalDone() {
     var f = fun();
@@ -6810,6 +6946,7 @@
     if (choiceIdx < 0) {
       applyFx({ stress: -3 });
       funLog(S.month + '월의 사건', ev.title + ' — 가볍게 넘겼다.');
+      checkAchv();   /* 넘겨도 사건은 센다 — 업적(계절 사건 8·24번)이 바로 잡히도록 */
       say(ev.title + '.\n\n오늘은 조용히 지나가기로 했다. 피로 -3');
       save(); renderAll(); pumpFunSoon();
       return;
@@ -7890,33 +8027,61 @@
     if (funBlocked()) return;
     var f = fun();
     if (!f.pending.length) return;
-    var item = f.pending[0];
-    if (item.type === 'event') { openMonthEvent(); return; }
+    /* 2026-12-16 (사용자 확정) — 이번 달 사건은 화면을 덮는 자동 팝업을 하지 않는다.
+       메인 화면의 작은 알림 칩(🎲 이번 달 사건 · 열기)을 눌렀을 때만 열리므로,
+       여기서는 사건을 건너뛰고 뒤에 줄 서 있는 필수 소식(생일·라이벌·목표)을 먼저 처리한다. */
+    var item = null;
+    for (var i = 0; i < f.pending.length; i++) {
+      if (f.pending[i] && f.pending[i].type === 'event') continue;
+      item = f.pending[i];
+      break;
+    }
+    if (!item) return;
+    var drop = function () {
+      f.pending = f.pending.filter(function (x) { return x !== item; });
+    };
     if (item.type === 'goalPick') {
-      f.pending.shift();
-      openGoalPick();
+      /* 2026-12-16 — 나이대가 바뀌어도 목표 시트를 화면에 자동으로 띄우지 않는다(사용자 지시).
+         메인 화면의 1줄 목표 칩(🎯 목표 정하기)을 눌렀을 때만 연다. */
+      drop();
       return;
     }
     if (item.type === 'goalDone') {
-      f.pending.shift();
+      drop();
       openGoalDone();
       return;
     }
     if (item.type === 'rival') {
-      f.pending.shift();
+      drop();
       rivalEncounter();
       return;
     }
     if (item.type === 'birthday') {
-      f.pending.shift();
+      drop();
       openBirthday();
       return;
     }
-    f.pending.shift();
+    drop();
   }
   function pumpFunSoon() {
     if (funPumpTimer) clearTimeout(funPumpTimer);
     funPumpTimer = setTimeout(function () { funPumpTimer = 0; pumpFun(); }, 650);
+  }
+  /* ---------------- 이번 달 사건: 계절마다 한 번 · 그 달만 ----------------
+     2026-12-16 (사용자 확정)
+     - 매달이 아니라 계절마다 한 번(3·6·9·12월)만 찾아온다.
+     - 화면을 덮던 자동 팝업을 없애고, 메인 화면의 작은 알림 칩으로만 연다.
+     - 그 달에 열지 않고 넘어가면 다음 달로 끌고 가지 않는다(숙제처럼 쌓이지 않게). */
+  var EVENT_MONTHS = [3, 6, 9, 12];
+  function isEventMonth() { return !!S && EVENT_MONTHS.indexOf(S.month) >= 0; }
+  function expireFunEvents() {
+    var f = fun();
+    var keep = 'm' + curMonthKey();
+    var before = f.pending.length;
+    f.pending = f.pending.filter(function (p) {
+      return !(p && p.type === 'event' && p.key !== keep);
+    });
+    return before !== f.pending.length;
   }
   function funBootstrap(isNew) {
     if (!S || S.ended) return;
@@ -7925,10 +8090,11 @@
     if (!f.goal && f.goalPickChapter !== ch) {
       queueFun({ type: 'goalPick', key: 'ch' + ch });
     }
+    expireFunEvents();   /* 지난 계절 사건은 이번 달로 끌고 오지 않는다 */
     if (isNew) {
       f.lastEventKey = curMonthKey();
-    } else if (!f.lastEventKey && S.slot === 0 && S.turns > 0) {
-      /* 기존 세이브로 돌아온 경우, 이번 달 사건부터 바로 만난다 */
+    } else if (!f.lastEventKey && S.slot === 0 && S.turns > 0 && isEventMonth()) {
+      /* 기존 세이브로 돌아온 경우, 사건이 있는 달이면 이번 달 사건 칩이 뜬다 */
       f.lastEventKey = curMonthKey();
       queueFun({ type: 'event', key: 'm' + curMonthKey() });
     }
@@ -7942,11 +8108,12 @@
     checkGoal();
     var monthChanged = (S.age !== prevAge || S.month !== prevMonth);
     if (!monthChanged) return;
+    expireFunEvents();   /* 지난 계절 사건은 이번 달로 끌고 오지 않는다 */
     if (S.age !== prevAge && (S.age === 13 || S.age === 16)) {
       finalizeGoal(S.age === 13 ? 0 : 1);
       queueFun({ type: 'goalPick', key: 'ch' + chapterOf(S.age) });
     }
-    if (f.lastEventKey !== curMonthKey()) {
+    if (isEventMonth() && f.lastEventKey !== curMonthKey()) {
       f.lastEventKey = curMonthKey();
       queueFun({ type: 'event', key: 'm' + curMonthKey() });
     }
@@ -7956,9 +8123,12 @@
   function funPendingNote() {
     var f = fun();
     if (!f.pending.length) return '';
-    var kinds = f.pending.map(function (p) {
-      return p.type === 'event' ? '이번 달 사건' : (p.type === 'goalPick' ? '목표 선택' :
-        (p.type === 'rival' ? '라이벌 조우' : (p.type === 'birthday' ? '생일' : '목표 달성 소식')));
+    var kinds = [];
+    f.pending.forEach(function (p) {
+      if (p.type === 'goalPick') return;   /* 2026-12-16 — 목표 선택은 메인 1줄 칩이 맡는다 */
+      var k = p.type === 'event' ? '이번 달 사건' :
+        (p.type === 'rival' ? '라이벌 조우' : (p.type === 'birthday' ? '생일' : '목표 달성 소식'));
+      if (kinds.indexOf(k) < 0) kinds.push(k);
     });
     return kinds.join(' · ');
   }
@@ -8079,6 +8249,7 @@
       save(); closeSheet(); pumpFunSoon(); return;
     }
     if (p[0] === 'goalDoneOk') { closeSheet(); renderAll(); pumpFunSoon(); return; }
+    if (p[0] === 'goalClose') { closeSheet(); renderAll(); return; }
     if (p[0] === 'evChoice') { resolveMonthEvent(+p[1]); return; }
     if (p[0] === 'evSkip') { resolveMonthEvent(-1); return; }
     if (p[0] === 'preset') { applyPreset(p[1]); return; }
@@ -8091,12 +8262,14 @@
     }
     if (p[0] === 'pending') {
       closeSheet();
-      after(80, pumpFun);
+      /* 2026-12-16 — 사건은 자동으로 열리지 않으므로, 「기다리는 일」에서 누르면 칩과 같은 사건 시트를 연다 */
+      after(80, function () { if (pendingEventItem()) openMonthEvent(); else pumpFun(); });
       return;
     }
   }
   var FUN_API = {
     openMini: openMini, hub: sheetMiniHub, goalCardHTML: goalCardHTML,
+    goalSheet: openGoalSheet, goalPick: openGoalPick,
     presetRowHTML: presetRowHTML, pendingNote: funPendingNote,
     pump: pumpFun, pumpSoon: pumpFunSoon, bootstrap: funBootstrap,
     miniDefs: MINI_DEFS, goalProgress: goalProgress, onAct: onFunAct,

@@ -1237,13 +1237,14 @@
       REACT.obs.observe(l, { attributes: true, attributeFilter: ['hidden'] });
     } catch (e) { REACT.obs = null; }
   }
+  /* 2026-12-16 (사용자 지시: "얼굴쪽에 교육 받거나 뭐할때 안내창 뜨는거 사라지게 해") —
+     스테이지 위에 뜨던 '세상의 반응' 카드(#ehReact)를 더 이상 띄우지 않는다.
+     카드가 화면 위쪽(94px)에 떠서 딸의 눈·얼굴을 그대로 덮었다.
+     기사 자체는 addNews 로 그대로 신문에 남고, 집사 → 「오늘 아침 신문」과
+     마을 → 신문, 스케줄 시트의 「마을이 먼저 알아봤습니다」 칩으로 볼 수 있다. */
   function reactCard(ico, title, extra) {
-    watchScene();
-    if (sceneOpen()) {
-      REACT.pending = { ico: ico, title: title, extra: extra };
-      return;
-    }
-    showReact(ico, title, extra);
+    try { hideReact(true); } catch (eRC) {}
+    return;
   }
   function showReact(ico, title, extra) {
     css();
@@ -1409,6 +1410,25 @@
     /* 자동 검수·밸런스 시뮬레이션에서 초반 팝업을 띄우지 않는다 */
     quiet: function (v) { QUIET = !!v; if (QUIET) Q.length = 0; },
     news: openNews,
+    /* 2026-12-16 — 「목표와 진로」 시트 상단에 쓰는 진로 요약(메인 1줄 목표 칩과 짝) */
+    forkHTML: function () {
+      var e = E(), s = S();
+      if (!e || !s) return '';
+      var k = e.fork, f = k && FORKS[k];
+      var h = '<p class="sheet-note" style="margin:0 0 6px"><b>진로</b></p>';
+      if (f) {
+        h += '<div class="row"><div class="ico">' + f.ico + '</div><div class="txt">' +
+          '<div class="nm">' + esc(f.n) + '</div>' +
+          '<div class="sub">' + esc(f.tag) + '</div></div></div>';
+        return h;
+      }
+      h += '<div class="row"><div class="ico">🛤️</div><div class="txt">' +
+        '<div class="nm">운명의 진로 갈림길</div>' +
+        '<div class="sub">아직 정하지 않았습니다. 열 살 봄에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.</div></div>' +
+        (s.age === 10 && s.month <= 2 ? '<button class="go" type="button" data-fkg="1">고르기</button>' : '') +
+        '</div>';
+      return h;
+    },
     fork: openFork,
     mv: openMonthVar,
     state: function () { return E(); },

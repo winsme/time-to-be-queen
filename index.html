@@ -3144,6 +3144,12 @@ html[data-theme="drifter"]{
 .hud-goal.done{border-color:rgba(150,215,160,.5)}
 .hud-goal.done .hg-n{color:#a8e6b4}
 
+/* 2026-12-16 (사용자 확정) — 이번 달 사건은 화면을 덮지 않는다.
+   메인 화면의 작은 알림 칩(🎲 이번 달 사건 · 열기)을 눌렀을 때만 열린다. */
+.hud-event{border-color:rgba(178,148,232,.46);margin-top:5px}
+.hud-event .hg-t{color:#e9e0fa}
+.hud-event .hg-go{color:#b8a4e6;opacity:.95}
+
 .hud-open{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.08)}
 .hud-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
 .hs{display:grid;grid-template-columns:40px 1fr auto auto;align-items:center;gap:6px;min-width:0;line-height:1.25;min-height:18px}
@@ -7524,6 +7530,10 @@ window.RG_EN_DICT = {
 " 완성 · 재료 실수 ":" ready · ingredient mistakes ",
 "회. 심사위원들이 접시를 비웠습니다.":". The judges cleaned the plate.",
 "이번 달 사건":"This month's event",
+"🎲 이번 달 사건 · 열기":"🎲 This month's event · Open",
+"이번 달 사건 열기":"Open this month's event",
+"계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다. 비어 있는 칸은 실행할 때":"A choice event comes once as the season turns (March, June, September, December); leave it that month and it passes quietly. Empty slots are filled at run time with",
+"계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.":"It comes once as the season turns (March, June, September, December). Tap the 「🎲 This month's event · Open」 chip on the main screen to open it; leave it that month and it passes quietly. Depending on your choice — guests, rumours, scenes with rivals and the like — her stats, gold and bonds change, or you can let it pass lightly.",
 "라이벌 조우":"Rival encounter",
 "목표 달성 소식":"Goal news",
 "남은 칸이 없습니다":"No slots left",
@@ -18452,6 +18462,7 @@ window.RG_EN_DICT = {
         '<button type="button" data-stat-act="hospital">치료·온천</button></div>';
     }
     h += goalChipHTML();
+    h += eventChipHTML();
     if (statsOpen) {
       /* 이번 달 첫 값(월초)을 기준으로 오르내린 폭만 화살표로 보여 준다.
          게임을 막 시작한 10세 1월(진행 0순)에는 비교할 과거가 없으므로 화살표를 띄우지 않는다. */
@@ -18522,6 +18533,11 @@ window.RG_EN_DICT = {
       if (e && e.stopPropagation) e.stopPropagation();
       try { openGoalSheet(); } catch (eGS) {}
     });
+    var eb = box.querySelector('[data-stat-act="event"]');
+    if (eb) eb.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      try { openMonthEvent(); } catch (eEV) {}
+    });
   }
 
   /* 2026-12-16 — 목표 표시를 메인 화면 1줄 칩으로 (사용자 지시).
@@ -18550,6 +18566,29 @@ window.RG_EN_DICT = {
       (num ? '<span class="hg-n">' + num + '</span>' : '') +
       (num && !done ? '<span class="hg-bar"><b style="width:' + pct + '%"></b></span>' : '') +
       '<span class="hg-go">›</span></button>';
+  }
+
+  /* 2026-12-16 (사용자 확정) — 이번 달 사건은 자동으로 화면을 덮지 않는다.
+     메인 화면의 작은 알림 칩을 눌렀을 때만 열리고, 그 달(계절 첫 달)을 넘기면 칩도 함께 사라진다. */
+  function pendingEventItem() {
+    if (!S || S.ended) return null;
+    var f;
+    try { f = fun(); } catch (eF) { return null; }
+    var keep = 'm' + curMonthKey();
+    var arr = (f && f.pending) || [];
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] && arr[i].type === 'event' && arr[i].key === keep) return arr[i];
+    }
+    return null;
+  }
+  function eventChipHTML() {
+    if (!S || S.ended) return '';
+    try { if (batch) return ''; } catch (eB) {}
+    try { if (sceneOpen()) return ''; } catch (eS) {}
+    if (!pendingEventItem()) return '';
+    return '<button type="button" class="hud-goal hud-event" data-stat-act="event"' +
+      ' aria-label="이번 달 사건 열기">' +
+      '<span class="hg-t">🎲 이번 달 사건 · 열기</span><span class="hg-go">›</span></button>';
   }
 
   function stageOf(age) { return age <= 12 ? 'child' : (age <= 15 ? 'teen' : 'late'); } /* 10~12 / 13~15 / 16~18 */
@@ -18910,7 +18949,7 @@ window.RG_EN_DICT = {
       '</span><button class="plan-help-btn" data-act="planHelp" aria-label="편성 안내">?</button></div>';
     h += '<div class="plan-help" id="planHelp">' +
       '<p>한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. <b>한 달 실행</b>을 누르면 세 장면이 이어서 펼쳐집니다.</p>' +
-      '<p>매달 선택 사건이 하나씩 찾아오니, 같은 달도 매번 다르게 흘러갑니다. 비어 있는 칸은 실행할 때 <b>자유 휴식</b>으로 채워집니다.</p>' +
+      '<p>계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다. 비어 있는 칸은 실행할 때 <b>자유 휴식</b>으로 채워집니다.</p>' +
       '<p>무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다. 미니게임은 <b>기록 &gt; 미니게임</b>에서 언제든 연습할 수 있습니다.</p>' +
       '</div>';
     h += '<div class="plan-grid">';
@@ -19701,7 +19740,7 @@ window.RG_EN_DICT = {
       ['🏘️', '마을 직접 이동', '마을 버튼을 누르면 세라를 직접 움직여 광장·시장·사원·탑·병영·밤 마을을 걸어 다닙니다. D-pad·스와이프·탭 이동이 되고, 건물 앞에서는 들어가기, NPC 앞에서는 말 걸기가 뜹니다. 아래 「🐎 다른 마을 이동 · 지도」 버튼으로 항구·온천·사막·하늘 마을로 갈 수 있습니다.'],
       ['🧑‍🤝‍🧑', '마을 NPC', '상인·음유시인·왕자·대장장이·사제·마법사 선생·병영 교관 등과 대화하면 친밀도가 오릅니다. 친해지면 선물·할인·전용 이벤트와 능력치 보너스가 생기고 결말 판정에도 더해집니다.'],
       ['🎪', '계절 축제', '4월 봄 축제, 7월 여름 밤 시장, 10월 가을 수확제, 12월 겨울 눈 축제가 그 달에만 열립니다. 축제 종목은 실제 미니게임으로 겨루고, 한정 아이템도 살 수 있습니다.'],
-      ['✉️', '매달 사건', '매달 선택 사건이 하나씩 찾아옵니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라집니다. 가볍게 넘길 수도 있습니다.'],
+      ['✉️', '이번 달 사건', '계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.'],
       ['🎯', '중반 목표', '10~12세, 13~15세, 16~18세 나이대마다 무술 대회·왕궁 무도회·마법 시험 중 하나를 목표로 고릅니다. 세 고비를 넘을 때마다 보상과 라이벌 장면이 이어집니다.'],
       ['🎲', '미니게임 5종', '활쏘기(움직이는 과녁+바람), 시장 흥정 블랙잭(베팅금을 걸고 상인과 룬 카드 대결), 룬 외우기(순서 기억), 검술 대련(방향 막기+반격), 요리 대결(레시피 순서+불 조절). 보상은 한 달에 게임마다 한 번, 연습은 언제든 가능합니다. 기록 > 미니게임에서 열 수 있습니다.'],
       ['📈', '시장 가격', '상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도로 값이 내려가고, 시장 흥정 블랙잭에서 이기면 이번 달 추가 할인이 붙습니다.'],
@@ -19963,8 +20002,8 @@ window.RG_EN_DICT = {
       b: '<b>마을</b>에서는 직접 걸어 다니며 NPC와 이야기할 수 있습니다. 친해지면 선물·할인·전용 이벤트가 열리고, 15세부터는 밤 마을과 <b>사설 도박장</b>(블랙잭·포커·바카라)도 열립니다. 실제 돈은 들어가지 않아요.',
       en: 'In the <b>village</b> you can walk around and talk to NPCs. Growing close opens gifts, discounts and exclusive events, and from fifteen the night village and the <b>private gambling den</b> (blackjack, poker, baccarat) open too. No real money is involved.' },
     { img: 'event_training.webp', t: '사건·목표·미니게임',
-      b: '매달 <b>선택 사건</b>이 찾아오고, 나이대마다 <b>목표</b>를 고릅니다. 활쏘기·흥정 블랙잭·룬 외우기·검술 대련·요리 대결 <b>미니게임 5종</b>은 기록 메뉴에서 언제든 연습할 수 있어요.',
-      en: 'Every month a <b>choice event</b> arrives, and at each age range you choose a <b>goal</b>. The <b>five mini-games</b> — archery, haggling blackjack, rune memory, fencing and a cooking contest — can be practised any time from the Record menu.' },
+      b: '계절이 바뀔 때(3·6·9·12월) <b>선택 사건</b>이 한 번 찾아오고, 나이대마다 <b>목표</b>를 고릅니다. 활쏘기·흥정 블랙잭·룬 외우기·검술 대련·요리 대결 <b>미니게임 5종</b>은 기록 메뉴에서 언제든 연습할 수 있어요.',
+      en: 'Once a season (March, June, September, December) a <b>choice event</b> arrives, and at each age range you choose a <b>goal</b>. The <b>five mini-games</b> — archery, haggling blackjack, rune memory, fencing and a cooking contest — can be practised any time from the Record menu.' },
     { img: 'bg_winter_festival.webp', t: '저장과 수집',
       b: '진행은 <b>자동 저장</b>되고, 수동 슬롯 3개도 따로 있습니다. 표지의 <b>이어하기·저장 슬롯</b>으로 언제든 돌아오세요. <b>엔딩 도감·업적·칭호·갤러리</b>에서 모으는 재미도 준비되어 있습니다. 자, 시작해 볼까요?',
       en: 'Progress is <b>autosaved</b>, and there are three manual slots as well. Come back any time with <b>Continue</b> or <b>Save Slots</b> on the title screen. The <b>ending collection, achievements, titles and gallery</b> are there to collect too. Shall we begin?' }
@@ -20759,7 +20798,7 @@ window.RG_EN_DICT = {
   }
 
   /* ================= 재미 확장: 월간 사건 · 중반 목표 · 라이벌 장면 · 미니게임 =================
-     108개월이 반복으로 느껴지지 않도록, 매달 선택 사건이 하나씩 오고,
+     108개월이 반복으로 느껴지지 않도록, 계절마다 선택 사건이 하나씩 오고,
      나이대마다 목표를 골라 쫓고, 축제·시장·훈련장에서 실제로 손으로 하는
      미니게임 다섯 종을 즐길 수 있다. 보상은 한 달에 게임마다 한 번만
      받을 수 있어 연습은 마음껏, 농사는 못 하게 막았다. */
@@ -22553,34 +22592,61 @@ window.RG_EN_DICT = {
     if (funBlocked()) return;
     var f = fun();
     if (!f.pending.length) return;
-    var item = f.pending[0];
-    if (item.type === 'event') { openMonthEvent(); return; }
+    /* 2026-12-16 (사용자 확정) — 이번 달 사건은 화면을 덮는 자동 팝업을 하지 않는다.
+       메인 화면의 작은 알림 칩(🎲 이번 달 사건 · 열기)을 눌렀을 때만 열리므로,
+       여기서는 사건을 건너뛰고 뒤에 줄 서 있는 필수 소식(생일·라이벌·목표)을 먼저 처리한다. */
+    var item = null;
+    for (var i = 0; i < f.pending.length; i++) {
+      if (f.pending[i] && f.pending[i].type === 'event') continue;
+      item = f.pending[i];
+      break;
+    }
+    if (!item) return;
+    var drop = function () {
+      f.pending = f.pending.filter(function (x) { return x !== item; });
+    };
     if (item.type === 'goalPick') {
       /* 2026-12-16 — 나이대가 바뀌어도 목표 시트를 화면에 자동으로 띄우지 않는다(사용자 지시).
          메인 화면의 1줄 목표 칩(🎯 목표 정하기)을 눌렀을 때만 연다. */
-      f.pending.shift();
+      drop();
       return;
     }
     if (item.type === 'goalDone') {
-      f.pending.shift();
+      drop();
       openGoalDone();
       return;
     }
     if (item.type === 'rival') {
-      f.pending.shift();
+      drop();
       rivalEncounter();
       return;
     }
     if (item.type === 'birthday') {
-      f.pending.shift();
+      drop();
       openBirthday();
       return;
     }
-    f.pending.shift();
+    drop();
   }
   function pumpFunSoon() {
     if (funPumpTimer) clearTimeout(funPumpTimer);
     funPumpTimer = setTimeout(function () { funPumpTimer = 0; pumpFun(); }, 650);
+  }
+  /* ---------------- 이번 달 사건: 계절마다 한 번 · 그 달만 ----------------
+     2026-12-16 (사용자 확정)
+     - 매달이 아니라 계절마다 한 번(3·6·9·12월)만 찾아온다.
+     - 화면을 덮던 자동 팝업을 없애고, 메인 화면의 작은 알림 칩으로만 연다.
+     - 그 달에 열지 않고 넘어가면 다음 달로 끌고 가지 않는다(숙제처럼 쌓이지 않게). */
+  var EVENT_MONTHS = [3, 6, 9, 12];
+  function isEventMonth() { return !!S && EVENT_MONTHS.indexOf(S.month) >= 0; }
+  function expireFunEvents() {
+    var f = fun();
+    var keep = 'm' + curMonthKey();
+    var before = f.pending.length;
+    f.pending = f.pending.filter(function (p) {
+      return !(p && p.type === 'event' && p.key !== keep);
+    });
+    return before !== f.pending.length;
   }
   function funBootstrap(isNew) {
     if (!S || S.ended) return;
@@ -22589,10 +22655,11 @@ window.RG_EN_DICT = {
     if (!f.goal && f.goalPickChapter !== ch) {
       queueFun({ type: 'goalPick', key: 'ch' + ch });
     }
+    expireFunEvents();   /* 지난 계절 사건은 이번 달로 끌고 오지 않는다 */
     if (isNew) {
       f.lastEventKey = curMonthKey();
-    } else if (!f.lastEventKey && S.slot === 0 && S.turns > 0) {
-      /* 기존 세이브로 돌아온 경우, 이번 달 사건부터 바로 만난다 */
+    } else if (!f.lastEventKey && S.slot === 0 && S.turns > 0 && isEventMonth()) {
+      /* 기존 세이브로 돌아온 경우, 사건이 있는 달이면 이번 달 사건 칩이 뜬다 */
       f.lastEventKey = curMonthKey();
       queueFun({ type: 'event', key: 'm' + curMonthKey() });
     }
@@ -22606,11 +22673,12 @@ window.RG_EN_DICT = {
     checkGoal();
     var monthChanged = (S.age !== prevAge || S.month !== prevMonth);
     if (!monthChanged) return;
+    expireFunEvents();   /* 지난 계절 사건은 이번 달로 끌고 오지 않는다 */
     if (S.age !== prevAge && (S.age === 13 || S.age === 16)) {
       finalizeGoal(S.age === 13 ? 0 : 1);
       queueFun({ type: 'goalPick', key: 'ch' + chapterOf(S.age) });
     }
-    if (f.lastEventKey !== curMonthKey()) {
+    if (isEventMonth() && f.lastEventKey !== curMonthKey()) {
       f.lastEventKey = curMonthKey();
       queueFun({ type: 'event', key: 'm' + curMonthKey() });
     }
@@ -22759,7 +22827,8 @@ window.RG_EN_DICT = {
     }
     if (p[0] === 'pending') {
       closeSheet();
-      after(80, pumpFun);
+      /* 2026-12-16 — 사건은 자동으로 열리지 않으므로, 「기다리는 일」에서 누르면 칩과 같은 사건 시트를 연다 */
+      after(80, function () { if (pendingEventItem()) openMonthEvent(); else pumpFun(); });
       return;
     }
   }

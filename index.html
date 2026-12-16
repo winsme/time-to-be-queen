@@ -3122,6 +3122,28 @@ html[data-theme="drifter"]{
 .hud-fat.warn .hf-num{color:#f0bd7c}
 .hud-fat.danger .hf-num{color:#ff9d86}
 
+/* 2026-12-16 — 메인 화면 목표 표시는 이 1줄 칩 하나만 (사용자 지시).
+   누르면 진로·목표 상세 시트가 열린다. */
+.hud-goal{
+  display:flex;align-items:center;gap:7px;width:100%;margin-top:6px;min-width:0;
+  padding:5px 8px 5px 9px;border-radius:9px;cursor:pointer;font-family:inherit;
+  font-size:10.8px;line-height:1.3;letter-spacing:.01em;text-align:left;color:var(--txt);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.30));
+  border:1px solid rgba(239,215,155,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 7px rgba(0,0,0,.28);
+}
+.hud-goal:active{transform:translateY(1px)}
+.hud-goal .hg-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-weight:700;color:#f2e6cb}
+.hud-goal .hg-n{flex:0 0 auto;font-family:var(--font-title);font-size:11px;font-weight:800;color:var(--gold)}
+.hud-goal .hg-bar{flex:0 0 auto;display:block;width:38px;height:5px;border-radius:3px;overflow:hidden;
+  background:rgba(255,255,255,.13);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.hud-goal .hg-bar b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c9a253,#ffe6a8);
+  transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.hud-goal .hg-go{flex:0 0 auto;font-size:13px;line-height:1;color:var(--dim);opacity:.85}
+.hud-goal.done{border-color:rgba(150,215,160,.5)}
+.hud-goal.done .hg-n{color:#a8e6b4}
+
 .hud-open{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.08)}
 .hud-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
 .hs{display:grid;grid-template-columns:40px 1fr auto auto;align-items:center;gap:6px;min-width:0;line-height:1.25;min-height:18px}
@@ -6677,6 +6699,15 @@ window.RG_EN_DICT = {
 ". 무술 대회·왕궁 무도회·마법 시험 중 하나를 고르면, ":". Choose one of a martial tournament, a palace ball or a magic examination, and ",
 "나이대가 끝날 때까지 세 고비를 쫓으며 보상과 라이벌 장면이 이어집니다.":"three hurdles follow until the age range ends, each with rewards and a rival scene.",
 "목표 고르기":"Choose a goal",
+"🎯 목표 정하기":"🎯 Set a goal",
+"목표 정하기":"Set a goal",
+"🎯 목표와 진로":"🎯 Goals & path",
+"목표와 진로":"Goals & path",
+"목표와 진로 자세히 보기":"See goals and path in detail",
+"지난 목표":"Past goals",
+"눌러서 확인하세요":"Tap to check",
+"달성 🏆":"Achieved 🏆",
+"아직 정하지 않았습니다. 열 살 봄에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.":"Not chosen yet. Choosing in her first spring opens her first gift and her rival's first reaction.",
 " · 달성 완료 🏆":" · Completed 🏆",
 " (목표 시작 ":" (goal set ",
 " · 다음 고비까지 ":" · to the next hurdle ",
@@ -18420,6 +18451,7 @@ window.RG_EN_DICT = {
       h += '<div class="hud-alert"><span>' + (S.ill > 0 ? '앓아누웠습니다!' : '피로가 높습니다') + '</span>' +
         '<button type="button" data-stat-act="hospital">치료·온천</button></div>';
     }
+    h += goalChipHTML();
     if (statsOpen) {
       /* 이번 달 첫 값(월초)을 기준으로 오르내린 폭만 화살표로 보여 준다.
          게임을 막 시작한 10세 1월(진행 0순)에는 비교할 과거가 없으므로 화살표를 띄우지 않는다. */
@@ -18485,6 +18517,39 @@ window.RG_EN_DICT = {
     }
     var btn = box.querySelector('[data-stat-act="hospital"]');
     if (btn) btn.addEventListener('click', function () { hideDialog(); sheetHospital(); });
+    var gb = box.querySelector('[data-stat-act="goal"]');
+    if (gb) gb.addEventListener('click', function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      try { openGoalSheet(); } catch (eGS) {}
+    });
+  }
+
+  /* 2026-12-16 — 목표 표시를 메인 화면 1줄 칩으로 (사용자 지시).
+     칩을 누를 때만 진로·목표 상세 시트가 열린다.
+     교육·알바·일정 실행(batch) 중과 활동 장면이 열린 동안에는 띄우지 않는다. */
+  function goalChipHTML() {
+    if (!S || S.ended) return '';
+    try { if (batch) return ''; } catch (eB) {}
+    try { if (sceneOpen()) return ''; } catch (eS) {}
+    var p = null;
+    try { p = goalProgress(); } catch (eG) { p = null; }
+    var ch = 0;
+    try { ch = chapterOf(S.age); } catch (eC) {}
+    var done = false, label = '🎯 목표 정하기', num = '', pct = 0;
+    if (p && p.g && p.g.chapter === ch) {
+      done = !!p.g.done;
+      label = '🎯 ' + p.t.n + ' · ' + (LABEL[p.t.stat] || p.t.stat);
+      var need = p.next != null ? p.next : p.g.targets[p.g.targets.length - 1];
+      var abs = Math.round(p.g.base + need);
+      num = done ? '달성 🏆' : (Math.round(p.cur) + '/' + abs);
+      pct = done ? 100 : Math.round(p.pct);
+    }
+    return '<button type="button" class="hud-goal' + (done ? ' done' : '') + '" data-stat-act="goal"' +
+      ' aria-label="목표와 진로 자세히 보기">' +
+      '<span class="hg-t">' + esc(label) + '</span>' +
+      (num ? '<span class="hg-n">' + num + '</span>' : '') +
+      (num && !done ? '<span class="hg-bar"><b style="width:' + pct + '%"></b></span>' : '') +
+      '<span class="hg-go">›</span></button>';
   }
 
   function stageOf(age) { return age <= 12 ? 'child' : (age <= 15 ? 'teen' : 'late'); } /* 10~12 / 13~15 / 16~18 */
@@ -18812,42 +18877,23 @@ window.RG_EN_DICT = {
       '</button>';
   }
 
-  /* 상단 단일 배너 — 중반 목표 카드와 '기다리는 일' 카드를 한 줄로 합친다.
-     목표 선택이 대기 중이면 두 카드가 같은 말을 두 번 하던 문제가 사라진다. */
+  /* 2026-12-16 — 스케줄·결과 요약의 큰 목표 배너를 없애고, '기다리는 일'만 한 줄로 남긴다.
+     목표 진행도는 메인 화면의 1줄 칩과 「목표와 진로」 시트가 보여 준다(사용자 지시). */
   function planBannerHTML() {
-    var f = fun(), ch = chapterOf(S.age), p = goalProgress();
-    var pend = (f.pending || []).slice();
+    var f = fun();
     var kinds = [];
-    pend.forEach(function (x) {
-      var k = x.type === 'event' ? '이번 달 사건' : (x.type === 'goalPick' ? '목표 선택' :
-        (x.type === 'rival' ? '라이벌 조우' : (x.type === 'birthday' ? '생일' : '목표 달성 소식')));
+    (f.pending || []).forEach(function (x) {
+      if (x.type === 'goalPick') return;   /* 2026-12-16 — 목표 선택은 메인 1줄 칩이 맡는다 */
+      var k = x.type === 'event' ? '이번 달 사건' :
+        (x.type === 'rival' ? '라이벌 조우' : (x.type === 'birthday' ? '생일' : '목표 달성 소식'));
       if (kinds.indexOf(k) < 0) kinds.push(k);
     });
-    var chd = CHAPTERS[ch];
-    var fresh = !p || p.g.chapter !== ch;
-    var waitChip = kinds.length ? '<span class="pb-wait">기다리는 일 ' + kinds.length + '건</span>' : '';
-    var h = '<div class="plan-banner">';
-    if (fresh) {
-      h += '<span class="pb-ico">🎯</span><div class="pb-tx">' +
-        '<span class="pb-k">중반 목표 · ' + chd.ages + '</span>' +
-        '<b class="pb-t">' + chd.n + ' · 목표를 정하세요</b>' +
-        '<span class="pb-s"><span>무술 대회 · 무도회 · 마법 시험 중 선택</span>' + waitChip + '</span></div>' +
-        '<button class="pb-btn" data-act="fun" data-id="' + (kinds.length ? 'pending' : 'goalPick') + '">' +
-        (kinds.length ? '확인하기' : '목표 고르기') + '</button>';
-    } else {
-      var rival = rivalById(p.t.rival);
-      h += '<span class="pb-ico">' + p.t.ico + '</span><div class="pb-tx">' +
-        '<span class="pb-k">중반 목표 · ' + chd.ages + '</span>' +
-        '<b class="pb-t">' + p.t.n + (p.g.done ? ' · 달성' : '') + ' · ' + Math.round(p.pct) + '%</b>' +
-        '<span class="pb-s"><span>' + LABEL[p.t.stat] + ' <b>' + p.cur + '</b></span>' +
-        '<span>' + (p.next ? '다음 고비까지 <b>+' + Math.max(0, p.next - p.gained) + '</b>' : '세 고비 완료') + '</span>' +
-        '<span>' + esc(rival.n) + '</span>' + waitChip + '</span>' +
-        '<span class="pb-bar"><b style="width:' + Math.round(p.pct) + '%"></b></span></div>' +
-        '<button class="pb-btn' + (kinds.length ? '' : ' wait') + '" data-act="fun" data-id="' +
-        (kinds.length ? 'pending' : 'hub') + '">' + (kinds.length ? '확인하기' : '미니게임') + '</button>';
-    }
-    h += '</div>';
-    return h;
+    if (!kinds.length) return '';
+    return '<div class="plan-banner"><span class="pb-ico">📬</span><div class="pb-tx">' +
+      '<span class="pb-k">기다리는 일</span>' +
+      '<b class="pb-t">' + esc(kinds.join(' · ')) + '</b>' +
+      '<span class="pb-s"><span>눌러서 확인하세요</span></span></div>' +
+      '<button class="pb-btn" data-act="fun" data-id="pending">확인하기</button></div>';
   }
 
   function planOverviewHTML() {
@@ -20844,6 +20890,7 @@ window.RG_EN_DICT = {
           queueFun({ type: 'goalDone', key: 'g' + g.chapter + g.track });
         }
         save();
+        try { renderStats(); } catch (eRS) {}
       }
     }
   }
@@ -20910,6 +20957,36 @@ window.RG_EN_DICT = {
     });
     h += '<button class="pq wide back" data-act="fun" data-id="goalLater">나중에 정하기 (스케줄에서 언제든)</button>';
     openSheet('🎯 ' + CHAPTERS[ch].n + '의 목표', h);
+  }
+  /* 2026-12-16 — 메인 1줄 목표 칩을 눌렀을 때 열리는 '진로·목표 상세' 시트(사용자 지시). */
+  function openGoalSheet() {
+    if (!S) return;
+    var f = fun();
+    var h = '';
+    try { if (window.EARLY && EARLY.forkHTML) h += EARLY.forkHTML(); } catch (eF) {}
+    h += goalCardHTML(false);
+    var note = funPendingNote();
+    if (note) h += '<p class="sheet-note" style="margin-top:8px">기다리는 일 · <b>' + esc(note) + '</b></p>';
+    if (f.goalHistory && f.goalHistory.length) {
+      h += '<p class="sheet-note" style="margin-top:10px"><b>지난 목표</b></p>';
+      f.goalHistory.slice(-3).reverse().forEach(function (g) {
+        var t2 = GOAL_TRACKS[g.track];
+        if (!t2) return;
+        h += '<div class="row"><div class="ico">' + t2.ico + '</div><div class="txt">' +
+          '<div class="nm">' + esc(t2.n) + ' · ' + (g.stage >= 3 ? '달성' : g.stage + '/3') + '</div>' +
+          '<div class="sub">' + esc(CHAPTERS[g.chapter].n) + ' · ' + g.atAge + '세</div></div></div>';
+      });
+    }
+    h += '<button class="btn btn-ghost wide" data-act="fun" data-id="goalClose" style="margin-top:10px">닫기</button>';
+    openSheet('🎯 목표와 진로', h);
+    var body = document.getElementById('sheetBody');
+    if (body) {
+      var fkb = body.querySelector('[data-fkg]');
+      if (fkb) fkb.onclick = function () {
+        closeSheet();
+        after(60, function () { try { window.EARLY.fork(); } catch (e) {} });
+      };
+    }
   }
   function openGoalDone() {
     var f = fun();
@@ -22479,8 +22556,9 @@ window.RG_EN_DICT = {
     var item = f.pending[0];
     if (item.type === 'event') { openMonthEvent(); return; }
     if (item.type === 'goalPick') {
+      /* 2026-12-16 — 나이대가 바뀌어도 목표 시트를 화면에 자동으로 띄우지 않는다(사용자 지시).
+         메인 화면의 1줄 목표 칩(🎯 목표 정하기)을 눌렀을 때만 연다. */
       f.pending.shift();
-      openGoalPick();
       return;
     }
     if (item.type === 'goalDone') {
@@ -22542,9 +22620,12 @@ window.RG_EN_DICT = {
   function funPendingNote() {
     var f = fun();
     if (!f.pending.length) return '';
-    var kinds = f.pending.map(function (p) {
-      return p.type === 'event' ? '이번 달 사건' : (p.type === 'goalPick' ? '목표 선택' :
-        (p.type === 'rival' ? '라이벌 조우' : (p.type === 'birthday' ? '생일' : '목표 달성 소식')));
+    var kinds = [];
+    f.pending.forEach(function (p) {
+      if (p.type === 'goalPick') return;   /* 2026-12-16 — 목표 선택은 메인 1줄 칩이 맡는다 */
+      var k = p.type === 'event' ? '이번 달 사건' :
+        (p.type === 'rival' ? '라이벌 조우' : (p.type === 'birthday' ? '생일' : '목표 달성 소식'));
+      if (kinds.indexOf(k) < 0) kinds.push(k);
     });
     return kinds.join(' · ');
   }
@@ -22665,6 +22746,7 @@ window.RG_EN_DICT = {
       save(); closeSheet(); pumpFunSoon(); return;
     }
     if (p[0] === 'goalDoneOk') { closeSheet(); renderAll(); pumpFunSoon(); return; }
+    if (p[0] === 'goalClose') { closeSheet(); renderAll(); return; }
     if (p[0] === 'evChoice') { resolveMonthEvent(+p[1]); return; }
     if (p[0] === 'evSkip') { resolveMonthEvent(-1); return; }
     if (p[0] === 'preset') { applyPreset(p[1]); return; }
@@ -22683,6 +22765,7 @@ window.RG_EN_DICT = {
   }
   var FUN_API = {
     openMini: openMini, hub: sheetMiniHub, goalCardHTML: goalCardHTML,
+    goalSheet: openGoalSheet, goalPick: openGoalPick,
     presetRowHTML: presetRowHTML, pendingNote: funPendingNote,
     pump: pumpFun, pumpSoon: pumpFunSoon, bootstrap: funBootstrap,
     miniDefs: MINI_DEFS, goalProgress: goalProgress, onAct: onFunAct,
@@ -57293,6 +57376,25 @@ window.RG_PIXIMG2 = {"bld": {"castle2": "data:image/webp;base64,UklGRjYuAABXRUJQ
     /* 자동 검수·밸런스 시뮬레이션에서 초반 팝업을 띄우지 않는다 */
     quiet: function (v) { QUIET = !!v; if (QUIET) Q.length = 0; },
     news: openNews,
+    /* 2026-12-16 — 「목표와 진로」 시트 상단에 쓰는 진로 요약(메인 1줄 목표 칩과 짝) */
+    forkHTML: function () {
+      var e = E(), s = S();
+      if (!e || !s) return '';
+      var k = e.fork, f = k && FORKS[k];
+      var h = '<p class="sheet-note" style="margin:0 0 6px"><b>진로</b></p>';
+      if (f) {
+        h += '<div class="row"><div class="ico">' + f.ico + '</div><div class="txt">' +
+          '<div class="nm">' + esc(f.n) + '</div>' +
+          '<div class="sub">' + esc(f.tag) + '</div></div></div>';
+        return h;
+      }
+      h += '<div class="row"><div class="ico">🛤️</div><div class="txt">' +
+        '<div class="nm">운명의 진로 갈림길</div>' +
+        '<div class="sub">아직 정하지 않았습니다. 열 살 봄에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.</div></div>' +
+        (s.age === 10 && s.month <= 2 ? '<button class="go" type="button" data-fkg="1">고르기</button>' : '') +
+        '</div>';
+      return h;
+    },
     fork: openFork,
     mv: openMonthVar,
     state: function () { return E(); },

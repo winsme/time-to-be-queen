@@ -6044,7 +6044,7 @@ window.RG_EN_DICT = {
 "목표를 이룬 아이":"Goal Achiever",
 "중반 목표의 최종 고비를 넘었다":"Cleared the last hurdle of the mid-game goals",
 "이야기가 많은 해":"A Year Full of Stories",
-"매달 사건을 12번 겪었다":"Lived through 12 monthly events",
+"계절 사건을 8번 겪었다":"Lived through 8 seasonal events",
 "지하의 첫 승리":"First Underground Win",
 "사설 도박장에서 처음 이겼다":"Won for the first time in the private gambling hall",
 "카드꾼":"Card Sharp",
@@ -6059,7 +6059,7 @@ window.RG_EN_DICT = {
 "마을의 절친":"Village Best Friend",
 "마을 NPC 한 사람과 친밀도 90을 넘겼다":"Passed closeness 90 with one village NPC",
 "이야기가 많은 삶":"A Life Full of Stories",
-"매달 사건을 36번 겪었다":"Lived through 36 monthly events",
+"계절 사건을 24번 겪었다":"Lived through 24 seasonal events",
 "옷장이 가득해":"Full Wardrobe",
 "의상을 여덟 벌 모았다":"Collected eight outfits",
 "반짝이는 수집가":"Sparkling Collector",
@@ -19258,7 +19258,7 @@ window.RG_EN_DICT = {
     { id: 'mini_s', n: '축제의 달인', t: '미니게임에서 S등급을 받았다', gold: 240, fame: 1, ico: '🎲' },
     { id: 'mini_all', n: '다섯 가지 재주', t: '미니게임 다섯 종을 모두 해 봤다', gold: 300, fame: 2, ico: '🃏' },
     { id: 'goal_done', n: '목표를 이룬 아이', t: '중반 목표의 최종 고비를 넘었다', gold: 380, fame: 2, ico: '🎯' },
-    { id: 'event12', n: '이야기가 많은 해', t: '매달 사건을 12번 겪었다', gold: 220, fame: 1, ico: '✉️' },
+    { id: 'event12', n: '이야기가 많은 해', t: '계절 사건을 8번 겪었다', gold: 220, fame: 1, ico: '✉️' },
     { id: 'den_first', n: '지하의 첫 승리', t: '사설 도박장에서 처음 이겼다', gold: 150, fame: 1, ico: '🃏' },
     { id: 'den_rep30', n: '카드꾼', t: '도박장 평판 30에 이르러 고액 테이블이 열렸다', gold: 300, fame: 2, ico: '🎩' },
     { id: 'den_streak5', n: '멈출 줄 아는 손', t: '도박장에서 5연승을 기록했다', gold: 320, fame: 2, ico: '🔥' },
@@ -19267,7 +19267,7 @@ window.RG_EN_DICT = {
     { id: 'rival_80', n: '각별한 인연', t: '라이벌 한 사람과 인연 80을 넘겼다', gold: 300, fame: 2, ico: '💛' },
     { id: 'fest4', n: '축제의 여왕', t: '축제에서 네 번 우승했다', gold: 400, fame: 3, ico: '🌸' },
     { id: 'npc90', n: '마을의 절친', t: '마을 NPC 한 사람과 친밀도 90을 넘겼다', gold: 280, fame: 2, ico: '🏘️' },
-    { id: 'event36', n: '이야기가 많은 삶', t: '매달 사건을 36번 겪었다', gold: 360, fame: 2, ico: '📖' },
+    { id: 'event36', n: '이야기가 많은 삶', t: '계절 사건을 24번 겪었다', gold: 360, fame: 2, ico: '📖' },
     { id: 'wardrobe8', n: '옷장이 가득해', t: '의상을 여덟 벌 모았다', gold: 260, fame: 1, ico: '👗' },
     { id: 'acc5', n: '반짝이는 수집가', t: '장신구를 다섯 개 모았다', gold: 260, fame: 1, ico: '💎' },
     { id: 'dex5', n: '결말 수집가', t: '엔딩 도감에 다섯 가지 결말을 모았다', gold: 500, fame: 3, ico: '🏆' },
@@ -19327,7 +19327,7 @@ window.RG_EN_DICT = {
         Object.keys(fn.mini.best).some(function (k) { return fn.mini.best[k] >= 88; })) give('mini_s');
     if (['archery', 'haggle', 'rune', 'sword', 'cooking'].every(function (k) { return (fn.mini.plays[k] || 0) > 0; })) give('mini_all');
     if (fn.goalHistory.some(function (g) { return g.stage >= 3; }) || (fn.goal && fn.goal.done)) give('goal_done');
-    if ((fn.eventCount || 0) >= 12) give('event12');
+    if ((fn.eventCount || 0) >= 8) give('event12');   /* 2026-12-16 — 계절(3·6·9·12월) 사건 기준: 총 36번 중 8번 */
     if ((v.denWins || 0) >= 1) give('den_first');
     if ((v.denRep || 0) >= 30) give('den_rep30');
     if ((v.denBestStreak || 0) >= 5) give('den_streak5');
@@ -19336,7 +19336,7 @@ window.RG_EN_DICT = {
     if (Math.max(v.bondLea, v.bondKailyn, v.bondLuna) >= 80) give('rival_80');
     if ((v.festWins || 0) >= 4) give('fest4');
     if ((v.npcBest || 0) >= 90) give('npc90');
-    if ((fn.eventCount || 0) >= 36) give('event36');
+    if ((fn.eventCount || 0) >= 24) give('event36');   /* 2026-12-16 — 계절 사건 기준: 총 36번 중 24번 */
     if (S.wardrobe && (S.wardrobe.own || []).length >= 8) give('wardrobe8');
     if (S.wardrobe && (S.wardrobe.ownA || []).length >= 5) give('acc5');
     try {
@@ -21512,6 +21512,7 @@ window.RG_EN_DICT = {
     if (choiceIdx < 0) {
       applyFx({ stress: -3 });
       funLog(S.month + '월의 사건', ev.title + ' — 가볍게 넘겼다.');
+      checkAchv();   /* 넘겨도 사건은 센다 — 업적(계절 사건 8·24번)이 바로 잡히도록 */
       say(ev.title + '.\n\n오늘은 조용히 지나가기로 했다. 피로 -3');
       save(); renderAll(); pumpFunSoon();
       return;

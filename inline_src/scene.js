@@ -1,14 +1,16 @@
-/* ================= 여왕이 되는 시간 — scene.js (4단계 v16) =================
-   월간 스케줄(수업·알바·휴식·알현·축제) 실행 장면 — 16비트 미니 연출
+/* ================= 여왕이 되는 시간 — scene.js (4단계 v17 · v5 아담한 2D RPG 노면) =================
+   월간 스케줄(수업·알바·휴식·여행·알현·축제) 실행 장면 — 살아 움직이는 16비트 2D RPG 무대
    - 상단: 별빛 왕도 · 월간 스케줄 / 항목 + 단계 배지 / 날짜 + 계절
    - 3슬롯 진행바: 상순·중순·하순 카드(썸네일·완료✔·진행▶·예정○) + 이번 달 진행 n/3
-   - 무대: 16비트 배경(rv_sch_*.webp / 방 / 휴양지) + 새 16비트 딸 동작(rv_act_sword/cheer)
-           + 파트너 펫 고해상도 응원(rv_pet_*.webp) + 스탯 상승 칩 + 등급 도장
-   - 하단: 대사 → 반응(도장·리액션) → 결과(스탯 칩·꼬리말·다음)
-   beat 0 : 장면 (배경 + 움직이는 딸 + 첫 대사)
+   - 무대(#scStage): 1152×864 월드(#scWorld)를 무대에 꽉 차게 스케일(cover) —
+       고유 장소 배경(rv_sch_*.webp / rv_trip_*.webp / rv_myroom_bg.webp)
+       + 세라·교사·동기·주인장·손님·파트너 펫 4프레임 스트립(rv_sact_…/rv_walk_….webp, CSS 스텝 루프)
+       + 이름표(.sc-nm)·말풍선(.sc-bub) + 스탯 상승 칩 + 등급 도장
+     장면 정의는 window.RG_SCENE_DEFS(scene_manifest.js) — 0.67× 아담한 RPG 비율, 안쪽 NPC는 130~145px.
+   beat 0 : 장면 (배경 + 움직이는 등장인물 + 첫 대사)
    beat 1 : 반응 (대성공/성공/보통/실패 도장 + 리액션 대사)
    beat 2 : 결과 (능력치 변화 칩 + 다음 순서 안내)
-   ======================================================================== */
+   ========================================================================================== */
 (function () {
   'use strict';
   var RG = window.RG;
@@ -16,6 +18,7 @@
 
   var res = null, done = null, beat = 0, timer = null, playing = false;
   var fxTimer = null, actNow = 'study';
+  var heroActor = null, petActor = null, worldBound = false;
   /* 이 파일은 '활동 장면'(#sceneLayer)만 담당한다. export 는 RG_ACT_SCENE. */
 
   function $(id) { return document.getElementById(id); }
@@ -23,52 +26,64 @@
   function esc(s) { return RG.esc ? RG.esc(s) : String(s == null ? '' : s); }
   function isEn() { try { return window.LANG === 'en'; } catch (e) { return false; } }
   function L(ko, en) { return isEn() ? en : ko; }
+  function D() { return window.RG_SCENE_DEFS || { sprites: {}, scenes: {}, petEn: {} }; }
+  function spriteMeta(k) { var s = D().sprites || {}; return s[k] || null; }
 
-  /* ---------------- 활동 → 16비트 배경/동작 매핑 ---------------- */
-  var DRILL_IDS = { sword: 1, martial: 1, court: 1, guard: 1 };
-  var DANCE_IDS = { dance: 1 };
-  var KITCHEN_IDS = { farm: 1, inn: 1, tavern: 1, tailor: 1, smith: 1, nursery: 1 };
-  function sceneKeyFor(kind, item) {
+  /* ---------------- 활동 → 장면 정의(배경·등장인물) ---------------- */
+  function keyOf(kind, item) {
     var id = (item && item.id) || '';
-    if (kind === 'rest') return (item && item.trip && item.scene) ? ('IMG:' + item.scene) : 'myroom';
-    if (kind === 'audience' || kind === 'event') return 'academy';
-    if (kind === 'job') return KITCHEN_IDS[id] ? 'kitchen' : 'academy';
-    if (DRILL_IDS[id]) return 'drill';
-    if (DANCE_IDS[id]) return 'dance';
-    return 'academy';
+    if (kind === 'rest' && id === 'vacation') {
+      var v = (item && item.vac) || '';
+      if (!v) { try { v = RG.season().key; } catch (e) { v = 'spring'; } }
+      return 'vacation:' + v;
+    }
+    if (kind === 'audience' || kind === 'event') return kind;
+    return kind + ':' + id;
   }
+  function defOf(kind, item) {
+    var sc = D().scenes || {};
+    var d = sc[keyOf(kind, item)];
+    if (!d && kind === 'rest' && item && item.id === 'vacation') d = sc['vacation:summer'];
+    if (!d && kind === 'rest') d = sc['rest:rest'];
+    if (!d) d = sc['class:study'];
+    return d || null;
+  }
+  function sceneKeyFor(kind, item) { return keyOf(kind, item); }
   function sceneUrlFor(kind, item) {
-    var k = sceneKeyFor(kind, item);
-    if (k.indexOf('IMG:') === 0) return A(k.slice(4) + '.webp');
-    if (k === 'myroom') return A('rv_myroom_bg.webp');
-    return A('rv_sch_' + k + '.webp');
+    var d = defOf(kind, item);
+    return A((d && d.bg ? d.bg : 'rv_myroom_bg') + '.webp');
+  }
+  var ACT_FX = {
+    hero_act_sword: 'slash', hero_act_magic: 'cast', hero_act_smith: 'smith', hero_act_serve: 'serve',
+    hero_act_court: 'bow', hero_act_read: 'study', hero_act_write: 'study', hero_act_paint: 'paint',
+    hero_act_pray: 'pray', hero_act_dance: 'waltz', hero_act_martial: 'slash', hero_act_trade: 'ledger',
+    hero_act_strategy: 'strategy', hero_act_alchemy: 'cast', hero_act_farm: 'farm', hero_act_charity: 'care',
+    hero_act_shelve: 'shelve', hero_act_sew: 'sew', hero_act_care: 'care', hero_act_teach: 'teach',
+    hero_act_guard: 'slash', hero_act_shake: 'night', hero_act_deal: 'ledger', hero_act_rest: 'rest',
+    hero_act_onsen: 'rest', hero_act_trip: 'rest', hero_act_ski: 'rest', hero_act_beach: 'rest'
+  };
+  function heroEntryOf(def) {
+    var c = (def && def.cast) || [];
+    for (var i = 0; i < c.length; i++) if (c[i].hero) return c[i];
+    return null;
   }
   function actOf(r) {
     if (!r) return 'study';
-    if (r.kind === 'class') {
-      var id = r.item && r.item.id;
-      if (DRILL_IDS[id]) return 'slash';
-      if (DANCE_IDS[id]) return 'waltz';
-      if (id === 'magic' || id === 'theology' || id === 'alchemy') return 'cast';
-      if (id === 'art' || id === 'poetry') return 'paint';
-      if (id === 'etiquette' || id === 'kingship' || id === 'courtier') return 'bow';
-      return 'study';
-    }
+    if (r.kind === 'event') return 'event';
+    if (r.kind === 'audience') return 'bow';
+    var d = defOf(r.kind, r.item);
+    var h = heroEntryOf(d);
+    var fx = h ? ACT_FX[h.s] : '';
+    if (fx) return fx;
     if (r.kind === 'job') return 'serve';
     if (r.kind === 'rest') return 'rest';
-    if (r.kind === 'audience') return 'bow';
-    if (r.kind === 'event') return 'event';
     return 'study';
   }
-  /* 이 장면에 설 딸의 16비트 동작 스프라이트 */
+  /* 이 장면에 설 딸의 4프레임 스트립 파일명(참고용 공개 API) */
   function heroSpriteOf(r) {
-    if (!r) return 'rv_act_cheer.webp';
-    if (r.kind === 'rest') return 'rv_act_cheer.webp';
-    if (r.kind === 'class' && r.item && DRILL_IDS[r.item.id]) return 'rv_act_sword.webp';
-    if (r.kind === 'job' && r.item && r.item.id === 'smith') return 'rv_act_sword.webp';
-    if (r.kind === 'event' || r.kind === 'audience') return 'rv_act_cheer.webp';
-    if (r.tier === 'great') return 'rv_act_cheer.webp';
-    return 'rv_act_sword.webp';
+    var h = heroEntryOf(defOf(r && r.kind, r && r.item));
+    var m = h ? spriteMeta(h.s) : null;
+    return m ? m.src : '';
   }
 
   var FX_OF = {
@@ -287,29 +302,121 @@
     if (bg) bg.src = sceneUrlFor(res.kind, res.item);
   }
 
-  /* ---------------- 무대 ---------------- */
-  function mountStage() {
-    actNow = actOf(res);
-    var S = RG.S || {};
-    var bg = $('sceneBg'); if (bg) bg.src = sceneUrlFor(res.kind, res.item);
-    var hero = $('scHero');
-    if (hero) hero.src = A(heroSpriteOf(res));
-    var wrap = $('scHeroWrap');
-    if (wrap && wrap.classList) wrap.className = 'sc-hero live';
-    /* 파트너 펫 응원 */
-    var petWrap = $('scPetWrap'), petImg = $('scPet'), cheer = $('scCheer');
-    var hasPet = !!(window.RG_PET && RG_PET.hasPet && RG_PET.hasPet());
-    if (petWrap && petImg && cheer) {
-      if (hasPet) {
-        var pid = RG_PET.petId ? RG_PET.petId() : '';
-        if (pid) {
-          petWrap.hidden = false;
-          petImg.src = A('rv_pet_' + pid + '.webp');
-          cheer.hidden = false;
-          cheer.innerHTML = '<span>✨</span> <b>' + esc((S.name || '세라') + L(', 화이팅!', ', cheer up!')) + '</b>';
-        } else { petWrap.hidden = true; cheer.hidden = true; }
-      } else { petWrap.hidden = true; cheer.hidden = true; }
+  /* ---------------- 무대: 1152×864 월드를 무대에 cover 로 맞춘다 ---------------- */
+  function layoutWorld() {
+    var st = $('scStage'), w = $('scWorld');
+    if (!st || !w) return;
+    var cw = st.clientWidth, ch = st.clientHeight;
+    if (!cw || !ch) return;
+    var s = Math.max(cw / 1152, ch / 864);
+    var ox = (cw - 1152 * s) / 2, oy = (ch - 864 * s) / 2;
+    w.style.transform = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+    if (w.dataset) {
+      w.dataset.s = s.toFixed(5); w.dataset.ox = ox.toFixed(2); w.dataset.oy = oy.toFixed(2);
+      w.dataset.vx0 = ((0 - ox) / s).toFixed(1); w.dataset.vx1 = ((cw - ox) / s).toFixed(1);
     }
+  }
+  function bindWorldResize() {
+    if (worldBound) return; worldBound = true;
+    var relayout = function () { if (playing) layoutWorld(); };
+    window.addEventListener('resize', relayout);
+    window.addEventListener('orientationchange', function () { RG.after(220, relayout); });
+  }
+
+  function petNaming(pid) {
+    var S = RG.S || {};
+    var p = S.pet || {};
+    var custom = p.petName || '';
+    var en = (D().petEn || {})[pid] || pid;
+    var ko = en;
+    try { if (window.RG_PET && RG_PET.name) ko = RG_PET.name() || en; } catch (e) {}
+    if (custom) return [custom, custom];
+    return [ko, en];
+  }
+
+  function buildCast(def) {
+    var box = $('scCast');
+    if (!box) return;
+    box.innerHTML = '';
+    heroActor = null; petActor = null;
+    var list = [];
+    var cast = (def && def.cast) || [];
+    for (var i = 0; i < cast.length; i++) {
+      var c = cast[i], m = spriteMeta(c.s);
+      if (!m) continue;
+      list.push({ c: c, m: m, pet: false });
+    }
+    var pid = '';
+    try { if (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet() && RG_PET.petId) pid = RG_PET.petId(); } catch (e) {}
+    if (pid && def && def.pet) {
+      var pm = spriteMeta('pet:' + pid);
+      if (pm) {
+        var hc = heroEntryOf(def);
+        var pc = {
+          s: 'pet:' + pid, x: def.pet.x, y: def.pet.y, h: def.pet.h || 98, walk: true, pet: true,
+          nm: petNaming(pid), flip: !!(hc && def.pet.x > hc.x)
+        };
+        list.push({ c: pc, m: pm, pet: true });
+      }
+    }
+    list.sort(function (a, b) { return (a.c.y - b.c.y) || (a.pet ? 1 : -1); });
+    for (var k = 0; k < list.length; k++) {
+      var it = list[k], cc = it.c, mm = it.m;
+      var cellH = cc.h * mm.hr, cellW = cellH * mm.ar;
+      var actor = document.createElement('div');
+      actor.className = 'sc-actor' + ((cc.walk || it.pet) ? ' walk' : '') + (cc.hero ? ' hero' : '') + (it.pet ? ' pet' : '');
+      actor.setAttribute('data-s', cc.s);
+      actor.style.left = cc.x + 'px';
+      actor.style.top = cc.y + 'px';
+      actor.style.width = cellW.toFixed(2) + 'px';
+      actor.style.height = cellH.toFixed(2) + 'px';
+      var fig = document.createElement('i');
+      fig.className = 'fig';
+      fig.style.backgroundImage = 'url("' + A(mm.src) + '")';
+      fig.style.setProperty('--flip', cc.flip ? '-1' : '1');
+      fig.style.setProperty('--d', (-(k * 0.19)).toFixed(2) + 's');
+      if (cc.clip != null) {
+        var cut = cc.y - cc.clip;
+        if (cut > 0) {
+          fig.style.clipPath = 'inset(0 0 ' + cut.toFixed(1) + 'px 0)';
+          fig.style.webkitClipPath = 'inset(0 0 ' + cut.toFixed(1) + 'px 0)';
+          actor.className += ' clipped';
+        }
+      }
+      actor.appendChild(fig);
+      box.appendChild(actor);
+      if (cc.hero) heroActor = actor;
+      if (it.pet) petActor = actor;
+      if (cc.nm) {
+        var nm = document.createElement('div');
+        nm.className = 'sc-nm' + (cc.hero ? ' hero' : '');
+        nm.textContent = isEn() ? cc.nm[1] : cc.nm[0];
+        var topVis = cc.y - cellH + (mm.top || 0) * cellH;
+        nm.style.left = cc.x + 'px';
+        nm.style.top = (topVis - 8).toFixed(1) + 'px';
+        nm.setAttribute('data-for', cc.s);
+        box.appendChild(nm);
+      }
+    }
+    var bubs = (def && def.bubbles) || [];
+    for (var b = 0; b < bubs.length; b++) {
+      var bb = bubs[b];
+      var bub = document.createElement('div');
+      bub.className = 'sc-bub';
+      bub.textContent = isEn() ? bb.t[1] : bb.t[0];
+      bub.style.left = bb.x + 'px';
+      bub.style.top = bb.y + 'px';
+      box.appendChild(bub);
+    }
+  }
+
+  /* ---------------- 무대 장착 ---------------- */
+  function mountStage() {
+    var def = defOf(res && res.kind, res && res.item);
+    actNow = actOf(res);
+    var bg = $('sceneBg');
+    if (bg && def) bg.src = A(def.bg + '.webp');
+    buildCast(def);
     /* 스탯 상승 칩(무대 위) */
     var rise = $('scRise');
     if (rise) { rise.innerHTML = riseChipsHtml(res.fx); rise.style.display = ''; }
@@ -317,15 +424,15 @@
     var st = $('scStamp'); if (st && st.parentNode) st.parentNode.removeChild(st);
     var banner = $('actBanner'); if (banner) banner.hidden = true;
     clearFx();
+    layoutWorld();
     startFx();
   }
 
   function setPetJump() {
-    var pw = $('scPetWrap');
-    if (!pw || pw.hidden || !pw.classList) return;
-    pw.classList.remove('jump');
-    void pw.offsetWidth;
-    pw.classList.add('jump');
+    if (!petActor || !petActor.classList) return;
+    petActor.classList.remove('jump');
+    void petActor.offsetWidth;
+    petActor.classList.add('jump');
   }
 
   function startFx() {
@@ -358,10 +465,10 @@
       var old = $('scStamp'); if (old && old.parentNode) old.parentNode.removeChild(old);
       stage.insertAdjacentHTML('beforeend', tierStamp(res));
     }
-    var wrap = $('scHeroWrap');
-    if (wrap && wrap.classList) {
-      wrap.classList.remove('react-great', 'react-fail', 'react-good');
-      wrap.classList.add(tier === 'great' ? 'react-great' : (tier === 'fail' ? 'react-fail' : 'react-good'));
+    if (heroActor && heroActor.classList) {
+      heroActor.classList.remove('react-great', 'react-fail', 'react-good');
+      void heroActor.offsetWidth;
+      heroActor.classList.add(tier === 'great' ? 'react-great' : (tier === 'fail' ? 'react-fail' : 'react-good'));
     }
     if (tier === 'great') {
       burst('confetti');
@@ -405,10 +512,12 @@
     res = r; done = cb; beat = 0; playing = true;
     var layer = $('sceneLayer');
     if (layer) layer.hidden = false;
+    bindWorldResize();
     paintHead();
     paintSlots();
     mountStage();
     paint();
+    RG.after(60, function () { if (playing) layoutWorld(); });
     if (r.tier === 'great') { RG.sfx.fanfare(); RG.sfx.ok(); } else RG.sfx.click();
     if (RG.bgmScene) {
       if (r.track || (r.item && r.item.track)) RG.bgmScene(r.track || r.item.track);
@@ -444,6 +553,8 @@
     if (RG.bgmScene) RG.bgmScene('');
     var layer = $('sceneLayer');
     if (layer) layer.hidden = true;
+    var castEl = $('scCast'); if (castEl) castEl.innerHTML = '';
+    heroActor = null; petActor = null;
     var cb = done;
     res = null; done = null; beat = 0;
     if (cb) cb();
@@ -463,8 +574,9 @@
 
   window.RG_ACT_SCENE = {
     play: play, next: next, finishNow: finish, actOf: actOf, sceneUrlFor: sceneUrlFor, heroSpriteOf: heroSpriteOf,
+    sceneKeyFor: sceneKeyFor, defOf: defOf,
     isPlaying: function () { return !!playing; },
-    state: function () { return { beat: beat, playing: playing, res: res, act: actNow }; }
+    state: function () { return { beat: beat, playing: playing, res: res, act: actNow, key: res ? keyOf(res.kind, res.item) : '' }; }
   };
 
   var layer = document.getElementById('sceneLayer');

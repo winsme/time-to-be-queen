@@ -3953,7 +3953,9 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .sc-total{font-family:var(--font-body);font-size:9.5px;font-weight:700;color:#c9b795;white-space:nowrap;letter-spacing:.01em}
 #sceneLayer .sc-total b{color:#ffe2a6;font-size:11px}
 #sceneLayer .sc-stage{position:relative;flex:1 1 auto;min-height:0;border-radius:15px;overflow:hidden;border:2px solid #b08a4a;box-shadow:0 0 0 1px #2a1a10,0 3px 0 rgba(0,0,0,.55),inset 0 0 26px rgba(0,0,0,.35);background:#0b0812}
-#sceneLayer .sc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+#sceneLayer .sc-world{position:absolute;left:0;top:0;width:1152px;height:864px;transform-origin:0 0;pointer-events:none;will-change:transform}
+#sceneLayer .sc-bg{position:absolute;left:0;top:0;width:1152px;height:864px;display:block;max-width:none}
+#sceneLayer .sc-cast{position:absolute;left:0;top:0;width:1152px;height:864px}
 #sceneLayer .sc-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 88% at 50% 48%, rgba(0,0,0,0) 56%, rgba(12,6,20,.46) 100%)}
 #sceneLayer .sc-frame{position:absolute;inset:0;border-radius:13px;pointer-events:none;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,232,176,.3),inset 0 0 0 4px rgba(20,10,6,.35)}
 #sceneLayer .sc-stamp{position:absolute;left:12px;top:12px;z-index:22;transform:rotate(-5deg);font-family:var(--font-title);font-weight:800;font-size:22px;line-height:1;letter-spacing:.08em;color:#ffe8a8;padding:7px 13px 5px 15px;border-radius:10px;border:2.5px solid rgba(255,224,140,.95);background:rgba(34,16,12,.55);text-shadow:0 2px 0 rgba(40,14,6,.9),0 0 12px rgba(255,200,110,.55);box-shadow:inset 0 0 0 1.5px rgba(40,18,8,.55),0 0 16px rgba(255,190,90,.45)}
@@ -3963,23 +3965,26 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .sc-stamp.fail{color:#ffbcae;border-color:#c76a55;background:rgba(90,30,24,.62)}
 #sceneLayer .sc-stamp.pop{animation:scStampPop .38s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes scStampPop{0%{opacity:1;transform:rotate(-11deg) scale(1.24)}62%{opacity:1;transform:rotate(-4deg) scale(.96)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
-#sceneLayer .sc-hero{position:absolute;z-index:10;left:5%;bottom:5%;width:60%;height:56%;display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:none}
-#sceneLayer .sc-hero img{max-width:100%;max-height:100%;object-fit:contain;object-position:0% 100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));transform-origin:50% 96%;will-change:transform}
-#sceneLayer .sc-hero.live img{animation:scHeroBob 2.6s ease-in-out infinite}
-@keyframes scHeroBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-2.2%) rotate(.6deg)}}
-#sceneLayer .sc-hero.react-great img{animation:scHeroJump .6s cubic-bezier(.3,1.5,.5,1) 2 both}
-@keyframes scHeroJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-9%) scale(1.03)}70%{transform:translateY(0)}85%{transform:translateY(-3%)}}
-#sceneLayer .sc-hero.react-fail img{animation:scHeroWobble .5s ease-in-out 3 both}
-@keyframes scHeroWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.5deg) translateY(1%)}75%{transform:rotate(3.5deg) translateY(1%)}}
-#sceneLayer .sc-hero.react-good img{animation:scHeroNod .7s ease-in-out 1 both}
-@keyframes scHeroNod{0%,100%{transform:translateY(0)}40%{transform:translateY(2.2%) scaleY(.985)}}
-#sceneLayer .sc-pet{position:absolute;z-index:12;left:3%;bottom:4%;width:25%;height:22%;display:flex;align-items:flex-end;pointer-events:none}
-#sceneLayer .sc-pet img{max-width:100%;max-height:100%;object-fit:contain;object-position:0% 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5));transform-origin:50% 100%}
-#sceneLayer .sc-pet.jump img{animation:scPetJump .5s ease-out}
-@keyframes scPetJump{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-22%) scale(1.08)}100%{transform:translateY(0) scale(1)}}
-#sceneLayer .sc-cheer{position:absolute;z-index:22;left:15%;bottom:23%;font-family:var(--font-title);font-weight:800;font-size:11px;line-height:1;white-space:nowrap;color:#fff3cf;padding:5px 9px 4px;border-radius:999px;border:1px solid rgba(255,224,150,.85);background:linear-gradient(180deg,rgba(96,60,36,.92),rgba(40,22,26,.92));box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 10px rgba(255,200,110,.28)}
-#sceneLayer .sc-cheer::after{content:'';position:absolute;left:-5px;bottom:4px;width:8px;height:8px;background:rgba(80,48,32,.95);border-left:1px solid rgba(255,224,150,.8);border-bottom:1px solid rgba(255,224,150,.8);transform:rotate(45deg)}
-#sceneLayer .sc-cheer b{color:#ffe08a;font-weight:800}
+#sceneLayer .sc-actor{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;will-change:transform}
+#sceneLayer .sc-actor .fig{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background-repeat:no-repeat;background-size:400% 100%;background-position:0% 0%;transform:scaleX(var(--flip,1));animation:scCast4 .84s linear infinite;animation-delay:var(--d,0s);filter:drop-shadow(0 4px 2px rgba(0,0,0,.4))}
+#sceneLayer .sc-actor.walk .fig{animation-duration:1.04s}
+#sceneLayer .sc-actor.clipped .fig{filter:none}
+@keyframes scCast4{0%,24.99%{background-position:0% 0%}25%,49.99%{background-position:33.333% 0%}50%,74.99%{background-position:66.667% 0%}75%,100%{background-position:100% 0%}}
+#sceneLayer .sc-actor.hero.react-great{animation:scAJump .6s cubic-bezier(.3,1.5,.5,1) 2 both}
+@keyframes scAJump{0%,100%{transform:translate(-50%,-100%)}40%{transform:translate(-50%,-100%) translateY(-9%) scale(1.03)}70%{transform:translate(-50%,-100%)}85%{transform:translate(-50%,-100%) translateY(-3%)}}
+#sceneLayer .sc-actor.hero.react-fail{animation:scAWobble .5s ease-in-out 3 both}
+@keyframes scAWobble{0%,100%{transform:translate(-50%,-100%) rotate(0)}25%{transform:translate(-50%,-100%) rotate(-3.5deg) translateY(1%)}75%{transform:translate(-50%,-100%) rotate(3.5deg) translateY(1%)}}
+#sceneLayer .sc-actor.hero.react-good{animation:scANod .7s ease-in-out 1 both}
+@keyframes scANod{0%,100%{transform:translate(-50%,-100%)}40%{transform:translate(-50%,-100%) translateY(2.2%) scaleY(.985)}}
+#sceneLayer .sc-actor.pet.jump{animation:scPetJump2 .5s ease-out}
+@keyframes scPetJump2{0%{transform:translate(-50%,-100%) scale(1)}38%{transform:translate(-50%,-100%) translateY(-22%) scale(1.08)}100%{transform:translate(-50%,-100%) scale(1)}}
+#sceneLayer .sc-nm{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--font-title);font-weight:800;font-size:20px;line-height:1;letter-spacing:.01em;color:#ffe9bc;padding:5px 12px 4px;border-radius:999px;background:rgba(14,8,20,.86);border:2px solid rgba(255,224,150,.86);box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.18);text-shadow:0 1px 0 rgba(10,4,16,.9);z-index:6}
+#sceneLayer .sc-nm.hero{font-size:21px;color:#fff2c8}
+html[data-lang="en"] #sceneLayer .sc-nm{font-size:17px;letter-spacing:0}
+html[data-lang="en"] #sceneLayer .sc-nm.hero{font-size:18px}
+#sceneLayer .sc-bub{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-family:var(--font-title);font-weight:800;font-size:19px;line-height:1;color:#3a2216;padding:8px 13px 7px;border-radius:14px;background:#fff9e8;border:3px solid #704a26;box-shadow:2px 3px 0 rgba(10,6,18,.35);z-index:5}
+#sceneLayer .sc-bub::after{content:'';position:absolute;left:50%;bottom:-14px;margin-left:-8px;width:0;height:0;border:8px solid transparent;border-top-color:#704a26;border-bottom:none}
+html[data-lang="en"] #sceneLayer .sc-bub{font-size:16px}
 #sceneLayer .sc-rise{position:absolute;z-index:24;right:8px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
 #sceneLayer .sc-rise span{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-title);font-weight:800;font-size:14.5px;line-height:1;letter-spacing:.02em;padding:6px 10px 5px 8px;border-radius:999px;white-space:nowrap;opacity:0;animation:scRiseIn .5s cubic-bezier(.2,1.4,.4,1) forwards}
 #sceneLayer .sc-rise span:nth-child(1){animation-delay:.15s}
@@ -4239,11 +4244,11 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
       <div class="sc-barow"><div class="sc-bar"><i id="scBarFill" style="width:17%"></i></div><span class="sc-total" id="scTotal">이번 달 진행 <b>1 / 3</b></span></div>
     </section>
     <section class="sc-stage" id="scStage">
-      <img class="sc-bg" id="sceneBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_sch_drill.webp" alt="">
+      <div class="sc-world" id="scWorld">
+        <img class="sc-bg" id="sceneBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_sch_drill.webp" alt="">
+        <div class="sc-cast" id="scCast"></div>
+      </div>
       <div class="sc-vig"></div>
-      <div class="sc-hero live" id="scHeroWrap"><img id="scHero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_act_sword.webp" alt="활동하는 딸"></div>
-      <div class="sc-pet" id="scPetWrap" hidden><img id="scPet" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_pet_fox.webp" alt=""></div>
-      <div class="sc-cheer" id="scCheer" hidden><span>✨</span> <b>세라, 화이팅!</b></div>
       <div class="sc-rise" id="scRise"></div>
       <div class="act-fx" id="actFx" aria-hidden="true"></div>
       <div class="act-banner" id="actBanner" hidden></div>
@@ -25127,18 +25132,27 @@ window.RG_EN_DICT = {
 })();
 </script>
 <script>
+/* scene_manifest.js */
+/* scene_manifest.js — 월간 스케줄 v5 실기 장면 정의 (자동 생성: work/queen_scene_v5/gen_manifest.py)
+   월드 좌표 1152×864 · cast: s(스프라이트 스트립) x(중심) y(발끝) h(h4=80 기준 몸높이) flip clip nm[ko,en] hero
+   sprites: src(4프레임 가로 스트립) ar(셀 가로/세로) hr(셀높이/h4) top(가시 상단 비율) */
+window.RG_SCENE_DEFS = {"sprites":{"edel_act_sword":{"src":"rv_sact_edel_act_sword.webp","ar":0.8276,"hr":1.45,"top":0.2241},"guest_act_cheer":{"src":"rv_sact_guest_act_cheer.webp","ar":0.8276,"hr":1.45,"top":0.319},"hero_act_alchemy":{"src":"rv_sact_hero_act_alchemy.webp","ar":0.8276,"hr":1.45,"top":0.3448},"hero_act_beach":{"src":"rv_sact_hero_act_beach.webp","ar":0.8276,"hr":1.45,"top":0.181},"hero_act_care":{"src":"rv_sact_hero_act_care.webp","ar":0.8276,"hr":1.45,"top":0.2931},"hero_act_charity":{"src":"rv_sact_hero_act_charity.webp","ar":0.8276,"hr":1.45,"top":0.3103},"hero_act_court":{"src":"rv_sact_hero_act_court.webp","ar":0.8276,"hr":1.45,"top":0.3017},"hero_act_dance":{"src":"rv_sact_hero_act_dance.webp","ar":0.8276,"hr":1.45,"top":0.3103},"hero_act_deal":{"src":"rv_sact_hero_act_deal.webp","ar":0.8276,"hr":1.45,"top":0.3276},"hero_act_farm":{"src":"rv_sact_hero_act_farm.webp","ar":0.8276,"hr":1.45,"top":0.1983},"hero_act_guard":{"src":"rv_sact_hero_act_guard.webp","ar":0.8276,"hr":1.45,"top":0.2586},"hero_act_magic":{"src":"rv_sact_hero_act_magic.webp","ar":0.8276,"hr":1.45,"top":0.1983},"hero_act_martial":{"src":"rv_sact_hero_act_martial.webp","ar":0.8276,"hr":1.45,"top":0.3017},"hero_act_onsen":{"src":"rv_sact_hero_act_onsen.webp","ar":0.8276,"hr":1.45,"top":0.3103},"hero_act_paint":{"src":"rv_sact_hero_act_paint.webp","ar":0.8276,"hr":1.45,"top":0.319},"hero_act_pray":{"src":"rv_sact_hero_act_pray.webp","ar":0.8276,"hr":1.45,"top":0.1897},"hero_act_read":{"src":"rv_sact_hero_act_read.webp","ar":0.8276,"hr":1.45,"top":0.3362},"hero_act_rest":{"src":"rv_sact_hero_act_rest.webp","ar":0.8276,"hr":1.45,"top":0.2672},"hero_act_serve":{"src":"rv_sact_hero_act_serve.webp","ar":0.8276,"hr":1.45,"top":0.319},"hero_act_sew":{"src":"rv_sact_hero_act_sew.webp","ar":0.8276,"hr":1.45,"top":0.3276},"hero_act_shake":{"src":"rv_sact_hero_act_shake.webp","ar":0.8276,"hr":1.45,"top":0.3362},"hero_act_shelve":{"src":"rv_sact_hero_act_shelve.webp","ar":0.8276,"hr":1.45,"top":0.2845},"hero_act_ski":{"src":"rv_sact_hero_act_ski.webp","ar":0.8276,"hr":1.45,"top":0.2328},"hero_act_smith":{"src":"rv_sact_hero_act_smith.webp","ar":0.8276,"hr":1.45,"top":0.181},"hero_act_strategy":{"src":"rv_sact_hero_act_strategy.webp","ar":0.8276,"hr":1.45,"top":0.3276},"hero_act_sword":{"src":"rv_sact_hero_act_sword.webp","ar":0.8276,"hr":1.45,"top":0.1724},"hero_act_teach":{"src":"rv_sact_hero_act_teach.webp","ar":0.8276,"hr":1.45,"top":0.3362},"hero_act_trade":{"src":"rv_sact_hero_act_trade.webp","ar":0.8276,"hr":1.45,"top":0.3362},"hero_act_trip":{"src":"rv_sact_hero_act_trip.webp","ar":0.8276,"hr":1.45,"top":0.3362},"hero_act_write":{"src":"rv_sact_hero_act_write.webp","ar":0.8276,"hr":1.45,"top":0.3362},"lea_act_magic":{"src":"rv_sact_lea_act_magic.webp","ar":0.8276,"hr":1.45,"top":0.2155},"npc_act_alchemist":{"src":"rv_sact_npc_act_alchemist.webp","ar":0.8276,"hr":1.45,"top":0.3362},"npc_act_artist":{"src":"rv_sact_npc_act_artist.webp","ar":0.8276,"hr":1.45,"top":0.181},"npc_act_bartender":{"src":"rv_sact_npc_act_bartender.webp","ar":0.8276,"hr":1.45,"top":0.3017},"npc_act_courtlady":{"src":"rv_sact_npc_act_courtlady.webp","ar":0.8276,"hr":1.45,"top":0.2931},"npc_act_dancer":{"src":"rv_sact_npc_act_dancer.webp","ar":0.8276,"hr":1.45,"top":0.2155},"npc_act_dealer":{"src":"rv_sact_npc_act_dealer.webp","ar":0.8276,"hr":1.45,"top":0.3362},"npc_act_farmer":{"src":"rv_sact_npc_act_farmer.webp","ar":0.8276,"hr":1.45,"top":0.1897},"npc_act_innkeeper":{"src":"rv_sact_npc_act_innkeeper.webp","ar":0.8276,"hr":1.45,"top":0.3362},"npc_act_instructor":{"src":"rv_sact_npc_act_instructor.webp","ar":0.8276,"hr":1.45,"top":0.1897},"npc_act_mage":{"src":"rv_sact_npc_act_mage.webp","ar":0.8276,"hr":1.45,"top":0.0862},"npc_act_martial":{"src":"rv_sact_npc_act_martial.webp","ar":0.8276,"hr":1.45,"top":0.3103},"npc_act_scholar":{"src":"rv_sact_npc_act_scholar.webp","ar":0.8276,"hr":1.45,"top":0.3362},"npc_act_smith":{"src":"rv_sact_npc_act_smith.webp","ar":0.8276,"hr":1.45,"top":0.1207},"npc_act_strategist":{"src":"rv_sact_npc_act_strategist.webp","ar":0.8276,"hr":1.45,"top":0.3276},"npc_act_tailor":{"src":"rv_sact_npc_act_tailor.webp","ar":0.8276,"hr":1.45,"top":0.319},"rival_lea":{"src":"rv_walk_rival_lea.webp","ar":0.7,"hr":1.0,"top":0.0375},"rival_edel":{"src":"rv_walk_rival_edel.webp","ar":0.7,"hr":1.0,"top":0.05},"rival_kailyn":{"src":"rv_walk_rival_kailyn.webp","ar":0.7,"hr":1.0,"top":0.0875},"byeolbit_bard":{"src":"rv_walk_byeolbit_bard.webp","ar":0.7,"hr":1.0,"top":0.05},"byeolbit_mage":{"src":"rv_walk_byeolbit_mage.webp","ar":0.7,"hr":1.0,"top":0.0625},"byeolbit_merchant":{"src":"rv_walk_byeolbit_merchant.webp","ar":0.7,"hr":1.0,"top":0.0375},"byeolbit_noble":{"src":"rv_walk_byeolbit_noble.webp","ar":0.7,"hr":1.0,"top":0.0375},"byeolbit_nun":{"src":"rv_walk_byeolbit_nun.webp","ar":0.7,"hr":1.0,"top":0.05},"byeolbit_priest":{"src":"rv_walk_byeolbit_priest.webp","ar":0.7,"hr":1.0,"top":0.05},"byeolbit_guard":{"src":"rv_walk_byeolbit_guard.webp","ar":0.7,"hr":1.0,"top":0.05},"byeolbit_smith":{"src":"rv_walk_byeolbit_smith.webp","ar":0.7,"hr":1.0,"top":0.0375},"butler_sebastian":{"src":"rv_walk_butler_sebastian.webp","ar":0.7,"hr":1.0,"top":0.0375},"sky_noble":{"src":"rv_walk_sky_noble.webp","ar":0.7,"hr":1.0,"top":0.0375},"sky_keeper":{"src":"rv_walk_sky_keeper.webp","ar":0.7,"hr":1.0,"top":0.05},"sky_stargazer":{"src":"rv_walk_sky_stargazer.webp","ar":0.7,"hr":1.0,"top":0.0625},"port_merchant":{"src":"rv_walk_port_merchant.webp","ar":0.7,"hr":1.0,"top":0.05},"port_marina":{"src":"rv_walk_port_marina.webp","ar":0.7,"hr":1.0,"top":0.0375},"port_keeper":{"src":"rv_walk_port_keeper.webp","ar":0.7,"hr":1.0,"top":0.0375},"port_sailor":{"src":"rv_walk_port_sailor.webp","ar":0.7,"hr":1.0,"top":0.0375},"port_fishmonger":{"src":"rv_walk_port_fishmonger.webp","ar":0.7,"hr":1.0,"top":0.0375},"onsen_bathkeeper":{"src":"rv_walk_onsen_bathkeeper.webp","ar":0.7,"hr":1.0,"top":0.075},"onsen_innkeeper":{"src":"rv_walk_onsen_innkeeper.webp","ar":0.7,"hr":1.0,"top":0.05},"onsen_herbalist":{"src":"rv_walk_onsen_herbalist.webp","ar":0.7,"hr":1.0,"top":0.0375},"onsen_yuna":{"src":"rv_walk_onsen_yuna.webp","ar":0.7,"hr":1.0,"top":0.05},"hero_girl":{"src":"rv_walk_hero_girl.webp","ar":0.7,"hr":1.0,"top":0.05},"desert_keeper":{"src":"rv_walk_desert_keeper.webp","ar":0.7,"hr":1.0,"top":0.0375},"desert_merchant":{"src":"rv_walk_desert_merchant.webp","ar":0.7,"hr":1.0,"top":0.0375},"fox":{"src":"rv_walk_fox.webp","ar":0.7,"hr":1.0,"top":0.5625},"owl":{"src":"rv_walk_owl.webp","ar":0.7,"hr":1.0,"top":0.475},"wolf":{"src":"rv_walk_wolf.webp","ar":0.7,"hr":1.0,"top":0.5375},"cloudcat":{"src":"rv_walk_cloudcat.webp","ar":0.7,"hr":1.0,"top":0.55},"fennec":{"src":"rv_walk_fennec.webp","ar":0.7,"hr":1.0,"top":0.525},"flame":{"src":"rv_walk_flame.webp","ar":0.7,"hr":1.0,"top":0.4625},"otter":{"src":"rv_walk_otter.webp","ar":0.7,"hr":1.0,"top":0.6125},"raccoon":{"src":"rv_walk_raccoon.webp","ar":0.7,"hr":1.0,"top":0.6},"unicorn":{"src":"rv_walk_unicorn.webp","ar":0.7,"hr":1.0,"top":0.4375},"pet:fox":{"src":"rv_walk_fox.webp","ar":0.7,"hr":1.0,"top":0.5625},"pet:owl":{"src":"rv_walk_owl.webp","ar":0.7,"hr":1.0,"top":0.475},"pet:wolf":{"src":"rv_walk_wolf.webp","ar":0.7,"hr":1.0,"top":0.5375},"pet:cloudcat":{"src":"rv_walk_cloudcat.webp","ar":0.7,"hr":1.0,"top":0.55},"pet:fennec":{"src":"rv_walk_fennec.webp","ar":0.7,"hr":1.0,"top":0.525},"pet:flame":{"src":"rv_walk_flame.webp","ar":0.7,"hr":1.0,"top":0.4625},"pet:otter":{"src":"rv_walk_otter.webp","ar":0.7,"hr":1.0,"top":0.6125},"pet:raccoon":{"src":"rv_walk_raccoon.webp","ar":0.7,"hr":1.0,"top":0.6},"pet:unicorn":{"src":"rv_walk_unicorn.webp","ar":0.7,"hr":1.0,"top":0.4375}},"scenes":{"class:sword":{"bg":"rv_sch_drill","cast":[{"s":"npc_act_instructor","x":372,"y":588,"h":170,"flip":false,"nm":["검술 사범","Sword Instructor"],"hero":false},{"s":"hero_act_sword","x":556,"y":624,"h":168,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"edel_act_sword","x":706,"y":572,"h":156,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"rival_lea","x":826,"y":722,"h":140,"flip":true,"nm":["레아","Lea"],"hero":false}],"pet":{"x":372,"y":696,"h":98},"bubbles":[]},"class:magic":{"bg":"rv_sch_magic","cast":[{"s":"npc_act_mage","x":414,"y":556,"h":176,"flip":false,"nm":["대마법사","Archmage"],"hero":false},{"s":"hero_act_magic","x":592,"y":648,"h":171,"flip":true,"nm":["세라","Sera"],"hero":true},{"s":"lea_act_magic","x":752,"y":676,"h":151,"flip":false,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":326,"y":712,"h":144,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":498,"y":742,"h":98},"bubbles":[]},"class:etiquette":{"bg":"rv_sch_court","cast":[{"s":"npc_act_courtlady","x":438,"y":590,"h":146,"flip":false,"nm":["예법 교사","Etiquette Teacher"],"hero":false},{"s":"hero_act_court","x":576,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"class:study":{"bg":"rv_sch_academy","cast":[{"s":"npc_act_scholar","x":428,"y":566,"h":142,"flip":false,"nm":["학문 스승","Scholar"],"hero":false},{"s":"hero_act_read","x":548,"y":650,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_edel","x":690,"y":690,"h":158,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"byeolbit_bard","x":352,"y":704,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":452,"y":782,"h":98},"bubbles":[]},"class:art":{"bg":"rv_sch_art","cast":[{"s":"npc_act_artist","x":430,"y":590,"h":146,"flip":false,"nm":["미술 교사","Art Teacher"],"hero":false},{"s":"hero_act_paint","x":622,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":744,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[{"x":430,"y":362,"t":["정말 멋진 그림이지!","What a lovely painting!"],"tail":"down"}]},"class:theology":{"bg":"rv_sch_church","cast":[{"s":"byeolbit_priest","x":430,"y":566,"h":142,"flip":false,"nm":["신부님","Father"],"hero":false},{"s":"hero_act_pray","x":566,"y":654,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":684,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":352,"y":710,"h":156,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":442,"y":786,"h":98},"bubbles":[]},"class:dance":{"bg":"rv_sch_dance","cast":[{"s":"npc_act_dancer","x":430,"y":590,"h":148,"flip":false,"nm":["무용 선생","Dance Teacher"],"hero":false},{"s":"hero_act_dance","x":580,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"class:poetry":{"bg":"rv_sch_poetry","cast":[{"s":"npc_act_scholar","x":424,"y":592,"h":145,"flip":false,"nm":["시 선생님","Poetry Teacher"],"hero":false},{"s":"hero_act_write","x":570,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":688,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_bard","x":354,"y":712,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":788,"h":98},"bubbles":[]},"class:martial":{"bg":"rv_sch_dojo","cast":[{"s":"npc_act_martial","x":430,"y":590,"h":146,"flip":false,"nm":["격투 스승","Martial Master"],"hero":false},{"s":"hero_act_martial","x":606,"y":672,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_kailyn","x":748,"y":692,"h":158,"flip":true,"nm":["카일린","Kailyn"],"hero":false},{"s":"rival_edel","x":334,"y":716,"h":146,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":446,"y":792,"h":98},"bubbles":[]},"class:commerce":{"bg":"rv_sch_guild","cast":[{"s":"byeolbit_merchant","x":426,"y":596,"h":146,"flip":false,"nm":["상단 주인","Guild Master"],"hero":false},{"s":"hero_act_trade","x":568,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":354,"y":714,"h":156,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"class:strategy":{"bg":"rv_sch_warroom","cast":[{"s":"npc_act_strategist","x":432,"y":590,"h":146,"flip":false,"nm":["전략 스승","Strategist"],"hero":false},{"s":"hero_act_strategy","x":604,"y":672,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_edel","x":752,"y":690,"h":158,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"rival_kailyn","x":334,"y":716,"h":150,"flip":false,"nm":["카일린","Kailyn"],"hero":false}],"pet":{"x":446,"y":792,"h":98},"bubbles":[]},"class:kingship":{"bg":"rv_sch_throne","cast":[{"s":"sky_noble","x":424,"y":598,"h":146,"flip":false,"nm":["재상","Chancellor"],"hero":false},{"s":"hero_act_court","x":578,"y":672,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_edel","x":738,"y":690,"h":158,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"rival_lea","x":352,"y":714,"h":156,"flip":false,"nm":["레아","Lea"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"class:alchemy":{"bg":"rv_sch_alchemy","cast":[{"s":"npc_act_alchemist","x":432,"y":590,"h":146,"flip":false,"nm":["연금술 스승","Alchemist"],"hero":false},{"s":"hero_act_alchemy","x":578,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_kailyn","x":742,"y":690,"h":158,"flip":true,"nm":["카일린","Kailyn"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"class:courtier":{"bg":"rv_sch_salon","cast":[{"s":"npc_act_courtlady","x":444,"y":590,"h":146,"flip":false,"nm":["사교술 교사","Social Tutor"],"hero":false},{"s":"hero_act_court","x":578,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_noble","x":336,"y":716,"h":150,"flip":false,"nm":["귀족 자제","Noble"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"job:farm":{"bg":"rv_sch_farm","cast":[{"s":"npc_act_farmer","x":456,"y":590,"h":146,"flip":false,"nm":["농부 아저씨","Farmer"],"hero":false},{"s":"hero_act_farm","x":610,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_kailyn","x":742,"y":690,"h":158,"flip":true,"nm":["카일린","Kailyn"],"hero":false},{"s":"rival_edel","x":332,"y":716,"h":146,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":460,"y":790,"h":98},"bubbles":[{"x":612,"y":372,"t":["수확이 풍년이구나!","What a harvest!"],"tail":"down"}]},"job:inn":{"bg":"rv_sch_tavern","cast":[{"s":"npc_act_innkeeper","x":580,"y":320,"h":168,"flip":false,"clip":290,"nm":["여관 주인장","Innkeeper"],"hero":false},{"s":"guest_act_cheer","x":768,"y":690,"h":147,"flip":true,"nm":["손님","Guest"],"hero":false},{"s":"byeolbit_bard","x":622,"y":730,"h":149,"flip":false,"nm":["리아","Ria"],"hero":false},{"s":"hero_act_serve","x":502,"y":688,"h":171,"flip":false,"nm":["세라","Sera"],"hero":true}],"pet":{"x":418,"y":746,"h":98},"bubbles":[{"x":772,"y":476,"t":["여기 한 잔 더!","One more mug!"],"tail":"down"}]},"job:church":{"bg":"rv_sch_charity","cast":[{"s":"byeolbit_priest","x":434,"y":590,"h":145,"flip":false,"nm":["신부님","Father"],"hero":false},{"s":"hero_act_charity","x":574,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"byeolbit_nun","x":742,"y":690,"h":155,"flip":true,"nm":["수녀님","Sister"],"hero":false},{"s":"byeolbit_merchant","x":340,"y":716,"h":148,"flip":false,"nm":["마을 주민","Villager"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"job:bookshop":{"bg":"rv_sch_bookshop","cast":[{"s":"byeolbit_merchant","x":432,"y":590,"h":146,"flip":false,"nm":["서점 주인","Bookseller"],"hero":false},{"s":"hero_act_shelve","x":574,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_edel","x":742,"y":690,"h":158,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"byeolbit_bard","x":342,"y":716,"h":148,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"job:court":{"bg":"rv_sch_palace","cast":[{"s":"butler_sebastian","x":436,"y":590,"h":147,"flip":false,"nm":["궁정 집사","Court Steward"],"hero":false},{"s":"hero_act_court","x":578,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_noble","x":342,"y":716,"h":150,"flip":false,"nm":["시종","Attendant"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"job:tavern":{"bg":"rv_sch_pub","cast":[{"s":"npc_act_innkeeper","x":424,"y":590,"h":148,"flip":true,"nm":["주점 주인장","Pub Keeper"],"hero":false},{"s":"hero_act_serve","x":566,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"guest_act_cheer","x":742,"y":688,"h":150,"flip":true,"nm":["손님","Guest"],"hero":false},{"s":"byeolbit_bard","x":354,"y":714,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[{"x":742,"y":488,"t":["오늘 밤 한 잔씩!","A round for tonight!"],"tail":"down"}]},"job:tailor":{"bg":"rv_sch_tailor","cast":[{"s":"npc_act_tailor","x":424,"y":590,"h":147,"flip":false,"nm":["양장점 주인","Master Tailor"],"hero":false},{"s":"hero_act_sew","x":568,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["손님","Customer"],"hero":false},{"s":"byeolbit_bard","x":354,"y":714,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"job:smith":{"bg":"rv_sch_smith","cast":[{"s":"npc_act_smith","x":652,"y":596,"h":178,"flip":true,"nm":["대장장이","Blacksmith"],"hero":false},{"s":"rival_kailyn","x":782,"y":690,"h":150,"flip":true,"nm":["카일린","Kailyn"],"hero":false},{"s":"hero_act_smith","x":466,"y":644,"h":173,"flip":true,"nm":["세라","Sera"],"hero":true}],"pet":{"x":390,"y":744,"h":98},"bubbles":[]},"job:nursery":{"bg":"rv_sch_nursery","cast":[{"s":"byeolbit_nun","x":436,"y":590,"h":146,"flip":false,"nm":["수녀님","Sister"],"hero":false},{"s":"hero_act_care","x":574,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"hero_girl","x":736,"y":658,"h":120,"flip":true,"nm":["아이","Child"],"hero":false},{"s":"port_marina","x":342,"y":716,"h":146,"flip":false,"nm":["봉사자","Helper"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[{"x":736,"y":496,"t":["다시 읽어 줘!","Read it again!"],"tail":"down"}]},"job:tutor":{"bg":"rv_sch_tutor","cast":[{"s":"byeolbit_merchant","x":424,"y":590,"h":146,"flip":false,"nm":["상단 주인","Merchant Host"],"hero":false},{"s":"hero_act_teach","x":560,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"hero_girl","x":730,"y":662,"h":118,"flip":true,"nm":["아이","Child"],"hero":false}],"pet":{"x":432,"y":790,"h":98},"bubbles":[]},"job:guard":{"bg":"rv_sch_gate","cast":[{"s":"byeolbit_guard","x":432,"y":590,"h":148,"flip":false,"nm":["경비대장","Guard Captain"],"hero":false},{"s":"hero_act_guard","x":578,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_kailyn","x":742,"y":690,"h":158,"flip":true,"nm":["카일린","Kailyn"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"job:banquet":{"bg":"rv_sch_banquet","cast":[{"s":"butler_sebastian","x":434,"y":590,"h":147,"flip":false,"nm":["연회장 주관","Banquet Steward"],"hero":false},{"s":"hero_act_serve","x":576,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["손님","Guest"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["손님","Guest"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[{"x":742,"y":492,"t":["잔을 채워 주세요!","More wine, please!"],"tail":"down"}]},"job:librarian":{"bg":"rv_sch_library","cast":[{"s":"npc_act_scholar","x":424,"y":590,"h":145,"flip":false,"nm":["사서장","Head Librarian"],"hero":false},{"s":"hero_act_shelve","x":568,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_noble","x":354,"y":714,"h":155,"flip":false,"nm":["학자","Scholar"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"job:bartender":{"bg":"rv_sch_nightbar","cast":[{"s":"npc_act_bartender","x":424,"y":590,"h":148,"flip":false,"nm":["선배 바텐더","Senior Bartender"],"hero":false},{"s":"hero_act_shake","x":568,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["손님","Guest"],"hero":false},{"s":"byeolbit_noble","x":336,"y":716,"h":150,"flip":false,"nm":["귀족 손님","Noble"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"job:dealer":{"bg":"rv_sch_cardroom","cast":[{"s":"npc_act_dealer","x":444,"y":590,"h":147,"flip":false,"nm":["카드장 주인","Card Den Owner"],"hero":false},{"s":"hero_act_deal","x":574,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_kailyn","x":742,"y":690,"h":158,"flip":true,"nm":["손님","Guest"],"hero":false},{"s":"byeolbit_noble","x":336,"y":716,"h":150,"flip":false,"nm":["가면 손님","Masked"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"rest:rest":{"bg":"rv_myroom_bg","cast":[{"s":"butler_sebastian","x":424,"y":596,"h":147,"flip":false,"nm":["집사 알프레드","Butler Alfred"],"hero":false},{"s":"hero_act_rest","x":570,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"rest:onsen":{"bg":"rv_trip_onsen","cast":[{"s":"onsen_bathkeeper","x":408,"y":706,"h":146,"flip":false,"nm":["온천 주인","Hot Spring Keeper"],"hero":false},{"s":"hero_act_onsen","x":566,"y":786,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":736,"y":720,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false}],"pet":{"x":370,"y":828,"h":98},"bubbles":[]},"rest:mountain":{"bg":"rv_trip_mountain","cast":[{"s":"onsen_innkeeper","x":424,"y":590,"h":146,"flip":false,"nm":["산장 주인","Cabin Keeper"],"hero":false},{"s":"hero_act_trip","x":566,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_bard","x":354,"y":714,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"rest:ski":{"bg":"rv_trip_ski","cast":[{"s":"port_sailor","x":424,"y":590,"h":147,"flip":false,"nm":["스키 교관","Ski Instructor"],"hero":false},{"s":"hero_act_ski","x":566,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_kailyn","x":738,"y":690,"h":158,"flip":true,"nm":["카일린","Kailyn"],"hero":false},{"s":"rival_edel","x":354,"y":714,"h":156,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"rest:beach":{"bg":"rv_trip_beach","cast":[{"s":"port_merchant","x":424,"y":590,"h":146,"flip":false,"nm":["해변 상인","Beach Vendor"],"hero":false},{"s":"hero_act_beach","x":566,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_bard","x":354,"y":714,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"rest:vacation":{"bg":"rv_trip_beach","cast":[{"s":"port_merchant","x":424,"y":590,"h":146,"flip":false,"nm":["해변 상인","Beach Vendor"],"hero":false},{"s":"hero_act_beach","x":566,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_bard","x":354,"y":714,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"vacation:spring":{"bg":"rv_trip_blossom","cast":[{"s":"byeolbit_bard","x":434,"y":590,"h":148,"flip":false,"nm":["리아","Ria"],"hero":false},{"s":"hero_act_trip","x":574,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["에델","Edel"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"vacation:summer":{"bg":"rv_trip_beach","cast":[{"s":"port_merchant","x":424,"y":590,"h":146,"flip":false,"nm":["해변 상인","Beach Vendor"],"hero":false},{"s":"hero_act_beach","x":566,"y":668,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":738,"y":690,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false},{"s":"byeolbit_bard","x":354,"y":714,"h":150,"flip":false,"nm":["리아","Ria"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"vacation:autumn":{"bg":"rv_trip_maple","cast":[{"s":"byeolbit_bard","x":434,"y":590,"h":148,"flip":false,"nm":["리아","Ria"],"hero":false},{"s":"hero_act_trip","x":574,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_edel","x":742,"y":690,"h":158,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"rival_lea","x":340,"y":716,"h":150,"flip":false,"nm":["레아","Lea"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]},"vacation:winter":{"bg":"rv_trip_onsen","cast":[{"s":"onsen_bathkeeper","x":408,"y":706,"h":146,"flip":false,"nm":["온천 주인","Hot Spring Keeper"],"hero":false},{"s":"hero_act_onsen","x":566,"y":786,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":736,"y":720,"h":158,"flip":true,"nm":["레아","Lea"],"hero":false}],"pet":{"x":370,"y":828,"h":98},"bubbles":[]},"audience":{"bg":"rv_sch_throne","cast":[{"s":"sky_noble","x":424,"y":598,"h":146,"flip":false,"nm":["재상","Chancellor"],"hero":false},{"s":"hero_act_court","x":578,"y":672,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_edel","x":738,"y":690,"h":158,"flip":true,"nm":["에델","Edel"],"hero":false},{"s":"rival_lea","x":352,"y":714,"h":156,"flip":false,"nm":["레아","Lea"],"hero":false}],"pet":{"x":440,"y":790,"h":98},"bubbles":[]},"event":{"bg":"rv_sch_banquet","cast":[{"s":"butler_sebastian","x":434,"y":590,"h":147,"flip":false,"nm":["연회장 주관","Banquet Steward"],"hero":false},{"s":"hero_act_serve","x":576,"y":670,"h":175,"flip":false,"nm":["세라","Sera"],"hero":true},{"s":"rival_lea","x":742,"y":690,"h":158,"flip":true,"nm":["손님","Guest"],"hero":false},{"s":"rival_edel","x":340,"y":716,"h":150,"flip":false,"nm":["손님","Guest"],"hero":false}],"pet":{"x":444,"y":790,"h":98},"bubbles":[]}},"petEn":{"flame":"Ember Hatchling","fox":"Starlight Fox","wolf":"Silver Wolf Cub","owl":"Moonlit Owl","otter":"Coral Otter","raccoon":"Mist Raccoon","fennec":"Desert Fennec","cloudcat":"Cloud Cat","unicorn":"Starlight Unicorn"}};
+</script>
+<script>
 /* scene.js */
-/* ================= 여왕이 되는 시간 — scene.js (4단계 v16) =================
-   월간 스케줄(수업·알바·휴식·알현·축제) 실행 장면 — 16비트 미니 연출
+/* ================= 여왕이 되는 시간 — scene.js (4단계 v17 · v5 아담한 2D RPG 노면) =================
+   월간 스케줄(수업·알바·휴식·여행·알현·축제) 실행 장면 — 살아 움직이는 16비트 2D RPG 무대
    - 상단: 별빛 왕도 · 월간 스케줄 / 항목 + 단계 배지 / 날짜 + 계절
    - 3슬롯 진행바: 상순·중순·하순 카드(썸네일·완료✔·진행▶·예정○) + 이번 달 진행 n/3
-   - 무대: 16비트 배경(rv_sch_*.webp / 방 / 휴양지) + 새 16비트 딸 동작(rv_act_sword/cheer)
-           + 파트너 펫 고해상도 응원(rv_pet_*.webp) + 스탯 상승 칩 + 등급 도장
-   - 하단: 대사 → 반응(도장·리액션) → 결과(스탯 칩·꼬리말·다음)
-   beat 0 : 장면 (배경 + 움직이는 딸 + 첫 대사)
+   - 무대(#scStage): 1152×864 월드(#scWorld)를 무대에 꽉 차게 스케일(cover) —
+       고유 장소 배경(rv_sch_*.webp / rv_trip_*.webp / rv_myroom_bg.webp)
+       + 세라·교사·동기·주인장·손님·파트너 펫 4프레임 스트립(rv_sact_…/rv_walk_….webp, CSS 스텝 루프)
+       + 이름표(.sc-nm)·말풍선(.sc-bub) + 스탯 상승 칩 + 등급 도장
+     장면 정의는 window.RG_SCENE_DEFS(scene_manifest.js) — 0.67× 아담한 RPG 비율, 안쪽 NPC는 130~145px.
+   beat 0 : 장면 (배경 + 움직이는 등장인물 + 첫 대사)
    beat 1 : 반응 (대성공/성공/보통/실패 도장 + 리액션 대사)
    beat 2 : 결과 (능력치 변화 칩 + 다음 순서 안내)
-   ======================================================================== */
+   ========================================================================================== */
 (function () {
   'use strict';
   var RG = window.RG;
@@ -25146,6 +25160,7 @@ window.RG_EN_DICT = {
 
   var res = null, done = null, beat = 0, timer = null, playing = false;
   var fxTimer = null, actNow = 'study';
+  var heroActor = null, petActor = null, worldBound = false;
   /* 이 파일은 '활동 장면'(#sceneLayer)만 담당한다. export 는 RG_ACT_SCENE. */
 
   function $(id) { return document.getElementById(id); }
@@ -25153,52 +25168,64 @@ window.RG_EN_DICT = {
   function esc(s) { return RG.esc ? RG.esc(s) : String(s == null ? '' : s); }
   function isEn() { try { return window.LANG === 'en'; } catch (e) { return false; } }
   function L(ko, en) { return isEn() ? en : ko; }
+  function D() { return window.RG_SCENE_DEFS || { sprites: {}, scenes: {}, petEn: {} }; }
+  function spriteMeta(k) { var s = D().sprites || {}; return s[k] || null; }
 
-  /* ---------------- 활동 → 16비트 배경/동작 매핑 ---------------- */
-  var DRILL_IDS = { sword: 1, martial: 1, court: 1, guard: 1 };
-  var DANCE_IDS = { dance: 1 };
-  var KITCHEN_IDS = { farm: 1, inn: 1, tavern: 1, tailor: 1, smith: 1, nursery: 1 };
-  function sceneKeyFor(kind, item) {
+  /* ---------------- 활동 → 장면 정의(배경·등장인물) ---------------- */
+  function keyOf(kind, item) {
     var id = (item && item.id) || '';
-    if (kind === 'rest') return (item && item.trip && item.scene) ? ('IMG:' + item.scene) : 'myroom';
-    if (kind === 'audience' || kind === 'event') return 'academy';
-    if (kind === 'job') return KITCHEN_IDS[id] ? 'kitchen' : 'academy';
-    if (DRILL_IDS[id]) return 'drill';
-    if (DANCE_IDS[id]) return 'dance';
-    return 'academy';
+    if (kind === 'rest' && id === 'vacation') {
+      var v = (item && item.vac) || '';
+      if (!v) { try { v = RG.season().key; } catch (e) { v = 'spring'; } }
+      return 'vacation:' + v;
+    }
+    if (kind === 'audience' || kind === 'event') return kind;
+    return kind + ':' + id;
   }
+  function defOf(kind, item) {
+    var sc = D().scenes || {};
+    var d = sc[keyOf(kind, item)];
+    if (!d && kind === 'rest' && item && item.id === 'vacation') d = sc['vacation:summer'];
+    if (!d && kind === 'rest') d = sc['rest:rest'];
+    if (!d) d = sc['class:study'];
+    return d || null;
+  }
+  function sceneKeyFor(kind, item) { return keyOf(kind, item); }
   function sceneUrlFor(kind, item) {
-    var k = sceneKeyFor(kind, item);
-    if (k.indexOf('IMG:') === 0) return A(k.slice(4) + '.webp');
-    if (k === 'myroom') return A('rv_myroom_bg.webp');
-    return A('rv_sch_' + k + '.webp');
+    var d = defOf(kind, item);
+    return A((d && d.bg ? d.bg : 'rv_myroom_bg') + '.webp');
+  }
+  var ACT_FX = {
+    hero_act_sword: 'slash', hero_act_magic: 'cast', hero_act_smith: 'smith', hero_act_serve: 'serve',
+    hero_act_court: 'bow', hero_act_read: 'study', hero_act_write: 'study', hero_act_paint: 'paint',
+    hero_act_pray: 'pray', hero_act_dance: 'waltz', hero_act_martial: 'slash', hero_act_trade: 'ledger',
+    hero_act_strategy: 'strategy', hero_act_alchemy: 'cast', hero_act_farm: 'farm', hero_act_charity: 'care',
+    hero_act_shelve: 'shelve', hero_act_sew: 'sew', hero_act_care: 'care', hero_act_teach: 'teach',
+    hero_act_guard: 'slash', hero_act_shake: 'night', hero_act_deal: 'ledger', hero_act_rest: 'rest',
+    hero_act_onsen: 'rest', hero_act_trip: 'rest', hero_act_ski: 'rest', hero_act_beach: 'rest'
+  };
+  function heroEntryOf(def) {
+    var c = (def && def.cast) || [];
+    for (var i = 0; i < c.length; i++) if (c[i].hero) return c[i];
+    return null;
   }
   function actOf(r) {
     if (!r) return 'study';
-    if (r.kind === 'class') {
-      var id = r.item && r.item.id;
-      if (DRILL_IDS[id]) return 'slash';
-      if (DANCE_IDS[id]) return 'waltz';
-      if (id === 'magic' || id === 'theology' || id === 'alchemy') return 'cast';
-      if (id === 'art' || id === 'poetry') return 'paint';
-      if (id === 'etiquette' || id === 'kingship' || id === 'courtier') return 'bow';
-      return 'study';
-    }
+    if (r.kind === 'event') return 'event';
+    if (r.kind === 'audience') return 'bow';
+    var d = defOf(r.kind, r.item);
+    var h = heroEntryOf(d);
+    var fx = h ? ACT_FX[h.s] : '';
+    if (fx) return fx;
     if (r.kind === 'job') return 'serve';
     if (r.kind === 'rest') return 'rest';
-    if (r.kind === 'audience') return 'bow';
-    if (r.kind === 'event') return 'event';
     return 'study';
   }
-  /* 이 장면에 설 딸의 16비트 동작 스프라이트 */
+  /* 이 장면에 설 딸의 4프레임 스트립 파일명(참고용 공개 API) */
   function heroSpriteOf(r) {
-    if (!r) return 'rv_act_cheer.webp';
-    if (r.kind === 'rest') return 'rv_act_cheer.webp';
-    if (r.kind === 'class' && r.item && DRILL_IDS[r.item.id]) return 'rv_act_sword.webp';
-    if (r.kind === 'job' && r.item && r.item.id === 'smith') return 'rv_act_sword.webp';
-    if (r.kind === 'event' || r.kind === 'audience') return 'rv_act_cheer.webp';
-    if (r.tier === 'great') return 'rv_act_cheer.webp';
-    return 'rv_act_sword.webp';
+    var h = heroEntryOf(defOf(r && r.kind, r && r.item));
+    var m = h ? spriteMeta(h.s) : null;
+    return m ? m.src : '';
   }
 
   var FX_OF = {
@@ -25417,29 +25444,121 @@ window.RG_EN_DICT = {
     if (bg) bg.src = sceneUrlFor(res.kind, res.item);
   }
 
-  /* ---------------- 무대 ---------------- */
-  function mountStage() {
-    actNow = actOf(res);
-    var S = RG.S || {};
-    var bg = $('sceneBg'); if (bg) bg.src = sceneUrlFor(res.kind, res.item);
-    var hero = $('scHero');
-    if (hero) hero.src = A(heroSpriteOf(res));
-    var wrap = $('scHeroWrap');
-    if (wrap && wrap.classList) wrap.className = 'sc-hero live';
-    /* 파트너 펫 응원 */
-    var petWrap = $('scPetWrap'), petImg = $('scPet'), cheer = $('scCheer');
-    var hasPet = !!(window.RG_PET && RG_PET.hasPet && RG_PET.hasPet());
-    if (petWrap && petImg && cheer) {
-      if (hasPet) {
-        var pid = RG_PET.petId ? RG_PET.petId() : '';
-        if (pid) {
-          petWrap.hidden = false;
-          petImg.src = A('rv_pet_' + pid + '.webp');
-          cheer.hidden = false;
-          cheer.innerHTML = '<span>✨</span> <b>' + esc((S.name || '세라') + L(', 화이팅!', ', cheer up!')) + '</b>';
-        } else { petWrap.hidden = true; cheer.hidden = true; }
-      } else { petWrap.hidden = true; cheer.hidden = true; }
+  /* ---------------- 무대: 1152×864 월드를 무대에 cover 로 맞춘다 ---------------- */
+  function layoutWorld() {
+    var st = $('scStage'), w = $('scWorld');
+    if (!st || !w) return;
+    var cw = st.clientWidth, ch = st.clientHeight;
+    if (!cw || !ch) return;
+    var s = Math.max(cw / 1152, ch / 864);
+    var ox = (cw - 1152 * s) / 2, oy = (ch - 864 * s) / 2;
+    w.style.transform = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+    if (w.dataset) {
+      w.dataset.s = s.toFixed(5); w.dataset.ox = ox.toFixed(2); w.dataset.oy = oy.toFixed(2);
+      w.dataset.vx0 = ((0 - ox) / s).toFixed(1); w.dataset.vx1 = ((cw - ox) / s).toFixed(1);
     }
+  }
+  function bindWorldResize() {
+    if (worldBound) return; worldBound = true;
+    var relayout = function () { if (playing) layoutWorld(); };
+    window.addEventListener('resize', relayout);
+    window.addEventListener('orientationchange', function () { RG.after(220, relayout); });
+  }
+
+  function petNaming(pid) {
+    var S = RG.S || {};
+    var p = S.pet || {};
+    var custom = p.petName || '';
+    var en = (D().petEn || {})[pid] || pid;
+    var ko = en;
+    try { if (window.RG_PET && RG_PET.name) ko = RG_PET.name() || en; } catch (e) {}
+    if (custom) return [custom, custom];
+    return [ko, en];
+  }
+
+  function buildCast(def) {
+    var box = $('scCast');
+    if (!box) return;
+    box.innerHTML = '';
+    heroActor = null; petActor = null;
+    var list = [];
+    var cast = (def && def.cast) || [];
+    for (var i = 0; i < cast.length; i++) {
+      var c = cast[i], m = spriteMeta(c.s);
+      if (!m) continue;
+      list.push({ c: c, m: m, pet: false });
+    }
+    var pid = '';
+    try { if (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet() && RG_PET.petId) pid = RG_PET.petId(); } catch (e) {}
+    if (pid && def && def.pet) {
+      var pm = spriteMeta('pet:' + pid);
+      if (pm) {
+        var hc = heroEntryOf(def);
+        var pc = {
+          s: 'pet:' + pid, x: def.pet.x, y: def.pet.y, h: def.pet.h || 98, walk: true, pet: true,
+          nm: petNaming(pid), flip: !!(hc && def.pet.x > hc.x)
+        };
+        list.push({ c: pc, m: pm, pet: true });
+      }
+    }
+    list.sort(function (a, b) { return (a.c.y - b.c.y) || (a.pet ? 1 : -1); });
+    for (var k = 0; k < list.length; k++) {
+      var it = list[k], cc = it.c, mm = it.m;
+      var cellH = cc.h * mm.hr, cellW = cellH * mm.ar;
+      var actor = document.createElement('div');
+      actor.className = 'sc-actor' + ((cc.walk || it.pet) ? ' walk' : '') + (cc.hero ? ' hero' : '') + (it.pet ? ' pet' : '');
+      actor.setAttribute('data-s', cc.s);
+      actor.style.left = cc.x + 'px';
+      actor.style.top = cc.y + 'px';
+      actor.style.width = cellW.toFixed(2) + 'px';
+      actor.style.height = cellH.toFixed(2) + 'px';
+      var fig = document.createElement('i');
+      fig.className = 'fig';
+      fig.style.backgroundImage = 'url("' + A(mm.src) + '")';
+      fig.style.setProperty('--flip', cc.flip ? '-1' : '1');
+      fig.style.setProperty('--d', (-(k * 0.19)).toFixed(2) + 's');
+      if (cc.clip != null) {
+        var cut = cc.y - cc.clip;
+        if (cut > 0) {
+          fig.style.clipPath = 'inset(0 0 ' + cut.toFixed(1) + 'px 0)';
+          fig.style.webkitClipPath = 'inset(0 0 ' + cut.toFixed(1) + 'px 0)';
+          actor.className += ' clipped';
+        }
+      }
+      actor.appendChild(fig);
+      box.appendChild(actor);
+      if (cc.hero) heroActor = actor;
+      if (it.pet) petActor = actor;
+      if (cc.nm) {
+        var nm = document.createElement('div');
+        nm.className = 'sc-nm' + (cc.hero ? ' hero' : '');
+        nm.textContent = isEn() ? cc.nm[1] : cc.nm[0];
+        var topVis = cc.y - cellH + (mm.top || 0) * cellH;
+        nm.style.left = cc.x + 'px';
+        nm.style.top = (topVis - 8).toFixed(1) + 'px';
+        nm.setAttribute('data-for', cc.s);
+        box.appendChild(nm);
+      }
+    }
+    var bubs = (def && def.bubbles) || [];
+    for (var b = 0; b < bubs.length; b++) {
+      var bb = bubs[b];
+      var bub = document.createElement('div');
+      bub.className = 'sc-bub';
+      bub.textContent = isEn() ? bb.t[1] : bb.t[0];
+      bub.style.left = bb.x + 'px';
+      bub.style.top = bb.y + 'px';
+      box.appendChild(bub);
+    }
+  }
+
+  /* ---------------- 무대 장착 ---------------- */
+  function mountStage() {
+    var def = defOf(res && res.kind, res && res.item);
+    actNow = actOf(res);
+    var bg = $('sceneBg');
+    if (bg && def) bg.src = A(def.bg + '.webp');
+    buildCast(def);
     /* 스탯 상승 칩(무대 위) */
     var rise = $('scRise');
     if (rise) { rise.innerHTML = riseChipsHtml(res.fx); rise.style.display = ''; }
@@ -25447,15 +25566,15 @@ window.RG_EN_DICT = {
     var st = $('scStamp'); if (st && st.parentNode) st.parentNode.removeChild(st);
     var banner = $('actBanner'); if (banner) banner.hidden = true;
     clearFx();
+    layoutWorld();
     startFx();
   }
 
   function setPetJump() {
-    var pw = $('scPetWrap');
-    if (!pw || pw.hidden || !pw.classList) return;
-    pw.classList.remove('jump');
-    void pw.offsetWidth;
-    pw.classList.add('jump');
+    if (!petActor || !petActor.classList) return;
+    petActor.classList.remove('jump');
+    void petActor.offsetWidth;
+    petActor.classList.add('jump');
   }
 
   function startFx() {
@@ -25488,10 +25607,10 @@ window.RG_EN_DICT = {
       var old = $('scStamp'); if (old && old.parentNode) old.parentNode.removeChild(old);
       stage.insertAdjacentHTML('beforeend', tierStamp(res));
     }
-    var wrap = $('scHeroWrap');
-    if (wrap && wrap.classList) {
-      wrap.classList.remove('react-great', 'react-fail', 'react-good');
-      wrap.classList.add(tier === 'great' ? 'react-great' : (tier === 'fail' ? 'react-fail' : 'react-good'));
+    if (heroActor && heroActor.classList) {
+      heroActor.classList.remove('react-great', 'react-fail', 'react-good');
+      void heroActor.offsetWidth;
+      heroActor.classList.add(tier === 'great' ? 'react-great' : (tier === 'fail' ? 'react-fail' : 'react-good'));
     }
     if (tier === 'great') {
       burst('confetti');
@@ -25535,10 +25654,12 @@ window.RG_EN_DICT = {
     res = r; done = cb; beat = 0; playing = true;
     var layer = $('sceneLayer');
     if (layer) layer.hidden = false;
+    bindWorldResize();
     paintHead();
     paintSlots();
     mountStage();
     paint();
+    RG.after(60, function () { if (playing) layoutWorld(); });
     if (r.tier === 'great') { RG.sfx.fanfare(); RG.sfx.ok(); } else RG.sfx.click();
     if (RG.bgmScene) {
       if (r.track || (r.item && r.item.track)) RG.bgmScene(r.track || r.item.track);
@@ -25574,6 +25695,8 @@ window.RG_EN_DICT = {
     if (RG.bgmScene) RG.bgmScene('');
     var layer = $('sceneLayer');
     if (layer) layer.hidden = true;
+    var castEl = $('scCast'); if (castEl) castEl.innerHTML = '';
+    heroActor = null; petActor = null;
     var cb = done;
     res = null; done = null; beat = 0;
     if (cb) cb();
@@ -25593,8 +25716,9 @@ window.RG_EN_DICT = {
 
   window.RG_ACT_SCENE = {
     play: play, next: next, finishNow: finish, actOf: actOf, sceneUrlFor: sceneUrlFor, heroSpriteOf: heroSpriteOf,
+    sceneKeyFor: sceneKeyFor, defOf: defOf,
     isPlaying: function () { return !!playing; },
-    state: function () { return { beat: beat, playing: playing, res: res, act: actNow }; }
+    state: function () { return { beat: beat, playing: playing, res: res, act: actNow, key: res ? keyOf(res.kind, res.item) : '' }; }
   };
 
   var layer = document.getElementById('sceneLayer');

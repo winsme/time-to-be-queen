@@ -1259,7 +1259,7 @@
     try {
       var file = voiceFileFor(key, band);
       voiceLast.file = file; voiceLast.at = Date.now(); voiceLast.tries++; voiceLast.band = band;
-      voiceEl.src = A(file);
+      voiceEl.src = A(file) + '?v=2'; /* 2026-12-20 전 연령대 보이스 재녹음 — 구 음원 캐시 무력화 */
       voiceEl.volume = Math.max(0, Math.min(1, settings.voiceVol));
       var pr = voiceEl.play();
       if (pr && pr.catch) pr.catch(function () { voiceLast.ok = false; });

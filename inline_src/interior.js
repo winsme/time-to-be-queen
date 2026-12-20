@@ -383,6 +383,7 @@
   function blocked(x, y) {
     if (!ST) return true;
     var r = ST.room;
+    if (r.rv && window.RG_RV && RG_RV.roomBlocked) return RG_RV.roomBlocked(ST, x, y);
     var wy = r.wallY || 2;
     if (x < 1 || y < wy || x > r.w - 2 || y > r.h - 2) return true;
     for (var i = 0; i < r.objs.length; i++) {
@@ -446,6 +447,7 @@
      모든 실내(상점·연병장·여관·라이벌 집·별장 등)에서 전등이 실제로 작동하게 */
   function ensureRoomLight(r) {
     if (!r || r._lightDone) return;
+    if (r.rv) { r._lightDone = 1; return; }
     r._lightDone = 1;
     if (!r.objs) r.objs = [];
     var has = false;
@@ -624,7 +626,7 @@
         g.imageSmoothingEnabled = false;
         /* 방 분위기에 맞는 빛 번짐 한 겹 */
         if (r.bgTint) { g.fillStyle = r.bgTint; g.fillRect(0, 0, c.width, c.height); }
-        paintOverlay(g, r, theme);
+        if (!r.rv) paintOverlay(g, r, theme);
         ST.bg = c;
         return;
       }
@@ -911,6 +913,7 @@
     var list = [];
     r.objs.forEach(function (o) {
       if (o.ghost) {
+        if (r.rv) return;
         /* 배경 그림 속 가구 — 만질 수 있는 자리에 아주 작은 빛 한 점 */
         var gx = ox + (o.x + 0.5) * ts2, gy = oy + (o.y + 0.35) * ts2;
         var ph = (t / 1400 + o.x * 0.7) % 1;
@@ -1009,6 +1012,7 @@
     var gbandNow = (window.RG && RG.stageOf) ? RG.stageOf(RG.S.age) : 'child';
     var girlPxNow = 72 * (p.girlScale ? p.girlScale(gbandNow) * 0.96 : 0.4416) * sc;
     r.npcs.forEach(function (n) {
+      if (r.rv && window.RG_RV && RG_RV.drawRoomNpc && RG_RV.drawRoomNpc(ctx, n, ox, oy, ts2, t, sc, W, H)) return;
       var spr = n.k === 'butler' ? butlerSprite() : p.npc(n.k, Math.floor(t / 520) % 2, 'down');
       var x = ox + (n.x + 0.5) * ts2, y = oy + (n.y + 1) * ts2;
       var nsc;
@@ -1054,7 +1058,8 @@
       var gtsc = (p.girlScale ? p.girlScale(gband) * 0.96 : 0.576);
       if (p.footShadow) p.footShadow(ctx, px, py - 1, ts2, 0.34);
       else p.ell(ctx, px, py - 2, ts2 * 0.26, ts2 * 0.10, 'rgba(0,0,0,0.34)');
-      p.drawSpr(ctx, girl, px, py, sc * gtsc, ST.face < 0 && ST.dir === 'side');
+      if (r.rv && window.RG_RV && RG_RV.drawRoomGirl) { RG_RV.drawRoomGirl(ctx, px, py, ST, ts2, t, sc); }
+      else p.drawSpr(ctx, girl, px, py, sc * gtsc, ST.face < 0 && ST.dir === 'side');
     }
     if (!petFirst) drawPet(ctx, petX, petY, t + 200);
     /* 난로 앞에서 따뜻하게 웅크린 펫 */
@@ -2017,7 +2022,8 @@
       var ex0 = (ST.exitX != null ? ST.exitX : Math.floor(ST.room.w / 2));
       /* 세로: 출구 문(r.h-1) 바로 앞까지 붙었을 때만 — 한 칸 떨어지면 나가지 않는다.
          방 안 충돌 경계가 r.h-1 이므로 실제로 설 수 있는 마지막 자리는 r.h-1.5 부근이다. */
-      if (ST.py >= ST.room.h - 1.55 && Math.abs(ST.px - ex0) <= 0.42) {
+      var _ehTol = ST.room.rv ? 0.62 : 0.42;
+      if (ST.py >= ST.room.h - 1.55 && Math.abs(ST.px - ex0) <= _ehTol) {
         close();
         return;
       }

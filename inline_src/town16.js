@@ -1510,5 +1510,5 @@
     },
     sprite: function (k) { return spr('t16_' + k + '.webp'); }
   };
-  preload(); preloadSpr();
+  /* 2026-12-20 개편: 통이미지 마을 전환으로 타일 텍스처 선행 로딩 제거(초기 로딩 경량화). 필요 시 RG_T16.preload() 호출 */
 })();

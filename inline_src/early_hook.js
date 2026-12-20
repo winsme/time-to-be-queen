@@ -212,13 +212,15 @@
   /* ================================================================
      1. 직접 걷는 1분 오프닝
      ================================================================ */
-  var WALK = { x0: 13, x1: 25, y0: 6, y1: 16 };
-  var SPOT = { egg: { x: 16.6, y: 8.6 }, bard: { x: 23.6, y: 9.6 } };
-  var OP = { on: false, px: 19, py: 16.4, dir: 'up', face: 1, moving: false, bob: 0,
+  /* 2026-12-20 개편: 인트로도 통이미지 별빛 왕도 광장(rv_intro_egg, 40×30) 위를 걷는다 */
+  var WALK = { x0: 11, x1: 29, y0: 9, y1: 29 };
+  var SPOT = { egg: { x: 17.5, y: 21.5 }, bard: { x: 23.5, y: 21.5 } };
+  var OP = { on: false, px: 20, py: 27.2, dir: 'up', face: 1, moving: false, bob: 0,
     path: [], held: null, raf: 0, last: 0, dlg: false, ending: false,
     doneEgg: false, doneTalk: false, stepT: 0, spark: [], t0: 0, skipNext: false };
 
   function opBlocked(x, y) {
+    if (window.RG_RV && RG_RV.opBlocked) { try { return RG_RV.opBlocked(x, y); } catch (e0) {} }
     var tx = Math.round(x), ty = Math.round(y);
     if (tx < WALK.x0 || tx > WALK.x1 || ty < WALK.y0 || ty > WALK.y1) return true;
     if (tx >= 18 && tx <= 21 && ty >= 11 && ty <= 13) return true;      /* 분수대 */
@@ -466,7 +468,7 @@
     var zoom = Math.min(2.15, Math.max(1, Math.min(W / (16 * baseTs), H / (11 * baseTs))));
     var ts = baseTs * zoom;
     var scl = ts / baseTs;
-    var dim = RG_TA.dims ? RG_TA.dims('byeolbit') : { w: 40, h: 28 };
+    var dim = (window.RG_RV && RG_RV.usesMap && RG_RV.usesMap('intro')) ? { w: 40, h: 30 } : (RG_TA.dims ? RG_TA.dims('byeolbit') : { w: 40, h: 28 });
     var mapW = dim.w * ts, mapH = dim.h * ts;
     var ox = mapW <= W ? (W - mapW) / 2 : clamp(W / 2 - (OP.px + 0.5) * ts, W - mapW, 0);
     var oy = mapH <= H ? (H - mapH) / 2 : clamp(H / 2 - (OP.py + 1) * ts, H - mapH, 0);
@@ -475,15 +477,19 @@
     var now = Date.now();
 
     ctx.fillStyle = '#141024'; ctx.fillRect(0, 0, W, H);
+    var _rvIntro = !!(window.RG_RV && RG_RV.drawBg);
     try {
-      var bgc = RG_TA.bg('byeolbit');
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(bgc, 0, 0, bgc.width, bgc.height, Math.round(ox), Math.round(oy), Math.round(mapW), Math.round(mapH));
-      ctx.imageSmoothingEnabled = true;
+      if (_rvIntro && RG_RV.drawBg(ctx, 'intro', ox, oy, ts, mapW, mapH, now)) { /* 통이미지 인트로 맵 */ }
+      else {
+        var bgc = RG_TA.bg('byeolbit');
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(bgc, 0, 0, bgc.width, bgc.height, Math.round(ox), Math.round(oy), Math.round(mapW), Math.round(mapH));
+        ctx.imageSmoothingEnabled = true;
+      }
     } catch (e) {}
     /* 겨울 아침 색조 */
     ctx.fillStyle = 'rgba(226,238,255,.10)'; ctx.fillRect(0, 0, W, H);
-    try { RG_TA.under(ctx, 'byeolbit', ox, oy, ts, now); } catch (e2) {}
+    if (!_rvIntro) try { RG_TA.under(ctx, 'byeolbit', ox, oy, ts, now); } catch (e2) {}
 
     /* 반짝이는 알 */
     if (!OP.doneEgg) {
@@ -524,11 +530,17 @@
     if (B && B.npc) {
       var bx = X(SPOT.bard.x), by = Y(SPOT.bard.y) + ts * 0.9;
       var fr2 = Math.floor(now / 520) % 3;
-      var spr = B.npc('bard', fr2);
-      if (spr && B.drawSpr) {
-        var bsc = (B.fitH ? B.fitH(spr, B.npcPx('bard')) : 0.82) * scl;
-        B.ell(ctx, bx, by, ts * 0.3, ts * 0.1, 'rgba(0,0,0,0.32)');
-        B.drawSpr(ctx, spr, bx, by, bsc, false);
+      var spr = null, bsc = 0;
+      if (window.RG_RV && RG_RV.drawNpcSheet) {
+        bsc = ts * 1.72; spr = { height: 1 };
+        RG_RV.drawNpcSheet(ctx, 'byeolbit_bard', bx, by, bsc, now, 'down', false, 1);
+      } else {
+        spr = B.npc('bard', fr2);
+        if (spr && B.drawSpr) {
+          bsc = (B.fitH ? B.fitH(spr, B.npcPx('bard')) : 0.82) * scl;
+          B.ell(ctx, bx, by, ts * 0.3, ts * 0.1, 'rgba(0,0,0,0.32)');
+          B.drawSpr(ctx, spr, bx, by, bsc, false);
+        }
       }
       if (!OP.doneTalk) {
         var bob = Math.sin(now / 420) * 3;
@@ -553,9 +565,12 @@
     if (B && B.girl && B.drawSpr) {
       var gx = X(OP.px + 0.5), gy = Y(OP.py + 1);
       var fr = OP.moving ? (1 + Math.floor(OP.bob / 1.8) % 3) : 0;
-      var girl = B.girl(RG.stageOf(RG.S ? RG.S.age : 10), RG.outfitOf(), OP.dir, fr);
-      B.ell(ctx, gx, gy - 2, ts * 0.3, ts * 0.12, 'rgba(0,0,0,0.34)');
-      B.drawSpr(ctx, girl, gx, gy, (B.girlScale ? B.girlScale(RG.stageOf(RG.S ? RG.S.age : 10)) : 0.6) * scl, OP.dir === 'side' && OP.face < 0);
+      var _gs0 = RG.stageOf(RG.S ? RG.S.age : 10);
+      if (!(window.RG_RV && RG_RV.drawGirlSheet && RG_RV.drawGirlSheet(ctx, gx, gy, OP, ts, _gs0))) {
+        var girl = B.girl(_gs0, RG.outfitOf(), OP.dir, fr);
+        B.ell(ctx, gx, gy - 2, ts * 0.3, ts * 0.12, 'rgba(0,0,0,0.34)');
+        B.drawSpr(ctx, girl, gx, gy, (B.girlScale ? B.girlScale(_gs0) : 0.6) * scl, OP.dir === 'side' && OP.face < 0);
+      }
       /* 목표 링 */
       if (!OP.doneEgg || !OP.doneTalk) {
         var tgt = !OP.doneEgg ? SPOT.egg : SPOT.bard;
@@ -598,8 +613,7 @@
         ctx.fillRect(X(p.x), Y(p.y), 3, 3);
       }
     }
-    try { RG_TA.over(ctx, 'byeolbit', ox, oy, ts, now); } catch (e3) {}
-    try { RG_TA.ambient(ctx, W, H, now, 'byeolbit'); } catch (e4) {}
+    if (!_rvIntro) { try { RG_TA.over(ctx, 'byeolbit', ox, oy, ts, now); } catch (e3) {} try { RG_TA.ambient(ctx, W, H, now, 'byeolbit'); } catch (e4) {} }
     /* 아래·위 비네트 */
     var vg = ctx.createLinearGradient(0, H * 0.55, 0, H);
     vg.addColorStop(0, 'rgba(8,5,14,0)'); vg.addColorStop(1, 'rgba(8,5,14,.62)');
@@ -723,7 +737,7 @@
     var layer = $('ehOpen');
     if (!layer) return false;
     OP.on = true; OP.ending = false; OP.dlg = false;
-    OP.px = 19.2; OP.py = 16.4; OP.dir = 'up'; OP.face = 1;
+    OP.px = 20; OP.py = 27.2; OP.dir = 'up'; OP.face = 1;
     OP.path = []; OP.held = null; OP.moving = false; OP.bob = 0;
     OP.doneEgg = false; OP.doneTalk = false; OP.spark = [];
     OP.last = (window.performance && performance.now) ? performance.now() : Date.now();

@@ -3113,6 +3113,8 @@
     return town.imgs[src];
   }
   function tileBlocked(x, y) {
+    /* 2026-12-20 개편: 통이미지 마을(RG_RV) 보행 마스크를 최우선으로 쓴다 */
+    if (window.RG_RV && RG_RV.usesMap && RG_RV.usesMap()) { try { return RG_RV.blocked((window.RG_TOWN && RG_TOWN.id) ? RG_TOWN.id() : 'byeolbit', x, y); } catch (e0) {} }
     if (window.RG_TOWN && RG_TOWN.active && RG_TOWN.active()) { try { return RG_TOWN.blocked(RG_TOWN.id(), x, y); } catch (e) {} }
     if (x < 1 || y < 0 || x >= GW - 1 || y >= GH) return true;    var i, b;
     /* 연못 */
@@ -3216,6 +3218,7 @@
   }
 
   function nearTargets() {
+    if (window.RG_RV && RG_RV.usesMap && RG_RV.usesMap()) { try { return RG_RV.targets(); } catch (e0) {} }
     if (window.RG_TOWN && RG_TOWN.active && RG_TOWN.active()) { try { return RG_TOWN.targets(); } catch (e) {} }
     var t = townTile(), out = [];
     BUILDINGS.forEach(function (b) {
@@ -4005,8 +4008,10 @@
       var ny = town.py + d[1] * speed * dt;
       if (!tileBlocked(Math.round(nx), Math.round(town.py))) town.px = nx;
       if (!tileBlocked(Math.round(town.px), Math.round(ny))) town.py = ny;
-      town.px = Math.max(1, Math.min(GW - 2, town.px));
-      town.py = Math.max(0, Math.min(GH - 1, town.py));
+      var _rvDm = (window.RG_RV && RG_RV.dims) ? RG_RV.dims() : null;
+      var _gwC = _rvDm ? _rvDm.w : GW, _ghC = _rvDm ? _rvDm.h : GH;
+      town.px = Math.max(1, Math.min(_gwC - 2, town.px));
+      town.py = Math.max(0, Math.min(_ghC - 1, town.py));
       if (d[0]) { town.face = d[0] > 0 ? 1 : -1; town.dir = 'side'; }
       else if (d[1]) town.dir = d[1] < 0 ? 'up' : 'down';
       dx = d[0]; dy = d[1];
@@ -4093,7 +4098,8 @@
     }
     townSession = true;
     var _sp = (window.RG_TOWN && RG_TOWN.here) ? RG_TOWN.here().spawn : { x: 19, y: 25 };
-    if (window.RG_TOWN && RG_TOWN.id && RG_TOWN.id() === 'byeolbit') _sp = { x: 19, y: 25 };
+    if (window.RG_RV && RG_RV.spawnFor) { var _spv = RG_RV.spawnFor(window.RG_TOWN && RG_TOWN.id ? RG_TOWN.id() : 'byeolbit'); if (_spv) _sp = _spv; }
+    else if (window.RG_TOWN && RG_TOWN.id && RG_TOWN.id() === 'byeolbit') _sp = { x: 19, y: 25 };
     var _fs = freeNear(_sp.x, _sp.y);
     town.px = _fs.x; town.py = _fs.y; town.path = [];
     try { if (RG.bgmScene) RG.bgmScene('village'); } catch (e2) {}

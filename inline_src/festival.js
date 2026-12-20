@@ -169,7 +169,7 @@
     + '@keyframes fv2-warnpulse{0%{transform:rotate(6deg) scale(1)}100%{transform:rotate(6deg) scale(1.14)}}'
     + '.fv2-warn .bang{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-title,serif);font-weight:900;font-size:20px;line-height:1;color:#fff6e0;background:radial-gradient(circle at 36% 30%,#ff7a5c,#d81e1e 70%);border:2px solid #ffe0a0;box-shadow:0 0 0 2px rgba(120,10,10,.65),0 0 16px rgba(255,60,40,.85),inset 0 2px 0 rgba(255,220,190,.5);text-shadow:0 2px 0 #7a0a0a}'
     + '.fv2-warn .wl{font-family:var(--font-title,serif);font-weight:800;font-size:9px;line-height:1;color:#fff2dd;white-space:nowrap;background:rgba(150,18,18,.92);border:1px solid rgba(255,190,150,.75);border-radius:999px;padding:2px 6px 1px;box-shadow:0 1px 4px rgba(0,0,0,.55),0 0 10px rgba(255,60,40,.5)}'
-    + '.fv2-pet{position:absolute;left:2%;bottom:9.5%;width:13%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 2px rgba(20,10,10,.55)) drop-shadow(0 0 6px rgba(255,230,150,.55))}'
+    + '.fv2-pet{position:absolute;left:2%;bottom:9.5%;width:13%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 3px 2px rgba(20,10,10,.55)) drop-shadow(0 0 6px rgba(255,230,150,.55))}'
     + '.fv2-pet.jump{animation:fv2-petjump .45s ease-out}'
     + '@keyframes fv2-petjump{0%{transform:translateY(0)}40%{transform:translateY(-28%) scale(1.1)}100%{transform:translateY(0)}}'
     + '.fv2-pet-cheer{position:absolute;left:1.2%;bottom:21.5%;z-index:9;display:flex;align-items:center;gap:2px;font-family:var(--font-title,serif);font-weight:800;font-size:9.5px;line-height:1;color:#2a1606;background:linear-gradient(180deg,#fff2b8,#ffc94f);border-radius:999px;padding:3px 6px 2px;box-shadow:0 2px 0 rgba(90,40,10,.75),0 0 10px rgba(255,200,90,.5);white-space:nowrap}'
@@ -244,7 +244,7 @@
     + '@keyframes fv2-pose{0%{transform:translateX(-50%) scale(1) rotate(0)}35%{transform:translateX(-50%) scale(1.07) rotate(-3deg)}70%{transform:translateX(-50%) scale(1.03) rotate(2deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}'
     + '.fv2-hero-stage.oops{animation:fv2-oops .4s linear}'
     + '@keyframes fv2-oops{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-54%)}75%{transform:translateX(-46%)}}'
-    + '.fv2-pet2{position:absolute;left:19.5%;bottom:6.5%;width:12.8%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 2px rgba(20,10,10,.5)) drop-shadow(0 0 7px rgba(255,230,150,.6))}'
+    + '.fv2-pet2{position:absolute;left:19.5%;bottom:6.5%;width:12.8%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 3px 2px rgba(20,10,10,.5)) drop-shadow(0 0 7px rgba(255,230,150,.6))}'
     + '.fv2-pet2.jump{animation:fv2-petjump .45s ease-out}'
     + '.fv2-pet2-cheer{position:absolute;left:15.5%;bottom:16.5%;z-index:9;display:flex;align-items:center;gap:2px;font-family:var(--font-title,serif);font-weight:800;font-size:9.5px;line-height:1;color:#2a1606;background:linear-gradient(180deg,#fff2b8,#ffc94f);border-radius:999px;padding:3px 7px 2px;box-shadow:0 2px 0 rgba(90,40,10,.75),0 0 10px rgba(255,200,90,.5);white-space:nowrap}'
     + '.fv2-pet2-cheer::after{content:"";position:absolute;left:12px;bottom:-4px;width:7px;height:7px;transform:rotate(45deg);background:#ffd76a;border-right:1px solid rgba(120,60,10,.25);border-bottom:1px solid rgba(120,60,10,.25)}'
@@ -391,10 +391,12 @@
     try {
       if (!window.RG_PET || !RG_PET.hasPet()) return null;
       var id = RG_PET.petId(); var p = RG_PET.ensure(); var st = RG_PET.stageOf(p.bond);
-      var uri = RG_PET.imgUri(id, st);
+      /* 4단계 — 수확제 무대에서도 고해상도 16비트 펫(rv_pet_*.webp)으로 선명하게 */
+      var hiUri = (RG_PET.hiUri ? RG_PET.hiUri(id) : '');
+      var uri = hiUri || RG_PET.imgUri(id, st);
       if (!uri) { try { var cv = RG_PET.canvasFor(id, st, 96); if (cv) uri = cv.toDataURL('image/png'); } catch (e1) { } }
       if (!uri) return null;
-      return { uri: uri, nm: RG_PET.name(), st: st, id: id };
+      return { uri: uri, hi: !!hiUri, nm: RG_PET.name(), st: st, id: id };
     } catch (e) { return null; }
   }
   function preload(keys) {
@@ -722,7 +724,7 @@
           if (e.flash) { e.flash.className = 'fv2-flash'; void e.flash.offsetWidth; e.flash.classList.add('on'); }
           floatAt(e.stage, 72, 46, '-' + cnt, '#ffe6a8', 23);
           if (e.pet) retrigger(e.pet, 'jump', 470);
-          sfx(perfect ? 'crit' : 'guard');
+          sfx(perfect ? 'parry' : 'guard');
           if (e.foe) retrigger(e.foe, 'recoil', 560);
           d.foeState = 'recoil'; d.idleEnd = impact + 620;
           d.nextAtk = d.idleEnd + 520 + Math.random() * 900;
@@ -800,7 +802,7 @@
     if (e.pet) retrigger(e.pet, 'jump', 470);
     floatAt(e.stage, 50, 33, d.pet ? L(d.pet.nm + '와 합동 필살!', 'Joint finisher with ' + d.pet.nm + '!') : L('필살 일격!', 'Finisher Strike!'), '#f0e0ff', 15);
     floatAt(e.stage, 70, 42, '-' + dmg, '#fff2c0', 30);
-    sfx('petSkill'); sfx('crit');
+    sfx('petSkill'); sfx('finisher'); sfx('crit');
     updateDuelBars();
     if (d.foeHp <= 0) { endDuel(true); }
   }
@@ -817,7 +819,7 @@
     var petBonus = (window.RG_PET && RG_PET.festivalBonus) ? RG_PET.festivalBonus() : 0;
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.04 : 0.96));
     if (win) {
-      sfx('festWin');
+      sfx('festWin'); sfx('cheer');
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('hurt');
     showEndOverlay(win, win ? (F.round === 0 ? L('결승 진출!', 'On to the final!') : L('우승이다!', 'Champion!')) : (F.round === 0 ? L('준결승 탈락…', 'Out in the semifinal…') : L('준우승…', 'Runner-up…')));
@@ -1067,7 +1069,7 @@
     var petBonus = (window.RG_PET && RG_PET.festivalBonus) ? RG_PET.festivalBonus() : 0;
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.03 : 0.97));
     if (win) {
-      sfx('festWin');
+      sfx('festWin'); sfx('cheer');
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('ok');
     showEndOverlay(win, L('심사 합계 ', 'Judges: ') + meT.toFixed(1) + ' : ' + foeT.toFixed(1) + (meT === foeT ? L(' (동점 — 라이벌 우선)', ' (tie — rival wins)') : ''));
@@ -1124,7 +1126,8 @@
       close();
       setTimeout(function () { try { cb && cb(out); } catch (e) { } }, 60);
     };
-    sfx(rank === 1 ? 'fanfare' : 'ok');
+    sfx(rank === 1 ? 'festFanfare' : 'ok');
+    if (rank === 1) sfx('cheer');
   }
 
   window.RG_FEST = { run: run, close: close, state: function () { return F; } };

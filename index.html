@@ -1302,6 +1302,11 @@ body{
 .intro-origin .og.on{border-color:var(--gold);background:linear-gradient(180deg,#3c2b4e,#251a34);box-shadow:0 0 0 1px rgba(201,162,83,.45)}
 .intro-origin .og.on b{color:#ffe9b8}
 .intro-origin .og .og-thumb{width:40px;height:54px;flex:0 0 auto;object-fit:cover;object-position:50% 0%;border-radius:7px;border:1px solid rgba(201,162,83,.45);background:radial-gradient(70% 60% at 50% 30%,#3b2a52,#1a1226)}
+/* 4단계 — 아빠 5직업 16비트 캐릭터(rv_spr_father_*.webp · 4×4 시트의 ↓ 첫 프레임) */
+.intro-origin .og .og-dad{display:block;width:46px;height:66px;flex:0 0 auto;border-radius:8px;border:1px solid rgba(201,162,83,.5);background-color:#241833;background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;image-rendering:pixelated;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.35)}
+.intro-art .intro-dad-spr{position:absolute;left:-8px;bottom:-2px;width:72px;height:102px;z-index:3;pointer-events:none;background-color:rgba(20,12,30,.42);background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;image-rendering:pixelated;border-radius:9px 9px 0 0;border:1px solid rgba(201,162,83,.42);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.intro-dadbar{display:flex;justify-content:center;margin:-4px 0 4px}
+.intro-dadbar .intro-dad-tx{display:inline-block;font-family:var(--font-body);font-size:9.6px;color:#cbb894;padding:2px 9px;border-radius:999px;border:1px solid rgba(201,162,83,.3);background:rgba(20,12,30,.55)}
 .intro-origin .og .og-txt{flex:1 1 auto;min-width:0}
 /* 직업명만 블록, 소지금 숫자는 같은 줄에 이어지게 (12-16) */
 .intro-origin .og .og-txt>span b{display:inline;font-size:10.4px}
@@ -1569,6 +1574,12 @@ body{
    ============================================================ */
 .title-screen{overflow:hidden;background:#0b0812}
 .title-screen[hidden]{display:none !important}
+/* 2026-12-20 4단계 — 16비트 풀스크린 타이틀 배경 (첫 버전 배치) */
+.title-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0b0812;pointer-events:none}
+.title-bg .title-art{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);display:block}
+.title-bg .title-topveil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 26% at 50% 0%, rgba(10,6,20,.42), rgba(10,6,20,0) 100%),linear-gradient(180deg, rgba(8,5,14,.26) 0%, rgba(8,5,14,0) 13%)}
+.title-bg .title-bottomshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(8,5,14,0) 0%, rgba(8,5,14,0) 42%, rgba(8,5,14,.10) 49%, rgba(8,5,14,.30) 56%, rgba(8,5,14,.55) 63%, rgba(8,5,14,.78) 70%, rgba(8,5,14,.92) 78%, rgba(8,5,14,.97) 86%, rgba(8,5,14,.99) 100%)}
+.title-bg .title-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 38%, rgba(0,0,0,0) 58%, rgba(8,4,16,.34) 100%)}
 .title-screen .title-slides{
   position:fixed;inset:0;height:100%;width:100%;
   -webkit-mask-image:none;mask-image:none;
@@ -1585,7 +1596,9 @@ body{
 .title-shade{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg, rgba(8,5,14,0) 0%, rgba(8,5,14,0) 46%, rgba(8,5,14,.30) 64%, rgba(8,5,14,.74) 84%, rgba(8,5,14,.96) 100%)}
 .title-inner{position:relative;z-index:2;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;
-  align-items:center;text-align:center;padding:0 20px calc(22px + env(safe-area-inset-bottom))}
+  align-items:center;text-align:center;padding:0 20px calc(16px + env(safe-area-inset-bottom))}
+#titleCopyright{white-space:nowrap;font-size:8.4px;line-height:1.4;color:#9f93b0;letter-spacing:.005em;text-align:center;margin:8px 0 0;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.title-screen .title-inner{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .title-top{width:100%;max-width:430px;margin-bottom:14px}
 .title-kicker{font-family:var(--font-num);font-size:9px;letter-spacing:.34em;color:#d9c39a;margin:0 0 8px;
   text-shadow:0 2px 10px rgba(0,0,0,.8)}
@@ -3896,6 +3909,127 @@ html[data-lang="en"] #sheetWrap .tab,html[data-lang="en"] #sheetWrap .menu-tabs 
 html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 /*SHEETSKIN-END*/
 </style>
+<style id="sceneV4Css">
+/* ============================================================
+   4단계 — 월간 스케줄 16비트 미니 연출(#sceneLayer) 전용 스타일
+   ============================================================ */
+#sceneLayer{background:radial-gradient(120% 42% at 50% 0%, rgba(92,52,104,.85), rgba(26,15,40,0) 70%),radial-gradient(100% 50% at 50% 100%, rgba(70,34,22,.38), rgba(10,7,16,0) 70%),linear-gradient(180deg,#1a0f28 0%,#120b1f 48%,#0a0710 100%);z-index:66;overflow:hidden}
+#sceneLayer .scene-inner{position:relative;display:flex;flex-direction:column;gap:6px;height:100dvh;max-width:520px;margin:0 auto;padding:calc(9px + env(safe-area-inset-top)) 10px calc(7px + env(safe-area-inset-bottom));box-sizing:border-box}
+#sceneLayer *{box-sizing:border-box}
+#sceneLayer .sc-head{flex:none;display:flex;flex-direction:column;gap:2px;padding:2px 2px 0}
+#sceneLayer .sc-kick{font-family:var(--font-body);font-size:9.5px;letter-spacing:.22em;color:#d8bd86;font-weight:700;display:flex;align-items:center;gap:6px}
+#sceneLayer .sc-kick::before{content:'';width:12px;height:1px;background:linear-gradient(90deg,#c9a253,#ffe6a8)}
+#sceneLayer .sc-titlerow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sceneLayer .sc-title{margin:0;font-family:var(--font-title);font-weight:800;font-size:24px;line-height:1.12;color:#ffe8b0;letter-spacing:.01em;white-space:nowrap;text-shadow:0 2px 0 rgba(30,12,40,.95),0 0 14px rgba(255,200,110,.35);display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#sceneLayer .sc-title .ico{font-size:21px;filter:drop-shadow(0 2px 0 rgba(20,8,30,.8));display:inline-block;vertical-align:middle;margin-right:2px}
+#sceneLayer .sc-title .lv{font-family:var(--font-title);font-weight:800;font-size:12px;line-height:1;letter-spacing:.04em;color:#2a1606;padding:5px 8px 4px;border-radius:7px;margin-left:2px;background:linear-gradient(180deg,#ffe9a8,#d9a84c);box-shadow:0 1px 0 rgba(0,0,0,.5),0 0 10px rgba(255,200,110,.3),inset 0 1px 0 rgba(255,255,230,.6);display:inline-block;vertical-align:middle}
+#sceneLayer .sc-skip{flex:none;font-family:var(--font-body);font-size:11px;font-weight:700;color:#ffe0a0;white-space:nowrap;padding:6px 11px 5px 12px;border-radius:999px;border:1px solid rgba(201,162,83,.65);background:rgba(20,10,30,.55);box-shadow:inset 0 1px 0 rgba(255,240,200,.12);cursor:pointer;min-height:30px}
+#sceneLayer .sc-daterow{display:flex;align-items:center;gap:7px;padding:1px 2px 0}
+#sceneLayer .sc-date{font-family:var(--font-body);font-size:12px;font-weight:700;color:#ecd9b4;letter-spacing:.01em}
+#sceneLayer .sc-season{font-size:10px;font-weight:700;color:#ffd0dc;padding:2px 7px 1px;border-radius:999px;border:1px solid rgba(232,130,160,.55);background:rgba(232,130,160,.16)}
+#sceneLayer .sc-slots{flex:none;display:flex;flex-direction:column;gap:4px}
+#sceneLayer .sc-slotrow{display:flex;gap:6px}
+#sceneLayer .sc-slot{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:7px;padding:6px 7px 6px 6px;border-radius:12px;border:1.5px solid rgba(201,162,83,.28);background:linear-gradient(180deg,rgba(36,22,50,.88),rgba(15,9,25,.92));box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,232,176,.08)}
+#sceneLayer .sc-slot .th{width:40px;height:40px;flex:none;border-radius:9px;overflow:hidden;border:1.5px solid rgba(201,162,83,.5);background-size:cover;background-position:50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);position:relative}
+#sceneLayer .sc-slot .th::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,200,.12),rgba(0,0,0,.18))}
+#sceneLayer .sc-slot .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+#sceneLayer .sc-slot .k{font-family:var(--font-body);font-size:9px;letter-spacing:.12em;color:#b9a888;font-weight:700;line-height:1}
+#sceneLayer .sc-slot .n{font-family:var(--font-title);font-weight:800;font-size:14.5px;line-height:1.05;color:#e9d8b6;white-space:nowrap;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}
+#sceneLayer .sc-slot .st{position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;line-height:1}
+#sceneLayer .sc-slot.done .th{filter:saturate(.75) brightness(.82)}
+#sceneLayer .sc-slot.done .n{color:#c9b792}
+#sceneLayer .sc-slot.done .st{background:rgba(120,200,140,.22);color:#9be3ae;border:1px solid rgba(120,200,140,.5)}
+#sceneLayer .sc-slot.now{border-color:#ffe0a0;background:linear-gradient(180deg,rgba(96,66,36,.92),rgba(30,18,26,.96));box-shadow:0 0 14px rgba(255,200,110,.34),inset 0 1px 0 rgba(255,242,205,.3)}
+#sceneLayer .sc-slot.now .th{border-color:#ffe0a0;box-shadow:0 0 10px rgba(255,200,110,.45),inset 0 0 0 1px rgba(0,0,0,.4)}
+#sceneLayer .sc-slot.now .k{color:#ffe0a0}
+#sceneLayer .sc-slot.now .n{color:#fff2c6;text-shadow:0 1px 0 rgba(40,18,6,.8)}
+#sceneLayer .sc-slot.now .st{background:linear-gradient(180deg,#ffe6a8,#d6a84e);color:#2a1606;box-shadow:0 0 8px rgba(255,214,120,.6)}
+#sceneLayer .sc-slot.todo .st{border:1px solid rgba(201,162,83,.4);color:#9c8a70;background:rgba(0,0,0,.25)}
+#sceneLayer .sc-slot.now .tagn{position:absolute;right:6px;bottom:5px;font-family:var(--font-body);font-size:8.5px;font-weight:700;letter-spacing:.04em;color:#ffe0a0;opacity:.9}
+#sceneLayer .sc-slot.now .tx{padding-right:24px}
+#sceneLayer .sc-barow{display:flex;align-items:center;gap:7px;padding:0 2px}
+#sceneLayer .sc-bar{flex:1;position:relative;height:5px;border-radius:4px;margin:0 2px;background:rgba(0,0,0,.45);border:1px solid rgba(201,162,83,.28);overflow:hidden}
+#sceneLayer .sc-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c99a48,#ffe6a8 70%,#fff6d8);box-shadow:0 0 8px rgba(255,214,130,.65);transition:width .4s ease}
+#sceneLayer .sc-total{font-family:var(--font-body);font-size:9.5px;font-weight:700;color:#c9b795;white-space:nowrap;letter-spacing:.01em}
+#sceneLayer .sc-total b{color:#ffe2a6;font-size:11px}
+#sceneLayer .sc-stage{position:relative;flex:1 1 auto;min-height:0;border-radius:15px;overflow:hidden;border:2px solid #b08a4a;box-shadow:0 0 0 1px #2a1a10,0 3px 0 rgba(0,0,0,.55),inset 0 0 26px rgba(0,0,0,.35);background:#0b0812}
+#sceneLayer .sc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+#sceneLayer .sc-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 88% at 50% 48%, rgba(0,0,0,0) 56%, rgba(12,6,20,.46) 100%)}
+#sceneLayer .sc-frame{position:absolute;inset:0;border-radius:13px;pointer-events:none;z-index:30;box-shadow:inset 0 0 0 1px rgba(255,232,176,.3),inset 0 0 0 4px rgba(20,10,6,.35)}
+#sceneLayer .sc-stamp{position:absolute;left:12px;top:12px;z-index:22;transform:rotate(-5deg);font-family:var(--font-title);font-weight:800;font-size:22px;line-height:1;letter-spacing:.08em;color:#ffe8a8;padding:7px 13px 5px 15px;border-radius:10px;border:2.5px solid rgba(255,224,140,.95);background:rgba(34,16,12,.55);text-shadow:0 2px 0 rgba(40,14,6,.9),0 0 12px rgba(255,200,110,.55);box-shadow:inset 0 0 0 1.5px rgba(40,18,8,.55),0 0 16px rgba(255,190,90,.45)}
+#sceneLayer .sc-stamp small{display:block;font-family:var(--font-body);font-weight:700;font-size:8px;letter-spacing:.22em;color:#ffd58a;text-align:center;margin-top:2px}
+#sceneLayer .sc-stamp.great{color:#fff0bd;border-color:#eccb84;background:rgba(120,66,18,.62)}
+#sceneLayer .sc-stamp.plain{color:#e6dcc6;border-color:#a89b80;background:rgba(60,50,40,.6)}
+#sceneLayer .sc-stamp.fail{color:#ffbcae;border-color:#c76a55;background:rgba(90,30,24,.62)}
+#sceneLayer .sc-stamp.pop{animation:scStampPop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes scStampPop{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}65%{opacity:1;transform:rotate(-4deg) scale(.94)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
+#sceneLayer .sc-hero{position:absolute;z-index:10;left:5%;bottom:5%;width:60%;height:56%;display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:none}
+#sceneLayer .sc-hero img{max-width:100%;max-height:100%;object-fit:contain;object-position:0% 100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));transform-origin:50% 96%;will-change:transform}
+#sceneLayer .sc-hero.live img{animation:scHeroBob 2.6s ease-in-out infinite}
+@keyframes scHeroBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-2.2%) rotate(.6deg)}}
+#sceneLayer .sc-hero.react-great img{animation:scHeroJump .6s cubic-bezier(.3,1.5,.5,1) 2 both}
+@keyframes scHeroJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-9%) scale(1.03)}70%{transform:translateY(0)}85%{transform:translateY(-3%)}}
+#sceneLayer .sc-hero.react-fail img{animation:scHeroWobble .5s ease-in-out 3 both}
+@keyframes scHeroWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.5deg) translateY(1%)}75%{transform:rotate(3.5deg) translateY(1%)}}
+#sceneLayer .sc-hero.react-good img{animation:scHeroNod .7s ease-in-out 1 both}
+@keyframes scHeroNod{0%,100%{transform:translateY(0)}40%{transform:translateY(2.2%) scaleY(.985)}}
+#sceneLayer .sc-pet{position:absolute;z-index:12;left:3%;bottom:4%;width:25%;height:22%;display:flex;align-items:flex-end;pointer-events:none}
+#sceneLayer .sc-pet img{max-width:100%;max-height:100%;object-fit:contain;object-position:0% 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5));transform-origin:50% 100%}
+#sceneLayer .sc-pet.jump img{animation:scPetJump .5s ease-out}
+@keyframes scPetJump{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-22%) scale(1.08)}100%{transform:translateY(0) scale(1)}}
+#sceneLayer .sc-cheer{position:absolute;z-index:22;left:15%;bottom:23%;font-family:var(--font-title);font-weight:800;font-size:11px;line-height:1;white-space:nowrap;color:#fff3cf;padding:5px 9px 4px;border-radius:999px;border:1px solid rgba(255,224,150,.85);background:linear-gradient(180deg,rgba(96,60,36,.92),rgba(40,22,26,.92));box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 10px rgba(255,200,110,.28)}
+#sceneLayer .sc-cheer::after{content:'';position:absolute;left:-5px;bottom:4px;width:8px;height:8px;background:rgba(80,48,32,.95);border-left:1px solid rgba(255,224,150,.8);border-bottom:1px solid rgba(255,224,150,.8);transform:rotate(45deg)}
+#sceneLayer .sc-cheer b{color:#ffe08a;font-weight:800}
+#sceneLayer .sc-rise{position:absolute;z-index:24;right:8px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
+#sceneLayer .sc-rise span{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-title);font-weight:800;font-size:14.5px;line-height:1;letter-spacing:.02em;padding:6px 10px 5px 8px;border-radius:999px;white-space:nowrap;opacity:0;animation:scRiseIn .5s cubic-bezier(.2,1.4,.4,1) forwards}
+#sceneLayer .sc-rise span:nth-child(1){animation-delay:.15s}
+#sceneLayer .sc-rise span:nth-child(2){animation-delay:.32s}
+#sceneLayer .sc-rise span:nth-child(3){animation-delay:.49s}
+#sceneLayer .sc-rise span:nth-child(4){animation-delay:.66s}
+#sceneLayer .sc-rise span i{font-style:normal;font-size:12px;margin-top:1px}
+@keyframes scRiseIn{0%{opacity:0;transform:translateY(12px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#sceneLayer .sc-rise .r-up{color:#3a2208;border:1.5px solid #fff3c8;background:linear-gradient(180deg,#ffecaa 0%,#f6bf4e 100%);box-shadow:0 0 14px rgba(255,200,90,.55),0 3px 0 rgba(120,70,16,.7),inset 0 1px 0 #fffbe6;text-shadow:0 1px 0 rgba(255,246,210,.7)}
+#sceneLayer .sc-rise .r-hp{color:#07301e;border:1.5px solid #cdffe3;background:linear-gradient(180deg,#b9f6cf 0%,#57c987 100%);box-shadow:0 0 14px rgba(110,230,160,.5),0 3px 0 rgba(22,86,52,.7),inset 0 1px 0 #f0fff7}
+#sceneLayer .sc-rise .r-fat{color:#4a0c1a;border:1.5px solid #ffd8de;background:linear-gradient(180deg,#ffc4cd 0%,#f0788c 100%);box-shadow:0 0 12px rgba(255,130,150,.42),0 3px 0 rgba(110,26,42,.7),inset 0 1px 0 #fff2f4}
+#sceneLayer .sc-rise .r-gold{color:#3a2208;border:1.5px solid #fff3c8;background:linear-gradient(180deg,#ffe9a0 0%,#e8b54e 100%);box-shadow:0 0 12px rgba(255,200,90,.5),0 3px 0 rgba(120,70,16,.7),inset 0 1px 0 #fffbe6}
+#sceneLayer .act-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:14}
+#sceneLayer .act-banner{position:absolute;left:50%;top:15%;z-index:26;transform:translate(-50%,-50%) rotate(-4deg);font-family:var(--font-title);font-weight:800;font-size:30px;letter-spacing:.05em;color:#fff2c0;padding:6px 18px 5px;border-radius:12px;border:2px solid rgba(255,224,150,.9);background:linear-gradient(180deg,rgba(120,70,24,.92),rgba(50,26,14,.94));text-shadow:0 2px 0 rgba(40,14,6,.9),0 0 16px rgba(255,200,110,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+#sceneLayer .act-banner.pop{animation:scStampPop .55s cubic-bezier(.2,1.6,.4,1) both}
+#sceneLayer .sc-panel{flex:none;border-radius:14px;padding:10px 12px 9px;border:1px solid rgba(201,162,83,.46);background:linear-gradient(180deg,rgba(38,24,54,.92),rgba(15,9,25,.95));box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,232,176,.12);display:flex;flex-direction:column;gap:6px;min-height:92px}
+#sceneLayer .sc-beat{display:flex;flex-direction:column;gap:6px;animation:beatIn .3s ease both}
+@keyframes beatIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#sceneLayer .sc-line{margin:0;font-family:var(--font-body);font-size:12.8px;line-height:1.52;color:#f4e9d4;letter-spacing:.004em;word-break:keep-all;text-shadow:0 1px 0 rgba(16,8,24,.9)}
+#sceneLayer .sc-line .nm{font-family:var(--font-title);font-weight:800;color:#ffe2a6;font-size:12.2px;letter-spacing:.04em;margin-right:5px}
+#sceneLayer .sc-sub{margin:0;font-family:var(--font-body);font-size:11px;line-height:1.45;color:#c9b795}
+#sceneLayer .sc-fx{display:flex;flex-wrap:wrap;gap:5px}
+#sceneLayer .sc-fx span{font-family:var(--font-body);font-size:11px;font-weight:700;line-height:1;padding:4px 8px 3px;border-radius:999px;border:1px solid rgba(201,162,83,.4);color:#ffe6b0;background:rgba(201,162,83,.12);letter-spacing:.01em;white-space:nowrap}
+#sceneLayer .sc-fx span.up{color:#ffe6b0;border-color:rgba(255,206,110,.55);background:rgba(255,190,80,.14)}
+#sceneLayer .sc-fx span.hp{color:#aef0c8;border-color:rgba(110,220,160,.5);background:rgba(90,200,140,.13)}
+#sceneLayer .sc-fx span.fat,#sceneLayer .sc-fx span.down{color:#ffb3c0;border-color:rgba(240,120,150,.5);background:rgba(230,110,140,.14)}
+#sceneLayer .sc-fx span.gold{color:#ffe09a;border-color:rgba(230,190,110,.5);background:rgba(150,120,50,.2)}
+#sceneLayer .sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:1px}
+#sceneLayer .sc-prog{font-family:var(--font-body);font-size:10.5px;color:#c9b795;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#sceneLayer .sc-prog b{color:#ffe2a6;font-weight:700}
+#sceneLayer .sc-next{font-family:var(--font-body);font-size:10.5px;color:#c9b795;white-space:nowrap;flex:none}
+#sceneLayer .sc-next b{color:#ffe2a6;font-weight:700}
+#sceneLayer .sc-rival{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(201,162,83,.28)}
+#sceneLayer .sc-rival img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+#sceneLayer .sc-rival b{display:block;font-family:var(--font-title);font-size:11.5px;color:#ffe2a6}
+#sceneLayer .sc-rival span{font-family:var(--font-body);font-size:10px;color:#c9b795}
+#sceneLayer .sc-tap{flex:none;text-align:center;font-family:var(--font-body);font-size:10px;color:#b9a888;letter-spacing:.02em;min-height:14px}
+#sceneLayer .sc-tap b{color:#ffcf6a;font-size:11px}
+#sceneLayer .sc-tap.hide{visibility:hidden}
+#sceneLayer .sc-foot{flex:none;text-align:center;font-family:var(--font-body);font-size:8px;letter-spacing:.05em;color:#6f6080;line-height:1.2}
+html[data-lang="en"] #sceneLayer .sc-titlerow .sc-title{font-size:21px}
+html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:12.5px}
+@media (max-height:700px){
+  #sceneLayer .scene-inner{gap:4px;padding-top:calc(6px + env(safe-area-inset-top))}
+  #sceneLayer .sc-title{font-size:21px}
+  #sceneLayer .sc-slot .th{width:34px;height:34px}
+  #sceneLayer .sc-slot .n{font-size:13px}
+  #sceneLayer .sc-panel{min-height:80px;padding:8px 10px}
+}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <div class="opening-bg" id="openingBg" hidden aria-hidden="true">
@@ -3986,6 +4120,13 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 <!-- 이름 짓기 / 시작 -->
 <!-- 오프닝 표지 -->
 <div class="layer title-screen" id="titleLayer">
+  <!-- 2026-12-20 4단계 — 16비트 풀스크린 타이틀(첫 버전 배치: 큼직한 Hahmlet 로고·별빛 왕도·별빛 알·여우) -->
+  <div class="title-bg" id="titleBg" aria-hidden="true">
+    <img class="title-art" id="titleArt" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_title_bg.webp" alt="" draggable="false">
+    <div class="title-topveil"></div>
+    <div class="title-bottomshade"></div>
+    <div class="title-vig"></div>
+  </div>
   <div class="title-inner">
     <div class="lang-toggle" id="langToggle" role="group" aria-label="Language / 언어"><button type="button" data-lang="ko" class="on">한국어</button><button type="button" data-lang="en">English</button></div>
     <div class="title-top">
@@ -4013,7 +4154,8 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
   <div class="intro-card">
     <button class="title-back" id="btnBackTitle">← 표지로</button>
     <button class="intro-skip" id="btnSkipIntro" type="button">건너뛰고 바로 시작 ≫</button>
-    <div class="intro-art"><img id="introArtImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child_start_noble.webp" alt="아빠 직업에 따른 시작 복장 미리보기"></div>
+    <div class="intro-art"><img id="introArtImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child_start_noble.webp" alt="아빠 직업에 따른 시작 복장 미리보기"><span class="intro-dad-spr" id="introDadImg" aria-hidden="true"></span></div>
+    <div class="intro-dadbar"><span class="intro-dad-tx" id="introDadTx">아빠 · 전성기 누린 명문 귀족</span></div>
     <p class="intro-kicker">이야기 만들기</p>
     <h1 class="intro-title">어떤 아이로<br>키울까요</h1>
     <div class="legacy-chip" id="introLegacy" hidden></div>
@@ -4073,38 +4215,38 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
   </div>
 </div>
 
-<!-- 활동 장면 -->
+<!-- 활동 장면 (4단계 16비트 미니 연출) -->
 <div class="layer scene-layer" id="sceneLayer" hidden>
   <div class="scene-inner" id="sceneInner">
-    <div class="scene-head">
-      <div class="scene-title">
-        <span class="scene-kicker" id="scKicker">학문</span>
-        <span class="scene-date" id="scDate">별력 1년 · 3월 상순</span>
+    <header class="sc-head">
+      <div class="sc-kick" id="scKickTop">별빛 왕도 · 월간 스케줄</div>
+      <div class="sc-titlerow">
+        <h1 class="sc-title" id="scKicker"><span class="ico">🗡️</span>검술 <span class="lv">중급</span></h1>
+        <button class="sc-skip" id="scSkip" type="button">장면 건너뛰기 ≫</button>
       </div>
-      <button class="sc-skip" id="scSkip" type="button">장면 건너뛰기 ≫</button>
-    </div>
-    <div class="scene-month" id="scMonth"></div>
-    <div class="scene-frame">
-      <img class="scene-img" id="sceneBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="scene_study.webp" alt="">
-      <span class="scene-frame-glow"></span>
-      <div class="act-stage" id="actStage" data-act="study">
-        <span class="act-shadow" id="actShadow"></span>
-        <canvas class="act-canvas" id="actCanvas" width="396" height="600" aria-label="활동하는 딸의 모습"></canvas>
-        <span class="act-flash" id="actFlash"></span>
+      <div class="sc-daterow">
+        <span class="sc-date" id="scDate">별력 1년 · 1월 상순</span>
+        <span class="sc-season" id="scSeason">🌸 봄</span>
       </div>
-      <div class="act-portrait" id="actPortrait" aria-hidden="true">
-        <div class="ap-frame"><img id="apImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child.webp" alt=""></div>
-        <i class="ap-drop" id="apDrop"></i>
-        <i class="ap-spark" id="apSpark"></i>
-        <span class="ap-mood" id="apMood">집중</span>
-      </div>
+    </header>
+    <section class="sc-slots">
+      <div class="sc-slotrow" id="scMonth"></div>
+      <div class="sc-barow"><div class="sc-bar"><i id="scBarFill" style="width:17%"></i></div><span class="sc-total" id="scTotal">이번 달 진행 <b>1 / 3</b></span></div>
+    </section>
+    <section class="sc-stage" id="scStage">
+      <img class="sc-bg" id="sceneBg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_sch_drill.webp" alt="">
+      <div class="sc-vig"></div>
+      <div class="sc-hero live" id="scHeroWrap"><img id="scHero" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_act_sword.webp" alt="활동하는 딸"></div>
+      <div class="sc-pet" id="scPetWrap" hidden><img id="scPet" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="rv_pet_fox.webp" alt=""></div>
+      <div class="sc-cheer" id="scCheer" hidden><span>✨</span> <b>세라, 화이팅!</b></div>
+      <div class="sc-rise" id="scRise"></div>
       <div class="act-fx" id="actFx" aria-hidden="true"></div>
-      <div class="act-crowd" id="actCrowd" aria-hidden="true"></div>
       <div class="act-banner" id="actBanner" hidden></div>
-    </div>
-    <div class="scene-spacer"></div>
-    <div class="scene-panel" id="scPanel"></div>
-    <div class="scene-tap" id="scTap">화면을 눌러 계속 <b>▶</b></div>
+      <div class="sc-frame"></div>
+    </section>
+    <section class="sc-panel" id="scPanel"></section>
+    <div class="sc-tap" id="scTap">화면을 눌러 계속 <b>▶</b> · 오른쪽 위 버튼으로 장면 건너뛰기</div>
+    <div class="sc-foot">© 2026 흑풍동자(wins1983). All rights reserved.</div>
   </div>
 </div>
 
@@ -4342,7 +4484,7 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
   var box = document.getElementById('bootLoad');
   var fill = document.getElementById('bootBarFill');
   var text = document.getElementById('bootLoadText');
-  var imgs = document.querySelectorAll('#openingBg img[data-a]');
+  var imgs = document.querySelectorAll('#openingBg img[data-a], #titleLayer img[data-a]');
   var total = imgs.length, done = 0, finished = false;
   function finish() {
     if (finished) return;
@@ -10249,7 +10391,7 @@ window.RG_EN_DICT = {
 "별의 밤":"A Night of Stars",
 "별이 쏟아지는 밤이었다.":"It was a night of pouring stars.",
 "기억":"Memories",
-"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved. Unauthorized copying and commercial redistribution prohibited",
+"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved.",
 "첫 부화의 순간":"The Moment of First Hatching",
 "알이 갈라지고 작은 것이 내 손을 핥았다. 그날 나는 혼자가 아니라는 걸 알았다.":"The egg cracked and something small licked my hand. That day I learned I was not alone.",
 "등대 렌즈를 살핀다":"Examine the lighthouse lens",
@@ -14549,6 +14691,8 @@ window.RG_EN_DICT = {
   };
   var DIFF_ORDER = ['easy', 'normal', 'hard'];
   var ORIGIN_ORDER = ['noble', 'knight', 'mage', 'merchant', 'drifter'];
+  /* 4단계 — 아빠 5직업 16비트 캐릭터(1단계 제작 rv_spr_father_*.webp) */
+  var ORIGIN_DAD_SPR = { noble: 'byeolbit', knight: 'knight', mage: 'mage', merchant: 'merchant', drifter: 'drifter' };
   var pickedDiff = 'normal', pickedOrigin = 'noble';
 
   function diffDef() { return DIFFS[(S && S.diff) || pickedDiff] || DIFFS.normal; }
@@ -15470,16 +15614,36 @@ window.RG_EN_DICT = {
   function stopVoice() {
     try { if (voiceEl) { voiceEl.pause(); voiceEl.currentTime = 0; } } catch (e) {}
   }
+  /* 4단계 성우 보이스 — 3연령대(10~12 child / 13~15 teen / 16~18 adult) · 한국어 20키 + 영어 6키 */
+  var VOICE_AGE_OF = { young10: 'child', young12: 'child', teen: 'teen', late: 'adult' };
+  var VOICE_EN_KEYS = { greet: 1, great: 1, birthday: 1, win: 1, festival: 1, ending: 1 };
+  var voiceLast = { file: '', at: 0, ok: true, tries: 0, band: 'young10' };
+  function voiceFileFor(key, band) {
+    var age = VOICE_AGE_OF[band] || 'child';
+    var en = false;
+    try { en = (typeof window.LANG === 'string' && window.LANG.toLowerCase().indexOf('en') === 0); } catch (e0) {}
+    if (en && VOICE_EN_KEYS[key]) return 'voice_en_' + key + '_' + age + '.mp3';
+    return 'voice_' + key + '_' + (band || 'young10') + '.mp3';
+  }
   function speakLine(key, band) {
     if (!VOICE_LINES[key]) key = 'greet';
     if (!VOICE_BANDS[band]) band = 'young10';
     initVoice();
     try {
-      voiceEl.src = A('voice_' + key + '_' + band + '.mp3');
+      var file = voiceFileFor(key, band);
+      voiceLast.file = file; voiceLast.at = Date.now(); voiceLast.tries++; voiceLast.band = band;
+      voiceEl.src = A(file);
       voiceEl.volume = Math.max(0, Math.min(1, settings.voiceVol));
       var pr = voiceEl.play();
-      if (pr && pr.catch) pr.catch(function () {});
+      if (pr && pr.catch) pr.catch(function () { voiceLast.ok = false; });
+      voiceLast.ok = true;
     } catch (e) {}
+  }
+  function voiceDiag() {
+    var b = (typeof voiceBandOf === 'function' && S) ? voiceBandOf() : 'young10';
+    return { file: voiceLast.file, tries: voiceLast.tries, band: b, ageBand: VOICE_AGE_OF[b] || 'child',
+      lang: (typeof window.LANG === 'string' ? window.LANG : 'ko'), muted: !!settings.muted, voice: settings.voice !== false,
+      enKeys: Object.keys(VOICE_EN_KEYS), ageMap: VOICE_AGE_OF };
   }
   function voice(key) {
     if (!S || settings.muted || settings.voice === false) return;
@@ -15594,8 +15758,29 @@ window.RG_EN_DICT = {
     if (!sceneEl) return;
     try { sceneEl.loop = true; sceneEl.volume = settings.bgm; } catch (e) {}
   }
+  /* 4단계: 5대 마을·비밀섬은 마을별 테마곡, 던전은 분위기별 테마곡(8지역 → 5곡)으로 */
+  var DUN_BGM = { forest: 'dun_forest', temple: 'dun_ruins', cave: 'dun_crystal', desert: 'dun_ruins', dark: 'dun_volcano', snow: 'dun_snow', volcano: 'dun_volcano', sky: 'dun_crystal' };
+  function bgmKeyOf(key) {
+    try {
+      if (key === 'village' && window.RG_TOWN && RG_TOWN.id) {
+        var tid = RG_TOWN.id();
+        if (tid === 'island') return 'island';
+        var f = RG_AUDIO && RG_AUDIO.sceneFile ? RG_AUDIO.sceneFile('town_' + tid) : null;
+        if (f) return 'town_' + tid;
+      }
+      if (key === 'field' || key === 'cave' || (typeof key === 'string' && key.indexOf('dun_') === 0)) {
+        var aid = (window.RG_EXPLORE && RG_EXPLORE.areaId) ? RG_EXPLORE.areaId() : '';
+        if (aid && DUN_BGM[aid]) return DUN_BGM[aid];
+        if (key === 'cave') return 'cave';
+        if (typeof key === 'string' && key.indexOf('dun_') === 0) return 'cave';
+        return 'field';
+      }
+    } catch (e) {}
+    return key;
+  }
   function rgBgmScene(key) {
-    /* 마을·필드·동굴·보스·수확제·밤은 칩튠 엔진이 맡는다 (겹쳐 재생 금지) */
+    /* 마을·필드·동굴·보스·수확제·밤은 공용 BGM 엔진이 맡는다 (겹쳐 재생 금지) */
+    key = bgmKeyOf(key);
     if (window.RG_AUDIO) {
       if (key && RG_AUDIO.hasScene(key)) {
         try { if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause(); } catch (e1) {}
@@ -19843,7 +20028,9 @@ window.RG_EN_DICT = {
       var h = '';
       for (var i = 0; i < ORIGIN_ORDER.length; i++) {
         var o = ORIGINS[ORIGIN_ORDER[i]];
-        h += '<button class="og" data-origin="' + o.id + '"><img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
+        var dkey = ORIGIN_DAD_SPR[o.id] || 'byeolbit';
+        h += '<button class="og" data-origin="' + o.id + '"><span class="og-dad" style="background-image:url(' + A('rv_spr_father_' + dkey + '.webp') + ')" aria-hidden="true"></span>' +
+          '<img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
           '<span class="og-txt"><b>' + o.ico + ' ' + esc(o.n) + '</b><span>' + esc(o.perk) + '</span>' +
           '<span>시작 소지금 <b>' + fmt(startGoldOf(o.id)) + 'G</b>' + (o.id === 'drifter' ? ' · 텐트 1개' : '') + '</span>' +
           '<span>시작 복장 · ' + esc(o.outfitName) + '</span></span></button>';
@@ -19856,6 +20043,14 @@ window.RG_EN_DICT = {
       }
     }
     var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
+    /* 4단계 — 아빠 5직업 16비트 캐릭터(rv_spr_father_*.webp)를 고른 직업에 맞춰 보여 준다 */
+    try {
+      var dk = ORIGIN_DAD_SPR[og.id] || 'byeolbit';
+      var dadImg = $('introDadImg');
+      if (dadImg) dadImg.style.backgroundImage = 'url(' + A('rv_spr_father_' + dk + '.webp') + ')';
+      var dadTx = $('introDadTx');
+      if (dadTx) dadTx.textContent = (window.LANG === 'en' ? 'Dad · ' : '아빠 · ') + og.n;
+    } catch (eDad) {}
     var art = $('introArtImg');
     if (art) art.src = A('girl_child_' + og.outfit + '.webp');
     /* 상단 소개 문구도 고른 아빠 직업에 맞춘다 (귀족 문구가 고정돼 있으면
@@ -22732,7 +22927,7 @@ window.RG_EN_DICT = {
     sheetButler: sheetButler, butlerAdvice: butlerAdvice,
     commitActivity: commitActivity, rollActivity: rollActivity, finishActivity: finishActivity,
     LABEL: LABEL, SLOTS: SLOTS, AREAS: AREAS, FOES: FOES, BOSSES: BOSSES, FEST: FEST, DIETS: DIETS,
-    WEAPONS: WEAPONS, SPELLS: SPELLS, RIVALS: RIVALS, DRAMAS: DRAMAS, voice: voice, voicePreview: voicePreview, voiceBandOf: voiceBandOf, stopVoice: stopVoice, currentWeapon: currentWeapon,
+    WEAPONS: WEAPONS, SPELLS: SPELLS, RIVALS: RIVALS, DRAMAS: DRAMAS, voice: voice, voicePreview: voicePreview, voiceBandOf: voiceBandOf, stopVoice: stopVoice, voiceDiag: voiceDiag, currentWeapon: currentWeapon,
     weaponOf: weaponOf, bondOf: bondOf, bondAdd: bondAdd, bondLabel: bondLabel, rivalById: rivalById,
     nightCount: nightCount, clearCount: clearCount, roomBgOf: roomBgOf, doRival: doRival, doDrama: doDrama, dramaTick: dramaTick,
     openDrama: openDrama, sheetDexView: sheetDexView, heroCut: heroCut, showSpells: showSpells, spellOf: spellOf,
@@ -24928,13 +25123,17 @@ window.RG_EN_DICT = {
 </script>
 <script>
 /* scene.js */
-/* ================= 여왕이 되는 시간 — scene.js =================
-   수업 / 아르바이트 / 휴식 / 알현 / 축제를 한 장면처럼 보여 준다.
+/* ================= 여왕이 되는 시간 — scene.js (4단계 v16) =================
+   월간 스케줄(수업·알바·휴식·알현·축제) 실행 장면 — 16비트 미니 연출
+   - 상단: 별빛 왕도 · 월간 스케줄 / 항목 + 단계 배지 / 날짜 + 계절
+   - 3슬롯 진행바: 상순·중순·하순 카드(썸네일·완료✔·진행▶·예정○) + 이번 달 진행 n/3
+   - 무대: 16비트 배경(rv_sch_*.webp / 방 / 휴양지) + 새 16비트 딸 동작(rv_act_sword/cheer)
+           + 파트너 펫 고해상도 응원(rv_pet_*.webp) + 스탯 상승 칩 + 등급 도장
+   - 하단: 대사 → 반응(도장·리액션) → 결과(스탯 칩·꼬리말·다음)
    beat 0 : 장면 (배경 + 움직이는 딸 + 첫 대사)
-   beat 1 : 반응 (대성공 / 성공 / 보통 / 실패 도장 + 리액션 대사)
-   beat 2 : 결과 (능력치 변화가 크게 쌓인다)
-   아이는 지금 입은 옷 그대로 배경 위에서 직접 움직인다.
-   ================================================================ */
+   beat 1 : 반응 (대성공/성공/보통/실패 도장 + 리액션 대사)
+   beat 2 : 결과 (능력치 변화 칩 + 다음 순서 안내)
+   ======================================================================== */
 (function () {
   'use strict';
   var RG = window.RG;
@@ -24942,79 +25141,70 @@ window.RG_EN_DICT = {
 
   var res = null, done = null, beat = 0, timer = null, playing = false;
   var fxTimer = null, actNow = 'study';
-  /* 2026-12-14: 이 파일은 '활동 장면'(#sceneLayer)만 담당한다. scenes.js(별지기·신전 기도 등
-     마을 컷신)가 같은 window.RG_SCENE 이름을 쓰고 있어서, 나중에 로드되는 scenes.js 가 이
-     플레이어를 덮어써 스케줄 장면이 늘 스킵되던 문제가 있었다. 그래서 export 이름을
-     RG_ACT_SCENE 으로 나눈다. (game.js playScene 이 res.steps 유무로 둘을 갈라 부른다) */
+  /* 이 파일은 '활동 장면'(#sceneLayer)만 담당한다. export 는 RG_ACT_SCENE. */
 
   function $(id) { return document.getElementById(id); }
-
   function A(p) { return window.A ? window.A(p) : p; }
-  function sceneImg(item) {
-    if (item && item.scene) return A('' + item.scene + '.webp');
-    return A('scene_study.webp');
-  }
+  function esc(s) { return RG.esc ? RG.esc(s) : String(s == null ? '' : s); }
+  function isEn() { try { return window.LANG === 'en'; } catch (e) { return false; } }
+  function L(ko, en) { return isEn() ? en : ko; }
 
-  /* ---------------- which motion this activity uses ---------------- */
+  /* ---------------- 활동 → 16비트 배경/동작 매핑 ---------------- */
+  var DRILL_IDS = { sword: 1, martial: 1, court: 1, guard: 1 };
+  var DANCE_IDS = { dance: 1 };
+  var KITCHEN_IDS = { farm: 1, inn: 1, tavern: 1, tailor: 1, smith: 1, nursery: 1 };
+  function sceneKeyFor(kind, item) {
+    var id = (item && item.id) || '';
+    if (kind === 'rest') return (item && item.trip && item.scene) ? ('IMG:' + item.scene) : 'myroom';
+    if (kind === 'audience' || kind === 'event') return 'academy';
+    if (kind === 'job') return KITCHEN_IDS[id] ? 'kitchen' : 'academy';
+    if (DRILL_IDS[id]) return 'drill';
+    if (DANCE_IDS[id]) return 'dance';
+    return 'academy';
+  }
+  function sceneUrlFor(kind, item) {
+    var k = sceneKeyFor(kind, item);
+    if (k.indexOf('IMG:') === 0) return A(k.slice(4) + '.webp');
+    if (k === 'myroom') return A('rv_myroom_bg.webp');
+    return A('rv_sch_' + k + '.webp');
+  }
   function actOf(r) {
     if (!r) return 'study';
-    if (r.act) return r.act;
-    var id = r.item && r.item.id;
     if (r.kind === 'class') {
-      if (id === 'sword' || id === 'martial') return 'slash';
+      var id = r.item && r.item.id;
+      if (DRILL_IDS[id]) return 'slash';
+      if (DANCE_IDS[id]) return 'waltz';
       if (id === 'magic' || id === 'theology' || id === 'alchemy') return 'cast';
+      if (id === 'art' || id === 'poetry') return 'paint';
       if (id === 'etiquette' || id === 'kingship' || id === 'courtier') return 'bow';
-      if (id === 'art') return 'paint';
-      if (id === 'dance') return 'waltz';
-      if (id === 'strategy') return 'strategy';
       return 'study';
     }
-    if (r.kind === 'job') {
-      if (id === 'farm') return 'farm';
-      if (id === 'inn' || id === 'tavern' || id === 'banquet') return 'serve';
-      if (id === 'church') return 'pray';
-      if (id === 'bookshop' || id === 'librarian') return 'shelve';
-      if (id === 'court' || id === 'guard') return 'bow';
-      if (id === 'tailor') return 'sew';
-      if (id === 'smith') return 'smith';
-      if (id === 'nursery') return 'care';
-      if (id === 'tutor') return 'teach';
-      if (id === 'bartender' || id === 'dealer') return 'night';
-      return 'serve';
-    }
+    if (r.kind === 'job') return 'serve';
     if (r.kind === 'rest') return 'rest';
     if (r.kind === 'audience') return 'bow';
     if (r.kind === 'event') return 'event';
     return 'study';
   }
-
-  var FX_OF = {
-    slash: ['spark', 'slash'],
-    cast: ['orb', 'rune'],
-    study: ['page', 'star'],
-    paint: ['petal', 'star'],
-    bow: ['note', 'star'],
-    farm: ['dust', 'drop'],
-    serve: ['drop', 'coin'],
-    pray: ['candle', 'orb'],
-    shelve: ['page', 'star'],
-    rest: ['heart', 'petal'],
-    waltz: ['petal', 'star'],
-    ledger: ['page', 'coin'],
-    sew: ['page', 'star'],
-    smith: ['spark', 'dust'],
-    care: ['heart', 'star'],
-    teach: ['page', 'note'],
-    event: ['confetti', 'star'],
-    strategy: ['page', 'star'],
-    night: ['coin', 'star']
-  };
-
-  function clearFx() {
-    var box = $('actFx');
-    if (box) box.innerHTML = '';
+  /* 이 장면에 설 딸의 16비트 동작 스프라이트 */
+  function heroSpriteOf(r) {
+    if (!r) return 'rv_act_cheer.webp';
+    if (r.kind === 'rest') return 'rv_act_cheer.webp';
+    if (r.kind === 'class' && r.item && DRILL_IDS[r.item.id]) return 'rv_act_sword.webp';
+    if (r.kind === 'job' && r.item && r.item.id === 'smith') return 'rv_act_sword.webp';
+    if (r.kind === 'event' || r.kind === 'audience') return 'rv_act_cheer.webp';
+    if (r.tier === 'great') return 'rv_act_cheer.webp';
+    return 'rv_act_sword.webp';
   }
 
+  var FX_OF = {
+    slash: ['spark', 'slash'], cast: ['orb', 'rune'], study: ['page', 'star'], paint: ['petal', 'star'],
+    bow: ['note', 'star'], farm: ['dust', 'drop'], serve: ['drop', 'coin'], pray: ['candle', 'orb'],
+    shelve: ['page', 'star'], rest: ['heart', 'petal'], waltz: ['petal', 'star'], ledger: ['page', 'coin'],
+    sew: ['page', 'star'], smith: ['spark', 'dust'], care: ['heart', 'star'], teach: ['page', 'note'],
+    event: ['confetti', 'star'], strategy: ['page', 'star'], night: ['coin', 'star']
+  };
+
+  function clearFx() { var box = $('actFx'); if (box) box.innerHTML = ''; }
   function spawn(kind, n, extraCls) {
     var box = $('actFx');
     if (!box || !document.createElement) return;
@@ -25035,44 +25225,118 @@ window.RG_EN_DICT = {
       })(el);
     }
   }
+  function burst(kind) { spawn(kind, 10, 'burst'); spawn('star', 6, 'burst'); }
 
-  function burst(kind) {
-    spawn(kind, 10, 'burst');
-    spawn('star', 6, 'burst');
+  /* ---------------- 3슬롯 진행바 ---------------- */
+  function slotIdxNow() {
+    var S = RG.S;
+    if (res && typeof res.slotIdx === 'number') return res.slotIdx;
+    return (S && typeof S.slot === 'number') ? S.slot : 0;
   }
-
-  /* ---------------- monthly strip ---------------- */
+  function slotEntry(i) {
+    var S = RG.S || {};
+    var cur = slotIdxNow();
+    if (i === cur && res) return { kind: res.kind, item: res.item, cls: 'now' };
+    var sp = null;
+    if (i < cur) sp = (S.planUsed && S.planUsed[i]) || (RG.planGet ? RG.planGet(i) : null);
+    else sp = RG.planGet ? RG.planGet(i) : null;
+    var it = null;
+    try { it = (sp && RG.planItem) ? RG.planItem(sp) : null; } catch (e) {}
+    var kn = sp ? sp.k : (it ? 'class' : 'rest');
+    return { kind: kn, item: it, cls: i < cur ? 'done' : 'todo' };
+  }
   function monthStrip() {
     var S = RG.S;
+    if (!S) return '';
+    var cur = slotIdxNow();
+    var slots = RG.SLOTS || ['상순', '중순', '하순'];
     var h = '';
     for (var i = 0; i < 3; i++) {
-      var cls = i < S.slot ? 'done' : (i === S.slot ? 'on' : '');
-      var mark = '';
-      if (i < S.slot) mark = '✔';
-      else if (i === S.slot) mark = '▶';
-      h += '<div class="sm ' + cls + '">' + RG.SLOTS[i] + '<b>' + mark + '</b></div>';
+      var e = slotEntry(i);
+      var nm = (e.item && e.item.n) ? e.item.n : (i === cur && res && res.item ? res.item.n : '—');
+      var th = sceneUrlFor(e.kind, e.item);
+      var st = e.cls === 'done' ? '✔' : (e.cls === 'now' ? '▶' : '○');
+      h += '<div class="sc-slot ' + e.cls + '">' +
+        '<span class="th" style="background-image:url(\'' + th + '\')"></span>' +
+        '<span class="tx"><span class="k">' + esc(slots[i]) + '</span><span class="n">' + esc(nm) + '</span></span>' +
+        '<span class="st">' + st + '</span>' +
+        (e.cls === 'now' ? '<span class="tagn">' + L('진행 중', 'Now') + '</span>' : '') +
+        '</div>';
     }
     return h;
   }
+  function paintSlots() {
+    var S = RG.S; if (!S) return;
+    var sm = $('scMonth'); if (sm) sm.innerHTML = monthStrip();
+    var cur = slotIdxNow();
+    var fill = $('scBarFill'); if (fill) fill.style.width = Math.round((cur + 0.5) / 3 * 100) + '%';
+    var tot = $('scTotal'); if (tot) tot.innerHTML = L('이번 달 진행 ', 'This month ') + '<b>' + (cur + 1) + ' / 3</b>';
+  }
 
+  /* ---------------- 문구/칩 도우미 ---------------- */
+  function fmt(v) { return RG.fmt ? RG.fmt(v) : String(v); }
+  function statLabel(k) { return (RG.LABEL && RG.LABEL[k]) ? RG.LABEL[k] : k; }
+  function fxEntries(fx) {
+    var arr = [];
+    for (var k in fx) { if (fx[k]) arr.push([k, fx[k]]); }
+    return arr;
+  }
+  function chipClass(k, v) {
+    if (k === 'gold') return 'gold';
+    if (k === 'stress') return v > 0 ? 'fat' : 'hp';
+    if (k === 'hp') return v > 0 ? 'hp' : 'fat';
+    return v > 0 ? 'up' : 'fat';
+  }
+  function fxLabel(k, v) {
+    var sign = (v > 0 ? '+' : '') + fmt(v);
+    if (k === 'gold') return sign + ' G';
+    if (k === 'fame') return L('명성 ', 'Fame ') + (v > 0 ? '+' : '') + v;
+    return statLabel(k) + ' ' + sign;
+  }
+  function fxChipsHtml(fx) {
+    var h = '', list = fxEntries(fx);
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i][0], v = list[i][1];
+      h += '<span class="' + chipClass(k, v) + '">' + esc(fxLabel(k, v)) + '</span>';
+    }
+    return h;
+  }
+  function riseChipsHtml(fx) {
+    var h = '', list = fxEntries(fx).slice(0, 4);
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i][0], v = list[i][1];
+      var ar = v > 0 ? '▲' : '▼';
+      h += '<span class="r-' + chipClass(k, v) + '"><i>' + ar + '</i>' + esc(fxLabel(k, v)) + '</span>';
+    }
+    return h;
+  }
   function tierStamp(t) {
     if (!t || !t.tierName) return '';
-    return '<div class="sc-stamp ' + (t.tierCls || 'good') + '">' + t.tierName + '</div>';
+    return '<div class="sc-stamp ' + (t.tierCls || 'good') + ' pop" id="scStamp">' + esc(t.tierName) +
+      '<small>' + esc((t.item ? t.item.n : '') + (t.levelName ? ' · ' + t.levelName : '')) + '</small></div>';
+  }
+  function nextLabel() {
+    if (res && res.nextLabel) return res.nextLabel;
+    var S = RG.S; if (!S) return '';
+    var nx = slotIdxNow() + 1;
+    if (nx > 2) return L('월말 정산', 'Month-end');
+    var sp = RG.planGet ? RG.planGet(nx) : null;
+    var it = null;
+    try { it = (sp && RG.planItem) ? RG.planItem(sp) : null; } catch (e) {}
+    var slots = RG.SLOTS || ['상순', '중순', '하순'];
+    return (slots[nx] || '') + (it ? ' · ' + it.n : '');
+  }
+  function kindKicker(r) {
+    if (!r) return '';
+    if (r.kind === 'class') return r.levelName || L('수업', 'Class');
+    if (r.kind === 'job') return L('알바', 'Job');
+    if (r.kind === 'event') return L('축제', 'Festival');
+    if (r.kind === 'rest') return L('휴식', 'Rest');
+    if (r.kind === 'audience') return L('알현', 'Court');
+    return '';
   }
 
-  function fxChips(fx) {
-    var h = '';
-    for (var k in fx) {
-      if (!fx[k]) continue;
-      var cls = k === 'gold' ? 'gold' : (fx[k] > 0 ? (k === 'stress' ? 'down' : 'up') : 'down');
-      var label = k === 'gold' ? (fx[k] > 0 ? '+' : '') + RG.fmt(fx[k]) + ' G'
-        : k === 'fame' ? '명성 ' + (fx[k] > 0 ? '+' : '') + fx[k]
-          : (RG.LABEL[k] || k) + ' ' + (fx[k] > 0 ? '+' : '') + fx[k];
-      h += '<span class="' + cls + '">' + label + '</span>';
-    }
-    return h;
-  }
-
+  /* ---------------- 하단 패널 ---------------- */
   function paint() {
     var S = RG.S;
     if (!res || !S) return;
@@ -25081,45 +25345,51 @@ window.RG_EN_DICT = {
     var html = '';
     if (beat === 0) {
       html = '<div class="sc-beat">' +
-        '<p class="sc-line">' + RG.esc(res.line) + '</p>' +
-        (res.gradeLine ? '<p class="sc-sub">' + RG.esc(res.gradeLine) + '</p>' : '') +
+        '<p class="sc-line"><span class="nm">' + esc(res.item.n + ' · ' + (res.tierName || '')) + '</span>' + esc(res.line) + '</p>' +
+        (res.gradeLine ? '<p class="sc-sub">' + esc(res.gradeLine) + '</p>' : '') +
         '</div>';
     } else if (beat === 1) {
       var rival = '';
       if (res.kind === 'event' && res.rival) {
         rival = '<div class="sc-rival">' +
-          '<img src="' + RG.A(res.rival.img || 'rival.webp') + '" alt="라이벌">' +
-          '<div><b>라이벌 · ' + RG.esc(res.rival.n || '') + '</b><span>' + RG.fmt(res.rival.score) + '점</span></div>' +
+          '<img src="' + A(res.rival.img || 'rival.webp') + '" alt="">' +
+          '<div><b>' + (isEn() ? 'Rival · ' : '라이벌 · ') + esc(res.rival.n || '') + '</b><span>' + fmt(res.rival.score) + (isEn() ? ' pts' : '점') + '</span></div>' +
           '</div>';
       }
-      html = '<div class="sc-beat">' + tierStamp(res) + rival +
-        '<p class="sc-line">' + RG.esc(res.reactLine) + '</p>' +
-        (res.kind === 'job' && res.pay ? '<p class="sc-sub">오늘의 급여 ' + RG.fmt(res.pay) + 'G</p>' : '') +
-        (res.kind === 'event' ? '<p class="sc-sub">내 점수 ' + RG.fmt(res.score || 0) + '점 · 기준 ' + RG.fmt(res.need || 0) + '점</p>' : '') +
+      html = '<div class="sc-beat">' + rival +
+        '<p class="sc-line"><span class="nm">' + esc(res.item.n + ' · ' + (res.tierName || '')) + '</span>' + esc(res.reactLine) + '</p>' +
+        (res.kind === 'job' && res.pay ? '<p class="sc-sub">' + L('오늘의 급여 ', 'Today\'s pay ') + fmt(res.pay) + 'G</p>' : '') +
+        (res.kind === 'event' ? '<p class="sc-sub">' + L('내 점수 ', 'My score ') + fmt(res.score || 0) + (isEn() ? ' · target ' : '점 · 기준 ') + fmt(res.need || 0) + (isEn() ? '' : '점') + '</p>' : '') +
         '</div>';
     } else {
-      var tail;
-      if (res.kind === 'class') tail = '숙련 ' + (RG.classCntOf(res.item.id) + 1) + '회 · ' + (RG.classNextOf(res.item.id) ? '다음 단계까지 ' + Math.max(0, RG.classNextOf(res.item.id).need - 1) + '회' : '최고 단계');
-      else if (res.kind === 'job') tail = '일솜씨 ' + '★'.repeat(RG.jobRepOf(res.item.id)) + '☆'.repeat(5 - RG.jobRepOf(res.item.id));
-      else if (res.kind === 'audience') tail = '알현이 끝나고, 이름이 조금 더 알려졌습니다.';
-      else if (res.kind === 'event') tail = (res.rank === 1 ? '왕국이 그녀의 이름을 기억합니다.' : (res.rank === 2 ? '다음 무대가 기다립니다.' : '다시 이를 갑니다.'));
-      else tail = '피로가 조금 풀렸습니다.';
+      var tail, prog = '';
+      if (res.kind === 'class') {
+        var cnt = RG.classCntOf(res.item.id) + 1;
+        var nx = RG.classNextOf ? RG.classNextOf(res.item.id) : null;
+        prog = L('숙련 ', 'Practice ') + '<b>' + cnt + (isEn() ? '' : '회') + '</b>' + (nx ? L(' · 다음 단계까지 ', ' · next in ') + '<b>' + Math.max(0, nx.need - 1) + (isEn() ? '' : '회') + '</b>' : L(' · 최고 단계', ' · max'));
+        tail = '';
+      } else if (res.kind === 'job') {
+        var rep = RG.jobRepOf(res.item.id);
+        prog = L('일솜씨 ', 'Skill ') + '★'.repeat(rep) + '☆'.repeat(5 - rep);
+      } else if (res.kind === 'audience') { tail = L('알현이 끝나고, 이름이 조금 더 알려졌습니다.', 'The audience ends — her name travels a little farther.'); }
+      else if (res.kind === 'event') { tail = res.rank === 1 ? L('왕국이 그녀의 이름을 기억합니다.', 'The kingdom remembers her name.') : (res.rank === 2 ? L('다음 무대가 기다립니다.', 'Another stage awaits.') : L('다시 이를 갑니다.', 'She steels herself again.')); }
+      else if (res.kind === 'rest') tail = L('피로가 조금 풀렸습니다.', 'The fatigue eases a little.');
+      var nl = nextLabel();
       html = '<div class="sc-beat">' +
-        '<p class="sc-sub" style="margin:0 0 6px">' + RG.esc(res.item.n) + ' · ' + (res.tierName || '') + '</p>' +
-        '<div class="sc-fx">' + fxChips(res.fx) + '</div>' +
-        '<p class="sc-sub" style="margin-top:10px">' + tail + '</p>' +
-        (res.nextLabel ? '<p class="sc-next">다음 · <b>' + RG.esc(res.nextLabel) + '</b></p>' : '') +
-        '</div>';
+        '<div class="sc-fx">' + fxChipsHtml(res.fx) + '</div>' +
+        (tail ? '<p class="sc-sub">' + esc(tail) + '</p>' : '') +
+        '<div class="sc-meta">' +
+        (prog ? '<span class="sc-prog">' + prog + '</span>' : '<span class="sc-prog">' + esc(res.item.n) + (res.tierName ? ' · ' + esc(res.tierName) : '') + '</span>') +
+        (nl ? '<span class="sc-next">' + L('다음 · ', 'Next · ') + '<b>' + esc(nl) + '</b></span>' : '') +
+        '</div></div>';
     }
     panel.innerHTML = html;
 
     var tap = $('scTap');
     if (tap) {
       tap.classList.toggle('hide', beat >= 2);
-      tap.innerHTML = beat >= 2 ? '' : '화면을 눌러 계속 <b>▶</b> · 오른쪽 위 버튼으로 장면 건너뛰기';
+      tap.innerHTML = beat >= 2 ? '' : L('화면을 눌러 계속 <b>▶</b> · 오른쪽 위 버튼으로 장면 건너뛰기', 'Tap to continue <b>▶</b> · skip at top right');
     }
-    var sm = $('scMonth');
-    if (sm) sm.innerHTML = monthStrip();
   }
 
   function paintHead() {
@@ -25127,62 +25397,60 @@ window.RG_EN_DICT = {
     if (!res || !S) return;
     var kicker = $('scKicker');
     if (kicker) {
-      kicker.innerHTML = res.item.ico + ' ' + RG.esc(res.item.n) +
-        (res.kind === 'class' ? '<i>' + res.levelName + '</i>' : (res.kind === 'job' ? '<i>알바</i>' : (res.kind === 'event' ? '<i>축제</i>' : '')));
+      kicker.innerHTML = '<span class="ico">' + (res.item.ico || '') + '</span>' + esc(res.item.n) +
+        (kindKicker(res) ? ' <span class="lv">' + esc(kindKicker(res)) + '</span>' : '');
     }
+    var kt = $('scKickTop');
+    if (kt) kt.textContent = L('별빛 왕도 · 월간 스케줄', 'Starlight Capital · Monthly Schedule');
     var date = $('scDate');
-    if (date) date.textContent = '별력 ' + (S.age - 9) + '년 · ' + S.month + '월 ' + RG.SLOTS[S.slot];
-    var bg = $('sceneBg');
-    if (bg) bg.src = sceneImg(res.item);
+    if (date) date.textContent = L('별력 ', 'Year ') + (S.age - 9) + L('년 · ', ' · ') + S.month + L('월 ', ' ') + (RG.SLOTS ? RG.SLOTS[S.slot] : '');
+    var sea = $('scSeason');
+    if (sea) { try { sea.textContent = isEn() ? ({ winter: '❄ Winter', spring: '🌸 Spring', summer: '☀ Summer', autumn: '🍂 Autumn' })[RG.season().key] : RG.season().label; } catch (e) { sea.textContent = ''; } }
     var layer = $('sceneLayer');
-    if (layer && layer.dataset) layer.dataset.season = RG.season().key;
-
-    var src = RG.girlSrc(RG.stageOf(S.age), RG.outfitOf());
-    if (window.RG_ACTOR) RG_ACTOR.setLook(RG.stageOf(S.age), RG.outfitOf());
-    var pf = $('apImg');
-    if (pf) pf.src = src;
-    var av = $('chatAv');
-    if (av) av.src = src;
+    if (layer && layer.dataset) layer.dataset.season = (function () { try { return RG.season().key; } catch (e) { return ''; } })();
+    var bg = $('sceneBg');
+    if (bg) bg.src = sceneUrlFor(res.kind, res.item);
   }
 
-  /* ---------------- the moving stage ---------------- */
+  /* ---------------- 무대 ---------------- */
   function mountStage() {
     actNow = actOf(res);
-    var stage = $('actStage');
-    if (stage && stage.dataset) stage.dataset.act = actNow;
-    if (stage && stage.classList) {
-      stage.classList.remove('react-great', 'react-fail', 'react-good');
-      stage.classList.add('live');
+    var S = RG.S || {};
+    var bg = $('sceneBg'); if (bg) bg.src = sceneUrlFor(res.kind, res.item);
+    var hero = $('scHero');
+    if (hero) hero.src = A(heroSpriteOf(res));
+    var wrap = $('scHeroWrap');
+    if (wrap && wrap.classList) wrap.className = 'sc-hero live';
+    /* 파트너 펫 응원 */
+    var petWrap = $('scPetWrap'), petImg = $('scPet'), cheer = $('scCheer');
+    var hasPet = !!(window.RG_PET && RG_PET.hasPet && RG_PET.hasPet());
+    if (petWrap && petImg && cheer) {
+      if (hasPet) {
+        var pid = RG_PET.petId ? RG_PET.petId() : '';
+        if (pid) {
+          petWrap.hidden = false;
+          petImg.src = A('rv_pet_' + pid + '.webp');
+          cheer.hidden = false;
+          cheer.innerHTML = '<span>✨</span> <b>' + esc((S.name || '세라') + L(', 화이팅!', ', cheer up!')) + '</b>';
+        } else { petWrap.hidden = true; cheer.hidden = true; }
+      } else { petWrap.hidden = true; cheer.hidden = true; }
     }
-    var banner = $('actBanner');
-    if (banner) banner.hidden = true;
+    /* 스탯 상승 칩(무대 위) */
+    var rise = $('scRise');
+    if (rise) { rise.innerHTML = riseChipsHtml(res.fx); rise.style.display = ''; }
+    /* 도장 숨김 */
+    var st = $('scStamp'); if (st && st.parentNode) st.parentNode.removeChild(st);
+    var banner = $('actBanner'); if (banner) banner.hidden = true;
     clearFx();
-    setMood(res.kind === 'job' ? 'sweat' : res.kind === 'class' ? 'focus'
-      : res.kind === 'rest' ? 'calm' : res.kind === 'audience' ? 'shy'
-      : res.kind === 'event' ? 'determined' : 'focus');
-    var cv = $('actCanvas');
-    if (cv && window.RG_ACTOR) {
-      RG_ACTOR.mount(cv);
-      RG_ACTOR.play(actNow);
-    }
+    startFx();
   }
 
-  /* the small portrait frame follows her face: 집중 / 기쁨 / 지침 … */
-  function setMood(m) {
-    var label = { focus: '집중', happy: '활짝 웃음', sweat: '힘듦', calm: '미소', pout: '뾰로통', shy: '부끄러움', surprise: '놀람', serious: '집중', determined: '결의', worried: '걱정', sick: '아픔', tired: '피곤함' }[m] || '집중';
-    var chip = $('apMood');
-    if (chip) chip.textContent = label;
-    var box = $('actPortrait');
-    if (box && box.dataset) box.dataset.mood = m;
-    var S = RG.S;
-    var pf = $('apImg');
-    if (pf && S && window.RG_ACTOR && RG_ACTOR.face) {
-      var expr = ({ focus: 'serious', serious: 'serious', happy: 'laugh', calm: 'smile', sweat: 'tired', tired: 'tired', pout: 'pout', shy: 'shy', surprise: 'surprise', determined: 'determined', worried: 'worried', sick: 'sick' })[m] || 'smile';
-      pf.src = RG_ACTOR.face(RG.stageOf(S.age), expr);
-    }
-    if (window.RG_ACTOR && RG_ACTOR.mood) {
-      RG_ACTOR.mood(m === 'happy' ? 'great' : (m === 'sweat' ? 'fail' : null));
-    }
+  function setPetJump() {
+    var pw = $('scPetWrap');
+    if (!pw || pw.hidden || !pw.classList) return;
+    pw.classList.remove('jump');
+    void pw.offsetWidth;
+    pw.classList.add('jump');
   }
 
   function startFx() {
@@ -25203,35 +25471,41 @@ window.RG_EN_DICT = {
       if (playing && tick <= 40) fxTimer = RG.after(620, again);
     });
   }
-
   function stopFx() {
     if (fxTimer && typeof clearTimeout === 'function') clearTimeout(fxTimer);
     fxTimer = null;
   }
 
   function react(tier) {
-    var stage = $('actStage');
-    if (stage && stage.classList) {
-      stage.classList.remove('react-great', 'react-fail', 'react-good');
-      stage.classList.add(tier === 'great' ? 'react-great' : (tier === 'fail' ? 'react-fail' : 'react-good'));
+    /* 도장 (성공/대성공/보통/실패) */
+    var stage = $('scStage');
+    if (stage) {
+      var old = $('scStamp'); if (old && old.parentNode) old.parentNode.removeChild(old);
+      stage.insertAdjacentHTML('beforeend', tierStamp(res));
     }
-    setMood(tier === 'great' ? 'happy' : tier === 'fail' ? 'pout' : tier === 'plain' ? 'sweat' : tier === 'good' ? 'calm' : 'focus');
+    var wrap = $('scHeroWrap');
+    if (wrap && wrap.classList) {
+      wrap.classList.remove('react-great', 'react-fail', 'react-good');
+      wrap.classList.add(tier === 'great' ? 'react-great' : (tier === 'fail' ? 'react-fail' : 'react-good'));
+    }
     if (tier === 'great') {
       burst('confetti');
       spawn('star', 8, 'burst');
+      setPetJump();
       var banner = $('actBanner');
       if (banner) {
-        banner.hidden = false;
-        banner.textContent = (res && res.kind === 'event')
-          ? (res.rank === 1 ? '🏆 우승' : (res.rank === 2 ? '🥈 준우승' : '참가'))
-          : (res && res.tierName ? res.tierName : '대성공');
-        if (banner.classList) { banner.classList.remove('pop'); banner.classList.add('pop'); }
+        if (res && res.kind === 'event') {
+          banner.hidden = false;
+          banner.textContent = (res.rank === 1 ? L('🏆 우승', '🏆 Champion') : (res.rank === 2 ? L('🥈 준우승', '🥈 Runner-up') : L('참가', 'Entered')));
+          if (banner.classList) { banner.classList.remove('pop'); banner.classList.add('pop'); }
+        } else { banner.hidden = true; }
       }
     } else if (tier === 'fail') {
       spawn('sweat', 5, 'burst');
       spawn('dust', 4, 'burst');
     } else {
       spawn('star', 3);
+      setPetJump();
     }
   }
 
@@ -25248,7 +25522,6 @@ window.RG_EN_DICT = {
   /* 반환값: true = 이 플레이어가 cb 를 이어받는다 (game.js 는 false 일 때만 결과 요약으로 넘긴다) */
   function play(r, cb) {
     if (pace() === 'skip') {
-      /* 장면 스킵: 장면을 열지 않고 결과 처리로 바로 간다 (월간 요약은 그대로) */
       var layer0 = $('sceneLayer');
       if (layer0) layer0.hidden = true;
       if (cb) RG.after(30, cb);
@@ -25258,15 +25531,15 @@ window.RG_EN_DICT = {
     var layer = $('sceneLayer');
     if (layer) layer.hidden = false;
     paintHead();
+    paintSlots();
     mountStage();
     paint();
-    if (r.tier === 'great') RG.sfx.fanfare(); else RG.sfx.click();
+    if (r.tier === 'great') { RG.sfx.fanfare(); RG.sfx.ok(); } else RG.sfx.click();
     if (RG.bgmScene) {
       if (r.track || (r.item && r.item.track)) RG.bgmScene(r.track || r.item.track);
       else RG.bgmScene(r.kind === 'job' || r.kind === 'event' ? 'work' : (r.kind === 'rest' ? '' : 'study'));
     }
-    startFx();
-    arm(pace() === 'fast' ? 700 : 2400);
+    arm(pace() === 'fast' ? 620 : 1700);
     return true;
   }
 
@@ -25281,10 +25554,9 @@ window.RG_EN_DICT = {
       if (res.tier === 'great') RG.sfx.ok();
       else if (res.tier === 'fail') RG.sfx.hurt();
       else RG.sfx.click();
-      arm(pace() === 'fast' ? 650 : 2200);
+      arm(pace() === 'fast' ? 560 : 1500);
     } else if (beat === 2 && res.auto) {
-      /* a month run keeps going on its own; a tap still skips ahead */
-      arm(res.auto);
+      arm(Math.min(res.auto, 1500));
     }
   }
 
@@ -25294,7 +25566,6 @@ window.RG_EN_DICT = {
     clear();
     stopFx();
     clearFx();
-    if (window.RG_ACTOR) RG_ACTOR.stop();
     if (RG.bgmScene) RG.bgmScene('');
     var layer = $('sceneLayer');
     if (layer) layer.hidden = true;
@@ -25316,7 +25587,7 @@ window.RG_EN_DICT = {
   }
 
   window.RG_ACT_SCENE = {
-    play: play, next: next, finishNow: finish, actOf: actOf,
+    play: play, next: next, finishNow: finish, actOf: actOf, sceneUrlFor: sceneUrlFor, heroSpriteOf: heroSpriteOf,
     isPlaying: function () { return !!playing; },
     state: function () { return { beat: beat, playing: playing, res: res, act: actNow }; }
   };
@@ -29575,9 +29846,11 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
 <script>
 /* audio.js */
 /* ================= 여왕이 되는 시간 — audio.js =================
-   100% 오리지널 칩튠 BGM + 효과음 (Web Audio 합성 · 추가 용량 없음)
-   - 장면마다 다른 곡: 저택 / 별빛 왕도 / 무사수행 필드 / 동굴 / 보스전 / 수확제
-   - 장면 전환은 짧게 겹쳐 사라지고 새 곡이 올라온다 (이중 재생 없음)
+   100% 오리지널 BGM 19곡(지연 스트리밍 <audio>) + 칩튠 신스 폴백 + 효과음
+   - 기본 8씬(저택·마을·필드·동굴·보스·수확제·밤·승부장) + 5대 마을 6곡 + 던전 분위기별 5곡
+     → assets/a/bgm_*.mp3 를 그 장면이 필요할 때만 내려받아 loop 재생한다(부팅 용량 0).
+   - 파일이 없거나 네트워크가 막히면(오프라인) 기존 Web Audio 칩튠 신스로 조용히 폴백.
+   - 장면 전환은 겹쳐 재생 없이: 이전 스트림을 멈추고 새 스트림이 올라온다.
    - 기존 음소거·볼륨 설정(RG.settings)과 그대로 연동
    ================================================================ */
 (function () {
@@ -29587,7 +29860,92 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   var cur = '', timer = null, step = 0, nextT = 0, lastScene = '', swUntil = 0;
   var SCENES = {};
 
+  /* ---------------- 19곡 스트리밍 BGM ---------------- */
+  var SCENE_FILE = {
+    mansion: 'bgm_mansion.mp3', village: 'bgm_village.mp3', field: 'bgm_field.mp3', cave: 'bgm_cave.mp3',
+    boss: 'bgm_boss.mp3', festival: 'bgm_festival.mp3', night: 'bgm_night.mp3', den: 'bgm_den.mp3',
+    town_byeolbit: 'bgm_town_byeolbit.mp3', town_port: 'bgm_town_port.mp3', town_onsen: 'bgm_town_onsen.mp3',
+    town_desert: 'bgm_town_desert.mp3', town_sky: 'bgm_town_sky.mp3', island: 'bgm_island.mp3',
+    dun_forest: 'bgm_dun_forest.mp3', dun_ruins: 'bgm_dun_ruins.mp3', dun_crystal: 'bgm_dun_crystal.mp3',
+    dun_snow: 'bgm_dun_snow.mp3', dun_volcano: 'bgm_dun_volcano.mp3'
+  };
+  /* 폴백 신스에 붙일 기본 곡(마을/던전) */
+  var SYNTH_ALIAS = {
+    town_byeolbit: 'village', town_port: 'village', town_onsen: 'village', town_desert: 'village', town_sky: 'village', island: 'village',
+    dun_forest: 'field', dun_ruins: 'cave', dun_crystal: 'cave', dun_snow: 'cave', dun_volcano: 'cave'
+  };
+  var streamEl = null, streamKey = '', streamMode = '', streamPending = false, streamFail = {}, streamPlays = 0, streamErrs = 0;
+  function A(n) { try { return window.A ? window.A(n) : ('assets/a/' + n); } catch (e) { return 'assets/a/' + n; } }
+
   function cfg() { try { return window.RG && RG.settings ? RG.settings : {}; } catch (e) { return {}; } }
+  function bgmVol() {
+    var s = cfg();
+    var v = (typeof s.bgm === 'number') ? s.bgm : 0.6;
+    return Math.max(0, Math.min(1, v * 0.72));
+  }
+  function streamStop() {
+    streamPending = false;
+    if (streamEl) { try { streamEl.pause(); } catch (e) {} }
+    streamMode = '';
+  }
+  function streamPlay() {
+    if (!streamEl || !streamKey) return;
+    streamPending = false;
+    try {
+      var p = streamEl.play();
+      streamPlays++;
+      if (p && p.catch) p.catch(function () { if (cur === streamKey) streamPending = true; });
+    } catch (e) { streamPending = true; }
+  }
+  function streamStart(key) {
+    if (!SCENE_FILE[key] || streamFail[key]) return false;
+    try {
+      if (!streamEl) {
+        streamEl = new Audio();
+        streamEl.preload = 'none';
+        streamEl.loop = true;
+        try { streamEl.setAttribute('playsinline', ''); } catch (e0) {}
+        streamEl.addEventListener('error', function () {
+          streamErrs++;
+          var k = streamKey;
+          if (!k) return;
+          streamFail[k] = 1;
+          if (cur === k) {
+            /* 파일이 없거나 네트워크가 막혔다 → 칩튠 신스로 폴백 */
+            streamMode = ''; streamKey = '';
+            startSynth(k);
+          }
+        });
+        streamEl.addEventListener('playing', function () { streamPending = false; });
+      }
+      streamKey = key;
+      streamMode = 'load';
+      try { streamEl.pause(); } catch (e1) {}
+      streamEl.src = A(SCENE_FILE[key]);
+      streamEl.volume = cfg().muted ? 0 : bgmVol();
+      try { streamEl.currentTime = 0; } catch (e2) {}
+      streamPlay();
+      return true;
+    } catch (e) {
+      streamFail[key] = 1; streamKey = ''; streamMode = '';
+      return false;
+    }
+  }
+  function stopSynth(keepCur) {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (ac && bgmGain) {
+      try {
+        var t0 = ac.currentTime;
+        var now0 = bgmGain.gain.value;
+        bgmGain.gain.cancelScheduledValues(t0);
+        bgmGain.gain.setValueAtTime(Math.max(0.0001, now0), t0);
+        bgmGain.gain.linearRampToValueAtTime(0.0001, t0 + 0.25);
+        swUntil = t0 + 0.3;
+      } catch (e) {}
+    }
+    step = 0;
+  }
+
   function resume() {
     /* 안드로이드 크롬·웹뷰는 첫 제스처 전까지 AudioContext 가 suspended 다.
        첫 터치·키 입력마다 조용히 resume() 를 걸어 두고, 실제로 풀렸는지도 상태로 확인한다. */
@@ -29617,8 +29975,16 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   }
   AU.sync = function () {
     var s = cfg();
-    if (!ac) return;
     var muted = !!s.muted;
+    /* 스트리밍 BGM — 음소거·볼륨을 그대로 따른다 */
+    if (streamEl) {
+      try {
+        streamEl.volume = muted ? 0 : bgmVol();
+        if (muted) { if (!streamEl.paused) streamEl.pause(); }
+        else if (cur && streamKey === cur && streamEl.paused) streamPlay();
+      } catch (eS) {}
+    }
+    if (!ac) return;
     var bgmv = (typeof s.bgm === 'number' ? s.bgm : 0.6);
     try {
       master.gain.setTargetAtTime(muted ? 0 : 1, ac.currentTime, 0.05);
@@ -29626,7 +29992,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       /* 전환 램프가 도는 동안에는 건드리지 않는다 — 램프와 setTarget 이 겹치면
          목표 gain 이 0 근처로 끌려 내려가 곡이 무음으로 남는다 */
       if (ac.currentTime >= swUntil) {
-        if (!muted && cur) bgmGain.gain.setTargetAtTime(bgmv * 0.32, ac.currentTime, 0.12);
+        if (streamMode) { bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08); }
+        else if (!muted && cur && SC[cur]) bgmGain.gain.setTargetAtTime(bgmv * 0.32, ac.currentTime, 0.12);
         else if (muted) bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08);
       }
       resume();
@@ -29635,6 +30002,20 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   AU.state = function () { return ac ? ac.state : 'none'; };
   /* 진단·검수용 — 지금 배경음 gain (무음으로 남았는지 확인) */
   AU.gain = function () { try { return bgmGain ? bgmGain.gain.value : 0; } catch (e) { return 0; } };
+  /* 4단계 진단 — 지금 BGM 이 스트림인지 신스인지와 실제 재생 상태 */
+  AU.debug = function () {
+    var src = '';
+    try { src = streamEl && streamEl.src ? String(streamEl.src) : ''; } catch (e) {}
+    return {
+      scene: cur, mode: (streamKey && cur === streamKey) ? (streamEl && !streamEl.paused ? 'stream' : 'stream-pending') : (cur ? 'synth' : 'off'),
+      src: src, paused: streamEl ? !!streamEl.paused : true, volume: streamEl ? streamEl.volume : 0,
+      time: streamEl ? (streamEl.currentTime || 0) : 0, plays: streamPlays, errs: streamErrs,
+      failed: Object.keys(streamFail), fileCount: Object.keys(SCENE_FILE).length
+    };
+  };
+  AU.sceneFile = function (k) { return SCENE_FILE[k] || null; };
+  AU.files = SCENE_FILE;
+  AU.hasStream = function (k) { return !!SCENE_FILE[k] && !streamFail[k]; };
 
   /* ---------------- 기본 발음 ---------------- */
   function voice(freq, t0, dur, type, vol, dest, glide) {
@@ -29709,7 +30090,76 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     petSkill: function () { [784, 988, 1175, 1568].forEach(function (f, i) { voice(f, now() + i * 0.05, 0.18, 'square', 0.045); }); },
     /* 수확제 */
     festScore: function () { voice(660, now(), 0.1, 'triangle', 0.06); voice(990, now() + 0.08, 0.14, 'triangle', 0.05); },
-    festWin: function () { [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { voice(f, now() + i * 0.11, 0.3, 'triangle', 0.06); }); noise(now(), 0.3, 0.03, null, 2600); }
+    festWin: function () {
+      [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { voice(f, now() + i * 0.1, 0.3, 'triangle', 0.062); });
+      voice(1568, now() + 0.62, 0.5, 'triangle', 0.06); voice(1319, now() + 0.62, 0.5, 'triangle', 0.05);
+      noise(now(), 0.22, 0.06, null, 1800); noise(now() + 0.3, 0.5, 0.05, null, 2600);
+    },
+    /* ---------- 4단계 클라이맥스 효과음 레이어 ---------- */
+    /* 패링 CLANG! — 금속성 배음이 부딪히는 날카로운 울림 */
+    clang: function () {
+      var t = now();
+      noise(t, 0.035, 0.10, null, 5200);
+      voice(2480, t, 0.30, 'triangle', 0.085, null, 2080);
+      voice(3720, t, 0.22, 'square', 0.040, null, 3140);
+      voice(4960, t + 0.004, 0.14, 'sine', 0.034);
+      voice(1240, t, 0.18, 'sawtooth', 0.036, null, 980);
+      noise(t + 0.02, 0.22, 0.035, null, 3200);
+    },
+    /* 패링 성공 — CLANG + 반짝이는 반격음 */
+    parry: function () {
+      var t = now();
+      noise(t, 0.035, 0.10, null, 5200);
+      voice(2480, t, 0.30, 'triangle', 0.085, null, 2080);
+      voice(3720, t, 0.22, 'square', 0.040, null, 3140);
+      voice(1240, t, 0.18, 'sawtooth', 0.036, null, 980);
+      voice(1047, t + 0.07, 0.12, 'triangle', 0.06);
+      voice(1568, t + 0.13, 0.18, 'triangle', 0.06);
+    },
+    /* 필살 일격 — 낮게 모았다가 터지는 타격 */
+    finisher: function () {
+      var t = now();
+      voice(160, t, 0.16, 'sawtooth', 0.07, null, 520);
+      noise(t + 0.12, 0.10, 0.11, null, 700);
+      voice(1300, t + 0.12, 0.24, 'square', 0.06, null, 320);
+      voice(2600, t + 0.13, 0.28, 'triangle', 0.05, null, 700);
+      noise(t + 0.2, 0.4, 0.05, null, 2200);
+    },
+    /* 군중 환호 — 필터를 지난 박수·함성이 밀려오는 소리 */
+    cheer: function () {
+      var t = now();
+      for (var i = 0; i < 5; i++) noise(t + i * 0.14, 0.5, 0.032 - i * 0.003, null, 900 + i * 240);
+      noise(t, 1.1, 0.026, null, 420);
+      [523, 659, 784, 1047].forEach(function (f, j) { voice(f, t + j * 0.06, 0.5, 'triangle', 0.034); });
+    },
+    /* 우승 팡파르 — 트럼펫풍 3연음 + 드럼롤 + 환호 */
+    festFanfare: function () {
+      var t = now();
+      function tr(f, at, d, v) { voice(f, t + at, d, 'sawtooth', v || 0.045); voice(f * 2, t + at, d, 'triangle', (v || 0.045) * 0.7); }
+      tr(523, 0.00, 0.16, 0.05); tr(659, 0.00, 0.16, 0.05); tr(784, 0.00, 0.16, 0.05);
+      tr(523, 0.20, 0.14, 0.05); tr(659, 0.20, 0.14, 0.05); tr(784, 0.20, 0.14, 0.05);
+      tr(1047, 0.40, 0.55, 0.058); tr(1319, 0.40, 0.55, 0.045); tr(1568, 0.40, 0.55, 0.040);
+      for (var i = 0; i < 10; i++) noise(t + i * 0.035, 0.05, 0.045, null, 900);
+      noise(t + 0.4, 0.7, 0.05, null, 2400);
+      for (var k = 0; k < 4; k++) noise(t + 0.5 + k * 0.16, 0.5, 0.03, null, 1100 + k * 300);
+    },
+    /* 보스 포효 — 지평선이 울리는 낮은 포효 */
+    bossRoar: function () {
+      var t = now();
+      voice(70, t, 0.9, 'sawtooth', 0.085, null, 42);
+      voice(104, t + 0.05, 0.8, 'square', 0.04, null, 60);
+      noise(t, 0.8, 0.06, null, 180);
+      voice(180, t + 0.3, 0.5, 'sawtooth', 0.04, null, 90);
+    },
+    /* 보스 격파 — 거대한 붕괴음 뒤 승리의 환호 */
+    bossDown: function () {
+      var t = now();
+      noise(t, 0.5, 0.09, null, 160);
+      voice(90, t, 0.7, 'sawtooth', 0.07, null, 40);
+      [392, 523, 659, 784, 1047, 1319].forEach(function (f, i) { voice(f, t + 0.3 + i * 0.1, 0.36, 'triangle', 0.065); });
+      noise(t + 0.9, 0.9, 0.045, null, 2400);
+      noise(t + 1.0, 0.9, 0.03, null, 800);
+    }
   };
   AU.sfx = function (k) {
     if (!ensure()) return;
@@ -29726,7 +30176,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     for (var k in SFX) if (!obj[k]) obj[k] = (function (key) { return function () { AU.sfx(key); }; })(k);
   };
 
-  /* ---------------- 칩튠 BGM ---------------- */
+  /* ---------------- 칩튠 BGM (폴백 · 스트리밍 실패 시) ---------------- */
   var SC = {
     mansion: { bpm: 78, root: 57, wave: 'triangle', vol: 0.10, prog: [[0, 4, 7], [5, 9, 12], [-3, 0, 4], [-5, -1, 2]],
       lead: [12, null, 16, null, 19, null, 16, null, 14, null, 12, null, 11, null, 9, null],
@@ -29755,12 +30205,14 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       lead: [12, null, 15, null, 19, 15, 12, null, 10, null, 12, 15, null, 12, null, 10],
       bass: [0, null, 0, 0, -2, null, -2, null, 0, null, 0, 3, 0, null, 0, null], drum: 1 }
   };
+  for (var _ak in SYNTH_ALIAS) { if (!SC[_ak]) SC[_ak] = SC[SYNTH_ALIAS[_ak]]; }
   SCENES = SC;
-  AU.hasScene = function (k) { return !!SC[k]; };
+  AU.hasScene = function (k) { return !!SCENE_FILE[k] || !!SC[k]; };
 
   function freq(root, semi) { return 440 * Math.pow(2, (root + semi - 69) / 12); }
   function tick() {
     if (!ac || !cur) return;
+    if (streamMode) return;             /* 스트리밍 곡이 돌면 신스는 쉰다 */
     var s = cfg();
     if (s.muted) return;
     var sc = SC[cur];
@@ -29772,14 +30224,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       var i = step % 16;
       var ln = sc.lead[i];
       if (ln != null) {
-        var f = freq(sc.root, ch[ln % 3] + 12 * Math.floor(ln / 12) + (ln % 12) - (ln % 12) % 12 + (ln % 12));
-        /* 단순화: 스케일 인덱스를 코드 톤 위 반음으로 */
-        f = freq(sc.root, (ln % 12) + (ln >= 12 ? 12 : 0));
+        var f = freq(sc.root, (ln % 12) + (ln >= 12 ? 12 : 0));
         voice(f, nextT, spb * 1.6, sc.wave, sc.vol, bgmGain);
         if (sc.echo) voice(f, nextT + spb * 0.5, spb, sc.wave, sc.vol * 0.35, bgmGain);
       }
       var bs = sc.bass[i];
-      if (bs != null) voice(freq(sc.root, bs + ch[0] - ch[0]), nextT, spb * 1.8, 'triangle', sc.vol * 1.15, bgmGain);
+      if (bs != null) voice(freq(sc.root, bs), nextT, spb * 1.8, 'triangle', sc.vol * 1.15, bgmGain);
       if (sc.drum) {
         if (i % 4 === 0) noise(nextT, 0.09, sc.vol * 0.9, bgmGain, 120);
         if (i % 8 === 4) noise(nextT, 0.05, sc.vol * 0.45, bgmGain, 2400);
@@ -29789,9 +30239,36 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       step++;
     }
   }
+  function startSynth(scene) {
+    if (!ensure()) return;
+    var s = cfg();
+    var sc = SC[scene];
+    if (!sc) return;
+    streamStop();
+    streamKey = '';
+    var switching = !!cur && timer != null ? true : false;
+    var prev = 0;
+    try { prev = bgmGain.gain.value; } catch (e) {}
+    step = 0; nextT = ac.currentTime + 0.06;
+    try {
+      var t = ac.currentTime;
+      var vol = Math.max(0.0001, (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32);
+      bgmGain.gain.cancelScheduledValues(t);
+      bgmGain.gain.setValueAtTime(switching ? Math.max(0.0001, prev) : 0.0001, t);
+      if (switching) bgmGain.gain.linearRampToValueAtTime(0.0001, t + 0.3);
+      bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : vol, t + (switching ? 0.85 : 0.7));
+      swUntil = t + (switching ? 1.0 : 0.85);
+    } catch (e) {}
+    resume();
+    if (!timer) timer = setInterval(tick, 120);
+    tick();
+  }
   AU.bgm = function (scene) {
     if (!scene) {
-      /* 끄기 — 지금 크기에서 부드럽게 0 까지 내려간다 (예약값을 먼저 지운다) */
+      /* 끄기 — 스트림 정지 + 신스 크기를 부드럽게 0 까지 내린다 */
+      streamStop();
+      streamKey = '';
+      stopSynth();
       if (ac && bgmGain) {
         try {
           var t0 = ac.currentTime;
@@ -29805,26 +30282,16 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       cur = ''; lastScene = ''; step = 0;
       return;
     }
-    if (!SC[scene]) return;
-    if (!ensure()) return;
-    var s = cfg();
-    if (cur === scene) { if (s.muted) AU.sync(); return; }
-    var switching = !!cur;
-    var prev = 0;
-    try { prev = bgmGain.gain.value; } catch (e) {}
-    cur = scene; step = 0; nextT = ac.currentTime + 0.06; lastScene = scene;
-    try {
-      var t = ac.currentTime;
-      var vol = Math.max(0.0001, (typeof s.bgm === 'number' ? s.bgm : 0.6) * 0.32);
-      bgmGain.gain.cancelScheduledValues(t);
-      bgmGain.gain.setValueAtTime(switching ? Math.max(0.0001, prev) : 0.0001, t);
-      if (switching) bgmGain.gain.linearRampToValueAtTime(0.0001, t + 0.3);
-      bgmGain.gain.linearRampToValueAtTime(s.muted ? 0.0001 : vol, t + (switching ? 0.85 : 0.7));
-      swUntil = t + (switching ? 1.0 : 0.85);
-    } catch (e) {}
-    resume();
-    if (!timer) timer = setInterval(tick, 120);
-    tick();
+    if (!SCENE_FILE[scene] && !SC[scene]) return;
+    if (cur === scene) { if (cfg().muted) AU.sync(); return; }
+    cur = scene; lastScene = scene; step = 0;
+    /* 1) 스트리밍 mp3 (19곡) — 있으면 항상 이걸 먼저 (깡통 소리 방지) */
+    if (SCENE_FILE[scene] && !streamFail[scene]) {
+      stopSynth();
+      if (streamStart(scene)) return;
+    }
+    /* 2) 폴백: 칩튠 신스 */
+    startSynth(scene);
   };
   AU.scene = function () { return cur; };
   AU.stop = function () { AU.bgm(null); };
@@ -29837,15 +30304,26 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   merge();
   setTimeout(merge, 0);
   document.addEventListener('visibilitychange', function () {
-    if (!ac) return;
-    try { if (document.hidden) { bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.1); } else { AU.sync(); } } catch (e) {}
+    try {
+      if (document.hidden) {
+        if (streamEl && streamEl.pause && !streamEl.paused) streamEl.pause();
+        if (ac && bgmGain) bgmGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.1);
+      } else {
+        if (streamEl && cur && streamKey === cur && streamEl.paused && !cfg().muted) streamPlay();
+        AU.sync();
+      }
+    } catch (e) {}
   });
-  /* 첫 제스처에서 AudioContext 를 깨운다 — 곡이 무음으로 남는 모바일 문제의 근원 */
+  /* 첫 제스처에서 AudioContext 와 스트림 재생을 깨운다 — 곡이 무음으로 남는 모바일 문제의 근원 */
   (function armUnlock() {
+    var first = true;
     var go = function () {
       resume();
       setTimeout(resume, 60);
       setTimeout(resume, 300);
+      if (cur && streamKey === cur && streamEl && streamEl.paused && !cfg().muted) streamPlay();
+      if (!first) return;
+      first = false;
       document.removeEventListener('pointerdown', go);
       document.removeEventListener('touchstart', go);
       document.removeEventListener('keydown', go);
@@ -30120,6 +30598,42 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var st = stageOf(p.bond);
     var size = [18, 25, 30][st];
     return { c: canvasFor(p.id, st, size), size: size };
+  }
+  /* ---------------- 4단계 고해상도 16비트 펫 (내 방·월간 스케줄·수확제) ----------------
+     걷기용 56×80 4방향 시트는 마을/던전용으로 그대로 쓰고, 크게 그려지는 곳에서는
+     원본 288×288 시트에서 뽑은 고해상도 스탠딩(rv_pet_<id>.webp)으로 선명하게 그린다. */
+  var HI = {};
+  function hiUri(id) { try { return window.A ? window.A('rv_pet_' + id + '.webp') : ('rv_pet_' + id + '.webp'); } catch (e) { return 'rv_pet_' + id + '.webp'; } }
+  function hiImg(id) {
+    var r = HI[id];
+    if (!r) { r = HI[id] = { img: new Image(), ok: false, err: false }; r.img.onload = function () { r.ok = r.img.naturalWidth > 0; }; r.img.onerror = function () { r.err = true; }; r.img.src = hiUri(id); }
+    return r;
+  }
+  window.RG_PET_HI = hiImg;
+  /* 높이 heightPx 로 종횡비를 지켜 그린다. 이미지가 아직 없으면 false(호출자가 저해상도로 폴백) */
+  function drawBig(ctx, x, yFeet, t, heightPx, moving, flip) {
+    var p = ensure(); if (!p || !p.id) return false;
+    var r = hiImg(p.id);
+    if (!r.ok) return false;
+    var im = r.img;
+    var h = Math.max(10, heightPx || 48);
+    var w = h * (im.naturalWidth / im.naturalHeight);
+    var bob = moving ? Math.round(Math.sin(t / 130) * h * 0.045) : Math.round(Math.sin(t / 620) * h * 0.025);
+    var prev = ctx.imageSmoothingEnabled;
+    try {
+      ctx.imageSmoothingEnabled = true;
+      ctx.fillStyle = 'rgba(0,0,0,0.30)';
+      ctx.beginPath(); ctx.ellipse(x, yFeet - h * 0.03, w * 0.42, h * 0.085, 0, 0, 7); ctx.fill();
+      if (flip) {
+        ctx.save(); ctx.translate(Math.round(x), 0); ctx.scale(-1, 1);
+        ctx.drawImage(im, Math.round(-w / 2), Math.round(yFeet - h + bob), Math.round(w), Math.round(h));
+        ctx.restore();
+      } else {
+        ctx.drawImage(im, Math.round(x - w / 2), Math.round(yFeet - h + bob), Math.round(w), Math.round(h));
+      }
+      ctx.imageSmoothingEnabled = prev;
+      return true;
+    } catch (e) { try { ctx.imageSmoothingEnabled = prev; } catch (e2) {} return false; }
   }
   /* 지도/마을 캔버스 위에 펫을 그린다 — 살짝 떠서 걷는다 */
   function drawFollow(ctx, x, yFeet, t, moving, flip) {
@@ -30511,7 +31025,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     ensure: ensure, pet: pet, stageOf: stageOf, stageName: stageName, bonus: bonus,
     addBond: addBond, pat: pat, feed: feed, hatch: hatch, canPat: canPat, canFeed: canFeed,
     gainEgg: gainEgg, refresh: refresh, openSheet: openSheet,
-    imgUri: imgUri, canvasFor: canvasFor, drawFollow: drawFollow, followSprite: followSprite,
+    imgUri: imgUri, canvasFor: canvasFor, drawFollow: drawFollow, drawBig: drawBig, followSprite: followSprite, hiUri: hiUri,
     critBonus: critBonus, battleTurn: battleTurn, endingLine: endingLine, festivalBonus: festivalBonus,
     hasPet: function () { var p = ensure(); return !!(p && p.id); },
     name: function () { var p = ensure(), d = pet(); return p && p.petName ? p.petName : (d ? d.n : ''); },
@@ -33452,7 +33966,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     M.layer = 'cave';
     M.dir = 'down';
     M.trail = [];
-    try { RG.bgmScene && RG.bgmScene('cave'); } catch (e2) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (M.area && M.area.id ? M.area.id : 'cave')); } catch (e2) { }
     var c = M.maps.cave;
     M.px = c.start.x; M.py = c.start.y;
     M.fx = M.px; M.fy = M.py; M.wx = M.px; M.wy = M.py;
@@ -33467,7 +33981,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     M.layer = 'field';
     M.dir = 'down';
     M.trail = [];
-    try { RG.bgmScene && RG.bgmScene('field'); } catch (e0) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (M.area && M.area.id ? M.area.id : 'forest')); } catch (e0) { }
     var r = M.caveReturn || M.maps.field.start;
     M.px = r.x; M.py = r.y;
     M.fx = M.px; M.fy = M.py; M.wx = M.px; M.wy = M.py;
@@ -34171,7 +34685,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       me: battleStats(), guard: false, charges: 0, log: [], hitFlash: 0, pre: pre
     };
     busyDlg = true;
-    sfx(kind === 'boss' ? 'fanfare' : 'hurt');
+    sfx(kind === 'boss' ? 'bossRoar' : 'hurt');
     try { if (kind === 'boss' || kind === 'elite') RG.bgmScene && RG.bgmScene('boss'); } catch (e3) { }
     if (window.RG_RV2 && RG_RV2.has && RG_RV2.has(M.area.id)) {
       preload(['bg_' + (ARTSET[M.area.id] ? M.area.id : 'forest'), 'hero_stance']);
@@ -34920,7 +35434,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       f.atk = Math.round(f.atk * 1.18);
       b.log = [];
       blog('👑 ' + f.n + ' — 본모습을 드러낸다! 공격이 거세지고 패턴이 바뀐다.');
-      sfx('fanfare'); shakeStage(true); animTo('cast');
+      sfx('bossRoar'); shakeStage(true); animTo('cast');
       updateBattleBars();
     }
   }
@@ -35051,7 +35565,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var b = BATTLE;
     if (!b) return;
     b.phase = 'win';
-    sfx('fanfare');
+    sfx(b.foe && b.foe.boss ? 'bossDown' : 'fanfare');
+    if (b.foe && b.foe.boss) sfx('cheer');
     var f = b.foe;
     var g = 0;
     var bgold = (RG.BOSSES[M.area.id] && RG.BOSSES[M.area.id].gold) || [200, 300];
@@ -35151,7 +35666,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (el) { el.hidden = true; el.innerHTML = ''; }
     if (!M) return;
     if (!win) { finish('lose'); return; }
-    try { RG.bgmScene && RG.bgmScene(M && M.layer === 'cave' ? 'cave' : 'field'); } catch (e4) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (M && M.area && M.area.id ? M.area.id : (M && M.layer === 'cave' ? 'cave' : 'forest'))); } catch (e4) { }
     if (b && b.foe.boss) {
       M.pending = [];
       after(300, function () { if (M && !M.over) finish('clear'); });
@@ -35205,7 +35720,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (layer) resize();
     render();
     updateTent();
-    try { RG.bgmScene && RG.bgmScene(M.layer === 'cave' ? 'cave' : 'field'); } catch (e) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (area && area.id ? area.id : (M.layer === 'cave' ? 'cave' : 'forest'))); } catch (e) { }
     sfx('ok');
     return M;
   }
@@ -35393,6 +35908,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     openCamp: openCamp, campRest: campRest, campSleep: campSleep, campClose: campClose,
     bonus: gearBonus, gear: gearCombat, gearList: GEAR, exp: expState,
     state: function () { return M; },
+    areaId: function () { return M && M.area ? M.area.id : ''; },
     paint: paintGround,
     mask: function (x, y) { var m = cur(); return m ? shapeMask(m, x, y) + ':' + m.tiles[y][x].k : null; },
     art: function (n) { return artImg(n); },
@@ -38246,6 +38762,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       '.in-head b{font:700 16px/1.2 var(--font-title,serif);color:#ffe9bc;letter-spacing:.01em}' +
       '.in-head .in-sub{font-size:11px;color:#b9aed0;margin-left:2px}' +
       '.in-head button{margin-left:auto;padding:7px 12px;border-radius:11px;border:1px solid rgba(255,220,160,.35);background:rgba(255,214,140,.14);color:#ffe9bc;font:600 12px "Pretendard",system-ui,sans-serif;cursor:pointer}' +
+      '.in-chips{display:flex;gap:5px;padding:0 2px}' +
+      '.in-chips span{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 4px 3px;border-radius:9px;font:700 10.5px/1.1 "Pretendard",system-ui,sans-serif;white-space:nowrap;border:1px solid rgba(201,162,83,.3);background:rgba(0,0,0,.28);color:#e9d8b6}' +
+      '.in-chips b{font-size:12px}' +
+      '.in-chips i{font-style:normal;font-weight:600}' +
+      '.in-chips .ic-gold{color:#ffe2a0;border-color:rgba(255,206,110,.45)}' +
+      '.in-chips .ic-heart{color:#ffc0ce;border-color:rgba(240,130,160,.45)}' +
+      '.in-chips .ic-fame{color:#c9d8ff;border-color:rgba(150,180,250,.42)}' +
       '.in-wrap{position:relative;flex:0 1 auto;height:56vh;max-height:56vh;min-height:220px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,220,160,.22);background:#120c18;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}' +
       '.in-wrap canvas{display:block;width:100%;height:100%}' +
       '.in-tip{position:absolute;left:10px;top:8px;padding:5px 9px;border-radius:9px;background:rgba(12,8,18,.6);color:#e9dcc4;font:600 11px "Pretendard",system-ui,sans-serif}' +
@@ -38276,6 +38799,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     el.id = 'inLayer'; el.className = 'in-layer'; el.hidden = true;
     el.innerHTML =
       '<div class="in-head"><b id="inTitle">신전</b><span class="in-sub" id="inSub"></span><button id="inOut">나가기</button></div>' +
+      '<div class="in-chips" id="inChips"><span class="ic-gold">🪙 <b id="inGold">0</b> G</span><span class="ic-heart">♥ <b id="inAff">50</b> <i>친밀도</i></span><span class="ic-fame">★ <b id="inFame">0</b> <i>명성</i></span></div>' +
       '<div class="in-wrap" id="inWrap"><canvas id="inCanvas" width="720" height="900"></canvas><div class="in-tip" id="inTip">가까이 가면 이야기할 수 있어요</div><div class="in-cook" id="inCook" hidden></div></div>' +
       '<div class="in-acts" id="inActs"></div>' +
       '<div class="in-dpad" id="inDpad">' +
@@ -38459,7 +38983,15 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     layer().hidden = false;
     $id('inTitle').textContent = room.n;
     var s = S();
-    $id('inSub').textContent = s ? (s.age + '세 · ' + (s.month) + '월') : '';
+    $id('inSub').textContent = s ? (s.name ? s.name + ' · ' : '') + (s.age + '세 · ' + (s.month) + '월') : '';
+    /* 4단계 — 내 방 상단 칩(소지금·친밀도·명성) */
+    try {
+      if (s) {
+        if ($id('inGold')) $id('inGold').textContent = RG.fmt ? RG.fmt(s.gold || 0) : (s.gold || 0);
+        if ($id('inAff')) $id('inAff').textContent = (s.aff == null ? 50 : s.aff);
+        if ($id('inFame')) $id('inFame').textContent = (s.fame || 0);
+      }
+    } catch (eCh) {}
     /* 방마다 맞는 안내: 내 방은 꾸미기, 사람이 없는 방은 가구 살펴보기 */
     var tipEl = $id('inTip');
     if (tipEl) {
@@ -38478,7 +39010,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         try { RG.save && RG.save(); } catch (e) {}
       }
     } catch (e) {}
-    ST = { room: room, id: rid, bid: bid, px: room.w / 2, py: room.h - 2.6, dir: 'up', face: 1,
+    ST = { room: room, id: rid, bid: bid, px: room.w / 2, py: room.h - 2.6, dir: (rid === 'home' ? 'down' : 'up'), face: 1,
       held: null, moving: false, bob: 0, t: 0, pet: { x: room.w / 2 + 1, y: room.h - 3.6 },
       bg: null, ts: T, ox: 0, oy: 0, nearKey: '', cd: performance.now() + 450, lookObj: null,
       walk: null, asleep: null, sleepInfo: null, bubble: null };
@@ -38826,6 +39358,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
 
   function drawPet(g, x, y, t) {
     if (!window.RG_PET || !RG_PET.hasPet || !RG_PET.hasPet()) return;
+    /* 4단계 — 16비트 내 방(rvScale)에서는 고해상도 스탠딩 펫으로 선명하게 */
+    if (ST.room && ST.room.rvScale && RG_PET.drawBig) {
+      var gb = (window.RG && RG.stageOf) ? RG.stageOf((RG.S && RG.S.age) || 10) : 'child';
+      var gf = gb === 'child' ? 1.5 : (gb === 'teen' ? 1.62 : 1.72);
+      var hpx = (ST.tsDyn || 32) * gf * (ST.room.rvScale || 1) * 0.40;
+      if (RG_PET.drawBig(g, x, y, t, hpx, ST.moving, ST.dir === 'side' && ST.face > 0)) return;
+    }
     RG_PET.drawFollow(g, x, y, t, ST.moving, ST.dir === 'side' && ST.face > 0);
   }
 
@@ -38850,7 +39389,9 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var _fit = Math.max(W / (r.w + 0.2), H / (r.h + 0.2));
     var ts2 = Math.max(28, Math.min(52, Math.round(_fit)));
     /* 그린 배경(내 방)은 방 전체가 한눈에 들어오도록 조금 덜 당긴다 */
-    if (r.bgImg) ts2 = Math.max(24, Math.min(40, Math.round(W / r.w * 1.30)));
+    /* 4단계 — 16비트 내 방(rvFill): 방 배경이 화면을 꽉 채우고 카메라가 가로로 따라간다(목업처럼) */
+    if (r.bgImg && r.rvFill) ts2 = Math.max(28, Math.min(52, Math.round(Math.max(W / (r.w + 0.2), H / (r.h + 0.2)))));
+    else if (r.bgImg) ts2 = Math.max(24, Math.min(40, Math.round(W / r.w * 1.30)));
     var sc = ts2 / T;
     ST.tsDyn = ts2;
     var ox = W / 2 - (ST.px + 0.5) * ts2;
@@ -38949,7 +39490,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (!PROP_TOGGLE[o.k]) return;
       togN++; if (litOf(o)) litN++;
     });
-    var tgtDim = togN ? (0.46 - 0.40 * (litN / togN)) : 0.12;
+    var tgtDim = r.noDim ? 0 : (togN ? (0.46 - 0.40 * (litN / togN)) : 0.12);
     if (ST.dim == null) ST.dim = tgtDim;
     ST.dim += (tgtDim - ST.dim) * 0.18;
     if (ST.dim > 0.004) {
@@ -39812,6 +40353,14 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       } else if (near.kind === 'exit') {
         h += '<button class="main" data-iact="exit">🚪 마을로 나간다</button>';
       }
+    }
+    /* 4단계 — 내 방 기본 단축 버튼(요리·휴식·꾸미기·대화): 가까이 간 대상이 없을 때도 바로 쓸 수 있게 */
+    if (!near && ST.id === 'home') {
+      var enH = (typeof window.LANG === 'string' && window.LANG.indexOf('en') === 0);
+      h += '<button class="main" data-iact="cookhearth">🍳 ' + (enH ? 'Cook' : '요리') + '</button>' +
+        '<button data-iact="rest">🛏️ ' + (enH ? 'Rest' : '휴식') + '</button>' +
+        '<button data-iact="home:edit">🎨 ' + (enH ? 'Decorate' : '꾸미기') + '</button>' +
+        '<button data-iact="talk:butler">💬 ' + (enH ? 'Talk' : '대화') + '</button>';
     }
     /* 우측 상단 '나가기' 하나로 통일 — 하단에 같은 버튼을 또 두지 않는다 */
     box.innerHTML = h;
@@ -43319,7 +43868,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     + '@keyframes fv2-warnpulse{0%{transform:rotate(6deg) scale(1)}100%{transform:rotate(6deg) scale(1.14)}}'
     + '.fv2-warn .bang{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-title,serif);font-weight:900;font-size:20px;line-height:1;color:#fff6e0;background:radial-gradient(circle at 36% 30%,#ff7a5c,#d81e1e 70%);border:2px solid #ffe0a0;box-shadow:0 0 0 2px rgba(120,10,10,.65),0 0 16px rgba(255,60,40,.85),inset 0 2px 0 rgba(255,220,190,.5);text-shadow:0 2px 0 #7a0a0a}'
     + '.fv2-warn .wl{font-family:var(--font-title,serif);font-weight:800;font-size:9px;line-height:1;color:#fff2dd;white-space:nowrap;background:rgba(150,18,18,.92);border:1px solid rgba(255,190,150,.75);border-radius:999px;padding:2px 6px 1px;box-shadow:0 1px 4px rgba(0,0,0,.55),0 0 10px rgba(255,60,40,.5)}'
-    + '.fv2-pet{position:absolute;left:2%;bottom:9.5%;width:13%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 2px rgba(20,10,10,.55)) drop-shadow(0 0 6px rgba(255,230,150,.55))}'
+    + '.fv2-pet{position:absolute;left:2%;bottom:9.5%;width:13%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 3px 2px rgba(20,10,10,.55)) drop-shadow(0 0 6px rgba(255,230,150,.55))}'
     + '.fv2-pet.jump{animation:fv2-petjump .45s ease-out}'
     + '@keyframes fv2-petjump{0%{transform:translateY(0)}40%{transform:translateY(-28%) scale(1.1)}100%{transform:translateY(0)}}'
     + '.fv2-pet-cheer{position:absolute;left:1.2%;bottom:21.5%;z-index:9;display:flex;align-items:center;gap:2px;font-family:var(--font-title,serif);font-weight:800;font-size:9.5px;line-height:1;color:#2a1606;background:linear-gradient(180deg,#fff2b8,#ffc94f);border-radius:999px;padding:3px 6px 2px;box-shadow:0 2px 0 rgba(90,40,10,.75),0 0 10px rgba(255,200,90,.5);white-space:nowrap}'
@@ -43394,7 +43943,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     + '@keyframes fv2-pose{0%{transform:translateX(-50%) scale(1) rotate(0)}35%{transform:translateX(-50%) scale(1.07) rotate(-3deg)}70%{transform:translateX(-50%) scale(1.03) rotate(2deg)}100%{transform:translateX(-50%) scale(1) rotate(0)}}'
     + '.fv2-hero-stage.oops{animation:fv2-oops .4s linear}'
     + '@keyframes fv2-oops{0%,100%{transform:translateX(-50%)}25%{transform:translateX(-54%)}75%{transform:translateX(-46%)}}'
-    + '.fv2-pet2{position:absolute;left:19.5%;bottom:6.5%;width:12.8%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:pixelated;filter:drop-shadow(0 3px 2px rgba(20,10,10,.5)) drop-shadow(0 0 7px rgba(255,230,150,.6))}'
+    + '.fv2-pet2{position:absolute;left:19.5%;bottom:6.5%;width:12.8%;aspect-ratio:1;height:auto;z-index:8;pointer-events:none;image-rendering:auto;filter:drop-shadow(0 3px 2px rgba(20,10,10,.5)) drop-shadow(0 0 7px rgba(255,230,150,.6))}'
     + '.fv2-pet2.jump{animation:fv2-petjump .45s ease-out}'
     + '.fv2-pet2-cheer{position:absolute;left:15.5%;bottom:16.5%;z-index:9;display:flex;align-items:center;gap:2px;font-family:var(--font-title,serif);font-weight:800;font-size:9.5px;line-height:1;color:#2a1606;background:linear-gradient(180deg,#fff2b8,#ffc94f);border-radius:999px;padding:3px 7px 2px;box-shadow:0 2px 0 rgba(90,40,10,.75),0 0 10px rgba(255,200,90,.5);white-space:nowrap}'
     + '.fv2-pet2-cheer::after{content:"";position:absolute;left:12px;bottom:-4px;width:7px;height:7px;transform:rotate(45deg);background:#ffd76a;border-right:1px solid rgba(120,60,10,.25);border-bottom:1px solid rgba(120,60,10,.25)}'
@@ -43541,10 +44090,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     try {
       if (!window.RG_PET || !RG_PET.hasPet()) return null;
       var id = RG_PET.petId(); var p = RG_PET.ensure(); var st = RG_PET.stageOf(p.bond);
-      var uri = RG_PET.imgUri(id, st);
+      /* 4단계 — 수확제 무대에서도 고해상도 16비트 펫(rv_pet_*.webp)으로 선명하게 */
+      var hiUri = (RG_PET.hiUri ? RG_PET.hiUri(id) : '');
+      var uri = hiUri || RG_PET.imgUri(id, st);
       if (!uri) { try { var cv = RG_PET.canvasFor(id, st, 96); if (cv) uri = cv.toDataURL('image/png'); } catch (e1) { } }
       if (!uri) return null;
-      return { uri: uri, nm: RG_PET.name(), st: st, id: id };
+      return { uri: uri, hi: !!hiUri, nm: RG_PET.name(), st: st, id: id };
     } catch (e) { return null; }
   }
   function preload(keys) {
@@ -43872,7 +44423,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
           if (e.flash) { e.flash.className = 'fv2-flash'; void e.flash.offsetWidth; e.flash.classList.add('on'); }
           floatAt(e.stage, 72, 46, '-' + cnt, '#ffe6a8', 23);
           if (e.pet) retrigger(e.pet, 'jump', 470);
-          sfx(perfect ? 'crit' : 'guard');
+          sfx(perfect ? 'parry' : 'guard');
           if (e.foe) retrigger(e.foe, 'recoil', 560);
           d.foeState = 'recoil'; d.idleEnd = impact + 620;
           d.nextAtk = d.idleEnd + 520 + Math.random() * 900;
@@ -43950,7 +44501,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (e.pet) retrigger(e.pet, 'jump', 470);
     floatAt(e.stage, 50, 33, d.pet ? L(d.pet.nm + '와 합동 필살!', 'Joint finisher with ' + d.pet.nm + '!') : L('필살 일격!', 'Finisher Strike!'), '#f0e0ff', 15);
     floatAt(e.stage, 70, 42, '-' + dmg, '#fff2c0', 30);
-    sfx('petSkill'); sfx('crit');
+    sfx('petSkill'); sfx('finisher'); sfx('crit');
     updateDuelBars();
     if (d.foeHp <= 0) { endDuel(true); }
   }
@@ -43967,7 +44518,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var petBonus = (window.RG_PET && RG_PET.festivalBonus) ? RG_PET.festivalBonus() : 0;
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.04 : 0.96));
     if (win) {
-      sfx('festWin');
+      sfx('festWin'); sfx('cheer');
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('hurt');
     showEndOverlay(win, win ? (F.round === 0 ? L('결승 진출!', 'On to the final!') : L('우승이다!', 'Champion!')) : (F.round === 0 ? L('준결승 탈락…', 'Out in the semifinal…') : L('준우승…', 'Runner-up…')));
@@ -44217,7 +44768,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var petBonus = (window.RG_PET && RG_PET.festivalBonus) ? RG_PET.festivalBonus() : 0;
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.03 : 0.97));
     if (win) {
-      sfx('festWin');
+      sfx('festWin'); sfx('cheer');
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('ok');
     showEndOverlay(win, L('심사 합계 ', 'Judges: ') + meT.toFixed(1) + ' : ' + foeT.toFixed(1) + (meT === foeT ? L(' (동점 — 라이벌 우선)', ' (tie — rival wins)') : ''));
@@ -44274,7 +44825,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       close();
       setTimeout(function () { try { cb && cb(out); } catch (e) { } }, 60);
     };
-    sfx(rank === 1 ? 'fanfare' : 'ok');
+    sfx(rank === 1 ? 'festFanfare' : 'ok');
+    if (rank === 1) sfx('cheer');
   }
 
   window.RG_FEST = { run: run, close: close, state: function () { return F; } };
@@ -53284,6 +53836,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (tlog) tlog.textContent = (TOWNS[id] || TOWNS.byeolbit).n + '에 도착했습니다. 마차 정류장에서 다른 마을로 갈 수 있어요.';
     } catch (e2) {}
     try { RG_VILLAGE.showTown(); } catch (e) {}
+    /* 4단계: 마을을 옮기면 그 마을의 16비트 테마 BGM 으로 바꾼다 (rgBgmScene 이 현재 마을 id 로 고른다) */
+    try { if (window.RG && RG.bgmScene) RG.bgmScene((id === 'night') ? 'night' : 'village'); } catch (eBgm) {}
     try { RG.save && RG.save(); } catch (e) {}
   }
   var TOWN_ICO = { byeolbit: '👑 ', port: '⛵ ', onsen: '♨️ ', desert: '🐪 ', sky: '🛩️ ' };
@@ -54150,11 +54704,30 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function copyright() {
     var txt = '© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지';
     var t = document.getElementById('titleLayer');
+    /* 4단계 — 타이틀 저작권은 화면 아래 1줄 고정: 넘치면 들어갈 때까지 글자만 줄인다(언어 전환 때도 다시) */
+    var fitCopy = function () {
+      var d = document.getElementById('titleCopyright');
+      if (!d) return;
+      try {
+        var inner = t.querySelector('.title-inner') || t;
+        var avail = Math.max(240, (inner.clientWidth || window.innerWidth || 393) - 24);
+        var fs = 8.8, lo = 5.2;
+        d.style.fontSize = fs.toFixed(2) + 'px';
+        for (var it = 0; it < 48 && d.scrollWidth > avail && fs > lo; it++) { fs -= 0.15; d.style.fontSize = fs.toFixed(2) + 'px'; }
+      } catch (eFit) {}
+    };
     if (t && !document.getElementById('titleCopyright')) {
       var d = document.createElement('p');
       d.id = 'titleCopyright'; d.className = 'cright'; d.textContent = txt;
       var inner = t.querySelector('.title-inner') || t;
       inner.appendChild(d);
+      fitCopy();
+      try {
+        var mo2 = new MutationObserver(function () { fitCopy(); });
+        mo2.observe(d, { childList: true, characterData: true, subtree: true });
+        window.addEventListener('resize', fitCopy);
+        window.__fitTitleCopy = fitCopy;
+      } catch (eMo) {}
     }
     /* 게임 하단(기록/메뉴 시트 하단)에도 표기 */
     var hook = function () {
@@ -54878,6 +55451,29 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   var JOB_SHORT = { noble: '귀족', knight: '기사단장', mage: '대마법사', merchant: '대상인', drifter: '떠돌이 용병' };
   function jobRoom() { return JOB_ROOM[jobKey()] || JOB_ROOM.noble; }
 
+  /* ================================================================
+     4단계 — 16비트 내 방(통이미지 rv_myroom_bg.webp) 하나로 통합
+     · 1152×864 원화를 1728×1296 으로 선명화한 16비트 방 배경을 그대로 깐다.
+     · 그림 속 가구(벽난로·캐노피 침대·찻상·소파·화장대·서랍장)에 투명 핫스팟을 맞춘다.
+     · 딸·집사 알프레드는 같은 16비트 4방향 시트를 쓰고, 키는 1:1 비율(rvScale 로 확대).
+     ================================================================ */
+  var HOME16 = {
+    w: 14, h: 11, exitX: 7, theme: 'byeolbit', wallY: 3, bgImg: 'rv_myroom_bg.webp', rvScale: 2.35, noDim: 1, rvFill: 1,
+    objs: [
+      { x: 5, y: 4, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+      { x: 4, y: 4, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 },
+      { x: 9, y: 4, k: 'bed', label: '캐노피 침대에 잠깐 눕는다', act: 'rest' },
+      { x: 12, y: 4, k: 'wardrobe', label: '금장 서랍장을 연다', act: 'look', note: '서랍마다 리본이 달려 있다. 어머니가 쓰던 장이다.' },
+      { x: 12, y: 6, k: 'mirror', label: '거울 앞에서 옷매무새를 고른다', act: 'look', note: '금테가 조금 닳았다. 그래도 비추는 얼굴은 또렷하다.' },
+      { x: 3, y: 7, k: 'teatable', label: '응접 찻상에서 차를 마신다', act: 'look', note: '찻잔 두 개가 마주 놓여 있다. 손님이 오면 쓸 자리다.' },
+      { x: 2, y: 6, k: 'cushion', label: '벨벳 소파에 앉는다', act: 'look', note: '앉으면 허리가 곧게 펴진다.' },
+      { x: 4, y: 3, k: 'flowpot', label: '장미 화분을 살핀다', act: 'look', note: '이 방에서 유일하게 손이 가는 식물이다. 물은 집사가 준다.' },
+      { x: 6, y: 3, k: 'desk', label: '아버지의 서류를 정리한다', act: 'news' },
+      { x: 10, y: 3, k: 'harp', label: '하프를 한 곡 퉁긴다', act: 'look', note: '줄이 손끝에서 길게 울린다. 아버지는 이 소리를 듣고 잠이 들었다고 했다.' }
+    ],
+    butler: [11, 8], slots: [[4, 9], [10, 9], [8, 8]]
+  };
+
   /* 내 방 가구 — 직업별 고정 가구 + (방마다 비워 둔 자리에) 내가 들인 가구
      · 출입문 앞 동선(exitX ±1칸, 바닥 맨 아랫줄)은 어떤 가구도 놓지 않는다.
        슬롯이 그 자리로 어긋나 있으면 가까운 안전한 빈 칸으로 비켜 놓는다. */
@@ -54900,7 +55496,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     return null;
   }
   function myRoomObjs() {
-    var h = homeState(), J = jobRoom();
+    var h = homeState(), J = HOME16;
     var out = [];
     var occ = {};
     (J.objs || []).forEach(function (o) {
@@ -54925,26 +55521,18 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   }
   function buildMyRoom(id, name) {
     var h = homeState();
-    var J = jobRoom();
+    var J = HOME16;
     var r = {
       n: name || '내 방', theme: J.theme || 'byeolbit', w: J.w, h: J.h, exitX: J.exitX,
-      floorTiles: (J.floorTiles || ['wood']).slice(), floorPattern: J.floorPattern || 'plain',
-      floorTint: J.floorTint || null, planks: !!J.planks,
-      wallCols: (J.wallCols || []).slice(), wallTile: J.wallTile || 'wood',
-      rug: !!J.rug, rugCol: J.rugCol, rugBox: J.rugBox || null, wallY: J.wallY || 2,
-      decal: J.decal || null, decalAt: J.decalAt || null, decalR: J.decalR || null,
-      wallDecor: (J.wallDecor || []).slice(), lights: (J.lights || []).slice(),
-      motes: J.motes || { n: 12, c: 'rgba(255,244,214,0.5)' },
+      bgImg: J.bgImg, rv: 1, rvFill: J.rvFill || 0, rvScale: J.rvScale, noDim: 1,
+      floorTiles: ['wood'], floorPattern: 'plain', wallCols: ['rgba(46,34,50,0.5)', 'rgba(190,150,110,0.24)'], wallTile: 'wood',
+      wallY: J.wallY || 2, wallDecor: [], lights: [], motes: { n: 12, c: 'rgba(255,244,214,0.5)' },
       objs: myRoomObjs(),
       npcs: [{ k: 'butler', x: J.butler[0], y: J.butler[1], talk: 'butler' }]
     };
-    /* 방 꾸미기로 산 벽지·바닥은 '기본값에서 바꾼 경우에만' 덮어쓴다 —
-       직업별 기본 인테리어(벽·바닥)를 지키면서 꾸미기 기능도 살려 둔다 */
-    if (h.wall && h.wall !== 'warm' && HOME_WALL[h.wall] && r.wallCols.length) r.wallCols[0] = HOME_WALL[h.wall].tint;
-    if (h.floor && h.floor !== 'wood') {
-      var F = HOME_FLOOR[h.floor];
-      if (F && F.img) r.floorTiles = [F.img, r.floorTiles[1] || F.img];
-    }
+    /* 그림 배경 방 — 그림 속 가구가 곧 배치도: 소품은 투명 핫스팟(ghost)만 남긴다 */
+    (r.objs || []).forEach(function (o) { o.ghost = 1; o.hide = 1; });
+    /* 4단계 — 방 꾸미기로 산 벽지·바닥은 16비트 배경 위에는 덧칠하지 않는다(그림 온전성 유지) */
     return r;
   }
   function refreshMyRoom() {
@@ -58702,12 +59290,12 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
     butler: 'butler_sebastian', butler_sebastian: 'butler_sebastian'
   };
   var NPC_NAME = {
-    prince: '왕자', steward: '집사 세바스찬', tailor: '마담', gambler_port: '도박꾼', gambler_onsen: '도박꾼', bard: '음유시인 리아', merchant: '수상한 상인', smith: '대장장이 브람', priest: '사제', nun: '수녀', mage: '마법사 선생',
+    prince: '왕자', steward: '집사 세바스찬', butler2: '', tailor: '마담', gambler_port: '도박꾼', gambler_onsen: '도박꾼', bard: '음유시인 리아', merchant: '수상한 상인', smith: '대장장이 브람', priest: '사제', nun: '수녀', mage: '마법사 선생',
     librarian: '사서', instructor: '기사단 교관', barkeep: '바텐더', informant: '정보상', lea: '레아', kailyn: '카일린', luna: '루나', edel: '에델',
     captain: '선장', keeper: '등대지기', trader: '무역상', fishmonger: '생선장수', marina: '마리나', sailor: '항해사', gull_kid: '항구 아이', fisherman: '어부',
     innkeeper: '여관 주인', bathkeeper: '온천지기', herbalist: '산속 약초상', tealady: '찻집 주인', yuna: '유나', traveler2: '온천 여행자', kid2: '산골 아이',
     zahira: '자히라', desert_merchant: '향신료 상인', desert_keeper: '유적지기', desert_kid: '사막 아이', desert_traveler: '카라반 여행자', gambler_desert: '도박꾼 라시드',
-    sky_keeper: '정거장지기', sky_stargazer: '별지기', gambler_sky: '도박꾼 세베르', sky_kid: '구름 아이', butler: '집사 세바스찬'
+    sky_keeper: '정거장지기', sky_stargazer: '별지기', gambler_sky: '도박꾼 세베르', sky_kid: '구름 아이', butler: '집사 알프레드'
   };
   var NPC_NAME_EN = {
     prince: 'Prince', steward: 'Sebastian', tailor: 'Madame', gambler_port: 'Gambler', gambler_onsen: 'Gambler', bard: 'Ria the Bard', merchant: 'Merchant', smith: 'Bram the Smith', priest: 'Priest', nun: 'Sister', mage: 'Court Mage',
@@ -58715,7 +59303,7 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
     captain: 'Captain', keeper: 'Lighthouse Keeper', trader: 'Trader', fishmonger: 'Fishmonger', marina: 'Marina', sailor: 'Sailor', gull_kid: 'Harbor Kid', fisherman: 'Fisherman',
     innkeeper: 'Innkeeper', bathkeeper: 'Bathkeeper', herbalist: 'Herbalist', tealady: 'Tea Mistress', yuna: 'Yuna', traveler2: 'Traveler', kid2: 'Village Kid',
     zahira: 'Zahira', desert_merchant: 'Spice Merchant', desert_keeper: 'Ruin Keeper', desert_kid: 'Desert Kid', desert_traveler: 'Caravan Traveler', gambler_desert: 'Rashid the Gambler',
-    sky_keeper: 'Dock Master', sky_stargazer: 'Stargazer', gambler_sky: 'Sever the Gambler', sky_kid: 'Cloud Kid', butler: 'Sebastian'
+    sky_keeper: 'Dock Master', sky_stargazer: 'Stargazer', gambler_sky: 'Sever the Gambler', sky_kid: 'Cloud Kid', butler: 'Alfred the Butler'
   };
   function sheetNameFor(kind) { return NPC_SHEET[kind] || null; }
   function girlSheet(stage) { return stage === 'child' ? 'hero_girl' : (stage === 'teen' ? 'hero_youth' : 'hero_teen'); }
@@ -58741,12 +59329,12 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     var tw = ctx.measureText(text).width + size * 0.7;
     if (maxW) tw = Math.min(tw, maxW);
-    var bx = Math.max(tw / 2 + 4, Math.min((maxW ? ctx.canvas.width : 9999) - tw / 2 - 4, x));
+    var bx = Math.max(tw / 2 + 4, Math.min((maxW ? maxW : ctx.canvas.width) - tw / 2 - 4, x));
     ctx.fillStyle = bg || 'rgba(14,8,20,.78)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x - tw / 2, y - size * 0.62, tw, size * 1.24, size * 0.5); ctx.fill(); }
-    else ctx.fillRect(x - tw / 2, y - size * 0.62, tw, size * 1.24);
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24, size * 0.5); ctx.fill(); }
+    else ctx.fillRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24);
     ctx.fillStyle = fg || '#ffe9bc';
-    ctx.fillText(text, x, y + 1);
+    ctx.fillText(text, bx, y + 1);
     ctx.textBaseline = 'alphabetic';
   }
 
@@ -59269,8 +59857,8 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
         if (Math.abs(ddx) + Math.abs(ddy) < 4.2) dir = Math.abs(ddx) > Math.abs(ddy) ? (ddx < 0 ? 3 : 2) : (ddy < 0 ? 1 : 0);
       }
     } catch (e) {}
-    var hpx = ts2 * 1.78;
-    shadow(ctx, x, y, ts2 * 0.95, 0.3);
+    var hpx = ts2 * 1.78 * ((window.RG_IN && RG_IN.state && RG_IN.state() && RG_IN.state().room && RG_IN.state().room.rvScale) || 1);
+    shadow(ctx, x, y, hpx * 0.34, 0.3);
     if (!drawSheet(ctx, sname, dir, gesture, x, y + bob, hpx)) { ctx.fillStyle = '#d9b38c'; ctx.beginPath(); ctx.arc(x, y - hpx * 0.5, hpx * 0.16, 0, 7); ctx.fill(); }
     if (!(window.RG_IN && RG_IN.state && RG_IN.state().cook)) {
       var nm = isEn() ? (NPC_NAME_EN[kind] || NPC_NAME[kind] || kind) : (NPC_NAME[kind] || kind);
@@ -59283,7 +59871,7 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
     var gname = girlSheet(stage);
     var dir = dirIdxOf(ST.dir || 'down', ST.face || 1);
     var fr = walkFrame(t, !!ST.moving);
-    var gh = ts2 * (stage === 'child' ? 1.5 : (stage === 'teen' ? 1.62 : 1.72));
+    var gh = ts2 * (stage === 'child' ? 1.5 : (stage === 'teen' ? 1.62 : 1.72)) * ((ST && ST.room && ST.room.rvScale) || 1);
     var bob = ST.moving ? 0 : Math.sin(t / 800) * 1.1;
     if (!drawSheet(ctx, gname, dir, fr, px, py + bob, gh)) return false;
     return true;

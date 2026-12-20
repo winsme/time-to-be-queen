@@ -278,6 +278,13 @@
       '.in-head b{font:700 16px/1.2 var(--font-title,serif);color:#ffe9bc;letter-spacing:.01em}' +
       '.in-head .in-sub{font-size:11px;color:#b9aed0;margin-left:2px}' +
       '.in-head button{margin-left:auto;padding:7px 12px;border-radius:11px;border:1px solid rgba(255,220,160,.35);background:rgba(255,214,140,.14);color:#ffe9bc;font:600 12px "Pretendard",system-ui,sans-serif;cursor:pointer}' +
+      '.in-chips{display:flex;gap:5px;padding:0 2px}' +
+      '.in-chips span{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 4px 3px;border-radius:9px;font:700 10.5px/1.1 "Pretendard",system-ui,sans-serif;white-space:nowrap;border:1px solid rgba(201,162,83,.3);background:rgba(0,0,0,.28);color:#e9d8b6}' +
+      '.in-chips b{font-size:12px}' +
+      '.in-chips i{font-style:normal;font-weight:600}' +
+      '.in-chips .ic-gold{color:#ffe2a0;border-color:rgba(255,206,110,.45)}' +
+      '.in-chips .ic-heart{color:#ffc0ce;border-color:rgba(240,130,160,.45)}' +
+      '.in-chips .ic-fame{color:#c9d8ff;border-color:rgba(150,180,250,.42)}' +
       '.in-wrap{position:relative;flex:0 1 auto;height:56vh;max-height:56vh;min-height:220px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,220,160,.22);background:#120c18;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}' +
       '.in-wrap canvas{display:block;width:100%;height:100%}' +
       '.in-tip{position:absolute;left:10px;top:8px;padding:5px 9px;border-radius:9px;background:rgba(12,8,18,.6);color:#e9dcc4;font:600 11px "Pretendard",system-ui,sans-serif}' +
@@ -308,6 +315,7 @@
     el.id = 'inLayer'; el.className = 'in-layer'; el.hidden = true;
     el.innerHTML =
       '<div class="in-head"><b id="inTitle">신전</b><span class="in-sub" id="inSub"></span><button id="inOut">나가기</button></div>' +
+      '<div class="in-chips" id="inChips"><span class="ic-gold">🪙 <b id="inGold">0</b> G</span><span class="ic-heart">♥ <b id="inAff">50</b> <i>친밀도</i></span><span class="ic-fame">★ <b id="inFame">0</b> <i>명성</i></span></div>' +
       '<div class="in-wrap" id="inWrap"><canvas id="inCanvas" width="720" height="900"></canvas><div class="in-tip" id="inTip">가까이 가면 이야기할 수 있어요</div><div class="in-cook" id="inCook" hidden></div></div>' +
       '<div class="in-acts" id="inActs"></div>' +
       '<div class="in-dpad" id="inDpad">' +
@@ -491,7 +499,15 @@
     layer().hidden = false;
     $id('inTitle').textContent = room.n;
     var s = S();
-    $id('inSub').textContent = s ? (s.age + '세 · ' + (s.month) + '월') : '';
+    $id('inSub').textContent = s ? (s.name ? s.name + ' · ' : '') + (s.age + '세 · ' + (s.month) + '월') : '';
+    /* 4단계 — 내 방 상단 칩(소지금·친밀도·명성) */
+    try {
+      if (s) {
+        if ($id('inGold')) $id('inGold').textContent = RG.fmt ? RG.fmt(s.gold || 0) : (s.gold || 0);
+        if ($id('inAff')) $id('inAff').textContent = (s.aff == null ? 50 : s.aff);
+        if ($id('inFame')) $id('inFame').textContent = (s.fame || 0);
+      }
+    } catch (eCh) {}
     /* 방마다 맞는 안내: 내 방은 꾸미기, 사람이 없는 방은 가구 살펴보기 */
     var tipEl = $id('inTip');
     if (tipEl) {
@@ -510,7 +526,7 @@
         try { RG.save && RG.save(); } catch (e) {}
       }
     } catch (e) {}
-    ST = { room: room, id: rid, bid: bid, px: room.w / 2, py: room.h - 2.6, dir: 'up', face: 1,
+    ST = { room: room, id: rid, bid: bid, px: room.w / 2, py: room.h - 2.6, dir: (rid === 'home' ? 'down' : 'up'), face: 1,
       held: null, moving: false, bob: 0, t: 0, pet: { x: room.w / 2 + 1, y: room.h - 3.6 },
       bg: null, ts: T, ox: 0, oy: 0, nearKey: '', cd: performance.now() + 450, lookObj: null,
       walk: null, asleep: null, sleepInfo: null, bubble: null };
@@ -858,6 +874,13 @@
 
   function drawPet(g, x, y, t) {
     if (!window.RG_PET || !RG_PET.hasPet || !RG_PET.hasPet()) return;
+    /* 4단계 — 16비트 내 방(rvScale)에서는 고해상도 스탠딩 펫으로 선명하게 */
+    if (ST.room && ST.room.rvScale && RG_PET.drawBig) {
+      var gb = (window.RG && RG.stageOf) ? RG.stageOf((RG.S && RG.S.age) || 10) : 'child';
+      var gf = gb === 'child' ? 1.5 : (gb === 'teen' ? 1.62 : 1.72);
+      var hpx = (ST.tsDyn || 32) * gf * (ST.room.rvScale || 1) * 0.40;
+      if (RG_PET.drawBig(g, x, y, t, hpx, ST.moving, ST.dir === 'side' && ST.face > 0)) return;
+    }
     RG_PET.drawFollow(g, x, y, t, ST.moving, ST.dir === 'side' && ST.face > 0);
   }
 
@@ -882,7 +905,9 @@
     var _fit = Math.max(W / (r.w + 0.2), H / (r.h + 0.2));
     var ts2 = Math.max(28, Math.min(52, Math.round(_fit)));
     /* 그린 배경(내 방)은 방 전체가 한눈에 들어오도록 조금 덜 당긴다 */
-    if (r.bgImg) ts2 = Math.max(24, Math.min(40, Math.round(W / r.w * 1.30)));
+    /* 4단계 — 16비트 내 방(rvFill): 방 배경이 화면을 꽉 채우고 카메라가 가로로 따라간다(목업처럼) */
+    if (r.bgImg && r.rvFill) ts2 = Math.max(28, Math.min(52, Math.round(Math.max(W / (r.w + 0.2), H / (r.h + 0.2)))));
+    else if (r.bgImg) ts2 = Math.max(24, Math.min(40, Math.round(W / r.w * 1.30)));
     var sc = ts2 / T;
     ST.tsDyn = ts2;
     var ox = W / 2 - (ST.px + 0.5) * ts2;
@@ -981,7 +1006,7 @@
       if (!PROP_TOGGLE[o.k]) return;
       togN++; if (litOf(o)) litN++;
     });
-    var tgtDim = togN ? (0.46 - 0.40 * (litN / togN)) : 0.12;
+    var tgtDim = r.noDim ? 0 : (togN ? (0.46 - 0.40 * (litN / togN)) : 0.12);
     if (ST.dim == null) ST.dim = tgtDim;
     ST.dim += (tgtDim - ST.dim) * 0.18;
     if (ST.dim > 0.004) {
@@ -1844,6 +1869,14 @@
       } else if (near.kind === 'exit') {
         h += '<button class="main" data-iact="exit">🚪 마을로 나간다</button>';
       }
+    }
+    /* 4단계 — 내 방 기본 단축 버튼(요리·휴식·꾸미기·대화): 가까이 간 대상이 없을 때도 바로 쓸 수 있게 */
+    if (!near && ST.id === 'home') {
+      var enH = (typeof window.LANG === 'string' && window.LANG.indexOf('en') === 0);
+      h += '<button class="main" data-iact="cookhearth">🍳 ' + (enH ? 'Cook' : '요리') + '</button>' +
+        '<button data-iact="rest">🛏️ ' + (enH ? 'Rest' : '휴식') + '</button>' +
+        '<button data-iact="home:edit">🎨 ' + (enH ? 'Decorate' : '꾸미기') + '</button>' +
+        '<button data-iact="talk:butler">💬 ' + (enH ? 'Talk' : '대화') + '</button>';
     }
     /* 우측 상단 '나가기' 하나로 통일 — 하단에 같은 버튼을 또 두지 않는다 */
     box.innerHTML = h;

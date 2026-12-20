@@ -672,6 +672,29 @@
   var JOB_SHORT = { noble: '귀족', knight: '기사단장', mage: '대마법사', merchant: '대상인', drifter: '떠돌이 용병' };
   function jobRoom() { return JOB_ROOM[jobKey()] || JOB_ROOM.noble; }
 
+  /* ================================================================
+     4단계 — 16비트 내 방(통이미지 rv_myroom_bg.webp) 하나로 통합
+     · 1152×864 원화를 1728×1296 으로 선명화한 16비트 방 배경을 그대로 깐다.
+     · 그림 속 가구(벽난로·캐노피 침대·찻상·소파·화장대·서랍장)에 투명 핫스팟을 맞춘다.
+     · 딸·집사 알프레드는 같은 16비트 4방향 시트를 쓰고, 키는 1:1 비율(rvScale 로 확대).
+     ================================================================ */
+  var HOME16 = {
+    w: 14, h: 11, exitX: 7, theme: 'byeolbit', wallY: 3, bgImg: 'rv_myroom_bg.webp', rvScale: 2.35, noDim: 1, rvFill: 1,
+    objs: [
+      { x: 5, y: 4, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
+      { x: 4, y: 4, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 },
+      { x: 9, y: 4, k: 'bed', label: '캐노피 침대에 잠깐 눕는다', act: 'rest' },
+      { x: 12, y: 4, k: 'wardrobe', label: '금장 서랍장을 연다', act: 'look', note: '서랍마다 리본이 달려 있다. 어머니가 쓰던 장이다.' },
+      { x: 12, y: 6, k: 'mirror', label: '거울 앞에서 옷매무새를 고른다', act: 'look', note: '금테가 조금 닳았다. 그래도 비추는 얼굴은 또렷하다.' },
+      { x: 3, y: 7, k: 'teatable', label: '응접 찻상에서 차를 마신다', act: 'look', note: '찻잔 두 개가 마주 놓여 있다. 손님이 오면 쓸 자리다.' },
+      { x: 2, y: 6, k: 'cushion', label: '벨벳 소파에 앉는다', act: 'look', note: '앉으면 허리가 곧게 펴진다.' },
+      { x: 4, y: 3, k: 'flowpot', label: '장미 화분을 살핀다', act: 'look', note: '이 방에서 유일하게 손이 가는 식물이다. 물은 집사가 준다.' },
+      { x: 6, y: 3, k: 'desk', label: '아버지의 서류를 정리한다', act: 'news' },
+      { x: 10, y: 3, k: 'harp', label: '하프를 한 곡 퉁긴다', act: 'look', note: '줄이 손끝에서 길게 울린다. 아버지는 이 소리를 듣고 잠이 들었다고 했다.' }
+    ],
+    butler: [11, 8], slots: [[4, 9], [10, 9], [8, 8]]
+  };
+
   /* 내 방 가구 — 직업별 고정 가구 + (방마다 비워 둔 자리에) 내가 들인 가구
      · 출입문 앞 동선(exitX ±1칸, 바닥 맨 아랫줄)은 어떤 가구도 놓지 않는다.
        슬롯이 그 자리로 어긋나 있으면 가까운 안전한 빈 칸으로 비켜 놓는다. */
@@ -694,7 +717,7 @@
     return null;
   }
   function myRoomObjs() {
-    var h = homeState(), J = jobRoom();
+    var h = homeState(), J = HOME16;
     var out = [];
     var occ = {};
     (J.objs || []).forEach(function (o) {
@@ -719,26 +742,18 @@
   }
   function buildMyRoom(id, name) {
     var h = homeState();
-    var J = jobRoom();
+    var J = HOME16;
     var r = {
       n: name || '내 방', theme: J.theme || 'byeolbit', w: J.w, h: J.h, exitX: J.exitX,
-      floorTiles: (J.floorTiles || ['wood']).slice(), floorPattern: J.floorPattern || 'plain',
-      floorTint: J.floorTint || null, planks: !!J.planks,
-      wallCols: (J.wallCols || []).slice(), wallTile: J.wallTile || 'wood',
-      rug: !!J.rug, rugCol: J.rugCol, rugBox: J.rugBox || null, wallY: J.wallY || 2,
-      decal: J.decal || null, decalAt: J.decalAt || null, decalR: J.decalR || null,
-      wallDecor: (J.wallDecor || []).slice(), lights: (J.lights || []).slice(),
-      motes: J.motes || { n: 12, c: 'rgba(255,244,214,0.5)' },
+      bgImg: J.bgImg, rv: 1, rvFill: J.rvFill || 0, rvScale: J.rvScale, noDim: 1,
+      floorTiles: ['wood'], floorPattern: 'plain', wallCols: ['rgba(46,34,50,0.5)', 'rgba(190,150,110,0.24)'], wallTile: 'wood',
+      wallY: J.wallY || 2, wallDecor: [], lights: [], motes: { n: 12, c: 'rgba(255,244,214,0.5)' },
       objs: myRoomObjs(),
       npcs: [{ k: 'butler', x: J.butler[0], y: J.butler[1], talk: 'butler' }]
     };
-    /* 방 꾸미기로 산 벽지·바닥은 '기본값에서 바꾼 경우에만' 덮어쓴다 —
-       직업별 기본 인테리어(벽·바닥)를 지키면서 꾸미기 기능도 살려 둔다 */
-    if (h.wall && h.wall !== 'warm' && HOME_WALL[h.wall] && r.wallCols.length) r.wallCols[0] = HOME_WALL[h.wall].tint;
-    if (h.floor && h.floor !== 'wood') {
-      var F = HOME_FLOOR[h.floor];
-      if (F && F.img) r.floorTiles = [F.img, r.floorTiles[1] || F.img];
-    }
+    /* 그림 배경 방 — 그림 속 가구가 곧 배치도: 소품은 투명 핫스팟(ghost)만 남긴다 */
+    (r.objs || []).forEach(function (o) { o.ghost = 1; o.hide = 1; });
+    /* 4단계 — 방 꾸미기로 산 벽지·바닥은 16비트 배경 위에는 덧칠하지 않는다(그림 온전성 유지) */
     return r;
   }
   function refreshMyRoom() {

@@ -464,6 +464,8 @@
       if (tlog) tlog.textContent = (TOWNS[id] || TOWNS.byeolbit).n + '에 도착했습니다. 마차 정류장에서 다른 마을로 갈 수 있어요.';
     } catch (e2) {}
     try { RG_VILLAGE.showTown(); } catch (e) {}
+    /* 4단계: 마을을 옮기면 그 마을의 16비트 테마 BGM 으로 바꾼다 (rgBgmScene 이 현재 마을 id 로 고른다) */
+    try { if (window.RG && RG.bgmScene) RG.bgmScene((id === 'night') ? 'night' : 'village'); } catch (eBgm) {}
     try { RG.save && RG.save(); } catch (e) {}
   }
   var TOWN_ICO = { byeolbit: '👑 ', port: '⛵ ', onsen: '♨️ ', desert: '🐪 ', sky: '🛩️ ' };
@@ -1330,11 +1332,30 @@
   function copyright() {
     var txt = '© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지';
     var t = document.getElementById('titleLayer');
+    /* 4단계 — 타이틀 저작권은 화면 아래 1줄 고정: 넘치면 들어갈 때까지 글자만 줄인다(언어 전환 때도 다시) */
+    var fitCopy = function () {
+      var d = document.getElementById('titleCopyright');
+      if (!d) return;
+      try {
+        var inner = t.querySelector('.title-inner') || t;
+        var avail = Math.max(240, (inner.clientWidth || window.innerWidth || 393) - 24);
+        var fs = 8.8, lo = 5.2;
+        d.style.fontSize = fs.toFixed(2) + 'px';
+        for (var it = 0; it < 48 && d.scrollWidth > avail && fs > lo; it++) { fs -= 0.15; d.style.fontSize = fs.toFixed(2) + 'px'; }
+      } catch (eFit) {}
+    };
     if (t && !document.getElementById('titleCopyright')) {
       var d = document.createElement('p');
       d.id = 'titleCopyright'; d.className = 'cright'; d.textContent = txt;
       var inner = t.querySelector('.title-inner') || t;
       inner.appendChild(d);
+      fitCopy();
+      try {
+        var mo2 = new MutationObserver(function () { fitCopy(); });
+        mo2.observe(d, { childList: true, characterData: true, subtree: true });
+        window.addEventListener('resize', fitCopy);
+        window.__fitTitleCopy = fitCopy;
+      } catch (eMo) {}
     }
     /* 게임 하단(기록/메뉴 시트 하단)에도 표기 */
     var hook = function () {

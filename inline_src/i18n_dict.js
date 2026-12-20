@@ -5870,7 +5870,7 @@ window.RG_EN_DICT = {
 "별의 밤":"A Night of Stars",
 "별이 쏟아지는 밤이었다.":"It was a night of pouring stars.",
 "기억":"Memories",
-"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved. Unauthorized copying and commercial redistribution prohibited",
+"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved.",
 "첫 부화의 순간":"The Moment of First Hatching",
 "알이 갈라지고 작은 것이 내 손을 핥았다. 그날 나는 혼자가 아니라는 걸 알았다.":"The egg cracked and something small licked my hand. That day I learned I was not alone.",
 "등대 렌즈를 살핀다":"Examine the lighthouse lens",

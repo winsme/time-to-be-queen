@@ -47,12 +47,12 @@
     butler: 'butler_sebastian', butler_sebastian: 'butler_sebastian'
   };
   var NPC_NAME = {
-    prince: '왕자', steward: '집사 세바스찬', tailor: '마담', gambler_port: '도박꾼', gambler_onsen: '도박꾼', bard: '음유시인 리아', merchant: '수상한 상인', smith: '대장장이 브람', priest: '사제', nun: '수녀', mage: '마법사 선생',
+    prince: '왕자', steward: '집사 세바스찬', butler2: '', tailor: '마담', gambler_port: '도박꾼', gambler_onsen: '도박꾼', bard: '음유시인 리아', merchant: '수상한 상인', smith: '대장장이 브람', priest: '사제', nun: '수녀', mage: '마법사 선생',
     librarian: '사서', instructor: '기사단 교관', barkeep: '바텐더', informant: '정보상', lea: '레아', kailyn: '카일린', luna: '루나', edel: '에델',
     captain: '선장', keeper: '등대지기', trader: '무역상', fishmonger: '생선장수', marina: '마리나', sailor: '항해사', gull_kid: '항구 아이', fisherman: '어부',
     innkeeper: '여관 주인', bathkeeper: '온천지기', herbalist: '산속 약초상', tealady: '찻집 주인', yuna: '유나', traveler2: '온천 여행자', kid2: '산골 아이',
     zahira: '자히라', desert_merchant: '향신료 상인', desert_keeper: '유적지기', desert_kid: '사막 아이', desert_traveler: '카라반 여행자', gambler_desert: '도박꾼 라시드',
-    sky_keeper: '정거장지기', sky_stargazer: '별지기', gambler_sky: '도박꾼 세베르', sky_kid: '구름 아이', butler: '집사 세바스찬'
+    sky_keeper: '정거장지기', sky_stargazer: '별지기', gambler_sky: '도박꾼 세베르', sky_kid: '구름 아이', butler: '집사 알프레드'
   };
   var NPC_NAME_EN = {
     prince: 'Prince', steward: 'Sebastian', tailor: 'Madame', gambler_port: 'Gambler', gambler_onsen: 'Gambler', bard: 'Ria the Bard', merchant: 'Merchant', smith: 'Bram the Smith', priest: 'Priest', nun: 'Sister', mage: 'Court Mage',
@@ -60,7 +60,7 @@
     captain: 'Captain', keeper: 'Lighthouse Keeper', trader: 'Trader', fishmonger: 'Fishmonger', marina: 'Marina', sailor: 'Sailor', gull_kid: 'Harbor Kid', fisherman: 'Fisherman',
     innkeeper: 'Innkeeper', bathkeeper: 'Bathkeeper', herbalist: 'Herbalist', tealady: 'Tea Mistress', yuna: 'Yuna', traveler2: 'Traveler', kid2: 'Village Kid',
     zahira: 'Zahira', desert_merchant: 'Spice Merchant', desert_keeper: 'Ruin Keeper', desert_kid: 'Desert Kid', desert_traveler: 'Caravan Traveler', gambler_desert: 'Rashid the Gambler',
-    sky_keeper: 'Dock Master', sky_stargazer: 'Stargazer', gambler_sky: 'Sever the Gambler', sky_kid: 'Cloud Kid', butler: 'Sebastian'
+    sky_keeper: 'Dock Master', sky_stargazer: 'Stargazer', gambler_sky: 'Sever the Gambler', sky_kid: 'Cloud Kid', butler: 'Alfred the Butler'
   };
   function sheetNameFor(kind) { return NPC_SHEET[kind] || null; }
   function girlSheet(stage) { return stage === 'child' ? 'hero_girl' : (stage === 'teen' ? 'hero_youth' : 'hero_teen'); }
@@ -86,12 +86,12 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     var tw = ctx.measureText(text).width + size * 0.7;
     if (maxW) tw = Math.min(tw, maxW);
-    var bx = Math.max(tw / 2 + 4, Math.min((maxW ? ctx.canvas.width : 9999) - tw / 2 - 4, x));
+    var bx = Math.max(tw / 2 + 4, Math.min((maxW ? maxW : ctx.canvas.width) - tw / 2 - 4, x));
     ctx.fillStyle = bg || 'rgba(14,8,20,.78)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x - tw / 2, y - size * 0.62, tw, size * 1.24, size * 0.5); ctx.fill(); }
-    else ctx.fillRect(x - tw / 2, y - size * 0.62, tw, size * 1.24);
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24, size * 0.5); ctx.fill(); }
+    else ctx.fillRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24);
     ctx.fillStyle = fg || '#ffe9bc';
-    ctx.fillText(text, x, y + 1);
+    ctx.fillText(text, bx, y + 1);
     ctx.textBaseline = 'alphabetic';
   }
 
@@ -614,8 +614,8 @@
         if (Math.abs(ddx) + Math.abs(ddy) < 4.2) dir = Math.abs(ddx) > Math.abs(ddy) ? (ddx < 0 ? 3 : 2) : (ddy < 0 ? 1 : 0);
       }
     } catch (e) {}
-    var hpx = ts2 * 1.78;
-    shadow(ctx, x, y, ts2 * 0.95, 0.3);
+    var hpx = ts2 * 1.78 * ((window.RG_IN && RG_IN.state && RG_IN.state() && RG_IN.state().room && RG_IN.state().room.rvScale) || 1);
+    shadow(ctx, x, y, hpx * 0.34, 0.3);
     if (!drawSheet(ctx, sname, dir, gesture, x, y + bob, hpx)) { ctx.fillStyle = '#d9b38c'; ctx.beginPath(); ctx.arc(x, y - hpx * 0.5, hpx * 0.16, 0, 7); ctx.fill(); }
     if (!(window.RG_IN && RG_IN.state && RG_IN.state().cook)) {
       var nm = isEn() ? (NPC_NAME_EN[kind] || NPC_NAME[kind] || kind) : (NPC_NAME[kind] || kind);
@@ -628,7 +628,7 @@
     var gname = girlSheet(stage);
     var dir = dirIdxOf(ST.dir || 'down', ST.face || 1);
     var fr = walkFrame(t, !!ST.moving);
-    var gh = ts2 * (stage === 'child' ? 1.5 : (stage === 'teen' ? 1.62 : 1.72));
+    var gh = ts2 * (stage === 'child' ? 1.5 : (stage === 'teen' ? 1.62 : 1.72)) * ((ST && ST.room && ST.room.rvScale) || 1);
     var bob = ST.moving ? 0 : Math.sin(t / 800) * 1.1;
     if (!drawSheet(ctx, gname, dir, fr, px, py + bob, gh)) return false;
     return true;

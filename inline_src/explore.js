@@ -2929,7 +2929,7 @@
     M.layer = 'cave';
     M.dir = 'down';
     M.trail = [];
-    try { RG.bgmScene && RG.bgmScene('cave'); } catch (e2) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (M.area && M.area.id ? M.area.id : 'cave')); } catch (e2) { }
     var c = M.maps.cave;
     M.px = c.start.x; M.py = c.start.y;
     M.fx = M.px; M.fy = M.py; M.wx = M.px; M.wy = M.py;
@@ -2944,7 +2944,7 @@
     M.layer = 'field';
     M.dir = 'down';
     M.trail = [];
-    try { RG.bgmScene && RG.bgmScene('field'); } catch (e0) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (M.area && M.area.id ? M.area.id : 'forest')); } catch (e0) { }
     var r = M.caveReturn || M.maps.field.start;
     M.px = r.x; M.py = r.y;
     M.fx = M.px; M.fy = M.py; M.wx = M.px; M.wy = M.py;
@@ -3648,7 +3648,7 @@
       me: battleStats(), guard: false, charges: 0, log: [], hitFlash: 0, pre: pre
     };
     busyDlg = true;
-    sfx(kind === 'boss' ? 'fanfare' : 'hurt');
+    sfx(kind === 'boss' ? 'bossRoar' : 'hurt');
     try { if (kind === 'boss' || kind === 'elite') RG.bgmScene && RG.bgmScene('boss'); } catch (e3) { }
     if (window.RG_RV2 && RG_RV2.has && RG_RV2.has(M.area.id)) {
       preload(['bg_' + (ARTSET[M.area.id] ? M.area.id : 'forest'), 'hero_stance']);
@@ -4397,7 +4397,7 @@
       f.atk = Math.round(f.atk * 1.18);
       b.log = [];
       blog('👑 ' + f.n + ' — 본모습을 드러낸다! 공격이 거세지고 패턴이 바뀐다.');
-      sfx('fanfare'); shakeStage(true); animTo('cast');
+      sfx('bossRoar'); shakeStage(true); animTo('cast');
       updateBattleBars();
     }
   }
@@ -4528,7 +4528,8 @@
     var b = BATTLE;
     if (!b) return;
     b.phase = 'win';
-    sfx('fanfare');
+    sfx(b.foe && b.foe.boss ? 'bossDown' : 'fanfare');
+    if (b.foe && b.foe.boss) sfx('cheer');
     var f = b.foe;
     var g = 0;
     var bgold = (RG.BOSSES[M.area.id] && RG.BOSSES[M.area.id].gold) || [200, 300];
@@ -4628,7 +4629,7 @@
     if (el) { el.hidden = true; el.innerHTML = ''; }
     if (!M) return;
     if (!win) { finish('lose'); return; }
-    try { RG.bgmScene && RG.bgmScene(M && M.layer === 'cave' ? 'cave' : 'field'); } catch (e4) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (M && M.area && M.area.id ? M.area.id : (M && M.layer === 'cave' ? 'cave' : 'forest'))); } catch (e4) { }
     if (b && b.foe.boss) {
       M.pending = [];
       after(300, function () { if (M && !M.over) finish('clear'); });
@@ -4682,7 +4683,7 @@
     if (layer) resize();
     render();
     updateTent();
-    try { RG.bgmScene && RG.bgmScene(M.layer === 'cave' ? 'cave' : 'field'); } catch (e) { }
+    try { RG.bgmScene && RG.bgmScene('dun_' + (area && area.id ? area.id : (M.layer === 'cave' ? 'cave' : 'forest'))); } catch (e) { }
     sfx('ok');
     return M;
   }
@@ -4870,6 +4871,7 @@
     openCamp: openCamp, campRest: campRest, campSleep: campSleep, campClose: campClose,
     bonus: gearBonus, gear: gearCombat, gearList: GEAR, exp: expState,
     state: function () { return M; },
+    areaId: function () { return M && M.area ? M.area.id : ''; },
     paint: paintGround,
     mask: function (x, y) { var m = cur(); return m ? shapeMask(m, x, y) + ':' + m.tiles[y][x].k : null; },
     art: function (n) { return artImg(n); },

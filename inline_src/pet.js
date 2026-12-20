@@ -260,6 +260,42 @@
     var size = [18, 25, 30][st];
     return { c: canvasFor(p.id, st, size), size: size };
   }
+  /* ---------------- 4단계 고해상도 16비트 펫 (내 방·월간 스케줄·수확제) ----------------
+     걷기용 56×80 4방향 시트는 마을/던전용으로 그대로 쓰고, 크게 그려지는 곳에서는
+     원본 288×288 시트에서 뽑은 고해상도 스탠딩(rv_pet_<id>.webp)으로 선명하게 그린다. */
+  var HI = {};
+  function hiUri(id) { try { return window.A ? window.A('rv_pet_' + id + '.webp') : ('rv_pet_' + id + '.webp'); } catch (e) { return 'rv_pet_' + id + '.webp'; } }
+  function hiImg(id) {
+    var r = HI[id];
+    if (!r) { r = HI[id] = { img: new Image(), ok: false, err: false }; r.img.onload = function () { r.ok = r.img.naturalWidth > 0; }; r.img.onerror = function () { r.err = true; }; r.img.src = hiUri(id); }
+    return r;
+  }
+  window.RG_PET_HI = hiImg;
+  /* 높이 heightPx 로 종횡비를 지켜 그린다. 이미지가 아직 없으면 false(호출자가 저해상도로 폴백) */
+  function drawBig(ctx, x, yFeet, t, heightPx, moving, flip) {
+    var p = ensure(); if (!p || !p.id) return false;
+    var r = hiImg(p.id);
+    if (!r.ok) return false;
+    var im = r.img;
+    var h = Math.max(10, heightPx || 48);
+    var w = h * (im.naturalWidth / im.naturalHeight);
+    var bob = moving ? Math.round(Math.sin(t / 130) * h * 0.045) : Math.round(Math.sin(t / 620) * h * 0.025);
+    var prev = ctx.imageSmoothingEnabled;
+    try {
+      ctx.imageSmoothingEnabled = true;
+      ctx.fillStyle = 'rgba(0,0,0,0.30)';
+      ctx.beginPath(); ctx.ellipse(x, yFeet - h * 0.03, w * 0.42, h * 0.085, 0, 0, 7); ctx.fill();
+      if (flip) {
+        ctx.save(); ctx.translate(Math.round(x), 0); ctx.scale(-1, 1);
+        ctx.drawImage(im, Math.round(-w / 2), Math.round(yFeet - h + bob), Math.round(w), Math.round(h));
+        ctx.restore();
+      } else {
+        ctx.drawImage(im, Math.round(x - w / 2), Math.round(yFeet - h + bob), Math.round(w), Math.round(h));
+      }
+      ctx.imageSmoothingEnabled = prev;
+      return true;
+    } catch (e) { try { ctx.imageSmoothingEnabled = prev; } catch (e2) {} return false; }
+  }
   /* 지도/마을 캔버스 위에 펫을 그린다 — 살짝 떠서 걷는다 */
   function drawFollow(ctx, x, yFeet, t, moving, flip) {
     var p = ensure();
@@ -650,7 +686,7 @@
     ensure: ensure, pet: pet, stageOf: stageOf, stageName: stageName, bonus: bonus,
     addBond: addBond, pat: pat, feed: feed, hatch: hatch, canPat: canPat, canFeed: canFeed,
     gainEgg: gainEgg, refresh: refresh, openSheet: openSheet,
-    imgUri: imgUri, canvasFor: canvasFor, drawFollow: drawFollow, followSprite: followSprite,
+    imgUri: imgUri, canvasFor: canvasFor, drawFollow: drawFollow, drawBig: drawBig, followSprite: followSprite, hiUri: hiUri,
     critBonus: critBonus, battleTurn: battleTurn, endingLine: endingLine, festivalBonus: festivalBonus,
     hasPet: function () { var p = ensure(); return !!(p && p.id); },
     name: function () { var p = ensure(), d = pet(); return p && p.petName ? p.petName : (d ? d.n : ''); },

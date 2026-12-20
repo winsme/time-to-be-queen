@@ -318,6 +318,8 @@
   };
   var DIFF_ORDER = ['easy', 'normal', 'hard'];
   var ORIGIN_ORDER = ['noble', 'knight', 'mage', 'merchant', 'drifter'];
+  /* 4단계 — 아빠 5직업 16비트 캐릭터(1단계 제작 rv_spr_father_*.webp) */
+  var ORIGIN_DAD_SPR = { noble: 'byeolbit', knight: 'knight', mage: 'mage', merchant: 'merchant', drifter: 'drifter' };
   var pickedDiff = 'normal', pickedOrigin = 'noble';
 
   function diffDef() { return DIFFS[(S && S.diff) || pickedDiff] || DIFFS.normal; }
@@ -1239,16 +1241,36 @@
   function stopVoice() {
     try { if (voiceEl) { voiceEl.pause(); voiceEl.currentTime = 0; } } catch (e) {}
   }
+  /* 4단계 성우 보이스 — 3연령대(10~12 child / 13~15 teen / 16~18 adult) · 한국어 20키 + 영어 6키 */
+  var VOICE_AGE_OF = { young10: 'child', young12: 'child', teen: 'teen', late: 'adult' };
+  var VOICE_EN_KEYS = { greet: 1, great: 1, birthday: 1, win: 1, festival: 1, ending: 1 };
+  var voiceLast = { file: '', at: 0, ok: true, tries: 0, band: 'young10' };
+  function voiceFileFor(key, band) {
+    var age = VOICE_AGE_OF[band] || 'child';
+    var en = false;
+    try { en = (typeof window.LANG === 'string' && window.LANG.toLowerCase().indexOf('en') === 0); } catch (e0) {}
+    if (en && VOICE_EN_KEYS[key]) return 'voice_en_' + key + '_' + age + '.mp3';
+    return 'voice_' + key + '_' + (band || 'young10') + '.mp3';
+  }
   function speakLine(key, band) {
     if (!VOICE_LINES[key]) key = 'greet';
     if (!VOICE_BANDS[band]) band = 'young10';
     initVoice();
     try {
-      voiceEl.src = A('voice_' + key + '_' + band + '.mp3');
+      var file = voiceFileFor(key, band);
+      voiceLast.file = file; voiceLast.at = Date.now(); voiceLast.tries++; voiceLast.band = band;
+      voiceEl.src = A(file);
       voiceEl.volume = Math.max(0, Math.min(1, settings.voiceVol));
       var pr = voiceEl.play();
-      if (pr && pr.catch) pr.catch(function () {});
+      if (pr && pr.catch) pr.catch(function () { voiceLast.ok = false; });
+      voiceLast.ok = true;
     } catch (e) {}
+  }
+  function voiceDiag() {
+    var b = (typeof voiceBandOf === 'function' && S) ? voiceBandOf() : 'young10';
+    return { file: voiceLast.file, tries: voiceLast.tries, band: b, ageBand: VOICE_AGE_OF[b] || 'child',
+      lang: (typeof window.LANG === 'string' ? window.LANG : 'ko'), muted: !!settings.muted, voice: settings.voice !== false,
+      enKeys: Object.keys(VOICE_EN_KEYS), ageMap: VOICE_AGE_OF };
   }
   function voice(key) {
     if (!S || settings.muted || settings.voice === false) return;
@@ -1363,8 +1385,29 @@
     if (!sceneEl) return;
     try { sceneEl.loop = true; sceneEl.volume = settings.bgm; } catch (e) {}
   }
+  /* 4단계: 5대 마을·비밀섬은 마을별 테마곡, 던전은 분위기별 테마곡(8지역 → 5곡)으로 */
+  var DUN_BGM = { forest: 'dun_forest', temple: 'dun_ruins', cave: 'dun_crystal', desert: 'dun_ruins', dark: 'dun_volcano', snow: 'dun_snow', volcano: 'dun_volcano', sky: 'dun_crystal' };
+  function bgmKeyOf(key) {
+    try {
+      if (key === 'village' && window.RG_TOWN && RG_TOWN.id) {
+        var tid = RG_TOWN.id();
+        if (tid === 'island') return 'island';
+        var f = RG_AUDIO && RG_AUDIO.sceneFile ? RG_AUDIO.sceneFile('town_' + tid) : null;
+        if (f) return 'town_' + tid;
+      }
+      if (key === 'field' || key === 'cave' || (typeof key === 'string' && key.indexOf('dun_') === 0)) {
+        var aid = (window.RG_EXPLORE && RG_EXPLORE.areaId) ? RG_EXPLORE.areaId() : '';
+        if (aid && DUN_BGM[aid]) return DUN_BGM[aid];
+        if (key === 'cave') return 'cave';
+        if (typeof key === 'string' && key.indexOf('dun_') === 0) return 'cave';
+        return 'field';
+      }
+    } catch (e) {}
+    return key;
+  }
   function rgBgmScene(key) {
-    /* 마을·필드·동굴·보스·수확제·밤은 칩튠 엔진이 맡는다 (겹쳐 재생 금지) */
+    /* 마을·필드·동굴·보스·수확제·밤은 공용 BGM 엔진이 맡는다 (겹쳐 재생 금지) */
+    key = bgmKeyOf(key);
     if (window.RG_AUDIO) {
       if (key && RG_AUDIO.hasScene(key)) {
         try { if (sceneEl && sceneEl.pause && !sceneEl.paused) sceneEl.pause(); } catch (e1) {}
@@ -5612,7 +5655,9 @@
       var h = '';
       for (var i = 0; i < ORIGIN_ORDER.length; i++) {
         var o = ORIGINS[ORIGIN_ORDER[i]];
-        h += '<button class="og" data-origin="' + o.id + '"><img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
+        var dkey = ORIGIN_DAD_SPR[o.id] || 'byeolbit';
+        h += '<button class="og" data-origin="' + o.id + '"><span class="og-dad" style="background-image:url(' + A('rv_spr_father_' + dkey + '.webp') + ')" aria-hidden="true"></span>' +
+          '<img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
           '<span class="og-txt"><b>' + o.ico + ' ' + esc(o.n) + '</b><span>' + esc(o.perk) + '</span>' +
           '<span>시작 소지금 <b>' + fmt(startGoldOf(o.id)) + 'G</b>' + (o.id === 'drifter' ? ' · 텐트 1개' : '') + '</span>' +
           '<span>시작 복장 · ' + esc(o.outfitName) + '</span></span></button>';
@@ -5625,6 +5670,14 @@
       }
     }
     var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
+    /* 4단계 — 아빠 5직업 16비트 캐릭터(rv_spr_father_*.webp)를 고른 직업에 맞춰 보여 준다 */
+    try {
+      var dk = ORIGIN_DAD_SPR[og.id] || 'byeolbit';
+      var dadImg = $('introDadImg');
+      if (dadImg) dadImg.style.backgroundImage = 'url(' + A('rv_spr_father_' + dk + '.webp') + ')';
+      var dadTx = $('introDadTx');
+      if (dadTx) dadTx.textContent = (window.LANG === 'en' ? 'Dad · ' : '아빠 · ') + og.n;
+    } catch (eDad) {}
     var art = $('introArtImg');
     if (art) art.src = A('girl_child_' + og.outfit + '.webp');
     /* 상단 소개 문구도 고른 아빠 직업에 맞춘다 (귀족 문구가 고정돼 있으면
@@ -8501,7 +8554,7 @@
     sheetButler: sheetButler, butlerAdvice: butlerAdvice,
     commitActivity: commitActivity, rollActivity: rollActivity, finishActivity: finishActivity,
     LABEL: LABEL, SLOTS: SLOTS, AREAS: AREAS, FOES: FOES, BOSSES: BOSSES, FEST: FEST, DIETS: DIETS,
-    WEAPONS: WEAPONS, SPELLS: SPELLS, RIVALS: RIVALS, DRAMAS: DRAMAS, voice: voice, voicePreview: voicePreview, voiceBandOf: voiceBandOf, stopVoice: stopVoice, currentWeapon: currentWeapon,
+    WEAPONS: WEAPONS, SPELLS: SPELLS, RIVALS: RIVALS, DRAMAS: DRAMAS, voice: voice, voicePreview: voicePreview, voiceBandOf: voiceBandOf, stopVoice: stopVoice, voiceDiag: voiceDiag, currentWeapon: currentWeapon,
     weaponOf: weaponOf, bondOf: bondOf, bondAdd: bondAdd, bondLabel: bondLabel, rivalById: rivalById,
     nightCount: nightCount, clearCount: clearCount, roomBgOf: roomBgOf, doRival: doRival, doDrama: doDrama, dramaTick: dramaTick,
     openDrama: openDrama, sheetDexView: sheetDexView, heroCut: heroCut, showSpells: showSpells, spellOf: spellOf,

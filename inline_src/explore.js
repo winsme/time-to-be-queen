@@ -30,22 +30,22 @@
   /* ================= 지역 설정 =================
      무사수행의 여덟 지역. theme 은 타일·전투 배경의 그림 열쇠다. */
   var REGION = {
-    forest: { theme: 'forest', style: 'grove', mon: ['wolf', 'bandit', 'golem', 'slime', 'goblin'], elite: 'golem', boss: 'stag',
-      cave: { theme: 'forest', name: '뿌리 동굴' }, props: ['tree', 'rock'], accent: '#9fe08a' },
-    temple: { theme: 'temple', style: 'hall', mon: ['golem', 'knight', 'ghost', 'skeleton', 'mage'], elite: 'knight', boss: 'marbleking',
-      cave: { theme: 'temple', name: '봉인 지하묘' }, props: ['pillar', 'rock'], accent: '#cfe4ff' },
-    cave: { theme: 'cave', style: 'maze', mon: ['golem', 'slime', 'ghost', 'skeleton', 'imp'], elite: 'golem', boss: 'crystal',
-      cave: { theme: 'cave', name: '수정굴 가장 깊은 곳' }, props: ['rock', 'crystal'], accent: '#9fd8ff' },
-    desert: { theme: 'desert', style: 'ruins', mon: ['skeleton', 'mage', 'hound', 'knight', 'golem'], elite: 'knight', boss: 'desert',
-      cave: { theme: 'desert', name: '모래 아래 지하묘' }, props: ['pillar', 'rock'], accent: '#ffd08a' },
-    dark: { theme: 'dark', style: 'maze', mon: ['bandit', 'ghost', 'knight', 'imp', 'skeleton'], elite: 'knight', boss: 'darklord',
-      cave: { theme: 'dark', name: '흑요 굴' }, props: ['tree', 'crystal'], accent: '#c78aff' },
-    snow: { theme: 'snow', style: 'switch', mon: ['wolf', 'ghost', 'golem', 'mage', 'skeleton'], elite: 'golem', boss: 'wyrm',
-      cave: { theme: 'snow', name: '서리 동굴' }, props: ['tree', 'crystal'], accent: '#d8f6ff' },
-    volcano: { theme: 'volcano', style: 'crater', mon: ['hound', 'shaman', 'knight', 'imp', 'golem'], elite: 'shaman', boss: 'titan',
-      cave: { theme: 'volcano', name: '용암 동굴' }, props: ['rock', 'crystal'], accent: '#ffb066' },
-    sky: { theme: 'sky', style: 'isle', mon: ['harpy', 'knight', 'ghost', 'mage', 'spirit'], elite: 'harpy', boss: 'seraph',
-      cave: { theme: 'sky', name: '구름 성소' }, props: ['pillar', 'crystal'], accent: '#fff2b0' }
+    forest: { theme: 'forest', style: 'grove', mon: ['moss_wolf', 'forest_bandit', 'vine_golem'], elite: 'vine_golem', boss: 'forest_treant',
+      cave: { theme: 'forest', name: '별빛 동굴 제단' }, props: ['tree', 'rock'], accent: '#9fe08a' },
+    temple: { theme: 'temple', style: 'hall', mon: ['statue_guardian', 'wraith_knight'], elite: 'wraith_knight', boss: 'temple_colossus',
+      cave: { theme: 'temple', name: '봉인 회랑' }, props: ['pillar', 'rock'], accent: '#cfe4ff' },
+    cave: { theme: 'cave', style: 'maze', mon: ['crystal_bat', 'cave_miner'], elite: 'cave_miner', boss: 'cave_queen',
+      cave: { theme: 'cave', name: '지하 호수 동굴' }, props: ['rock', 'crystal'], accent: '#9fd8ff' },
+    desert: { theme: 'desert', style: 'ruins', mon: ['sun_shaman', 'desert_scorpion'], elite: 'desert_scorpion', boss: 'desert_sphinx',
+      cave: { theme: 'desert', name: '파라오 신전' }, props: ['pillar', 'rock'], accent: '#ffd08a' },
+    dark: { theme: 'dark', style: 'maze', mon: ['shadow_hunter', 'dark_imp'], elite: 'dark_imp', boss: 'dark_commander',
+      cave: { theme: 'dark', name: '마왕군 알현실' }, props: ['tree', 'crystal'], accent: '#c78aff' },
+    snow: { theme: 'snow', style: 'switch', mon: ['snow_wolf', 'frost_golem'], elite: 'frost_golem', boss: 'frost_wyrm',
+      cave: { theme: 'snow', name: '빙하 둥지' }, props: ['tree', 'crystal'], accent: '#d8f6ff' },
+    volcano: { theme: 'volcano', style: 'crater', mon: ['magma_demon', 'volcano_salamander'], elite: 'volcano_salamander', boss: 'volcano_lord',
+      cave: { theme: 'volcano', name: '용암 화로' }, props: ['rock', 'crystal'], accent: '#ffb066' },
+    sky: { theme: 'sky', style: 'isle', mon: ['sky_guardian', 'sky_griffin'], elite: 'sky_griffin', boss: 'sky_valkyrie',
+      cave: { theme: 'sky', name: '천공 성전' }, props: ['pillar', 'crystal'], accent: '#fff2b0' }
   };
 
   /* 지역별 몬스터 — 외형(kind)과 이름·스킬을 짝지어 등장시킨다 */
@@ -68,7 +68,17 @@
     golem: 'armor', knight: 'armor', skeleton: 'armor', marbleking: 'armor', titan: 'armor',
     wolf: 'agile', goblin: 'agile', imp: 'agile', harpy: 'agile', bat: 'agile', bandit: 'agile',
     mage: 'caster', shaman: 'caster', ghost: 'caster', spirit: 'caster', darklord: 'caster',
-    hound: 'brute', stag: 'brute', wyrm: 'brute', seraph: 'caster'
+    hound: 'brute', stag: 'brute', wyrm: 'brute', seraph: 'caster',
+    moss_wolf: 'agile', vine_golem: 'armor', forest_bandit: 'agile',
+    statue_guardian: 'armor', wraith_knight: 'caster',
+    crystal_bat: 'agile', cave_miner: 'caster',
+    sun_shaman: 'caster', desert_scorpion: 'brute',
+    shadow_hunter: 'agile', dark_imp: 'caster',
+    snow_wolf: 'agile', frost_golem: 'armor',
+    volcano_salamander: 'agile', magma_demon: 'brute',
+    sky_guardian: 'armor', sky_griffin: 'agile',
+    forest_treant: 'armor', temple_colossus: 'armor', cave_queen: 'caster', desert_sphinx: 'brute',
+    dark_commander: 'brute', frost_wyrm: 'brute', volcano_lord: 'brute', sky_valkyrie: 'caster'
   };
   var TRAIT_INFO = {
     armor: { n: '철벽', hint: '물리 공격을 반감한다 · 마법과 강타가 통한다' },
@@ -111,28 +121,34 @@
   function traitOf(kind) { return TRAIT_INFO[KIND_TRAIT[kind] || 'agile']; }
 
   var FOE_KINDS = {
-    forest: ['wolf', 'bandit', 'golem', 'slime', 'goblin'],
-    temple: ['golem', 'ghost', 'knight', 'skeleton', 'mage'],
-    dark: ['bandit', 'knight', 'ghost', 'imp', 'skeleton'],
-    snow: ['wolf', 'ghost', 'golem', 'mage', 'skeleton'],
-    volcano: ['hound', 'shaman', 'knight', 'imp', 'golem'],
-    sky: ['harpy', 'knight', 'ghost', 'mage', 'spirit']
+    forest: ['moss_wolf', 'forest_bandit', 'vine_golem'],
+    temple: ['statue_guardian', 'wraith_knight'],
+    cave: ['crystal_bat', 'cave_miner'],
+    desert: ['sun_shaman', 'desert_scorpion'],
+    dark: ['shadow_hunter', 'dark_imp'],
+    snow: ['snow_wolf', 'frost_golem'],
+    volcano: ['magma_demon', 'volcano_salamander'],
+    sky: ['sky_guardian', 'sky_griffin']
   };
   var FOE_NAMES = {
-    forest: ['이끼 늑대', '숲의 떠돌이 도적', '덩굴 골렘', '수액 슬라임', '숲 고블린'],
-    temple: ['석상 수호자', '망령 기사', '봉인된 골렘', '봉인된 해골 병사', '신전의 술사'],
-    dark: ['그림자 사냥꾼', '타락한 성기사', '흑염의 마수', '그림자 임프', '흑골 병사'],
-    snow: ['서리 늑대', '얼어붙은 망령', '서릿발 골렘', '눈보라 술사', '얼음 해골'],
-    volcano: ['용암 사냥개', '불탄 주술사', '재의 성기사', '불꽃 임프', '마그마 골렘'],
-    sky: ['하늘의 하피', '구름 수호병', '천공의 기사', '구름 술사', '천공의 정령']
+    forest: ['이끼 늑대', '숲의 떠돌이 도적', '덩굴 골렘'],
+    temple: ['석상 수호자', '망령 기사'],
+    cave: ['수정 박쥐', '수정 망령 광부'],
+    desert: ['태양 주술사', '사막 거대 전갈'],
+    dark: ['그림자 사냥꾼', '심연의 가고일'],
+    snow: ['서리 백랑', '빙하 골렘'],
+    volcano: ['용암 악마', '화염 샐러맨더'],
+    sky: ['천공 가디언', '하늘 그리핀']
   };
   var FOE_SKILL = {
-    forest: ['poison', 'double', 'shield', 'sap', 'double'],
-    temple: ['shield', 'drain', 'shield', 'curse', 'heal'],
-    dark: ['double', 'drain', 'burn', 'sap', 'curse'],
-    snow: ['freeze', 'freeze', 'shield', 'freeze', 'pierce'],
-    volcano: ['burn', 'burn', 'pierce', 'burn', 'shield'],
-    sky: ['double', 'shield', 'pierce', 'heal', 'drain']
+    forest: ['poison', 'double', 'shield'],
+    temple: ['shield', 'curse'],
+    cave: ['double', 'curse'],
+    desert: ['burn', 'poison'],
+    dark: ['double', 'burn'],
+    snow: ['freeze', 'shield'],
+    volcano: ['burn', 'burn'],
+    sky: ['shield', 'double']
   };
   function foeEntry(areaId, i) {
     var id = REGION[areaId] ? areaId : 'forest';
@@ -165,7 +181,9 @@
     { id: 'ac_pendant', n: '현자의 수정 목걸이', slot: 'acc', rar: 1, int: 4, mag: 2, price: 280, desc: '작은 수정구슬이 목에 닿을 때마다 생각이 맑아진다.' },
     { id: 'ac_bloom', n: '별꽃 귀걸이', slot: 'acc', rar: 2, charm: 5, grace: 3, price: 420, desc: '별꽃을 닮은 귀걸이. 고개를 돌릴 때마다 작은 빛이 흔들린다.' },
     { id: 'ac_ember', n: '용암 심장 펜던트', slot: 'acc', rar: 3, str: 4, atk: 3, hp: 6, price: 760, desc: '식지 않는 심장 조각. 심장이 조금 빨리 뛴다.' },
-    { id: 'rl_horn', n: '숲의 뿔피리', slot: 'relic', rar: 2, hp: 10, charm: 2, price: 0, desc: '숲의 큰뿔 사슴의 뿔로 만든 피리. 불면 숲이 조용해진다.' },
+    { id: 'rl_horn', n: '숲의 뿔피리', slot: 'relic', rar: 2, hp: 10, charm: 2, price: 0, desc: '고대 수호수 엘더트의 가지로 만든 피리. 불면 숲이 조용해진다.' },
+    { id: 'rl_crystal', n: '수정 여왕의 왕관', slot: 'relic', rar: 3, int: 5, mag: 3, sense: 3, price: 0, desc: '수정 여왕 크리스탈리아의 왕관에서 떨어져 나온 조각. 차가운 빛이 맥박처럼 깜빡인다.' },
+    { id: 'rl_sun', n: '황금 스핑크스의 태양 부적', slot: 'relic', rar: 3, str: 4, grace: 3, hp: 10, price: 0, desc: '황금 스핑크스의 이마에서 떨어진 태양 원반. 쥐면 손바닥이 따뜻해진다.' },
     { id: 'rl_seal', n: '봉인의 성표', slot: 'relic', rar: 3, grace: 5, sense: 4, def: 2, price: 0, desc: '신전의 봉인을 지키던 성표. 손바닥에 얹으면 따뜻하다.' },
     { id: 'rl_shadow', n: '그림자 인장', slot: 'relic', rar: 3, atk: 4, def: 3, moral: -2, price: 0, desc: '그림자를 한 겹 더 두르는 인장. 대신 마음이 조금 어두워진다.' },
     { id: 'rl_frost', n: '서리 왕관 조각', slot: 'relic', rar: 3, int: 5, grace: 4, mag: 3, price: 0, desc: '설산의 왕관에서 떨어져 나온 조각. 차갑지만 맑다.' },
@@ -177,8 +195,8 @@
   var SLOT_KR = { weapon: '무기', armor: '방어구', acc: '장신구', relic: '유물' };
   var RARAS = ['일반', '고급', '희귀', '영웅', '전설'];
   var RARA_COL = ['#cfc6b6', '#8fe08a', '#7fc8ff', '#d8a4ff', '#ffd166'];
-  var BOSS_RELIC = { forest: 'rl_horn', temple: 'rl_seal', dark: 'rl_shadow', snow: 'rl_frost', volcano: 'rl_grail', sky: 'rl_feather' };
-  var BOSS_TITLE = { forest: '숲의 사냥꾼', temple: '봉인을 푼 자', dark: '그림자를 걷는 자', snow: '서리길의 정복자', volcano: '불꽃을 이긴 자', sky: '하늘을 걷는 자' };
+  var BOSS_RELIC = { forest: 'rl_horn', temple: 'rl_seal', cave: 'rl_crystal', desert: 'rl_sun', dark: 'rl_shadow', snow: 'rl_frost', volcano: 'rl_grail', sky: 'rl_feather' };
+  var BOSS_TITLE = { forest: '숲의 사냥꾼', temple: '봉인을 푼 자', cave: '수정 여왕을 이긴 자', desert: '스핑크스의 수수께끼를 푼 자', dark: '그림자를 걷는 자', snow: '서리길의 정복자', volcano: '불꽃을 이긴 자', sky: '하늘을 걷는 자' };
 
   function expState() {
     var S = RG.S;
@@ -1609,9 +1627,17 @@
     var R = REGION[area.id] || REGION.forest;
     var S = RG.S;
     var stamMax = 60 + Math.round((RG.statView().hp || 0) * 0.12) + Math.round((S.st.sense || 0) * 0.04);
-    var field = buildMap(area, false), cave = buildMap(area, true);
-    markGimmicks(field, area, false);
-    markGimmicks(cave, area, true);
+    var rv2 = !!(window.RG_RV2 && RG_RV2.has && RG_RV2.has(area.id));
+    var field, cave;
+    if (rv2) {
+      var rc = { foeEntry: foeEntry, tier: (AREA_TIER[area.id] || 1), trait: function (k) { return KIND_TRAIT[k] || 'agile'; } };
+      field = RG_RV2.buildMap(area, false, R, rc);
+      cave = RG_RV2.buildMap(area, true, R, rc);
+    } else {
+      field = buildMap(area, false); cave = buildMap(area, true);
+      markGimmicks(field, area, false);
+      markGimmicks(cave, area, true);
+    }
     return {
       area: area, R: R, maps: { field: field, cave: cave }, layer: 'field',
       px: field.start.x, py: field.start.y, wx: field.start.x, wy: field.start.y, fx: field.start.x, fy: field.start.y,
@@ -1900,6 +1926,7 @@
   function paintGround() {
     var m = cur();
     if (!m || !M) return;
+    if (m.rv2 && window.RG_RV2) { RG_RV2.paintGround(M, m); return; }
     var th = themeId();
     var baseK = groundK(th);
     var cv2 = P.make(m.W * T, m.H * T), g = P.fit(cv2.getContext('2d'), false);
@@ -2658,6 +2685,11 @@
       if (p >= 1) { M.moving = false; M.wx = M.px; M.wy = M.py; }
     } else { M.wx = M.px; M.wy = M.py; }
     var m = cur();
+    if (m && m.rv2 && window.RG_RV2) {
+      RG_RV2.draw(M, m, t, dt, { buf: buf, bctx: bctx, ctx: ctx, mini: mini, mctx: mctx });
+      loop();
+      return;
+    }
     var tx = M.wx * T + T / 2 - M.bw / 2;
     var ty = M.wy * T + T / 2 - M.bh / 2;
     tx = clamp(tx, 0, Math.max(0, m.W * T - M.bw));
@@ -3618,9 +3650,14 @@
     busyDlg = true;
     sfx(kind === 'boss' ? 'fanfare' : 'hurt');
     try { if (kind === 'boss' || kind === 'elite') RG.bgmScene && RG.bgmScene('boss'); } catch (e3) { }
-    preload(['bg_' + (ARTSET[M.area.id] ? M.area.id : 'forest')].concat(ARTSET[M.area.id] || []));
-    preload(['prop_tree', 'prop_pine', 'prop_snowpine', 'prop_palm', 'prop_bush', 'prop_rock', 'prop_lavarock', 'prop_crystal', 'prop_obelisk', 'prop_sandstone', 'prop_cactus', 'prop_stump', 'prop_lamp', 'prop_arch', 'prop_stairs', 'prop_chest', 'hero_stance']);
-    preload([foeArtName(foe)].concat(FOE_KINDS[M.area.id] ? FOE_KINDS[M.area.id].map(function (k) { return 'mon_' + k; }) : []));
+    if (window.RG_RV2 && RG_RV2.has && RG_RV2.has(M.area.id)) {
+      preload(['bg_' + (ARTSET[M.area.id] ? M.area.id : 'forest'), 'hero_stance']);
+      RG_RV2.preloadFoe(foe);
+    } else {
+      preload(['bg_' + (ARTSET[M.area.id] ? M.area.id : 'forest')].concat(ARTSET[M.area.id] || []));
+      preload(['prop_tree', 'prop_pine', 'prop_snowpine', 'prop_palm', 'prop_bush', 'prop_rock', 'prop_lavarock', 'prop_crystal', 'prop_obelisk', 'prop_sandstone', 'prop_cactus', 'prop_stump', 'prop_lamp', 'prop_arch', 'prop_stairs', 'prop_chest', 'hero_stance']);
+      preload([foeArtName(foe)].concat(FOE_KINDS[M.area.id] ? FOE_KINDS[M.area.id].map(function (k) { return 'mon_' + k; }) : []));
+    }
     battleInit();
     var L = buildBattleLayer();
     L.hidden = false;
@@ -3650,10 +3687,22 @@
   var FOE_EL = { wolf: 'ice', bandit: 'phys', golem: 'phys', slime: 'ice', goblin: 'phys', ghost: 'dark',
     knight: 'phys', skeleton: 'dark', mage: 'holy', imp: 'dark', hound: 'fire', shaman: 'fire',
     harpy: 'phys', spirit: 'holy', stag: 'phys', marbleking: 'phys', crystal: 'ice', desert: 'phys',
-    darklord: 'dark', wyrm: 'ice', titan: 'fire', seraph: 'holy' };
+    darklord: 'dark', wyrm: 'ice', titan: 'fire', seraph: 'holy',
+    moss_wolf: 'ice', forest_bandit: 'phys', vine_golem: 'phys', statue_guardian: 'phys', wraith_knight: 'dark',
+    crystal_bat: 'ice', cave_miner: 'dark', sun_shaman: 'fire', desert_scorpion: 'phys', shadow_hunter: 'dark',
+    dark_imp: 'dark', snow_wolf: 'ice', frost_golem: 'ice', magma_demon: 'fire', volcano_salamander: 'fire',
+    sky_guardian: 'holy', sky_griffin: 'phys',
+    forest_treant: 'phys', temple_colossus: 'phys', cave_queen: 'ice', desert_sphinx: 'phys',
+    dark_commander: 'dark', frost_wyrm: 'ice', volcano_lord: 'fire', sky_valkyrie: 'holy' };
   var EL_WEAK = { wolf: 'fire', bandit: 'bolt', golem: 'bolt', slime: 'fire', goblin: 'fire', ghost: 'holy',
     knight: 'bolt', skeleton: 'holy', mage: 'phys', imp: 'holy', hound: 'ice', shaman: 'ice',
-    harpy: 'bolt', spirit: 'dark' };
+    harpy: 'bolt', spirit: 'dark',
+    moss_wolf: 'fire', forest_bandit: 'bolt', vine_golem: 'bolt', statue_guardian: 'bolt', wraith_knight: 'holy',
+    crystal_bat: 'fire', cave_miner: 'holy', sun_shaman: 'ice', desert_scorpion: 'ice', shadow_hunter: 'holy',
+    dark_imp: 'holy', snow_wolf: 'fire', frost_golem: 'fire', magma_demon: 'ice', volcano_salamander: 'ice',
+    sky_guardian: 'dark', sky_griffin: 'bolt',
+    forest_treant: 'fire', temple_colossus: 'bolt', cave_queen: 'bolt', desert_sphinx: 'ice',
+    dark_commander: 'holy', frost_wyrm: 'fire', volcano_lord: 'ice', sky_valkyrie: 'dark' };
   var BOSS_WEAK = { forest: 'fire', temple: 'bolt', cave: 'bolt', desert: 'ice', dark: 'holy', snow: 'fire', volcano: 'ice', sky: 'dark' };
   var BOSSART = { marbleking: 'marble' };
   var FOE_MOVES = {
@@ -3670,17 +3719,34 @@
     hound: [{ n: '불꽃 깨물기', mul: 1.05, w: 3, st: 'burn', ch: 0.3 }, { n: '달려들기', mul: 1.3, w: 2 }, { n: '화염 분출', mul: 2.0, tele: 1, w: 2, el: 'fire' }],
     shaman: [{ n: '불씨 날리기', mul: 1.0, w: 3, el: 'fire', st: 'burn', ch: 0.25 }, { n: '재안개', mul: 0.8, w: 2 }, { n: '불기둥', mul: 2.05, tele: 1, w: 2, el: 'fire' }],
     harpy: [{ n: '발톱 낙하', mul: 1.0, w: 3 }, { n: '돌풍', mul: 0.9, w: 2, st: 'stun', ch: 0.15 }, { n: '급강하', mul: 1.9, tele: 1, w: 2 }],
-    spirit: [{ n: '빛무리', mul: 1.0, w: 3, el: 'holy' }, { n: '고요한 빛', mul: 0.7, w: 2, heal: 1 }, { n: '심판의 광휘', mul: 1.9, tele: 1, w: 2, el: 'holy' }]
+    spirit: [{ n: '빛무리', mul: 1.0, w: 3, el: 'holy' }, { n: '고요한 빛', mul: 0.7, w: 2, heal: 1 }, { n: '심판의 광휘', mul: 1.9, tele: 1, w: 2, el: 'holy' }],
+    moss_wolf: [{ n: '물어뜯기', mul: 1.0, w: 3 }, { n: '우렁찬 울부짖음', self: 1, w: 1 }, { n: '도약 습격', mul: 2.0, tele: 1, w: 2 }],
+    forest_bandit: [{ n: '비수 찌르기', mul: 0.95, w: 3, st: 'poison', ch: 0.25 }, { n: '속임수 베기', mul: 1.25, w: 2 }, { n: '연막', self: 1, w: 1 }, { n: '기습 강타', mul: 1.95, tele: 1, w: 2 }],
+    vine_golem: [{ n: '덩굴 채찍', mul: 1.1, w: 3 }, { n: '몸 굳히기', shield: 1, w: 1 }, { n: '뿌리 강타', mul: 2.05, tele: 1, w: 2 }],
+    statue_guardian: [{ n: '석검 베기', mul: 1.1, w: 3 }, { n: '돌방패 세우기', shield: 1, w: 1 }, { n: '돌진 참격', mul: 2.05, tele: 1, w: 2 }],
+    wraith_knight: [{ n: '차가운 검날', mul: 0.95, w: 3, st: 'freeze', ch: 0.25 }, { n: '비명', mul: 0.7, w: 2, mp: -2 }, { n: '원혼의 저주', mul: 1.75, tele: 1, w: 2 }],
+    crystal_bat: [{ n: '수정 날개 베기', mul: 1.0, w: 3 }, { n: '초음파', mul: 0.75, w: 2, st: 'stun', ch: 0.18 }, { n: '급강하', mul: 1.9, tele: 1, w: 2 }],
+    cave_miner: [{ n: '곡괭이 후려치기', mul: 1.0, w: 3 }, { n: '수정 랜턴 섬광', mul: 0.7, w: 2, mp: -2 }, { n: '원혼의 일격', mul: 1.8, tele: 1, w: 2 }],
+    sun_shaman: [{ n: '태양 불씨', mul: 1.0, w: 3, el: 'fire', st: 'burn', ch: 0.25 }, { n: '모래 안개', mul: 0.8, w: 2 }, { n: '태양 기둥', mul: 2.05, tele: 1, w: 2, el: 'fire' }],
+    desert_scorpion: [{ n: '집게 베기', mul: 1.0, w: 3, st: 'poison', ch: 0.25 }, { n: '독침 찌르기', mul: 1.15, w: 2, st: 'poison', ch: 0.35 }, { n: '모래 속 급습', mul: 1.9, tele: 1, w: 2 }],
+    shadow_hunter: [{ n: '그림자 비수', mul: 0.95, w: 3, st: 'poison', ch: 0.25 }, { n: '속임수 베기', mul: 1.25, w: 2 }, { n: '암흑 기습', mul: 1.95, tele: 1, w: 2, el: 'dark' }],
+    dark_imp: [{ n: '저주받은 발톱', mul: 0.95, w: 3 }, { n: '요술', mul: 0.7, w: 2, mp: -2 }, { n: '암흑 쐐기', mul: 1.85, tele: 1, w: 2, el: 'dark' }],
+    snow_wolf: [{ n: '서리 이빨', mul: 1.0, w: 3, st: 'freeze', ch: 0.2 }, { n: '우렁찬 울부짖음', self: 1, w: 1 }, { n: '설원 도약', mul: 2.0, tele: 1, w: 2, el: 'ice' }],
+    frost_golem: [{ n: '얼음 주먹', mul: 1.1, w: 3, el: 'ice' }, { n: '몸 굳히기', shield: 1, w: 1 }, { n: '빙결 강타', mul: 2.05, tele: 1, w: 2, el: 'ice' }],
+    magma_demon: [{ n: '용암 주먹', mul: 1.1, w: 3, el: 'fire' }, { n: '몸 굳히기', shield: 1, w: 1 }, { n: '화산 강타', mul: 2.05, tele: 1, w: 2, el: 'fire' }],
+    volcano_salamander: [{ n: '불꽃 깨물기', mul: 1.05, w: 3, st: 'burn', ch: 0.3 }, { n: '달려들기', mul: 1.3, w: 2 }, { n: '화염 분출', mul: 2.0, tele: 1, w: 2, el: 'fire' }],
+    sky_guardian: [{ n: '빛의 대검', mul: 1.1, w: 3, el: 'holy' }, { n: '성광 방패', shield: 1, w: 1 }, { n: '천공 참격', mul: 2.05, tele: 1, w: 2, el: 'holy' }],
+    sky_griffin: [{ n: '발톱 낙하', mul: 1.0, w: 3 }, { n: '깃바람', mul: 0.9, w: 2, st: 'stun', ch: 0.15 }, { n: '급강하', mul: 1.9, tele: 1, w: 2 }]
   };
   var BOSS_MOVES = {
-    forest: [{ n: '뿔 들이받기', mul: 1.15, w: 3 }, { n: '숲의 포효', self: 1, w: 1 }, { n: '돌진 뿔격', mul: 2.15, tele: 1, w: 2 }],
-    temple: [{ n: '대리석 주먹', mul: 1.2, w: 3 }, { n: '봉인 조이기', shield: 1, w: 1 }, { n: '신전 붕괴', mul: 2.2, tele: 1, w: 2 }],
-    cave: [{ n: '수정 파편', mul: 1.1, w: 3, el: 'ice' }, { n: '결정 세우기', shield: 1, w: 1 }, { n: '수정창 폭풍', mul: 2.15, tele: 1, w: 2, el: 'ice' }],
-    desert: [{ n: '모래 발톱', mul: 1.2, w: 3 }, { n: '모래 폭풍', mul: 0.9, w: 2, st: 'poison', ch: 0.3 }, { n: '왕좌의 심판', mul: 2.25, tele: 1, w: 2 }],
+    forest: [{ n: '거대 가지 휘두르기', mul: 1.15, w: 3 }, { n: '숲의 포효', self: 1, w: 1 }, { n: '뿌리 돌진', mul: 2.15, tele: 1, w: 2 }],
+    temple: [{ n: '대검 내려치기', mul: 1.2, w: 3 }, { n: '황금 방패 세우기', shield: 1, w: 1 }, { n: '신전 붕괴', mul: 2.2, tele: 1, w: 2 }],
+    cave: [{ n: '수정 파편', mul: 1.1, w: 3, el: 'ice' }, { n: '결정 방벽', shield: 1, w: 1 }, { n: '수정창 폭풍', mul: 2.15, tele: 1, w: 2, el: 'ice' }],
+    desert: [{ n: '황금 발톱', mul: 1.2, w: 3 }, { n: '모래 폭풍', mul: 0.9, w: 2, st: 'poison', ch: 0.3 }, { n: '태양 원반의 심판', mul: 2.25, tele: 1, w: 2 }],
     dark: [{ n: '흑검 강타', mul: 1.25, w: 3 }, { n: '그림자 결박', mul: 0.85, w: 2, st: 'stun', ch: 0.3 }, { n: '암흑 참격', mul: 2.3, tele: 1, w: 2, el: 'dark' }],
     snow: [{ n: '서리 발톱', mul: 1.2, w: 3, el: 'ice' }, { n: '눈보라', mul: 0.95, w: 2, st: 'freeze', ch: 0.35 }, { n: '빙룡 강림', mul: 2.35, tele: 1, w: 2, el: 'ice' }],
-    volcano: [{ n: '용암 주먹', mul: 1.25, w: 3, el: 'fire' }, { n: '불의 숨결', mul: 1.0, w: 2, st: 'burn', ch: 0.4 }, { n: '화산 분출', mul: 2.4, tele: 1, w: 2, el: 'fire' }],
-    sky: [{ n: '육익 베기', mul: 1.3, w: 3 }, { n: '광휘의 창', mul: 1.05, w: 2, el: 'holy' }, { n: '천공의 심판', mul: 2.5, tele: 1, w: 2, el: 'holy' }]
+    volcano: [{ n: '용암 망치', mul: 1.25, w: 3, el: 'fire' }, { n: '불의 숨결', mul: 1.0, w: 2, st: 'burn', ch: 0.4 }, { n: '화산 분출', mul: 2.4, tele: 1, w: 2, el: 'fire' }],
+    sky: [{ n: '빛의 창', mul: 1.3, w: 3, el: 'holy' }, { n: '광휘의 날개', mul: 1.05, w: 2, el: 'holy' }, { n: '천공의 심판', mul: 2.5, tele: 1, w: 2, el: 'holy' }]
   };
   var SKILLS = [
     { id: 'fire', n: '화염 참격', mp: 4, el: 'fire', mul: 1.5, st: 'burn', ch: 0.35, ico: '🔥' },
@@ -4003,11 +4069,12 @@
     var lunge = anim.k === 'lunge' ? Math.round(Math.sin(ep * Math.PI) * W * 0.16) : 0;
     var shakeX = anim.k === 'hit' ? Math.round(Math.sin(ep * Math.PI * 9) * (1 - ep) * 9) : 0;
     var dieFade = anim.k === 'die' ? ep : 0;
-    var fspr = artImg(foeArtName(f));
-    var fh = f.boss ? H * 0.54 : (f.elite ? H * 0.42 : H * 0.34);
+    var rvSheet = (window.RG_RV2 && RG_RV2.sheetFor) ? RG_RV2.sheetFor(f) : null;
+    var fspr = rvSheet ? null : artImg(foeArtName(f));
+    var fh = f.boss ? H * 0.60 : (f.elite ? H * 0.46 : H * 0.40);
     var fw = fh;
-    if (fspr) { fw = fh * (fspr.width / fspr.height); } else { fw = fh * 0.85; }
-    var fcx = W * 0.25;
+    if (rvSheet) { fw = fh; } else if (fspr) { fw = fh * (fspr.width / fspr.height); } else { fw = fh * 0.85; }
+    var fcx = W * 0.27;
     var fx = Math.round(fcx - fw / 2 + lunge + shakeX);
     var fy = Math.round(gy + 6 - fh - bob);
     if (f.boss && f.phase >= 2) {
@@ -4023,7 +4090,11 @@
     g.fillStyle = '#000';
     g.beginPath(); g.ellipse(fcx + lunge + shakeX, gy + 5, fw * 0.34, Math.max(4, fh * 0.045), 0, 0, 6.283); g.fill();
     g.globalAlpha = 1;
-    if (fspr) {
+    if (rvSheet) {
+      g.globalAlpha = 1 - dieFade * 0.9;
+      RG_RV2.drawBattleFoe(g, f, rvSheet, fx, fy, fw, fh, t, dieFade);
+      g.globalAlpha = 1;
+    } else if (fspr) {
       g.globalAlpha = 1 - dieFade * 0.9;
       g.drawImage(fspr, fx, fy + Math.round(dieFade * 18), Math.round(fw), Math.round(fh * (1 - dieFade * 0.15)));
       g.globalAlpha = 1;
@@ -4593,15 +4664,21 @@
     if (tip) { tip.hidden = false; RG.after(4600, function () { if (tip) tip.hidden = true; }); }
     reveal(M.maps.field, M.px, M.py, 6);
     reveal(M.maps.cave, M.maps.cave.start.x, M.maps.cave.start.y, 5);
-    /* 이 지역의 16비트 그림을 먼저 불러 둔다 (지형 텍스처·전투 배경·몬스터) */
-    preload(ARTSET[area.id] || ARTSET.forest);
-    var mons = (REGION[area.id] && REGION[area.id].mon) || [];
-    preload(mons.map(function (k) { return 'mon_' + k; }));
-    var rb = REGION[area.id] && REGION[area.id].boss;
-    if (rb) preload(['boss_' + (BOSSART[rb] || rb)]);
-    preload(['prop_tree', 'prop_pine', 'prop_snowpine', 'prop_palm', 'prop_bush', 'prop_rock', 'prop_lavarock',
-      'prop_crystal', 'prop_obelisk', 'prop_sandstone', 'prop_cactus', 'prop_stump', 'prop_lamp', 'prop_arch',
-      'prop_stairs', 'prop_chest', 'hero_stance']);
+    if (window.RG_RV2 && RG_RV2.has && RG_RV2.has(area.id)) {
+      /* 2단계 대형 던전: 필요한 16비트 에셋만 지연 로딩(첫 화면 로딩 속도 유지) */
+      try { RG_RV2.preload(area.id); } catch (eP2) {}
+      preload(['bg_' + (ARTSET[area.id] ? area.id : 'forest'), 'hero_stance', 'prop_chest']);
+    } else {
+      /* 이 지역의 16비트 그림을 먼저 불러 둔다 (지형 텍스처·전투 배경·몬스터) */
+      preload(ARTSET[area.id] || ARTSET.forest);
+      var mons = (REGION[area.id] && REGION[area.id].mon) || [];
+      preload(mons.map(function (k) { return 'mon_' + k; }));
+      var rb = REGION[area.id] && REGION[area.id].boss;
+      if (rb) preload(['boss_' + (BOSSART[rb] || rb)]);
+      preload(['prop_tree', 'prop_pine', 'prop_snowpine', 'prop_palm', 'prop_bush', 'prop_rock', 'prop_lavarock',
+        'prop_crystal', 'prop_obelisk', 'prop_sandstone', 'prop_cactus', 'prop_stump', 'prop_lamp', 'prop_arch',
+        'prop_stairs', 'prop_chest', 'hero_stance']);
+    }
     if (layer) resize();
     render();
     updateTent();
@@ -4796,6 +4873,7 @@
     paint: paintGround,
     mask: function (x, y) { var m = cur(); return m ? shapeMask(m, x, y) + ':' + m.tiles[y][x].k : null; },
     art: function (n) { return artImg(n); },
+    foeEntry: foeEntry,
     battle: function () { return BATTLE; },
     dbg: function () { return M ? {raf: raf, frames: window.__EXF, bctx: !!bctx, cv: !!cv, ctxq: !!ctx,  bw: M.bw, bh: M.bh, camX: M.camX, camY: M.camY, layer: M.layer, bg: !!cur().bg, wx: M.wx, wy: M.wy, vw: M.vw, vh: M.vh } : null; },
     meta: function (a) {

@@ -431,14 +431,14 @@
     ]
   };
   var BOSSES = {
-    forest: { n: '숲의 큰뿔 사슴', hp: 66, atk: 7, ico: '🦌', img: 'boss_forest_stag.webp', gold: [140, 200] },
-    temple: { n: '봉인의 대리석 왕', hp: 118, atk: 12, ico: '🗿', img: 'boss_temple_king.webp', gold: [260, 360] },
-    cave: { n: '수정굴의 파수꾼', hp: 155, atk: 15, ico: '💎', img: 'foe_sealed_golem.webp', gold: [380, 540] },
-    desert: { n: '모래 왕좌의 수호자', hp: 185, atk: 17, ico: '👑', img: 'boss_temple_king.webp', gold: [470, 650] },
-    dark: { n: '검은 성의 군주', hp: 190, atk: 18, ico: '👹', img: 'boss_dark_lord.webp', gold: [520, 720] },
+    forest: { n: '고대 수호수 엘더트', hp: 66, atk: 7, ico: '🌳', img: 'forest_treant.webp', gold: [140, 200] },
+    temple: { n: '신전 대수호상 아우레우스', hp: 118, atk: 12, ico: '🗿', img: 'temple_colossus.webp', gold: [260, 360] },
+    cave: { n: '수정 여왕 크리스탈리아', hp: 155, atk: 15, ico: '💎', img: 'cave_queen.webp', gold: [380, 540] },
+    desert: { n: '황금 스핑크스', hp: 185, atk: 17, ico: '🦁', img: 'desert_sphinx.webp', gold: [470, 650] },
+    dark: { n: '마왕군 총사령관 베리알', hp: 190, atk: 18, ico: '👹', img: 'dark_commander.webp', gold: [520, 720] },
     snow: { n: '설산의 서릿룡', hp: 260, atk: 22, ico: '🐲', img: 'boss_frost_wyrm.webp', gold: [700, 960] },
-    volcano: { n: '용암의 거신', hp: 340, atk: 26, ico: '🌋', img: 'boss_lava_titan.webp', gold: [900, 1240] },
-    sky: { n: '하늘의 육익 수호자', hp: 430, atk: 30, ico: '👼', img: 'boss_sky_seraph.webp', gold: [1200, 1650] }
+    volcano: { n: '마그마 군주 이그니스', hp: 340, atk: 26, ico: '🌋', img: 'volcano_lord.webp', gold: [900, 1240] },
+    sky: { n: '천공 심판자 세라핌', hp: 430, atk: 30, ico: '👼', img: 'sky_valkyrie.webp', gold: [1200, 1650] }
   };
 
   /* 여름·겨울의 어느 달에도 열리지 않는 두 번의 큰 축제 — 4월 봄 축전 / 10월 수확제 */

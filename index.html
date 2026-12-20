@@ -713,8 +713,8 @@ body{
 .scene-panel{position:relative;background:linear-gradient(180deg,rgba(38,26,48,.92),rgba(16,10,24,.97));
   border:1px solid rgba(201,162,83,.45);border-radius:15px;padding:14px 14px 13px;min-height:138px;
   box-shadow:0 12px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07)}
-.sc-beat{animation:beatIn .34s ease both}
-@keyframes beatIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sc-beat{animation:beatIn .22s ease both}
+@keyframes beatIn{from{opacity:1;transform:translateY(4px)}to{opacity:1;transform:none}}
 .sc-line{margin:0;font-size:13.4px;line-height:1.68;color:#f4e8d2;white-space:pre-wrap;letter-spacing:-.01em}
 .sc-sub{margin:7px 0 0;font-size:11px;line-height:1.6;color:#c2ae8c}
 .sc-stamp{display:inline-block;font-family:var(--font-title);font-weight:800;font-size:23px;letter-spacing:.06em;
@@ -3929,12 +3929,12 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .sc-season{font-size:10px;font-weight:700;color:#ffd0dc;padding:2px 7px 1px;border-radius:999px;border:1px solid rgba(232,130,160,.55);background:rgba(232,130,160,.16)}
 #sceneLayer .sc-slots{flex:none;display:flex;flex-direction:column;gap:4px}
 #sceneLayer .sc-slotrow{display:flex;gap:6px}
-#sceneLayer .sc-slot{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:7px;padding:6px 7px 6px 6px;border-radius:12px;border:1.5px solid rgba(201,162,83,.28);background:linear-gradient(180deg,rgba(36,22,50,.88),rgba(15,9,25,.92));box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,232,176,.08)}
-#sceneLayer .sc-slot .th{width:40px;height:40px;flex:none;border-radius:9px;overflow:hidden;border:1.5px solid rgba(201,162,83,.5);background-size:cover;background-position:50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);position:relative}
+#sceneLayer .sc-slot{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;padding:5px 6px 5px 5px;border-radius:12px;border:1.5px solid rgba(201,162,83,.28);background:linear-gradient(180deg,rgba(36,22,50,.88),rgba(15,9,25,.92));box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,232,176,.08)}
+#sceneLayer .sc-slot .th{width:34px;height:34px;flex:none;border-radius:8px;overflow:hidden;border:1.5px solid rgba(201,162,83,.5);background-size:cover;background-position:50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);position:relative}
 #sceneLayer .sc-slot .th::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,200,.12),rgba(0,0,0,.18))}
-#sceneLayer .sc-slot .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+#sceneLayer .sc-slot .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px;padding-right:0}
 #sceneLayer .sc-slot .k{font-family:var(--font-body);font-size:9px;letter-spacing:.12em;color:#b9a888;font-weight:700;line-height:1}
-#sceneLayer .sc-slot .n{font-family:var(--font-title);font-weight:800;font-size:14.5px;line-height:1.05;color:#e9d8b6;white-space:nowrap;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}
+#sceneLayer .sc-slot .n{font-family:var(--font-title);font-weight:800;font-size:13.5px;line-height:1.12;color:#e9d8b6;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:.01em;overflow:visible;text-overflow:clip}
 #sceneLayer .sc-slot .st{position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;line-height:1}
 #sceneLayer .sc-slot.done .th{filter:saturate(.75) brightness(.82)}
 #sceneLayer .sc-slot.done .n{color:#c9b792}
@@ -3945,8 +3945,8 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .sc-slot.now .n{color:#fff2c6;text-shadow:0 1px 0 rgba(40,18,6,.8)}
 #sceneLayer .sc-slot.now .st{background:linear-gradient(180deg,#ffe6a8,#d6a84e);color:#2a1606;box-shadow:0 0 8px rgba(255,214,120,.6)}
 #sceneLayer .sc-slot.todo .st{border:1px solid rgba(201,162,83,.4);color:#9c8a70;background:rgba(0,0,0,.25)}
-#sceneLayer .sc-slot.now .tagn{position:absolute;right:6px;bottom:5px;font-family:var(--font-body);font-size:8.5px;font-weight:700;letter-spacing:.04em;color:#ffe0a0;opacity:.9}
-#sceneLayer .sc-slot.now .tx{padding-right:24px}
+#sceneLayer .sc-slot.now .tagn{position:absolute;right:3px;top:3px;font-family:var(--font-body);font-size:7.5px;font-weight:800;letter-spacing:.02em;line-height:1.15;color:#2a1606;background:linear-gradient(180deg,#ffe9a8,#d9a84c);padding:1.5px 4px;border-radius:999px;box-shadow:0 0 8px rgba(255,214,120,.55),inset 0 1px 0 rgba(255,255,230,.6);opacity:1;white-space:nowrap}
+#sceneLayer .sc-slot.now .st{display:none}
 #sceneLayer .sc-barow{display:flex;align-items:center;gap:7px;padding:0 2px}
 #sceneLayer .sc-bar{flex:1;position:relative;height:5px;border-radius:4px;margin:0 2px;background:rgba(0,0,0,.45);border:1px solid rgba(201,162,83,.28);overflow:hidden}
 #sceneLayer .sc-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c99a48,#ffe6a8 70%,#fff6d8);box-shadow:0 0 8px rgba(255,214,130,.65);transition:width .4s ease}
@@ -3961,8 +3961,8 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .sc-stamp.great{color:#fff0bd;border-color:#eccb84;background:rgba(120,66,18,.62)}
 #sceneLayer .sc-stamp.plain{color:#e6dcc6;border-color:#a89b80;background:rgba(60,50,40,.6)}
 #sceneLayer .sc-stamp.fail{color:#ffbcae;border-color:#c76a55;background:rgba(90,30,24,.62)}
-#sceneLayer .sc-stamp.pop{animation:scStampPop .5s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes scStampPop{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}65%{opacity:1;transform:rotate(-4deg) scale(.94)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
+#sceneLayer .sc-stamp.pop{animation:scStampPop .38s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes scStampPop{0%{opacity:1;transform:rotate(-11deg) scale(1.24)}62%{opacity:1;transform:rotate(-4deg) scale(.96)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
 #sceneLayer .sc-hero{position:absolute;z-index:10;left:5%;bottom:5%;width:60%;height:56%;display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:none}
 #sceneLayer .sc-hero img{max-width:100%;max-height:100%;object-fit:contain;object-position:0% 100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));transform-origin:50% 96%;will-change:transform}
 #sceneLayer .sc-hero.live img{animation:scHeroBob 2.6s ease-in-out infinite}
@@ -3996,9 +3996,9 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .act-banner{position:absolute;left:50%;top:15%;z-index:26;transform:translate(-50%,-50%) rotate(-4deg);font-family:var(--font-title);font-weight:800;font-size:30px;letter-spacing:.05em;color:#fff2c0;padding:6px 18px 5px;border-radius:12px;border:2px solid rgba(255,224,150,.9);background:linear-gradient(180deg,rgba(120,70,24,.92),rgba(50,26,14,.94));text-shadow:0 2px 0 rgba(40,14,6,.9),0 0 16px rgba(255,200,110,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
 #sceneLayer .act-banner.pop{animation:scStampPop .55s cubic-bezier(.2,1.6,.4,1) both}
 #sceneLayer .sc-panel{flex:none;border-radius:14px;padding:10px 12px 9px;border:1px solid rgba(201,162,83,.46);background:linear-gradient(180deg,rgba(38,24,54,.92),rgba(15,9,25,.95));box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,232,176,.12);display:flex;flex-direction:column;gap:6px;min-height:92px}
-#sceneLayer .sc-beat{display:flex;flex-direction:column;gap:6px;animation:beatIn .3s ease both}
-@keyframes beatIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-#sceneLayer .sc-line{margin:0;font-family:var(--font-body);font-size:12.8px;line-height:1.52;color:#f4e9d4;letter-spacing:.004em;word-break:keep-all;text-shadow:0 1px 0 rgba(16,8,24,.9)}
+#sceneLayer .sc-beat{display:flex;flex-direction:column;gap:6px;animation:beatIn .22s ease both}
+@keyframes beatIn{from{opacity:1;transform:translateY(4px)}to{opacity:1;transform:none}}
+#sceneLayer .sc-line{margin:0;font-family:var(--font-body);font-size:13px;line-height:1.52;color:#f8eed8;letter-spacing:.004em;word-break:keep-all;text-shadow:0 1px 2px rgba(16,8,24,.95)}
 #sceneLayer .sc-line .nm{font-family:var(--font-title);font-weight:800;color:#ffe2a6;font-size:12.2px;letter-spacing:.04em;margin-right:5px}
 #sceneLayer .sc-sub{margin:0;font-family:var(--font-body);font-size:11px;line-height:1.45;color:#c9b795}
 #sceneLayer .sc-fx{display:flex;flex-wrap:wrap;gap:5px}
@@ -4021,12 +4021,17 @@ html[data-lang="en"] #sheetWrap .bk-btn{font-size:9.8px}
 #sceneLayer .sc-tap.hide{visibility:hidden}
 #sceneLayer .sc-foot{flex:none;text-align:center;font-family:var(--font-body);font-size:8px;letter-spacing:.05em;color:#6f6080;line-height:1.2}
 html[data-lang="en"] #sceneLayer .sc-titlerow .sc-title{font-size:21px}
-html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:12.5px}
+html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
+@media (max-width:370px){
+  #sceneLayer .sc-slot{gap:5px;padding:5px 5px 5px 4px}
+  #sceneLayer .sc-slot .th{width:30px;height:30px}
+  #sceneLayer .sc-slot .n{font-size:12.5px}
+}
 @media (max-height:700px){
   #sceneLayer .scene-inner{gap:4px;padding-top:calc(6px + env(safe-area-inset-top))}
   #sceneLayer .sc-title{font-size:21px}
-  #sceneLayer .sc-slot .th{width:34px;height:34px}
-  #sceneLayer .sc-slot .n{font-size:13px}
+  #sceneLayer .sc-slot .th{width:30px;height:30px}
+  #sceneLayer .sc-slot .n{font-size:12.5px}
   #sceneLayer .sc-panel{min-height:80px;padding:8px 10px}
 }
 </style>
@@ -39547,7 +39552,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       ctx.textAlign = 'center';
       var nm = npcName(n.k);
       var tw = ctx.measureText(nm).width + 10;
-      var lbx = Math.max(tw / 2 + 3, Math.min(W - tw / 2 - 3, x));
+      var lbx = Math.max(tw / 2 + 6, Math.min(W - tw / 2 - 6, x));
       ctx.fillStyle = 'rgba(14,8,20,.72)';
       var labTop = y - (spr ? spr.height * nsc : 52 * sc) - ts2 * 0.34;
       ctx.fillRect(lbx - tw / 2, labTop, tw, ts2 * 0.36);
@@ -55471,7 +55476,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       { x: 6, y: 3, k: 'desk', label: '아버지의 서류를 정리한다', act: 'news' },
       { x: 10, y: 3, k: 'harp', label: '하프를 한 곡 퉁긴다', act: 'look', note: '줄이 손끝에서 길게 울린다. 아버지는 이 소리를 듣고 잠이 들었다고 했다.' }
     ],
-    butler: [11, 8], slots: [[4, 9], [10, 9], [8, 8]]
+    /* 집사는 오른쪽 벽(13열)에서 한 칸 안쪽에 선다 — 기본 카메라에서 몸과 이름표가 모두 화면 안에 보이도록 */
+    butler: [10, 8], slots: [[4, 9], [11, 9], [8, 8]]
   };
 
   /* 내 방 가구 — 직업별 고정 가구 + (방마다 비워 둔 자리에) 내가 들인 가구
@@ -59325,14 +59331,26 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
     ctx.beginPath(); ctx.ellipse(cx, footY - 2, wpx * 0.34, wpx * 0.13, 0, 0, 7); ctx.fill();
   }
   function pillText(ctx, x, y, text, size, bg, fg, maxW) {
-    ctx.font = '700 ' + Math.max(9, Math.round(size)) + 'px "Pretendard",system-ui,sans-serif';
+    /* 캔버스는 DPR 배율로 그려지므로 한계 폭은 반드시 CSS 픽셀 기준이어야 한다.
+       maxW 가 없거나 기기 픽셀(canvas.width)이 와도 CSS 폭 안으로 꺾는다. */
+    var cssW = ctx.canvas.clientWidth || 0;
+    var cw = (maxW && cssW) ? Math.min(maxW, cssW) : (maxW || cssW || ctx.canvas.width || 0);
+    var M = 6;                      /* 좌우 가장자리 여백 — 이름표가 1px도 잘리지 않게 */
+    var px = Math.max(9, Math.round(size));
+    ctx.font = '700 ' + px + 'px "Pretendard",system-ui,sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var tw = ctx.measureText(text).width + size * 0.7;
-    if (maxW) tw = Math.min(tw, maxW);
-    var bx = Math.max(tw / 2 + 4, Math.min((maxW ? maxW : ctx.canvas.width) - tw / 2 - 4, x));
+    var tw = ctx.measureText(text).width + px * 0.7;
+    /* 아주 긴 이름은 한계 폭에 맞춰 글자 크기를 줄여 전체가 안에 들어오게 한다 */
+    if (cw && tw > cw - M * 2) {
+      px = Math.max(8, Math.floor(px * (cw - M * 2) / Math.max(1, tw)));
+      ctx.font = '700 ' + px + 'px "Pretendard",system-ui,sans-serif';
+      tw = ctx.measureText(text).width + px * 0.7;
+    }
+    if (cw) tw = Math.min(tw, cw - M * 2);
+    var bx = cw ? Math.max(tw / 2 + M, Math.min(cw - tw / 2 - M, x)) : x;
     ctx.fillStyle = bg || 'rgba(14,8,20,.78)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24, size * 0.5); ctx.fill(); }
-    else ctx.fillRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24);
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx - tw / 2, y - px * 0.62, tw, px * 1.24, px * 0.5); ctx.fill(); }
+    else ctx.fillRect(bx - tw / 2, y - px * 0.62, tw, px * 1.24);
     ctx.fillStyle = fg || '#ffe9bc';
     ctx.fillText(text, bx, y + 1);
     ctx.textBaseline = 'alphabetic';

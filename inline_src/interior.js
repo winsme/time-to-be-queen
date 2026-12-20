@@ -1063,7 +1063,7 @@
       ctx.textAlign = 'center';
       var nm = npcName(n.k);
       var tw = ctx.measureText(nm).width + 10;
-      var lbx = Math.max(tw / 2 + 3, Math.min(W - tw / 2 - 3, x));
+      var lbx = Math.max(tw / 2 + 6, Math.min(W - tw / 2 - 6, x));
       ctx.fillStyle = 'rgba(14,8,20,.72)';
       var labTop = y - (spr ? spr.height * nsc : 52 * sc) - ts2 * 0.34;
       ctx.fillRect(lbx - tw / 2, labTop, tw, ts2 * 0.36);

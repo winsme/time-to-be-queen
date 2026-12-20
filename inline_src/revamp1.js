@@ -82,14 +82,26 @@
     ctx.beginPath(); ctx.ellipse(cx, footY - 2, wpx * 0.34, wpx * 0.13, 0, 0, 7); ctx.fill();
   }
   function pillText(ctx, x, y, text, size, bg, fg, maxW) {
-    ctx.font = '700 ' + Math.max(9, Math.round(size)) + 'px "Pretendard",system-ui,sans-serif';
+    /* 캔버스는 DPR 배율로 그려지므로 한계 폭은 반드시 CSS 픽셀 기준이어야 한다.
+       maxW 가 없거나 기기 픽셀(canvas.width)이 와도 CSS 폭 안으로 꺾는다. */
+    var cssW = ctx.canvas.clientWidth || 0;
+    var cw = (maxW && cssW) ? Math.min(maxW, cssW) : (maxW || cssW || ctx.canvas.width || 0);
+    var M = 6;                      /* 좌우 가장자리 여백 — 이름표가 1px도 잘리지 않게 */
+    var px = Math.max(9, Math.round(size));
+    ctx.font = '700 ' + px + 'px "Pretendard",system-ui,sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    var tw = ctx.measureText(text).width + size * 0.7;
-    if (maxW) tw = Math.min(tw, maxW);
-    var bx = Math.max(tw / 2 + 4, Math.min((maxW ? maxW : ctx.canvas.width) - tw / 2 - 4, x));
+    var tw = ctx.measureText(text).width + px * 0.7;
+    /* 아주 긴 이름은 한계 폭에 맞춰 글자 크기를 줄여 전체가 안에 들어오게 한다 */
+    if (cw && tw > cw - M * 2) {
+      px = Math.max(8, Math.floor(px * (cw - M * 2) / Math.max(1, tw)));
+      ctx.font = '700 ' + px + 'px "Pretendard",system-ui,sans-serif';
+      tw = ctx.measureText(text).width + px * 0.7;
+    }
+    if (cw) tw = Math.min(tw, cw - M * 2);
+    var bx = cw ? Math.max(tw / 2 + M, Math.min(cw - tw / 2 - M, x)) : x;
     ctx.fillStyle = bg || 'rgba(14,8,20,.78)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24, size * 0.5); ctx.fill(); }
-    else ctx.fillRect(bx - tw / 2, y - size * 0.62, tw, size * 1.24);
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx - tw / 2, y - px * 0.62, tw, px * 1.24, px * 0.5); ctx.fill(); }
+    else ctx.fillRect(bx - tw / 2, y - px * 0.62, tw, px * 1.24);
     ctx.fillStyle = fg || '#ffe9bc';
     ctx.fillText(text, bx, y + 1);
     ctx.textBaseline = 'alphabetic';

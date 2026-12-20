@@ -58747,5 +58747,5 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
   setTimeout(install, 60);
 })();
 </script>
-</body>
+<script>/* 외부 자산 로딩 실패 안내(피클 미니앱 셸에서 네트워크가 막힌 경우) */ (function(){var n=0;window.addEventListener('error',function(e){var t=e&&e.target;if(!t||t.tagName!=='IMG')return;if(!window.ASSET_BASE)return;if(n++>0)return;setTimeout(function(){try{if(document.querySelector('.rv-netwarn'))return;var d=document.createElement('div');d.className='rv-netwarn';d.style.cssText='position:fixed;left:10px;right:10px;bottom:96px;z-index:99999;background:#2a1c3a;color:#ffe9bc;border:1px solid #c9a253;border-radius:12px;padding:10px 12px;font:600 12.5px Pretendard,system-ui,sans-serif;text-align:center;line-height:1.5';d.textContent='외부 이미지를 불러오지 못했습니다. 브라우저에서 https://winsme.github.io/time-to-be-queen/ 를 열어 주세요.';document.body.appendChild(d);setTimeout(function(){d.remove();},9000);}catch(err){}},3500);},true);})();</script></body>
 </html>

@@ -39617,7 +39617,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         room: ST.id, ox: ST.ox, oy: ST.oy, ts: ST.tsDyn, sc: ST.tsDyn / T,
         hx: hob.x, hy: hob.y, plateY: hob._plateY,
         prepX: prep ? prep.x : null, prepPlateY: prep ? prep._plateY : null,
-        girlH: 72 * girlSc * (ST.tsDyn / T)
+        girlH: 72 * girlSc * (ST.tsDyn / T) * ((ST.room && ST.room.rvScale) || 1)
       }, ts);
     } catch (e2) {}
   }
@@ -55461,9 +55461,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
      · 1152×864 원화를 1728×1296 으로 선명화한 16비트 방 배경을 그대로 깐다.
      · 그림 속 가구(벽난로·캐노피 침대·찻상·소파·화장대·서랍장)에 투명 핫스팟을 맞춘다.
      · 딸·집사 알프레드는 같은 16비트 4방향 시트를 쓰고, 키는 1:1 비율(rvScale 로 확대).
+     · rvScale 1.5 — 그림 속 가구 실측 비율에 맞춘 값: 16세 딸 108px(타일 42px×1.72×1.5),
+       찻상 46px(0.43배)·벽난로 81px(0.75배)·옷장 115px(1.06배)·캐노피 침대 175px(1.62배)와
+       인체 비율이 자연스럽다(2.35배였을 때는 딸 170px로 침대 전체·벽난로 2배의 '거인' 비율).
      ================================================================ */
   var HOME16 = {
-    w: 14, h: 11, exitX: 7, theme: 'byeolbit', wallY: 3, bgImg: 'rv_myroom_bg.webp', rvScale: 2.35, noDim: 1, rvFill: 1,
+    w: 14, h: 11, exitX: 7, theme: 'byeolbit', wallY: 3, bgImg: 'rv_myroom_bg.webp', rvScale: 1.5, noDim: 1, rvFill: 1,
     objs: [
       { x: 5, y: 4, k: 'hearth', label: '🍳 화덕에 불을 피워 요리한다', act: 'cookhearth', hearth: 1, plate: 27 },
       { x: 4, y: 4, k: 'prep', label: '🍳 조리대에 재료를 놓고 요리한다', act: 'cookhearth', plate: 20 },

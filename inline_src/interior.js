@@ -1128,7 +1128,7 @@
         room: ST.id, ox: ST.ox, oy: ST.oy, ts: ST.tsDyn, sc: ST.tsDyn / T,
         hx: hob.x, hy: hob.y, plateY: hob._plateY,
         prepX: prep ? prep.x : null, prepPlateY: prep ? prep._plateY : null,
-        girlH: 72 * girlSc * (ST.tsDyn / T)
+        girlH: 72 * girlSc * (ST.tsDyn / T) * ((ST.room && ST.room.rvScale) || 1)
       }, ts);
     } catch (e2) {}
   }

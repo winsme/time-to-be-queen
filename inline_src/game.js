@@ -5780,8 +5780,8 @@
       var h = '';
       for (var i = 0; i < ORIGIN_ORDER.length; i++) {
         var o = ORIGINS[ORIGIN_ORDER[i]];
-        var dkey = ORIGIN_DAD_SPR[o.id] || 'byeolbit';
-        h += '<button class="og" data-origin="' + o.id + '"><span class="og-dad" style="background-image:url(' + A('rv_spr_father_' + dkey + '.webp') + ')" aria-hidden="true"></span>' +
+        /* 2026-12-21 — 직업 카드에서 아빠 스프라이트를 빼고 딸의 시작 복장 썸네일 + 설명만 둔다 */
+        h += '<button class="og" data-origin="' + o.id + '">' +
           '<img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
           '<span class="og-txt"><b>' + o.ico + ' ' + esc(o.n) + '</b><span>' + esc(o.perk) + '</span>' +
           '<span>시작 소지금 <b>' + fmt(startGoldOf(o.id)) + 'G</b>' + (o.id === 'drifter' ? ' · 텐트 1개' : '') + '</span>' +
@@ -5795,11 +5795,9 @@
       }
     }
     var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
-    /* 4단계 — 아빠 5직업 16비트 캐릭터(rv_spr_father_*.webp)를 고른 직업에 맞춰 보여 준다 */
+    /* 2026-12-21 — 아치형 미리보기 위에 겹치던 작은 아빠 스프라이트는 제거(딸 전신만 보이게).
+       아래 직업 이름표만 고른 직업에 맞춰 바꾼다. */
     try {
-      var dk = ORIGIN_DAD_SPR[og.id] || 'byeolbit';
-      var dadImg = $('introDadImg');
-      if (dadImg) dadImg.style.backgroundImage = 'url(' + A('rv_spr_father_' + dk + '.webp') + ')';
       var dadTx = $('introDadTx');
       if (dadTx) dadTx.textContent = (window.LANG === 'en' ? 'Dad · ' : '아빠 · ') + og.n;
     } catch (eDad) {}

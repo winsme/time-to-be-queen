@@ -1301,10 +1301,8 @@ body{
 .intro-origin .og span{display:block;font-size:9.4px;color:#a99a83;margin-top:1px}
 .intro-origin .og.on{border-color:var(--gold);background:linear-gradient(180deg,#3c2b4e,#251a34);box-shadow:0 0 0 1px rgba(201,162,83,.45)}
 .intro-origin .og.on b{color:#ffe9b8}
-.intro-origin .og .og-thumb{width:40px;height:54px;flex:0 0 auto;object-fit:cover;object-position:50% 0%;border-radius:7px;border:1px solid rgba(201,162,83,.45);background:radial-gradient(70% 60% at 50% 30%,#3b2a52,#1a1226)}
-/* 4단계 — 아빠 5직업 16비트 캐릭터(rv_spr_father_*.webp · 4×4 시트의 ↓ 첫 프레임) */
-.intro-origin .og .og-dad{display:block;width:46px;height:66px;flex:0 0 auto;border-radius:8px;border:1px solid rgba(201,162,83,.5);background-color:#241833;background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;image-rendering:pixelated;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.35)}
-.intro-art .intro-dad-spr{position:absolute;left:-8px;bottom:-2px;width:72px;height:102px;z-index:3;pointer-events:none;background-color:rgba(20,12,30,.42);background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;image-rendering:pixelated;border-radius:9px 9px 0 0;border:1px solid rgba(201,162,83,.42);box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.intro-origin .og .og-thumb{width:46px;height:62px;flex:0 0 auto;object-fit:cover;object-position:50% 0%;border-radius:8px;border:1px solid rgba(201,162,83,.5);background:radial-gradient(70% 60% at 50% 30%,#3b2a52,#1a1226);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+/* 2026-12-21 — 이름 짓기 화면에서 아빠 스프라이트 제거(직업 카드 썸네일·아치 미리보기 겹침) */
 .intro-dadbar{display:flex;justify-content:center;margin:-4px 0 4px}
 .intro-dadbar .intro-dad-tx{display:inline-block;font-family:var(--font-body);font-size:9.6px;color:#cbb894;padding:2px 9px;border-radius:999px;border:1px solid rgba(201,162,83,.3);background:rgba(20,12,30,.55)}
 .intro-origin .og .og-txt{flex:1 1 auto;min-width:0}
@@ -4164,7 +4162,7 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
   <div class="intro-card">
     <button class="title-back" id="btnBackTitle">← 표지로</button>
     <button class="intro-skip" id="btnSkipIntro" type="button">건너뛰고 바로 시작 ≫</button>
-    <div class="intro-art"><img id="introArtImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child_start_noble.webp" alt="아빠 직업에 따른 시작 복장 미리보기"><span class="intro-dad-spr" id="introDadImg" aria-hidden="true"></span></div>
+    <div class="intro-art"><img id="introArtImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-a="girl_child_start_noble.webp" alt="아빠 직업에 따른 시작 복장 미리보기"></div>
     <div class="intro-dadbar"><span class="intro-dad-tx" id="introDadTx">아빠 · 전성기 누린 명문 귀족</span></div>
     <p class="intro-kicker">이야기 만들기</p>
     <h1 class="intro-title">어떤 아이로<br>키울까요</h1>
@@ -20184,8 +20182,8 @@ window.RG_EN_DICT = {
       var h = '';
       for (var i = 0; i < ORIGIN_ORDER.length; i++) {
         var o = ORIGINS[ORIGIN_ORDER[i]];
-        var dkey = ORIGIN_DAD_SPR[o.id] || 'byeolbit';
-        h += '<button class="og" data-origin="' + o.id + '"><span class="og-dad" style="background-image:url(' + A('rv_spr_father_' + dkey + '.webp') + ')" aria-hidden="true"></span>' +
+        /* 2026-12-21 — 직업 카드에서 아빠 스프라이트를 빼고 딸의 시작 복장 썸네일 + 설명만 둔다 */
+        h += '<button class="og" data-origin="' + o.id + '">' +
           '<img class="og-thumb" src="' + A('girl_child_' + o.outfit + '.webp') + '" alt="">' +
           '<span class="og-txt"><b>' + o.ico + ' ' + esc(o.n) + '</b><span>' + esc(o.perk) + '</span>' +
           '<span>시작 소지금 <b>' + fmt(startGoldOf(o.id)) + 'G</b>' + (o.id === 'drifter' ? ' · 텐트 1개' : '') + '</span>' +
@@ -20199,11 +20197,9 @@ window.RG_EN_DICT = {
       }
     }
     var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
-    /* 4단계 — 아빠 5직업 16비트 캐릭터(rv_spr_father_*.webp)를 고른 직업에 맞춰 보여 준다 */
+    /* 2026-12-21 — 아치형 미리보기 위에 겹치던 작은 아빠 스프라이트는 제거(딸 전신만 보이게).
+       아래 직업 이름표만 고른 직업에 맞춰 바꾼다. */
     try {
-      var dk = ORIGIN_DAD_SPR[og.id] || 'byeolbit';
-      var dadImg = $('introDadImg');
-      if (dadImg) dadImg.style.backgroundImage = 'url(' + A('rv_spr_father_' + dk + '.webp') + ')';
       var dadTx = $('introDadTx');
       if (dadTx) dadTx.textContent = (window.LANG === 'en' ? 'Dad · ' : '아빠 · ') + og.n;
     } catch (eDad) {}

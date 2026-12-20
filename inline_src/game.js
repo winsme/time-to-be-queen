@@ -3120,21 +3120,32 @@
     store.set(K_ARCH, arr.slice(0, 40));
   }
 
-  /* ---------------- 다회차 가문 유산 (New Game+) ---------------- */
+  /* ---------------- 2회차 왕실 계승 특전 (New Game+) ----------------
+     엔딩 도감(archive_v1)에 고유 엔딩을 1종 이상 달성한 기록이 있으면
+     새 게임 시작(이름 짓기 화면 · 10세 입주 직후)에 특전이 자동 적용된다.
+     · 계승 자금 : 달성한 고유 엔딩 1종당 +500G (최대 +2,500G)
+     · 여왕의 유품 : 특별 장신구 「별빛의 계관」 지급 + 기본 능력치 +10 */
   var RANK_W = { 'SSS': 10, 'SS': 9, 'S': 8, 'X': 7, 'A': 6, 'B': 4, 'C': 2 };
+  var QUEEN_RELIC_ID = 'queen_relic';
+  var QUEEN_RELIC_NM = '여왕의 유품 · 별빛의 계관';
+  var LEGACY_GOLD_PER_END = 500, LEGACY_GOLD_MAX = 2500, LEGACY_STAT = 10;
   function legacyInfo() {
     var arr = store.get(K_ARCH, []);
     if (!Array.isArray(arr) || !arr.length) return null;
-    var n = arr.length, best = null, bestW = -1;
+    var seen = {}, n = 0, best = null, bestW = -1;
     arr.forEach(function (a) {
+      if (!a || !a.id) return;
+      if (!seen[a.id]) { seen[a.id] = 1; n++; }
       var w = RANK_W[a.rank] || 1;
       if (w > bestW) { bestW = w; best = a; }
     });
-    var gold = Math.min(3000, 1000 + (n - 1) * 500);
-    var stat = Math.min(12, 2 + (n - 1) * 2);
+    if (!n) return null;
+    var gold = Math.min(LEGACY_GOLD_MAX, n * LEGACY_GOLD_PER_END);
+    var stat = LEGACY_STAT;
     var title = bestW >= 10 ? '별빛의 가문' : bestW >= 9 ? '왕관의 가문' : bestW >= 8 ? '은빛의 가문'
       : bestW >= 6 ? '이름을 되찾은 가문' : '다시 서는 가문';
-    return { n: n, best: best ? best.rank : '-', bestTitle: best ? best.title : '', gold: gold, stat: stat, title: title };
+    return { n: n, best: best ? best.rank : '-', bestTitle: best ? best.title : '', gold: gold, stat: stat, title: title,
+      relic: QUEEN_RELIC_ID, relicName: QUEEN_RELIC_NM };
   }
   function pastRuns() {
     var arr = store.get(K_ARCH, []);
@@ -3145,7 +3156,9 @@
     var arr = pastRuns();
     var h = '<p class="sheet-note">지난 회차에 남긴 기록입니다. 같은 가문이 이어지면 새 삶에도 조금씩 남습니다.</p>';
     if (S && S.legacy) {
-      h += '<div class="talk-season">⚜️ 이번 회차 계승 · ' + esc(S.legacy.title || '가문') + ' · 결말 ' + S.legacy.n + '회 · 기본 능력치 +' + S.legacy.stat + '</div>';
+      h += '<div class="talk-season">' + (isEnLang()
+        ? '👑 Royal Legacy Bonus · ' + houseTitleEn(S.legacy.title || 'House') + ' · Endings ' + S.legacy.n + ' · All stats +' + S.legacy.stat + (S.legacy.gold ? ' · Legacy funds +' + fmt(S.legacy.gold) + ' G' : '')
+        : '👑 2회차 왕실 계승 특전 · ' + esc(S.legacy.title || '가문') + ' · 결말 ' + S.legacy.n + '회 · 기본 능력치 +' + S.legacy.stat + (S.legacy.gold ? ' · 계승 자금 +' + fmt(S.legacy.gold) + 'G' : '')) + '</div>';
     }
     if (!arr.length) {
       h += '<p class="sheet-note">아직 남긴 회차가 없습니다. 18세까지 키우면 이곳에 한 장씩 쌓입니다.</p>';
@@ -3180,19 +3193,129 @@
     var lg = legacyInfo();
     var tEl = $('titleLegacy'), iEl = $('introLegacy');
     var html = '';
-    if (lg) {
-      html = '<b>⚜️ 가문 유산 적용 중</b><span>결말 ' + lg.n + '회 · 최고 등급 ' + lg.best + ' · ' + lg.title + ' · 초기 은화 +' + fmt(lg.gold) + 'G · 기본 능력치 +' + lg.stat + '</span>' +
-        '<button class="btn btn-ghost" id="btnPastRuns" style="margin-top:6px;pointer-events:auto">⚜️ 지난 회차 기록 보기</button>';
-    }
+    if (lg) html = legacyChipHTML(lg);
     [tEl, iEl].forEach(function (el) {
       if (!el) return;
       if (lg) { el.hidden = false; el.innerHTML = html; }
       else { el.hidden = true; el.innerHTML = ''; }
+      Array.prototype.forEach.call(el.querySelectorAll('.lg-past'), function (b) {
+        b.onclick = function () { sfx.ok(); sheetPastRuns(); };
+      });
     });
     var nb = $('btnTitleNew');
-    if (nb) nb.textContent = lg ? '새로 시작하기 · 가문 유산 계승' : '새로 시작하기';
-    var pb = $('btnPastRuns');
-    if (pb) pb.onclick = function () { sfx.ok(); sheetPastRuns(); };
+    if (nb) nb.textContent = lg ? (isEnLang() ? 'New Game · Royal Legacy Bonus' : '새로 시작하기 · 2회차 왕실 계승 특전') : (isEnLang() ? 'New Game' : '새로 시작하기');
+  }
+
+  /* ---------------- 2회차 왕실 계승 특전 — 표시 문구 · 여왕의 유품 · 안내 카드 ---------------- */
+  function isEnLang() { try { return window.LANG === 'en'; } catch (e) { return false; } }
+  function houseTitleEn(t) {
+    return { '별빛의 가문': 'House of Starlight', '왕관의 가문': 'House of the Crown', '은빛의 가문': 'House of Silver',
+      '이름을 되찾은 가문': 'House of the Restored Name', '다시 서는 가문': 'House That Rises Again' }[t] || t;
+  }
+  function legacyChipHTML(lg) {
+    if (isEnLang()) {
+      return '<b>👑 Royal Legacy Bonus · 2nd Run</b>' +
+        '<span>Ending dex ' + lg.n + ' achieved · Best rank ' + lg.best + ' · ' + houseTitleEn(lg.title) + '</span>' +
+        '<span>Legacy funds +' + fmt(lg.gold) + ' G · Queen\'s Keepsake 「Starry Diadem」 granted · All stats +' + lg.stat + '</span>' +
+        '<button class="btn btn-ghost lg-past" type="button" style="margin-top:6px;pointer-events:auto">⚜️ View past runs</button>';
+    }
+    return '<b>👑 2회차 왕실 계승 특전 적용</b>' +
+      '<span>엔딩 도감 ' + lg.n + '종 달성 · 최고 등급 ' + lg.best + ' · ' + lg.title + '</span>' +
+      '<span>계승 자금 +' + fmt(lg.gold) + 'G · 여왕의 유품 「별빛의 계관」 지급 · 기본 능력치 +' + lg.stat + '</span>' +
+      '<button class="btn btn-ghost lg-past" type="button" style="margin-top:6px;pointer-events:auto">⚜️ 지난 회차 기록 보기</button>';
+  }
+  function hasQueenRelic() {
+    try { return !!(S && S.wardrobe && Array.isArray(S.wardrobe.ownA) && S.wardrobe.ownA.indexOf(QUEEN_RELIC_ID) >= 0); } catch (e) { return false; }
+  }
+  function grantQueenRelic() {
+    if (!S || !S.wardrobe) return false;
+    if (!Array.isArray(S.wardrobe.ownA)) S.wardrobe.ownA = [];
+    if (!Array.isArray(S.wardrobe.acc)) S.wardrobe.acc = [];
+    var fresh = S.wardrobe.ownA.indexOf(QUEEN_RELIC_ID) < 0;
+    if (fresh) S.wardrobe.ownA.push(QUEEN_RELIC_ID);
+    if (S.wardrobe.acc.indexOf(QUEEN_RELIC_ID) < 0) S.wardrobe.acc.push(QUEEN_RELIC_ID);
+    return fresh;
+  }
+  function legacyCss() {
+    if ($('lgwCss')) return;
+    var st = document.createElement('style'); st.id = 'lgwCss';
+    st.textContent =
+      '#lgwWrap{position:fixed;inset:0;z-index:89;display:flex;align-items:center;justify-content:center;padding:18px 16px;background:rgba(8,5,16,.68);font-family:var(--font-body,sans-serif);color:#f2e6c8;animation:lgwIn .22s ease both}' +
+      '#lgwWrap[hidden]{display:none}' +
+      '@keyframes lgwIn{0%{opacity:0}100%{opacity:1}}' +
+      '.lgw-card{position:relative;width:100%;max-width:342px;max-height:calc(100vh - 40px);overflow:auto;border-radius:16px;border:2px solid #c9a45e;' +
+      'background:linear-gradient(180deg,#262247 0%,#16132e 55%,#0c0a1c 100%);box-shadow:0 0 0 1px #2a1a08,0 0 0 4px rgba(8,6,12,.8),0 14px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,232,176,.25);' +
+      'padding:16px 15px 14px;text-align:center}' +
+      '.lgw-crown{font-size:34px;line-height:1;margin-bottom:4px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}' +
+      '.lgw-title{font-family:var(--font-title,serif);font-weight:900;font-size:18.5px;line-height:1.2;color:#ffe6a8;margin:0 0 3px;letter-spacing:.02em;text-shadow:0 2px 0 #3a2410}' +
+      '.lgw-sub{font-size:11px;line-height:1.5;color:#b9a888;margin:0 0 10px}' +
+      '.lgw-row{display:flex;gap:9px;align-items:flex-start;text-align:left;padding:8px 10px;border-radius:11px;background:rgba(255,232,176,.07);border:1px solid rgba(201,164,94,.38);margin-top:7px}' +
+      '.lgw-row .ic{flex:none;font-size:19px;line-height:1.25}' +
+      '.lgw-row b{display:block;font-family:var(--font-title,serif);font-weight:800;font-size:13px;line-height:1.3;color:#ffe9b0}' +
+      '.lgw-row span{display:block;font-size:11px;line-height:1.5;color:#dccba6;margin-top:1px}' +
+      '.lgw-btn{margin-top:13px;width:100%;min-height:46px;border-radius:12px;border:2px solid #ffe08a;background:linear-gradient(180deg,#e9b957 0%,#b6762a 100%);color:#2a1506;' +
+      'font-family:var(--font-title,serif);font-weight:900;font-size:15px;letter-spacing:.02em;cursor:pointer;box-shadow:0 3px 0 #6a3c10,inset 0 1px 0 rgba(255,246,208,.7)}' +
+      '.lgw-btn:active{transform:translateY(2px)}';
+    document.head.appendChild(st);
+  }
+  function legacyWelcomeShow(lg) {
+    if (!lg || $('lgwWrap')) return;
+    legacyCss();
+    var en = isEnLang();
+    var wrap = document.createElement('div');
+    wrap.id = 'lgwWrap';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.innerHTML =
+      '<div class="lgw-card">' +
+      '<div class="lgw-crown" aria-hidden="true">👑</div>' +
+      '<h3 class="lgw-title">' + (en ? 'Royal Legacy Bonus · 2nd Run' : '2회차 왕실 계승 특전') + '</h3>' +
+      '<p class="lgw-sub">' + (en ? 'The memories of your past journey carry into this new life' : '지난 여정의 기억이 새 삶에 이어집니다') + '</p>' +
+      '<div class="lgw-row"><span class="ic">🪙</span><div><b>' + (en ? 'Legacy Funds' : '계승 자금') + '</b><span>' +
+        (en ? '+' + fmt(lg.gold) + ' G (' + lg.n + ' endings × 500 G) · added to your starting gold'
+            : '+' + fmt(lg.gold) + 'G (달성한 엔딩 ' + lg.n + '종 × 500G) · 시작 소지금에 더해집니다') +
+      '</span></div></div>' +
+      '<div class="lgw-row"><span class="ic">👑</span><div><b>' + (en ? 'Queen\'s Keepsake · Starry Diadem' : QUEEN_RELIC_NM) + '</b><span>' +
+        (en ? 'Granted and worn · All stats +' + lg.stat + ' · check My Room or Shop > Accessories'
+            : '지급·착용 완료 · 기본 능력치 +' + lg.stat + ' · 내 방과 상점 > 장신구에서 확인할 수 있어요') +
+      '</span></div></div>' +
+      '<div class="lgw-row"><span class="ic">📖</span><div><b>' + (en ? 'Ending Collection' : '엔딩 도감') + '</b><span>' +
+        (en ? lg.n + ' / ' + ENDINGS.length + ' collected · Best rank ' + lg.best + ' · ' + houseTitleEn(lg.title)
+            : lg.n + ' / ' + ENDINGS.length + '종 달성 · 최고 등급 ' + lg.best + ' · ' + lg.title) +
+      '</span></div></div>' +
+      '<button class="lgw-btn" id="lgwOk" type="button">' + (en ? 'Begin the New Life' : '새 삶 시작하기') + '</button>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    var ok = $('lgwOk');
+    if (ok) ok.onclick = function () {
+      sfx.ok();
+      var w = $('lgwWrap');
+      if (w && w.parentNode) w.parentNode.removeChild(w);
+    };
+    try {
+      toast(en ? '👑 Royal Legacy Bonus applied — +' + fmt(lg.gold) + ' G · Queen\'s Keepsake granted'
+               : '👑 2회차 왕실 계승 특전 적용 — 계승 자금 +' + fmt(lg.gold) + 'G · 여왕의 유품 지급');
+    } catch (e) {}
+  }
+  function legacyWelcomeQueue(lg) {
+    if (!lg) return;
+    var tries = 0;
+    function ready() {
+      try {
+        if (window.EARLY && EARLY.opening && EARLY.opening()) return false;
+        if (window.EARLY && EARLY.blockCards && EARLY.blockCards()) return false;
+      } catch (e) {}
+      var eh = $('ehOpen'); if (eh && !eh.hidden) return false;
+      var sw = $('sheetWrap'); if (sw && !sw.hidden) return false;
+      return true;
+    }
+    function tick() {
+      if (!S || S.ended) return;
+      if (ready() || tries >= 150) { legacyWelcomeShow(lg); return; }
+      tries++;
+      after(400, tick);
+    }
+    after(700, tick);
   }
 
   /* ---------------- battle (turn based, shared by the map) ---------------- */
@@ -5527,7 +5650,9 @@
       var lgN = legacyInfo();
       if (lgN) {
         ngEl.hidden = false;
-        ngEl.textContent = '⚜️ 다음 회차 혜택 · 초기 은화 +' + fmt(lgN.gold) + 'G · 기본 능력치 +' + lgN.stat;
+        ngEl.textContent = isEnLang()
+          ? '👑 Royal Legacy Bonus · 2nd Run — Legacy funds +' + fmt(lgN.gold) + ' G · Queen\'s Keepsake 「Starry Diadem」 (All stats +' + lgN.stat + ')'
+          : '👑 2회차 왕실 계승 특전 · 계승 자금 +' + fmt(lgN.gold) + 'G · 여왕의 유품 「별빛의 계관」 (기본 능력치 +' + lgN.stat + ')';
       } else { ngEl.hidden = true; ngEl.textContent = ''; }
     }
     var art = $('endArt');
@@ -5692,7 +5817,9 @@
     var el2 = $('introOriginNote');
     if (el2) {
       var roomName = { noble: '샹들리에가 남은 귀족 저택의 방', merchant: '융단과 금화가 있는 상인의 방', mage: '마도서와 수정구슬의 서재', knight: '장검과 문장이 걸린 기사 가문의 방', mercenary: '벽난로가 따뜻한 용병의 오두막' }[og.room] || '귀족 저택의 방';
-      el2.innerHTML = '시작 소지금 <b>' + fmt(startGoldOf(og.id)) + 'G</b>' + (og.id === 'drifter' ? ' · 휴대용 텐트 1개' : '') + ' · ' + esc(og.perk) +
+      var lgI = legacyInfo();
+      var lgGoldTx = lgI ? (isEnLang() ? ' <b>(+ legacy funds ' + fmt(lgI.gold) + ' G)</b>' : ' <b>(+ 계승 자금 ' + fmt(lgI.gold) + 'G)</b>') : '';
+      el2.innerHTML = '시작 소지금 <b>' + fmt(startGoldOf(og.id)) + 'G</b>' + lgGoldTx + (og.id === 'drifter' ? ' · 휴대용 텐트 1개' : '') + ' · ' + esc(og.perk) +
         '<br>시작 복장 · <b>' + esc(og.outfitName) + '</b> — ' + esc(og.outfitDesc) +
         '<br>집 · <b>' + roomName + '</b><br>' + esc(og.line);
     }
@@ -5716,18 +5843,24 @@
     for (var k2 in b.fx) S.st[k2] = clamp(S.st[k2] + b.fx[k2], 0, 999);
     for (var k3 in og.fx) S.st[k3] = clamp(S.st[k3] + og.fx[k3], 0, 999);
     var lg = legacyInfo();
+    var legacyApplied = null;
     if (lg && !opts.noLegacy) {
       S.gold += lg.gold;
       ['hp', 'str', 'int', 'grace', 'charm', 'moral', 'faith', 'art', 'sense'].forEach(function (k4) {
         S.st[k4] = clamp(Number(S.st[k4] || 0) + lg.stat, 0, 999);
       });
-      S.legacy = { n: lg.n, best: lg.best, gold: lg.gold, stat: lg.stat, title: lg.title };
+      S.legacy = { n: lg.n, best: lg.best, gold: lg.gold, stat: lg.stat, title: lg.title, relic: lg.relic, relicName: lg.relicName };
+      /* 여왕의 유품 — 특별 장신구 지급(자동 착용) · 내 방 · 상점 장신구에서 확인 */
+      grantQueenRelic();
       /* 선배의 추억 — 지난 회차의 기념품과 한 줄 기억 */
-      S.keepsake = { title: '선배의 추억', n: lg.n, best: lg.best, family: lg.title };
+      S.keepsake = { title: QUEEN_RELIC_NM, id: lg.relic, n: lg.n, best: lg.best, family: lg.title };
+      legacyApplied = lg;
       try {
         if (window.RG_ALBUM && RG_ALBUM.add) {
-          RG_ALBUM.add('⚜️', '선배의 추억 · ' + lg.title,
-            '지난 회차 ' + lg.n + '번의 결말이 이번 삶에 조금 남아 있다. 최고 등급 ' + lg.best + '. 서랍에는 지난번에 쓰던 작은 장식 하나가 들어 있다.');
+          var enL = isEnLang();
+          RG_ALBUM.add('👑', enL ? 'Royal Legacy Bonus · 2nd Run' : '2회차 왕실 계승 특전 · ' + lg.title,
+            enL ? 'The ' + lg.n + ' ending(s) of your past run carry into this life. Legacy funds +' + fmt(lg.gold) + ' G and the Queen\'s Keepsake 「Starry Diadem」 await in the drawer. Best rank ' + lg.best + '.'
+                : '지난 회차 ' + lg.n + '종의 결말이 이번 삶에 이어졌다. 계승 자금 +' + fmt(lg.gold) + 'G, 여왕의 유품 「별빛의 계관」이 서랍 속에 놓여 있다. 최고 등급 ' + lg.best + '.');
         }
       } catch (e) {}
     }
@@ -5756,6 +5889,8 @@
     after(700, function () { voice('greet'); });
     tone(523, 0.14, 'sine', 0.05);
     after(140, function () { tone(784, 0.22, 'sine', 0.045); });
+    /* 2회차 왕실 계승 특전 — 10세 입주 직후 축하 안내 카드 + 토스트 */
+    if (legacyApplied) after(520, function () { legacyWelcomeQueue(legacyApplied); });
   }
 
 
@@ -8567,11 +8702,19 @@
     areaUnlocked: areaUnlocked, areaCleared: areaCleared, areaById: areaById, nextAreaOf: nextAreaOf,
     checkAchv: checkAchv, achvList: achvList, ACHV: ACHV, openCareer: openCareer, careerDue: careerDue, bondStage: bondStage,
     fun: FUN_API, sheetPastRuns: sheetPastRuns, pastRuns: pastRuns, legacyInfo: legacyInfo,
+    queenRelicId: QUEEN_RELIC_ID, hasQueenRelic: hasQueenRelic, legacyWelcomeShow: legacyWelcomeShow,
     dialogOpen: dialogOpen, afterDialog: afterDialog, afterIdle: afterIdle, flushIdle: flushIdle,
     measure: function () { return { busy: busyLayer(), sl: sheetLock }; }
   };
   window.RG = RG;
   window.__RG = RG;
+  /* 언어 전환(rg-lang) 때 2회차 왕실 계승 특전 칩도 지금 언어로 다시 그린다 */
+  try {
+    document.addEventListener('rg-lang', function () {
+      try { paintLegacy(); } catch (e) {}
+      try { paintDexBtn(); } catch (e2) {}
+    });
+  } catch (e) {}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

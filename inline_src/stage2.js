@@ -727,6 +727,11 @@
     (J.objs || []).forEach(function (o) {
       var c = { x: o.x, y: o.y, k: o.k, label: o.label, act: o.act };
       if (o.note) c.note = o.note;
+      /* 2회차 왕실 계승 특전 — 서랍장에서 여왕의 유품을 꺼내 볼 수 있다 */
+      if (o.k === 'wardrobe' && window.RG && RG.hasQueenRelic && RG.hasQueenRelic()) {
+        c.label = '👑 서랍장에서 여왕의 유품을 꺼내 본다';
+        c.note = '여왕의 유품 · 별빛의 계관 — 2회차 왕실 계승 특전으로 물려받은 장신구. 기본 능력치 +10이 깃들어 있다.';
+      }
       /* 주방 화덕·조리대 표시(hearth·plate)는 방을 다시 꾸릴 때도 그대로 옮긴다 */
       if (o.hearth) c.hearth = 1;
       if (o.plate) c.plate = o.plate;
@@ -944,6 +949,14 @@
   function openHomeEdit() {
     var h = homeState(), s = S();
     var h_ = '<p class="sheet-note">저택의 내 방입니다. 벽지·바닥·조명과 가구를 바꾸면 방 안 모습이 바로 달라집니다. 트로피와 기념품은 지금까지의 업적으로 열립니다.</p>';
+    /* 2회차 왕실 계승 특전 — 여왕의 유품을 내 방에서 확인 */
+    if (window.RG && RG.hasQueenRelic && RG.hasQueenRelic()) {
+      var _enR = !!(window.RG_I18N && RG_I18N.isEn);
+      h_ += '<p class="sheet-note"><b>' + (_enR ? '👑 Queen\'s Keepsake' : '👑 여왕의 유품') + '</b></p>' +
+        '<div class="sheet-row"><div class="sheet-ico">👑</div><div class="sheet-tx"><b>' + (_enR ? 'Queen\'s Keepsake · Starry Diadem' : '여왕의 유품 · 별빛의 계관') + '</b>' +
+        '<i>' + (_enR ? 'Royal Legacy Bonus · worn · All stats +10' : '2회차 왕실 계승 특전 · 착용 중 · 기본 능력치 +10') + '</i></div>' +
+        '<span class="sheet-tag">' + (_enR ? 'Legacy' : '계승 특전') + '</span></div>';
+    }
     h_ += '<div class="sheet-row"><div class="sheet-ico">🧱</div><div class="sheet-tx"><b>벽지</b><i>' + esc((HOME_WALL[h.wall] || {}).n || '') + '</i></div><span class="sheet-tag">' + Object.keys(HOME_WALL).length + '종</span></div>' +
       '<div class="sheet-btns">' + Object.keys(HOME_WALL).map(function (k) {
         var w = HOME_WALL[k], on = h.wall === k;

@@ -4530,7 +4530,7 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
 <script>
 /* i18n_dict.js */
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9182개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9203개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -10401,7 +10401,7 @@ window.RG_EN_DICT = {
 "별의 밤":"A Night of Stars",
 "별이 쏟아지는 밤이었다.":"It was a night of pouring stars.",
 "기억":"Memories",
-"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved.",
+"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved. Unauthorized copying and commercial redistribution prohibited",
 "첫 부화의 순간":"The Moment of First Hatching",
 "알이 갈라지고 작은 것이 내 손을 핥았다. 그날 나는 혼자가 아니라는 걸 알았다.":"The egg cracked and something small licked my hand. That day I learned I was not alone.",
 "등대 렌즈를 살핀다":"Examine the lighthouse lens",
@@ -12764,6 +12764,23 @@ window.RG_EN_DICT = {
 "귀환 포탈":"Return Portal",
 "용암 화로":"Lava Forge",
 "천공 성전":"Celestial Sanctum",
+"필살 전조":"Final Telegraph",
+"⚡ 반격 패링":"⚡ Counter Parry",
+"반격 패링":"Counter Parry",
+"황금 칸에 맞춰 누르세요!":"Tap when the marker hits the gold zone!",
+"반격 패링!":"Counter Parry!",
+"지금!":"Now!",
+"완벽한 반격 패링!":"Perfect Counter Parry!",
+"! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!":"! Final telegraph — tap Counter Parry as the marker hits the gold zone!",
+"⚡ 반격 패링 성공! ":"⚡ Counter Parry! ",
+"을(를) 받아넘기고 치명타 — ":" turned aside — critical hit — ",
+"! 패링 실패 — ":"! Parry missed — ",
+" · 진":" · True",
+"👑 서랍장에서 여왕의 유품을 꺼내 본다":"👑 Take out the Queen's Keepsake from the dresser",
+"여왕의 유품 · 별빛의 계관 — 2회차 왕실 계승 특전으로 물려받은 장신구. 기본 능력치 +10이 깃들어 있다.":"Queen's Keepsake · Starry Diadem — an accessory inherited through the Royal Legacy Bonus (2nd run). It holds a blessing of +10 to all stats.",
+"여왕의 유품 · 별빛의 계관":"Queen's Keepsake · Starry Diadem",
+"여왕의 유품":"Queen's Keepsake",
+"2회차 왕실 계승 특전":"Royal Legacy Bonus · 2nd Run",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",
@@ -13714,7 +13731,11 @@ window.RG_EN_DICT = {
 "으로 식비":"saved",
 "를 아꼈습니다":"G on food",
 "완성!":"is ready!",
-"세이브 파일을 내보냈습니다 ·":"Save file exported ·"
+"세이브 파일을 내보냈습니다 ·":"Save file exported ·",
+"⚡ 반격 패링 성공!":"⚡ Counter Parry!",
+"을(를) 받아넘기고 치명타 —":"turned aside — critical hit —",
+"! 패링 실패 —":"! Parry missed —",
+"· 진":"· True"
 };
 </script>
 <script>
@@ -17503,21 +17524,32 @@ window.RG_EN_DICT = {
     store.set(K_ARCH, arr.slice(0, 40));
   }
 
-  /* ---------------- 다회차 가문 유산 (New Game+) ---------------- */
+  /* ---------------- 2회차 왕실 계승 특전 (New Game+) ----------------
+     엔딩 도감(archive_v1)에 고유 엔딩을 1종 이상 달성한 기록이 있으면
+     새 게임 시작(이름 짓기 화면 · 10세 입주 직후)에 특전이 자동 적용된다.
+     · 계승 자금 : 달성한 고유 엔딩 1종당 +500G (최대 +2,500G)
+     · 여왕의 유품 : 특별 장신구 「별빛의 계관」 지급 + 기본 능력치 +10 */
   var RANK_W = { 'SSS': 10, 'SS': 9, 'S': 8, 'X': 7, 'A': 6, 'B': 4, 'C': 2 };
+  var QUEEN_RELIC_ID = 'queen_relic';
+  var QUEEN_RELIC_NM = '여왕의 유품 · 별빛의 계관';
+  var LEGACY_GOLD_PER_END = 500, LEGACY_GOLD_MAX = 2500, LEGACY_STAT = 10;
   function legacyInfo() {
     var arr = store.get(K_ARCH, []);
     if (!Array.isArray(arr) || !arr.length) return null;
-    var n = arr.length, best = null, bestW = -1;
+    var seen = {}, n = 0, best = null, bestW = -1;
     arr.forEach(function (a) {
+      if (!a || !a.id) return;
+      if (!seen[a.id]) { seen[a.id] = 1; n++; }
       var w = RANK_W[a.rank] || 1;
       if (w > bestW) { bestW = w; best = a; }
     });
-    var gold = Math.min(3000, 1000 + (n - 1) * 500);
-    var stat = Math.min(12, 2 + (n - 1) * 2);
+    if (!n) return null;
+    var gold = Math.min(LEGACY_GOLD_MAX, n * LEGACY_GOLD_PER_END);
+    var stat = LEGACY_STAT;
     var title = bestW >= 10 ? '별빛의 가문' : bestW >= 9 ? '왕관의 가문' : bestW >= 8 ? '은빛의 가문'
       : bestW >= 6 ? '이름을 되찾은 가문' : '다시 서는 가문';
-    return { n: n, best: best ? best.rank : '-', bestTitle: best ? best.title : '', gold: gold, stat: stat, title: title };
+    return { n: n, best: best ? best.rank : '-', bestTitle: best ? best.title : '', gold: gold, stat: stat, title: title,
+      relic: QUEEN_RELIC_ID, relicName: QUEEN_RELIC_NM };
   }
   function pastRuns() {
     var arr = store.get(K_ARCH, []);
@@ -17528,7 +17560,9 @@ window.RG_EN_DICT = {
     var arr = pastRuns();
     var h = '<p class="sheet-note">지난 회차에 남긴 기록입니다. 같은 가문이 이어지면 새 삶에도 조금씩 남습니다.</p>';
     if (S && S.legacy) {
-      h += '<div class="talk-season">⚜️ 이번 회차 계승 · ' + esc(S.legacy.title || '가문') + ' · 결말 ' + S.legacy.n + '회 · 기본 능력치 +' + S.legacy.stat + '</div>';
+      h += '<div class="talk-season">' + (isEnLang()
+        ? '👑 Royal Legacy Bonus · ' + houseTitleEn(S.legacy.title || 'House') + ' · Endings ' + S.legacy.n + ' · All stats +' + S.legacy.stat + (S.legacy.gold ? ' · Legacy funds +' + fmt(S.legacy.gold) + ' G' : '')
+        : '👑 2회차 왕실 계승 특전 · ' + esc(S.legacy.title || '가문') + ' · 결말 ' + S.legacy.n + '회 · 기본 능력치 +' + S.legacy.stat + (S.legacy.gold ? ' · 계승 자금 +' + fmt(S.legacy.gold) + 'G' : '')) + '</div>';
     }
     if (!arr.length) {
       h += '<p class="sheet-note">아직 남긴 회차가 없습니다. 18세까지 키우면 이곳에 한 장씩 쌓입니다.</p>';
@@ -17563,19 +17597,129 @@ window.RG_EN_DICT = {
     var lg = legacyInfo();
     var tEl = $('titleLegacy'), iEl = $('introLegacy');
     var html = '';
-    if (lg) {
-      html = '<b>⚜️ 가문 유산 적용 중</b><span>결말 ' + lg.n + '회 · 최고 등급 ' + lg.best + ' · ' + lg.title + ' · 초기 은화 +' + fmt(lg.gold) + 'G · 기본 능력치 +' + lg.stat + '</span>' +
-        '<button class="btn btn-ghost" id="btnPastRuns" style="margin-top:6px;pointer-events:auto">⚜️ 지난 회차 기록 보기</button>';
-    }
+    if (lg) html = legacyChipHTML(lg);
     [tEl, iEl].forEach(function (el) {
       if (!el) return;
       if (lg) { el.hidden = false; el.innerHTML = html; }
       else { el.hidden = true; el.innerHTML = ''; }
+      Array.prototype.forEach.call(el.querySelectorAll('.lg-past'), function (b) {
+        b.onclick = function () { sfx.ok(); sheetPastRuns(); };
+      });
     });
     var nb = $('btnTitleNew');
-    if (nb) nb.textContent = lg ? '새로 시작하기 · 가문 유산 계승' : '새로 시작하기';
-    var pb = $('btnPastRuns');
-    if (pb) pb.onclick = function () { sfx.ok(); sheetPastRuns(); };
+    if (nb) nb.textContent = lg ? (isEnLang() ? 'New Game · Royal Legacy Bonus' : '새로 시작하기 · 2회차 왕실 계승 특전') : (isEnLang() ? 'New Game' : '새로 시작하기');
+  }
+
+  /* ---------------- 2회차 왕실 계승 특전 — 표시 문구 · 여왕의 유품 · 안내 카드 ---------------- */
+  function isEnLang() { try { return window.LANG === 'en'; } catch (e) { return false; } }
+  function houseTitleEn(t) {
+    return { '별빛의 가문': 'House of Starlight', '왕관의 가문': 'House of the Crown', '은빛의 가문': 'House of Silver',
+      '이름을 되찾은 가문': 'House of the Restored Name', '다시 서는 가문': 'House That Rises Again' }[t] || t;
+  }
+  function legacyChipHTML(lg) {
+    if (isEnLang()) {
+      return '<b>👑 Royal Legacy Bonus · 2nd Run</b>' +
+        '<span>Ending dex ' + lg.n + ' achieved · Best rank ' + lg.best + ' · ' + houseTitleEn(lg.title) + '</span>' +
+        '<span>Legacy funds +' + fmt(lg.gold) + ' G · Queen\'s Keepsake 「Starry Diadem」 granted · All stats +' + lg.stat + '</span>' +
+        '<button class="btn btn-ghost lg-past" type="button" style="margin-top:6px;pointer-events:auto">⚜️ View past runs</button>';
+    }
+    return '<b>👑 2회차 왕실 계승 특전 적용</b>' +
+      '<span>엔딩 도감 ' + lg.n + '종 달성 · 최고 등급 ' + lg.best + ' · ' + lg.title + '</span>' +
+      '<span>계승 자금 +' + fmt(lg.gold) + 'G · 여왕의 유품 「별빛의 계관」 지급 · 기본 능력치 +' + lg.stat + '</span>' +
+      '<button class="btn btn-ghost lg-past" type="button" style="margin-top:6px;pointer-events:auto">⚜️ 지난 회차 기록 보기</button>';
+  }
+  function hasQueenRelic() {
+    try { return !!(S && S.wardrobe && Array.isArray(S.wardrobe.ownA) && S.wardrobe.ownA.indexOf(QUEEN_RELIC_ID) >= 0); } catch (e) { return false; }
+  }
+  function grantQueenRelic() {
+    if (!S || !S.wardrobe) return false;
+    if (!Array.isArray(S.wardrobe.ownA)) S.wardrobe.ownA = [];
+    if (!Array.isArray(S.wardrobe.acc)) S.wardrobe.acc = [];
+    var fresh = S.wardrobe.ownA.indexOf(QUEEN_RELIC_ID) < 0;
+    if (fresh) S.wardrobe.ownA.push(QUEEN_RELIC_ID);
+    if (S.wardrobe.acc.indexOf(QUEEN_RELIC_ID) < 0) S.wardrobe.acc.push(QUEEN_RELIC_ID);
+    return fresh;
+  }
+  function legacyCss() {
+    if ($('lgwCss')) return;
+    var st = document.createElement('style'); st.id = 'lgwCss';
+    st.textContent =
+      '#lgwWrap{position:fixed;inset:0;z-index:89;display:flex;align-items:center;justify-content:center;padding:18px 16px;background:rgba(8,5,16,.68);font-family:var(--font-body,sans-serif);color:#f2e6c8;animation:lgwIn .22s ease both}' +
+      '#lgwWrap[hidden]{display:none}' +
+      '@keyframes lgwIn{0%{opacity:0}100%{opacity:1}}' +
+      '.lgw-card{position:relative;width:100%;max-width:342px;max-height:calc(100vh - 40px);overflow:auto;border-radius:16px;border:2px solid #c9a45e;' +
+      'background:linear-gradient(180deg,#262247 0%,#16132e 55%,#0c0a1c 100%);box-shadow:0 0 0 1px #2a1a08,0 0 0 4px rgba(8,6,12,.8),0 14px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,232,176,.25);' +
+      'padding:16px 15px 14px;text-align:center}' +
+      '.lgw-crown{font-size:34px;line-height:1;margin-bottom:4px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}' +
+      '.lgw-title{font-family:var(--font-title,serif);font-weight:900;font-size:18.5px;line-height:1.2;color:#ffe6a8;margin:0 0 3px;letter-spacing:.02em;text-shadow:0 2px 0 #3a2410}' +
+      '.lgw-sub{font-size:11px;line-height:1.5;color:#b9a888;margin:0 0 10px}' +
+      '.lgw-row{display:flex;gap:9px;align-items:flex-start;text-align:left;padding:8px 10px;border-radius:11px;background:rgba(255,232,176,.07);border:1px solid rgba(201,164,94,.38);margin-top:7px}' +
+      '.lgw-row .ic{flex:none;font-size:19px;line-height:1.25}' +
+      '.lgw-row b{display:block;font-family:var(--font-title,serif);font-weight:800;font-size:13px;line-height:1.3;color:#ffe9b0}' +
+      '.lgw-row span{display:block;font-size:11px;line-height:1.5;color:#dccba6;margin-top:1px}' +
+      '.lgw-btn{margin-top:13px;width:100%;min-height:46px;border-radius:12px;border:2px solid #ffe08a;background:linear-gradient(180deg,#e9b957 0%,#b6762a 100%);color:#2a1506;' +
+      'font-family:var(--font-title,serif);font-weight:900;font-size:15px;letter-spacing:.02em;cursor:pointer;box-shadow:0 3px 0 #6a3c10,inset 0 1px 0 rgba(255,246,208,.7)}' +
+      '.lgw-btn:active{transform:translateY(2px)}';
+    document.head.appendChild(st);
+  }
+  function legacyWelcomeShow(lg) {
+    if (!lg || $('lgwWrap')) return;
+    legacyCss();
+    var en = isEnLang();
+    var wrap = document.createElement('div');
+    wrap.id = 'lgwWrap';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.innerHTML =
+      '<div class="lgw-card">' +
+      '<div class="lgw-crown" aria-hidden="true">👑</div>' +
+      '<h3 class="lgw-title">' + (en ? 'Royal Legacy Bonus · 2nd Run' : '2회차 왕실 계승 특전') + '</h3>' +
+      '<p class="lgw-sub">' + (en ? 'The memories of your past journey carry into this new life' : '지난 여정의 기억이 새 삶에 이어집니다') + '</p>' +
+      '<div class="lgw-row"><span class="ic">🪙</span><div><b>' + (en ? 'Legacy Funds' : '계승 자금') + '</b><span>' +
+        (en ? '+' + fmt(lg.gold) + ' G (' + lg.n + ' endings × 500 G) · added to your starting gold'
+            : '+' + fmt(lg.gold) + 'G (달성한 엔딩 ' + lg.n + '종 × 500G) · 시작 소지금에 더해집니다') +
+      '</span></div></div>' +
+      '<div class="lgw-row"><span class="ic">👑</span><div><b>' + (en ? 'Queen\'s Keepsake · Starry Diadem' : QUEEN_RELIC_NM) + '</b><span>' +
+        (en ? 'Granted and worn · All stats +' + lg.stat + ' · check My Room or Shop > Accessories'
+            : '지급·착용 완료 · 기본 능력치 +' + lg.stat + ' · 내 방과 상점 > 장신구에서 확인할 수 있어요') +
+      '</span></div></div>' +
+      '<div class="lgw-row"><span class="ic">📖</span><div><b>' + (en ? 'Ending Collection' : '엔딩 도감') + '</b><span>' +
+        (en ? lg.n + ' / ' + ENDINGS.length + ' collected · Best rank ' + lg.best + ' · ' + houseTitleEn(lg.title)
+            : lg.n + ' / ' + ENDINGS.length + '종 달성 · 최고 등급 ' + lg.best + ' · ' + lg.title) +
+      '</span></div></div>' +
+      '<button class="lgw-btn" id="lgwOk" type="button">' + (en ? 'Begin the New Life' : '새 삶 시작하기') + '</button>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    var ok = $('lgwOk');
+    if (ok) ok.onclick = function () {
+      sfx.ok();
+      var w = $('lgwWrap');
+      if (w && w.parentNode) w.parentNode.removeChild(w);
+    };
+    try {
+      toast(en ? '👑 Royal Legacy Bonus applied — +' + fmt(lg.gold) + ' G · Queen\'s Keepsake granted'
+               : '👑 2회차 왕실 계승 특전 적용 — 계승 자금 +' + fmt(lg.gold) + 'G · 여왕의 유품 지급');
+    } catch (e) {}
+  }
+  function legacyWelcomeQueue(lg) {
+    if (!lg) return;
+    var tries = 0;
+    function ready() {
+      try {
+        if (window.EARLY && EARLY.opening && EARLY.opening()) return false;
+        if (window.EARLY && EARLY.blockCards && EARLY.blockCards()) return false;
+      } catch (e) {}
+      var eh = $('ehOpen'); if (eh && !eh.hidden) return false;
+      var sw = $('sheetWrap'); if (sw && !sw.hidden) return false;
+      return true;
+    }
+    function tick() {
+      if (!S || S.ended) return;
+      if (ready() || tries >= 150) { legacyWelcomeShow(lg); return; }
+      tries++;
+      after(400, tick);
+    }
+    after(700, tick);
   }
 
   /* ---------------- battle (turn based, shared by the map) ---------------- */
@@ -19910,7 +20054,9 @@ window.RG_EN_DICT = {
       var lgN = legacyInfo();
       if (lgN) {
         ngEl.hidden = false;
-        ngEl.textContent = '⚜️ 다음 회차 혜택 · 초기 은화 +' + fmt(lgN.gold) + 'G · 기본 능력치 +' + lgN.stat;
+        ngEl.textContent = isEnLang()
+          ? '👑 Royal Legacy Bonus · 2nd Run — Legacy funds +' + fmt(lgN.gold) + ' G · Queen\'s Keepsake 「Starry Diadem」 (All stats +' + lgN.stat + ')'
+          : '👑 2회차 왕실 계승 특전 · 계승 자금 +' + fmt(lgN.gold) + 'G · 여왕의 유품 「별빛의 계관」 (기본 능력치 +' + lgN.stat + ')';
       } else { ngEl.hidden = true; ngEl.textContent = ''; }
     }
     var art = $('endArt');
@@ -20075,7 +20221,9 @@ window.RG_EN_DICT = {
     var el2 = $('introOriginNote');
     if (el2) {
       var roomName = { noble: '샹들리에가 남은 귀족 저택의 방', merchant: '융단과 금화가 있는 상인의 방', mage: '마도서와 수정구슬의 서재', knight: '장검과 문장이 걸린 기사 가문의 방', mercenary: '벽난로가 따뜻한 용병의 오두막' }[og.room] || '귀족 저택의 방';
-      el2.innerHTML = '시작 소지금 <b>' + fmt(startGoldOf(og.id)) + 'G</b>' + (og.id === 'drifter' ? ' · 휴대용 텐트 1개' : '') + ' · ' + esc(og.perk) +
+      var lgI = legacyInfo();
+      var lgGoldTx = lgI ? (isEnLang() ? ' <b>(+ legacy funds ' + fmt(lgI.gold) + ' G)</b>' : ' <b>(+ 계승 자금 ' + fmt(lgI.gold) + 'G)</b>') : '';
+      el2.innerHTML = '시작 소지금 <b>' + fmt(startGoldOf(og.id)) + 'G</b>' + lgGoldTx + (og.id === 'drifter' ? ' · 휴대용 텐트 1개' : '') + ' · ' + esc(og.perk) +
         '<br>시작 복장 · <b>' + esc(og.outfitName) + '</b> — ' + esc(og.outfitDesc) +
         '<br>집 · <b>' + roomName + '</b><br>' + esc(og.line);
     }
@@ -20099,18 +20247,24 @@ window.RG_EN_DICT = {
     for (var k2 in b.fx) S.st[k2] = clamp(S.st[k2] + b.fx[k2], 0, 999);
     for (var k3 in og.fx) S.st[k3] = clamp(S.st[k3] + og.fx[k3], 0, 999);
     var lg = legacyInfo();
+    var legacyApplied = null;
     if (lg && !opts.noLegacy) {
       S.gold += lg.gold;
       ['hp', 'str', 'int', 'grace', 'charm', 'moral', 'faith', 'art', 'sense'].forEach(function (k4) {
         S.st[k4] = clamp(Number(S.st[k4] || 0) + lg.stat, 0, 999);
       });
-      S.legacy = { n: lg.n, best: lg.best, gold: lg.gold, stat: lg.stat, title: lg.title };
+      S.legacy = { n: lg.n, best: lg.best, gold: lg.gold, stat: lg.stat, title: lg.title, relic: lg.relic, relicName: lg.relicName };
+      /* 여왕의 유품 — 특별 장신구 지급(자동 착용) · 내 방 · 상점 장신구에서 확인 */
+      grantQueenRelic();
       /* 선배의 추억 — 지난 회차의 기념품과 한 줄 기억 */
-      S.keepsake = { title: '선배의 추억', n: lg.n, best: lg.best, family: lg.title };
+      S.keepsake = { title: QUEEN_RELIC_NM, id: lg.relic, n: lg.n, best: lg.best, family: lg.title };
+      legacyApplied = lg;
       try {
         if (window.RG_ALBUM && RG_ALBUM.add) {
-          RG_ALBUM.add('⚜️', '선배의 추억 · ' + lg.title,
-            '지난 회차 ' + lg.n + '번의 결말이 이번 삶에 조금 남아 있다. 최고 등급 ' + lg.best + '. 서랍에는 지난번에 쓰던 작은 장식 하나가 들어 있다.');
+          var enL = isEnLang();
+          RG_ALBUM.add('👑', enL ? 'Royal Legacy Bonus · 2nd Run' : '2회차 왕실 계승 특전 · ' + lg.title,
+            enL ? 'The ' + lg.n + ' ending(s) of your past run carry into this life. Legacy funds +' + fmt(lg.gold) + ' G and the Queen\'s Keepsake 「Starry Diadem」 await in the drawer. Best rank ' + lg.best + '.'
+                : '지난 회차 ' + lg.n + '종의 결말이 이번 삶에 이어졌다. 계승 자금 +' + fmt(lg.gold) + 'G, 여왕의 유품 「별빛의 계관」이 서랍 속에 놓여 있다. 최고 등급 ' + lg.best + '.');
         }
       } catch (e) {}
     }
@@ -20139,6 +20293,8 @@ window.RG_EN_DICT = {
     after(700, function () { voice('greet'); });
     tone(523, 0.14, 'sine', 0.05);
     after(140, function () { tone(784, 0.22, 'sine', 0.045); });
+    /* 2회차 왕실 계승 특전 — 10세 입주 직후 축하 안내 카드 + 토스트 */
+    if (legacyApplied) after(520, function () { legacyWelcomeQueue(legacyApplied); });
   }
 
 
@@ -22950,11 +23106,19 @@ window.RG_EN_DICT = {
     areaUnlocked: areaUnlocked, areaCleared: areaCleared, areaById: areaById, nextAreaOf: nextAreaOf,
     checkAchv: checkAchv, achvList: achvList, ACHV: ACHV, openCareer: openCareer, careerDue: careerDue, bondStage: bondStage,
     fun: FUN_API, sheetPastRuns: sheetPastRuns, pastRuns: pastRuns, legacyInfo: legacyInfo,
+    queenRelicId: QUEEN_RELIC_ID, hasQueenRelic: hasQueenRelic, legacyWelcomeShow: legacyWelcomeShow,
     dialogOpen: dialogOpen, afterDialog: afterDialog, afterIdle: afterIdle, flushIdle: flushIdle,
     measure: function () { return { busy: busyLayer(), sl: sheetLock }; }
   };
   window.RG = RG;
   window.__RG = RG;
+  /* 언어 전환(rg-lang) 때 2회차 왕실 계승 특전 칩도 지금 언어로 다시 그린다 */
+  try {
+    document.addEventListener('rg-lang', function () {
+      try { paintLegacy(); } catch (e) {}
+      try { paintDexBtn(); } catch (e2) {}
+    });
+  } catch (e) {}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
@@ -24236,7 +24400,9 @@ window.RG_EN_DICT = {
     { id: 'snowpin', n: '눈꽃 머리핀', ico: '❄️', price: 220, fx: { charm: 6, sense: 5 }, slot: 'side', desc: '은빛 눈꽃 결정이 반짝이는 머리핀. 겨울 축제 드레스와 잘 어울린다.' },
     { id: 'starear', n: '별빛 귀걸이', ico: '⭐', price: 320, fx: { charm: 8, grace: 4 }, slot: 'ear', desc: '작은 금별이 사슬 끝에서 흔들리는 귀걸이. 밤하늘을 귀에 단 것 같다.' },
     { id: 'moonlace', n: '초승달 목걸이', ico: '🌙', price: 360, fx: { grace: 7, sense: 6 }, slot: 'neck', desc: '은빛 초승달 펜던트가 달린 목걸이. 별빛 궁정 드레스와 한 벌처럼 어울린다.' },
-    { id: 'rose', n: '장미 코르사주', ico: '🌹', price: 240, fx: { charm: 7, art: 5 }, slot: 'chest', desc: '붉은 장미와 잎사귀를 엮은 가슴 장식. 무도회 전날 밤에 달면 좋다.' }
+    { id: 'rose', n: '장미 코르사주', ico: '🌹', price: 240, fx: { charm: 7, art: 5 }, slot: 'chest', desc: '붉은 장미와 잎사귀를 엮은 가슴 장식. 무도회 전날 밤에 달면 좋다.' },
+    /* 2회차 왕실 계승 특전 — 엔딩 도감에 1종 이상 달성한 기록이 있으면 새 게임 시작 시 자동 지급·착용된다 */
+    { id: 'queen_relic', n: '여왕의 유품 · 별빛의 계관', ico: '👑', price: 0, fx: {}, slot: 'relic', legacy: true, desc: '2회차 왕실 계승 특전으로 물려받은 여왕의 유품. 지난 회차에 만난 결말의 기억이 깃들어 기본 능력치 +10의 축복을 지닌다.' }
   ];
 
   function outfitOf(id) {
@@ -24574,6 +24740,7 @@ window.RG_EN_DICT = {
     tryOn = null;
     var item = type === 'outfit' ? outfitOf(id) : accOf(id);
     if (!item) return;
+    if (item.legacy) { RG.toast((window.RG_I18N && RG_I18N.isEn) ? "The Queen's Keepsake can only be granted through the Royal Legacy Bonus (2nd run)" : '여왕의 유품은 2회차 왕실 계승 특전으로만 받을 수 있습니다'); return; }
     if (item.start) { RG.toast('아빠 직업 시작 복장은 살 수 없습니다'); return; }
     if (type === 'outfit' ? owns(id) : ownsA(id)) { RG.toast('이미 가지고 있습니다'); return; }
     var pr = P(item.price, type === 'outfit' ? 'outfit' : 'acc');
@@ -24762,8 +24929,20 @@ window.RG_EN_DICT = {
 
     } else {
       h += '<p class="sheet-note">장신구는 머리·얼굴·목에 얹힙니다. 같은 자리에는 하나만 착용할 수 있습니다.</p>';
-      ACCS.forEach(function (it) {
+      /* 2회차 왕실 계승 특전 「여왕의 유품」을 맨 위에 보여 준다 */
+      var accList = ACCS.slice().sort(function (a, b) { return (b.legacy ? 1 : 0) - (a.legacy ? 1 : 0); });
+      accList.forEach(function (it) {
         var own = ownsA(it.id), on = wearingAcc(it.id);
+        if (it.legacy && !own) return;   /* 여왕의 유품은 2회차 왕실 계승 특전으로만 지급된다 */
+        if (it.legacy) {
+          var _enS = !!(window.RG_I18N && RG_I18N.isEn);
+          h += '<div class="row">' +
+            '<div class="ico">' + it.ico + '</div>' +
+            '<div class="txt"><div class="nm">' + it.n + ' <span class="tag on">' + (_enS ? 'Legacy bonus · worn' : '계승 특전 · 착용 중') + '</span></div>' +
+            '<div class="sub">' + (_enS ? "A keepsake inherited through the Royal Legacy Bonus (2nd run). The memories of the endings from your past run bless her with +10 to all stats." : it.desc) + '<div class="sh-fx"><i>' + (_enS ? 'All stats +10' : '기본 능력치 +10') + '</i><i>' + (_enS ? 'Royal Legacy Bonus · 2nd Run' : '2회차 왕실 계승 특전') + '</i></div></div></div>' +
+            '<span class="tag own">' + (_enS ? 'Exclusive' : '전용') + '</span></div>';
+          return;
+        }
         var tag = on ? '<span class="tag on">착용 중</span>' : (own ? '<span class="tag own">보유</span>' : '<span class="tag price">' + RG.fmt(P(it.price, 'acc')) + 'G</span>');
         var btn = own
           ? '<button class="go ' + (on ? 'worn' : 'alt') + '" data-act="shop" data-id="acc:' + it.id + '">' + (on ? '벗기' : '착용') + '</button>'
@@ -34811,7 +34990,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (pre && foe) { foe.hp = Math.max(1, Math.round(foe.hp * 0.86)); }
     BATTLE = {
       foe: foe, kind: kind, x: x, y: y, turn: 0, phase: 'intro',
-      me: battleStats(), guard: false, charges: 0, log: [], hitFlash: 0, pre: pre
+      me: battleStats(), guard: false, charges: 0, log: [], hitFlash: 0, pre: pre, parry: null, clang: 0
     };
     busyDlg = true;
     sfx(kind === 'boss' ? 'bossRoar' : 'hurt');
@@ -34836,7 +35015,9 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   }
   function battleLoop() {
     if (!BATTLE) return;
-    drawBattleStage(now());
+    var t0 = now();
+    drawBattleStage(t0);
+    parryTick(t0);
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(battleLoop);
   }
   /* ================= 16비트 턴제 전투 =================
@@ -35005,6 +35186,37 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     '.b16-acts button[disabled]{opacity:.4}' +
     '.b16-acts .guard.tele{border-color:#ffb066;box-shadow:0 0 10px rgba(255,150,70,.5)' +
     '}' +
+    /* --- 보스 필살 전조 — 실시간 반격 패링 (경고 배너 · 타이밍 바 · CLANG) --- */
+    '.b16-pwarn{position:absolute;left:50%;top:7px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:5px;max-width:95%;' +
+    'padding:3px 10px 3px 4px;border-radius:999px;background:linear-gradient(180deg,rgba(104,16,22,.97),rgba(48,7,11,.97));' +
+    'border:1.5px solid #ffb066;box-shadow:0 0 0 1px #1a0508 inset,0 0 16px rgba(255,90,50,.65);animation:b16pulse .8s infinite;pointer-events:none}' +
+    '.b16-pwarn[hidden]{display:none}' +
+    '.b16-pwarn .bang{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-title,serif);font-weight:900;font-size:14px;line-height:1;color:#fff6e0;background:radial-gradient(circle at 36% 30%,#ff7a5c,#d81e1e 70%);border:1.5px solid #ffe0a0;box-shadow:0 0 10px rgba(255,60,40,.85);text-shadow:0 1px 0 #7a0a0a}' +
+    '.b16-pwarn b{font-family:var(--font-title,serif);font-weight:800;font-size:11.5px;line-height:1;color:#fff2dd;letter-spacing:.02em;white-space:nowrap}' +
+    '.b16-pwarn .mv{font-family:var(--font-title,serif);font-weight:700;font-size:10.5px;line-height:1;color:#ffd9a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}' +
+    '.b16-clang{position:absolute;left:50%;top:15%;transform:translateX(-50%) rotate(-5deg);z-index:6;text-align:center;white-space:nowrap;pointer-events:none;animation:b16clangpop .62s cubic-bezier(.2,1.4,.4,1) both}' +
+    '.b16-clang[hidden]{display:none}' +
+    '.b16-clang .big{display:block;font-family:var(--font-title,serif);font-weight:900;font-size:29px;line-height:1;letter-spacing:.02em;color:#fffbe0;text-shadow:0 3px 0 #b34a10,0 0 2px #5a1c00,0 0 16px rgba(255,190,70,.95),0 0 30px rgba(255,150,40,.7)}' +
+    '.b16-clang .sub{display:inline-block;margin-top:2px;font-family:var(--font-title,serif);font-weight:800;font-size:12px;line-height:1;color:#2a1206;padding:4px 10px 3px;border-radius:999px;letter-spacing:.02em;background:linear-gradient(180deg,#fff2b8 0%,#ffc94f 55%,#e09a2c 100%);border:1.5px solid #fff6d0;box-shadow:0 2px 0 rgba(90,40,10,.85),0 0 12px rgba(255,190,90,.65)}' +
+    '@keyframes b16clangpop{0%{transform:translateX(-50%) scale(.3) rotate(-5deg);opacity:0}25%{transform:translateX(-50%) scale(1.14) rotate(-5deg);opacity:1}70%{transform:translateX(-50%) scale(1) rotate(-5deg);opacity:1}100%{transform:translateX(-50%) scale(1.04) rotate(-5deg);opacity:0}}' +
+    '.b16-acts .b16-parry{grid-column:1/-1;display:flex;flex-direction:column;min-width:0}' +
+    '.b16-prow{display:flex;align-items:baseline;gap:6px;margin-bottom:1px}' +
+    '.b16-prow .lab{font-family:var(--font-title,serif);font-weight:800;font-size:12px;color:#ffe0a0;letter-spacing:.01em;white-space:nowrap}' +
+    '.b16-prow .hint{font-size:9.5px;color:#c9b795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+    '.b16-ptrack{position:relative;height:14px;border-radius:8px;background:#141c30;border:1px solid #8a6f3a;box-shadow:inset 0 1px 3px rgba(0,0,0,.75);overflow:hidden;margin:2px 0 6px}' +
+    '.b16-pzone{position:absolute;top:0;bottom:0;left:56%;width:24%;background:linear-gradient(180deg,#fff2b8,#ffc94f 55%,#e09a2c);box-shadow:0 0 10px rgba(255,200,90,.75);border-left:1.5px solid #fff6d0;border-right:1.5px solid #fff6d0}' +
+    '.b16-pzone i{position:absolute;left:35%;right:35%;top:0;bottom:0;background:rgba(255,255,255,.55)}' +
+    '.b16-pmark{position:absolute;top:-1px;bottom:-1px;left:0%;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px #ffe08a,0 0 2px #fff}' +
+    '.b16-parbtn{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;' +
+    'font-family:var(--font-title,serif);font-weight:900;font-size:16px;line-height:1.1;color:#f4fbff;letter-spacing:.02em;' +
+    'background:linear-gradient(180deg,#3d9ad8 0%,#1e5a94 55%,#123a66 100%);border:2px solid #9fdcff;border-radius:6px;' +
+    'box-shadow:0 0 16px rgba(110,195,255,.55),inset 0 1px 0 rgba(220,244,255,.5),0 2px 0 #0a2340;' +
+    'text-shadow:0 2px 0 #0c2a4a;animation:b16parpulse .5s ease-in-out infinite alternate}' +
+    '.b16-parbtn .em{font-size:19px;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}' +
+    '.b16-parbtn small{font-size:10px;font-weight:700;color:#cfeaff;opacity:.95}' +
+    '.b16-parbtn:active{transform:translateY(2px)}' +
+    '@keyframes b16parpulse{0%{box-shadow:0 0 10px rgba(110,195,255,.4),inset 0 1px 0 rgba(220,244,255,.5),0 2px 0 #0a2340}' +
+    '100%{box-shadow:0 0 24px rgba(150,220,255,.95),inset 0 0 12px rgba(190,235,255,.45),0 2px 0 #0a2340}}' +
     '.b16-skills{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}' +
     '.b16-skills button{justify-content:flex-start;padding:7px 8px;font-size:11.5px;min-height:36px}' +
     '.b16-skills button b{font-family:var(--font-num,monospace);font-size:9px;color:#8fd8ff;margin-left:auto}' +
@@ -35027,6 +35239,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       '<div class="b16-foehp"><div class="rg-hp"><b id="pxbFoeHp" style="width:100%"></b></div><span id="pxbFoeHpN"></span></div>' +
       '<div class="b16-scene" id="pxbStage"><canvas id="pxbCv"></canvas>' +
       '<div class="b16-fore" id="pxbFore" hidden><span id="pxbForeTx"></span></div>' +
+      '<div class="b16-pwarn" id="pxbPWarn" hidden><span class="bang">!</span><b>필살 전조</b><span class="mv" id="pxbPWarnS"></span></div>' +
+      '<div class="b16-clang" id="pxbClang" hidden><span class="big">CLANG!</span><span class="sub" id="pxbClangSub">반격 패링!</span></div>' +
       '<div class="b16-log" id="pxbLog"></div></div>' +
       '<div class="b16-cmd">' +
       '<div class="b16-me"><div class="b16-portrait"><img id="pxbPortrait" alt=""><div class="pet" id="pxbPetPortrait" hidden></div></div>' +
@@ -35107,7 +35321,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var st = $('pxbMeSt'); if (st) st.textContent = stText(me.st);
     var fore = $('pxbFore'), ftx = $('pxbForeTx');
     if (fore && ftx) {
-      if (b.tele && b.phase === 'player') {
+      if (b.phase === 'parry') fore.hidden = true;   /* 필살 전조 배너(pxbPWarn)가 대신 보인다 */
+      else if (b.tele && b.phase === 'player') {
         fore.hidden = false;
         ftx.textContent = '⚠ ' + b.tele.n + ' 예고 — 방어!';
       } else if (b.tele) {
@@ -35122,6 +35337,18 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function paintBattleButtons() {
     var box = $('pxbActs'), sk = $('pxbSkills');
     if (!box || !BATTLE) return;
+    if (BATTLE.phase === 'parry') {
+      if (sk) sk.hidden = true;
+      box.innerHTML =
+        '<div class="b16-parry" id="pxbParry">' +
+        '<div class="b16-prow"><span class="lab">⚡ 반격 패링</span><span class="hint">황금 칸에 맞춰 누르세요!</span></div>' +
+        '<div class="b16-ptrack" id="pxbPTrack"><div class="b16-pzone"><i></i></div><div class="b16-pmark" id="pxbPMark"></div></div>' +
+        '<button class="b16-parbtn" id="pxbParBtn" type="button"><span class="em">🛡️</span><b>반격 패링!</b><small>지금!</small></button>' +
+        '</div>';
+      var pb = $('pxbParBtn');
+      if (pb) pb.onclick = function () { bossParryPress(); };
+      return;
+    }
     if (BATTLE.phase !== 'player') {
       box.innerHTML = '<button disabled><i>⚔️</i>공격</button><button disabled><i>🛡️</i>방어</button>' +
         '<button disabled><i>🔥</i>스킬</button><button disabled><i>🧪</i>아이템</button>';
@@ -35393,6 +35620,29 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       }
       g.globalCompositeOperation = 'source-over';
     }
+    /* 반격 패링 CLANG — 황금 충돌 섬광 + 사방으로 뻗는 별빛 검광 */
+    if (b.clang && t - b.clang < 640) {
+      var cpr = (t - b.clang) / 640;
+      var ccx = W * 0.5, ccy = gy - fh * 0.5;
+      var crd = fw * (0.42 + cpr * 0.62);
+      g.globalCompositeOperation = 'lighter';
+      var crg = g.createRadialGradient(ccx, ccy, 2, ccx, ccy, crd);
+      crg.addColorStop(0, 'rgba(255,252,226,' + (0.95 * (1 - cpr)).toFixed(2) + ')');
+      crg.addColorStop(0.42, 'rgba(255,214,110,' + (0.78 * (1 - cpr)).toFixed(2) + ')');
+      crg.addColorStop(1, 'rgba(255,150,40,0)');
+      g.fillStyle = crg; g.beginPath(); g.arc(ccx, ccy, crd, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(255,246,208,' + (0.92 * (1 - cpr)).toFixed(2) + ')';
+      g.lineWidth = 3 * (1 - cpr * 0.5);
+      for (var ci = 0; ci < 10; ci++) {
+        var cra = ci / 10 * 6.283 + cpr * 0.8;
+        var cr0 = fw * 0.14, cr1 = fw * (0.34 + cpr * 0.48);
+        g.beginPath();
+        g.moveTo(ccx + Math.cos(cra) * cr0, ccy + Math.sin(cra) * cr0 * 0.72);
+        g.lineTo(ccx + Math.cos(cra) * cr1, ccy + Math.sin(cra) * cr1 * 0.72);
+        g.stroke();
+      }
+      g.globalCompositeOperation = 'source-over';
+    }
   }
 
   function dmgFloat(txt, cls, area) {
@@ -35579,6 +35829,120 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     });
   }
 
+  /* ================= 보스 필살 전조 — 실시간 반격 패링 =================
+     보스가 필살/강공격(tele)을 준비하면 경고 배너(!)와 타이밍 바가 뜬다.
+     마커가 황금 칸(PARRY_Z0~Z1)을 지날 때 「반격 패링」 버튼을 누르면
+     피해 무효 + 반격 치명타 + CLANG 연출. 놓치거나 누르지 않으면 일반 피격. */
+  var PARRY_DUR = 1550, PARRY_Z0 = 0.56, PARRY_Z1 = 0.80, PARRY_C0 = 0.645, PARRY_C1 = 0.715;
+  function startBossParry(mv) {
+    var b = BATTLE;
+    if (!b) return;
+    b.phase = 'parry';
+    b.guard = false;
+    b.parry = { t0: now(), dur: PARRY_DUR, mv: mv, done: false, perfect: false };
+    animTo('cast');
+    var w = $('pxbPWarn'), ws = $('pxbPWarnS');
+    if (w) w.hidden = false;
+    if (ws) ws.textContent = mv ? mv.n : '';
+    blog('⚠ ' + b.foe.n + ' — ' + mv.n + '! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!');
+    sfx('lever');
+    updateBattleBars();
+    paintBattleButtons();
+    var pt = b.parry, bb = b;
+    after(PARRY_DUR + 80, function () {
+      if (BATTLE !== bb || bb.phase !== 'parry' || bb.parry !== pt || pt.done) return;
+      pt.done = true; pt.perfect = false;
+      resolveBossParry(false);
+    });
+  }
+  function parryTick(t) {
+    var b = BATTLE;
+    if (!b || b.phase !== 'parry' || !b.parry || b.parry.done) return;
+    var u = (t - b.parry.t0) / b.parry.dur;
+    var mk = $('pxbPMark');
+    if (mk) mk.style.left = (Math.round(Math.max(0, Math.min(1, u)) * 1000) / 10) + '%';
+    if (u >= 1) { b.parry.done = true; b.parry.perfect = false; resolveBossParry(false); }
+  }
+  function bossParryPress() {
+    var b = BATTLE;
+    if (!b || b.phase !== 'parry' || !b.parry || b.parry.done) return;
+    var p = b.parry;
+    var u = (now() - p.t0) / p.dur;
+    p.done = true;
+    p.perfect = false;
+    if (u >= PARRY_Z0 && u <= PARRY_Z1) {
+      p.perfect = (u >= PARRY_C0 && u <= PARRY_C1);
+      resolveBossParry(true);
+    } else {
+      sfx('click');
+      resolveBossParry(false);
+    }
+  }
+  function showClang(sub) {
+    var el = $('pxbClang'), sb = $('pxbClangSub');
+    if (!el) return;
+    if (sb) sb.textContent = sub || '반격 패링!';
+    el.hidden = true;
+    void el.offsetWidth;
+    el.hidden = false;
+    after(720, function () { var e2 = $('pxbClang'); if (e2) e2.hidden = true; });
+  }
+  function resolveBossParry(ok) {
+    var b = BATTLE;
+    if (!b || !b.parry || b.phase !== 'parry') return;
+    var f = b.foe, me = b.me, mv = b.parry.mv || b.tele || { n: '', mul: 1 };
+    var perfect = !!b.parry.perfect;
+    var w = $('pxbPWarn'); if (w) w.hidden = true;
+    b.tele = null;
+    b.phase = 'enemy';
+    paintBattleButtons();
+    if (ok) {
+      /* 패링 성공 — 피해 무효 + 반격 치명타 */
+      b.clang = now();
+      b.critHit = true; b.slash = now(); b.spark = now();
+      var cnt = Math.max(5, me.atk * (perfect ? 2.15 : 1.85));
+      var res = foeTake(cnt, 'phys', { crit: true });
+      animTo('hit'); shakeStage(true);
+      showClang(perfect ? '완벽한 반격 패링!' : '반격 패링!');
+      dmgFloat('-' + res.dmg, '#ffe6a8');
+      sfx('parry'); sfx('crit');
+      blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + mv.n + '을(를) 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
+      checkBossPhase();
+      updateBattleBars();
+      if (f.hp <= 0) {
+        after(560, function () { if (BATTLE === b) winBattle(); });
+        return;
+      }
+      after(780, function () {
+        if (BATTLE !== b || b.phase !== 'enemy') return;
+        endTurn(0);
+      });
+      return;
+    }
+    /* 패링 실패(타이밍 놓침·버튼 안 누름) — 보스의 강공격을 그대로 맞는다 */
+    var mul = mv.mul || 1;
+    if (f.hp < f.maxHp * 0.25) mul *= 1.1;
+    var dmg = Math.max(1, Math.round((f.atk * mul * (0.88 + Math.random() * 0.24)) - me.def * 0.5));
+    me.hp -= dmg;
+    animTo('lunge');
+    dmgFloat('-' + dmg, '#ff9a8a', 'me');
+    shakeStage(true);
+    sfx('hurt');
+    var extra = '';
+    if (mv.st && Math.random() < (mv.ch || 0.2)) {
+      if (mv.st === 'poison') { me.st.poison = 3; extra += ' 독이 스며든다'; }
+      else if (mv.st === 'burn') { me.st.burn = 2; extra += ' 불이 옮겨붙었다'; }
+      else if (mv.st === 'freeze') { me.st.freeze = 1; me.mp = Math.max(0, me.mp - 2); extra += ' 손이 얼어붙었다 (MP -2)'; }
+      else if (mv.st === 'stun') { me.st.stun = 1; extra += ' 몸이 굳었다'; }
+    }
+    if (mv.drain && Math.random() < 0.5) { var dv = Math.round(dmg * 0.4); f.hp = Math.min(f.maxHp, f.hp + dv); extra += ' 생명을 빨아들인다 (+' + dv + ')'; }
+    if (mv.mp) { me.mp = Math.max(0, me.mp + mv.mp); extra += ' MP ' + mv.mp; }
+    blog(f.n + '의 ' + mv.n + '! 패링 실패 — ' + dmg + '의 피해' + (extra ? ' ·' + extra : ''));
+    updateBattleBars();
+    if (me.hp <= 0) { after(650, loseBattle); return; }
+    endTurn(700);
+  }
+
   function enemyTurn() {
     var b = BATTLE;
     if (!b) return;
@@ -35620,6 +35984,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       var teleChance = diffOf().tele;
       if (pick.tele && Math.random() < Math.min(1, teleChance)) {
         b.tele = pick;
+        if (f.boss) { startBossParry(pick); return; }
         b.phase = 'player';
         animTo('cast');
         blog('⚠ ' + f.n + ' — ' + pick.n + ' 준비! 다음 턴 방어로 받아내면 반격할 수 있다.');
@@ -55635,6 +56000,11 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     (J.objs || []).forEach(function (o) {
       var c = { x: o.x, y: o.y, k: o.k, label: o.label, act: o.act };
       if (o.note) c.note = o.note;
+      /* 2회차 왕실 계승 특전 — 서랍장에서 여왕의 유품을 꺼내 볼 수 있다 */
+      if (o.k === 'wardrobe' && window.RG && RG.hasQueenRelic && RG.hasQueenRelic()) {
+        c.label = '👑 서랍장에서 여왕의 유품을 꺼내 본다';
+        c.note = '여왕의 유품 · 별빛의 계관 — 2회차 왕실 계승 특전으로 물려받은 장신구. 기본 능력치 +10이 깃들어 있다.';
+      }
       /* 주방 화덕·조리대 표시(hearth·plate)는 방을 다시 꾸릴 때도 그대로 옮긴다 */
       if (o.hearth) c.hearth = 1;
       if (o.plate) c.plate = o.plate;
@@ -55852,6 +56222,14 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function openHomeEdit() {
     var h = homeState(), s = S();
     var h_ = '<p class="sheet-note">저택의 내 방입니다. 벽지·바닥·조명과 가구를 바꾸면 방 안 모습이 바로 달라집니다. 트로피와 기념품은 지금까지의 업적으로 열립니다.</p>';
+    /* 2회차 왕실 계승 특전 — 여왕의 유품을 내 방에서 확인 */
+    if (window.RG && RG.hasQueenRelic && RG.hasQueenRelic()) {
+      var _enR = !!(window.RG_I18N && RG_I18N.isEn);
+      h_ += '<p class="sheet-note"><b>' + (_enR ? '👑 Queen\'s Keepsake' : '👑 여왕의 유품') + '</b></p>' +
+        '<div class="sheet-row"><div class="sheet-ico">👑</div><div class="sheet-tx"><b>' + (_enR ? 'Queen\'s Keepsake · Starry Diadem' : '여왕의 유품 · 별빛의 계관') + '</b>' +
+        '<i>' + (_enR ? 'Royal Legacy Bonus · worn · All stats +10' : '2회차 왕실 계승 특전 · 착용 중 · 기본 능력치 +10') + '</i></div>' +
+        '<span class="sheet-tag">' + (_enR ? 'Legacy' : '계승 특전') + '</span></div>';
+    }
     h_ += '<div class="sheet-row"><div class="sheet-ico">🧱</div><div class="sheet-tx"><b>벽지</b><i>' + esc((HOME_WALL[h.wall] || {}).n || '') + '</i></div><span class="sheet-tag">' + Object.keys(HOME_WALL).length + '종</span></div>' +
       '<div class="sheet-btns">' + Object.keys(HOME_WALL).map(function (k) {
         var w = HOME_WALL[k], on = h.wall === k;

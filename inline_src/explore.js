@@ -3645,7 +3645,7 @@
     if (pre && foe) { foe.hp = Math.max(1, Math.round(foe.hp * 0.86)); }
     BATTLE = {
       foe: foe, kind: kind, x: x, y: y, turn: 0, phase: 'intro',
-      me: battleStats(), guard: false, charges: 0, log: [], hitFlash: 0, pre: pre
+      me: battleStats(), guard: false, charges: 0, log: [], hitFlash: 0, pre: pre, parry: null, clang: 0
     };
     busyDlg = true;
     sfx(kind === 'boss' ? 'bossRoar' : 'hurt');
@@ -3670,7 +3670,9 @@
   }
   function battleLoop() {
     if (!BATTLE) return;
-    drawBattleStage(now());
+    var t0 = now();
+    drawBattleStage(t0);
+    parryTick(t0);
     if (typeof requestAnimationFrame === 'function') requestAnimationFrame(battleLoop);
   }
   /* ================= 16비트 턴제 전투 =================
@@ -3839,6 +3841,37 @@
     '.b16-acts button[disabled]{opacity:.4}' +
     '.b16-acts .guard.tele{border-color:#ffb066;box-shadow:0 0 10px rgba(255,150,70,.5)' +
     '}' +
+    /* --- 보스 필살 전조 — 실시간 반격 패링 (경고 배너 · 타이밍 바 · CLANG) --- */
+    '.b16-pwarn{position:absolute;left:50%;top:7px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:5px;max-width:95%;' +
+    'padding:3px 10px 3px 4px;border-radius:999px;background:linear-gradient(180deg,rgba(104,16,22,.97),rgba(48,7,11,.97));' +
+    'border:1.5px solid #ffb066;box-shadow:0 0 0 1px #1a0508 inset,0 0 16px rgba(255,90,50,.65);animation:b16pulse .8s infinite;pointer-events:none}' +
+    '.b16-pwarn[hidden]{display:none}' +
+    '.b16-pwarn .bang{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-title,serif);font-weight:900;font-size:14px;line-height:1;color:#fff6e0;background:radial-gradient(circle at 36% 30%,#ff7a5c,#d81e1e 70%);border:1.5px solid #ffe0a0;box-shadow:0 0 10px rgba(255,60,40,.85);text-shadow:0 1px 0 #7a0a0a}' +
+    '.b16-pwarn b{font-family:var(--font-title,serif);font-weight:800;font-size:11.5px;line-height:1;color:#fff2dd;letter-spacing:.02em;white-space:nowrap}' +
+    '.b16-pwarn .mv{font-family:var(--font-title,serif);font-weight:700;font-size:10.5px;line-height:1;color:#ffd9a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}' +
+    '.b16-clang{position:absolute;left:50%;top:15%;transform:translateX(-50%) rotate(-5deg);z-index:6;text-align:center;white-space:nowrap;pointer-events:none;animation:b16clangpop .62s cubic-bezier(.2,1.4,.4,1) both}' +
+    '.b16-clang[hidden]{display:none}' +
+    '.b16-clang .big{display:block;font-family:var(--font-title,serif);font-weight:900;font-size:29px;line-height:1;letter-spacing:.02em;color:#fffbe0;text-shadow:0 3px 0 #b34a10,0 0 2px #5a1c00,0 0 16px rgba(255,190,70,.95),0 0 30px rgba(255,150,40,.7)}' +
+    '.b16-clang .sub{display:inline-block;margin-top:2px;font-family:var(--font-title,serif);font-weight:800;font-size:12px;line-height:1;color:#2a1206;padding:4px 10px 3px;border-radius:999px;letter-spacing:.02em;background:linear-gradient(180deg,#fff2b8 0%,#ffc94f 55%,#e09a2c 100%);border:1.5px solid #fff6d0;box-shadow:0 2px 0 rgba(90,40,10,.85),0 0 12px rgba(255,190,90,.65)}' +
+    '@keyframes b16clangpop{0%{transform:translateX(-50%) scale(.3) rotate(-5deg);opacity:0}25%{transform:translateX(-50%) scale(1.14) rotate(-5deg);opacity:1}70%{transform:translateX(-50%) scale(1) rotate(-5deg);opacity:1}100%{transform:translateX(-50%) scale(1.04) rotate(-5deg);opacity:0}}' +
+    '.b16-acts .b16-parry{grid-column:1/-1;display:flex;flex-direction:column;min-width:0}' +
+    '.b16-prow{display:flex;align-items:baseline;gap:6px;margin-bottom:1px}' +
+    '.b16-prow .lab{font-family:var(--font-title,serif);font-weight:800;font-size:12px;color:#ffe0a0;letter-spacing:.01em;white-space:nowrap}' +
+    '.b16-prow .hint{font-size:9.5px;color:#c9b795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+    '.b16-ptrack{position:relative;height:14px;border-radius:8px;background:#141c30;border:1px solid #8a6f3a;box-shadow:inset 0 1px 3px rgba(0,0,0,.75);overflow:hidden;margin:2px 0 6px}' +
+    '.b16-pzone{position:absolute;top:0;bottom:0;left:56%;width:24%;background:linear-gradient(180deg,#fff2b8,#ffc94f 55%,#e09a2c);box-shadow:0 0 10px rgba(255,200,90,.75);border-left:1.5px solid #fff6d0;border-right:1.5px solid #fff6d0}' +
+    '.b16-pzone i{position:absolute;left:35%;right:35%;top:0;bottom:0;background:rgba(255,255,255,.55)}' +
+    '.b16-pmark{position:absolute;top:-1px;bottom:-1px;left:0%;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px #ffe08a,0 0 2px #fff}' +
+    '.b16-parbtn{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;' +
+    'font-family:var(--font-title,serif);font-weight:900;font-size:16px;line-height:1.1;color:#f4fbff;letter-spacing:.02em;' +
+    'background:linear-gradient(180deg,#3d9ad8 0%,#1e5a94 55%,#123a66 100%);border:2px solid #9fdcff;border-radius:6px;' +
+    'box-shadow:0 0 16px rgba(110,195,255,.55),inset 0 1px 0 rgba(220,244,255,.5),0 2px 0 #0a2340;' +
+    'text-shadow:0 2px 0 #0c2a4a;animation:b16parpulse .5s ease-in-out infinite alternate}' +
+    '.b16-parbtn .em{font-size:19px;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}' +
+    '.b16-parbtn small{font-size:10px;font-weight:700;color:#cfeaff;opacity:.95}' +
+    '.b16-parbtn:active{transform:translateY(2px)}' +
+    '@keyframes b16parpulse{0%{box-shadow:0 0 10px rgba(110,195,255,.4),inset 0 1px 0 rgba(220,244,255,.5),0 2px 0 #0a2340}' +
+    '100%{box-shadow:0 0 24px rgba(150,220,255,.95),inset 0 0 12px rgba(190,235,255,.45),0 2px 0 #0a2340}}' +
     '.b16-skills{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}' +
     '.b16-skills button{justify-content:flex-start;padding:7px 8px;font-size:11.5px;min-height:36px}' +
     '.b16-skills button b{font-family:var(--font-num,monospace);font-size:9px;color:#8fd8ff;margin-left:auto}' +
@@ -3861,6 +3894,8 @@
       '<div class="b16-foehp"><div class="rg-hp"><b id="pxbFoeHp" style="width:100%"></b></div><span id="pxbFoeHpN"></span></div>' +
       '<div class="b16-scene" id="pxbStage"><canvas id="pxbCv"></canvas>' +
       '<div class="b16-fore" id="pxbFore" hidden><span id="pxbForeTx"></span></div>' +
+      '<div class="b16-pwarn" id="pxbPWarn" hidden><span class="bang">!</span><b>필살 전조</b><span class="mv" id="pxbPWarnS"></span></div>' +
+      '<div class="b16-clang" id="pxbClang" hidden><span class="big">CLANG!</span><span class="sub" id="pxbClangSub">반격 패링!</span></div>' +
       '<div class="b16-log" id="pxbLog"></div></div>' +
       '<div class="b16-cmd">' +
       '<div class="b16-me"><div class="b16-portrait"><img id="pxbPortrait" alt=""><div class="pet" id="pxbPetPortrait" hidden></div></div>' +
@@ -3941,7 +3976,8 @@
     var st = $('pxbMeSt'); if (st) st.textContent = stText(me.st);
     var fore = $('pxbFore'), ftx = $('pxbForeTx');
     if (fore && ftx) {
-      if (b.tele && b.phase === 'player') {
+      if (b.phase === 'parry') fore.hidden = true;   /* 필살 전조 배너(pxbPWarn)가 대신 보인다 */
+      else if (b.tele && b.phase === 'player') {
         fore.hidden = false;
         ftx.textContent = '⚠ ' + b.tele.n + ' 예고 — 방어!';
       } else if (b.tele) {
@@ -3956,6 +3992,18 @@
   function paintBattleButtons() {
     var box = $('pxbActs'), sk = $('pxbSkills');
     if (!box || !BATTLE) return;
+    if (BATTLE.phase === 'parry') {
+      if (sk) sk.hidden = true;
+      box.innerHTML =
+        '<div class="b16-parry" id="pxbParry">' +
+        '<div class="b16-prow"><span class="lab">⚡ 반격 패링</span><span class="hint">황금 칸에 맞춰 누르세요!</span></div>' +
+        '<div class="b16-ptrack" id="pxbPTrack"><div class="b16-pzone"><i></i></div><div class="b16-pmark" id="pxbPMark"></div></div>' +
+        '<button class="b16-parbtn" id="pxbParBtn" type="button"><span class="em">🛡️</span><b>반격 패링!</b><small>지금!</small></button>' +
+        '</div>';
+      var pb = $('pxbParBtn');
+      if (pb) pb.onclick = function () { bossParryPress(); };
+      return;
+    }
     if (BATTLE.phase !== 'player') {
       box.innerHTML = '<button disabled><i>⚔️</i>공격</button><button disabled><i>🛡️</i>방어</button>' +
         '<button disabled><i>🔥</i>스킬</button><button disabled><i>🧪</i>아이템</button>';
@@ -4227,6 +4275,29 @@
       }
       g.globalCompositeOperation = 'source-over';
     }
+    /* 반격 패링 CLANG — 황금 충돌 섬광 + 사방으로 뻗는 별빛 검광 */
+    if (b.clang && t - b.clang < 640) {
+      var cpr = (t - b.clang) / 640;
+      var ccx = W * 0.5, ccy = gy - fh * 0.5;
+      var crd = fw * (0.42 + cpr * 0.62);
+      g.globalCompositeOperation = 'lighter';
+      var crg = g.createRadialGradient(ccx, ccy, 2, ccx, ccy, crd);
+      crg.addColorStop(0, 'rgba(255,252,226,' + (0.95 * (1 - cpr)).toFixed(2) + ')');
+      crg.addColorStop(0.42, 'rgba(255,214,110,' + (0.78 * (1 - cpr)).toFixed(2) + ')');
+      crg.addColorStop(1, 'rgba(255,150,40,0)');
+      g.fillStyle = crg; g.beginPath(); g.arc(ccx, ccy, crd, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(255,246,208,' + (0.92 * (1 - cpr)).toFixed(2) + ')';
+      g.lineWidth = 3 * (1 - cpr * 0.5);
+      for (var ci = 0; ci < 10; ci++) {
+        var cra = ci / 10 * 6.283 + cpr * 0.8;
+        var cr0 = fw * 0.14, cr1 = fw * (0.34 + cpr * 0.48);
+        g.beginPath();
+        g.moveTo(ccx + Math.cos(cra) * cr0, ccy + Math.sin(cra) * cr0 * 0.72);
+        g.lineTo(ccx + Math.cos(cra) * cr1, ccy + Math.sin(cra) * cr1 * 0.72);
+        g.stroke();
+      }
+      g.globalCompositeOperation = 'source-over';
+    }
   }
 
   function dmgFloat(txt, cls, area) {
@@ -4413,6 +4484,120 @@
     });
   }
 
+  /* ================= 보스 필살 전조 — 실시간 반격 패링 =================
+     보스가 필살/강공격(tele)을 준비하면 경고 배너(!)와 타이밍 바가 뜬다.
+     마커가 황금 칸(PARRY_Z0~Z1)을 지날 때 「반격 패링」 버튼을 누르면
+     피해 무효 + 반격 치명타 + CLANG 연출. 놓치거나 누르지 않으면 일반 피격. */
+  var PARRY_DUR = 1550, PARRY_Z0 = 0.56, PARRY_Z1 = 0.80, PARRY_C0 = 0.645, PARRY_C1 = 0.715;
+  function startBossParry(mv) {
+    var b = BATTLE;
+    if (!b) return;
+    b.phase = 'parry';
+    b.guard = false;
+    b.parry = { t0: now(), dur: PARRY_DUR, mv: mv, done: false, perfect: false };
+    animTo('cast');
+    var w = $('pxbPWarn'), ws = $('pxbPWarnS');
+    if (w) w.hidden = false;
+    if (ws) ws.textContent = mv ? mv.n : '';
+    blog('⚠ ' + b.foe.n + ' — ' + mv.n + '! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!');
+    sfx('lever');
+    updateBattleBars();
+    paintBattleButtons();
+    var pt = b.parry, bb = b;
+    after(PARRY_DUR + 80, function () {
+      if (BATTLE !== bb || bb.phase !== 'parry' || bb.parry !== pt || pt.done) return;
+      pt.done = true; pt.perfect = false;
+      resolveBossParry(false);
+    });
+  }
+  function parryTick(t) {
+    var b = BATTLE;
+    if (!b || b.phase !== 'parry' || !b.parry || b.parry.done) return;
+    var u = (t - b.parry.t0) / b.parry.dur;
+    var mk = $('pxbPMark');
+    if (mk) mk.style.left = (Math.round(Math.max(0, Math.min(1, u)) * 1000) / 10) + '%';
+    if (u >= 1) { b.parry.done = true; b.parry.perfect = false; resolveBossParry(false); }
+  }
+  function bossParryPress() {
+    var b = BATTLE;
+    if (!b || b.phase !== 'parry' || !b.parry || b.parry.done) return;
+    var p = b.parry;
+    var u = (now() - p.t0) / p.dur;
+    p.done = true;
+    p.perfect = false;
+    if (u >= PARRY_Z0 && u <= PARRY_Z1) {
+      p.perfect = (u >= PARRY_C0 && u <= PARRY_C1);
+      resolveBossParry(true);
+    } else {
+      sfx('click');
+      resolveBossParry(false);
+    }
+  }
+  function showClang(sub) {
+    var el = $('pxbClang'), sb = $('pxbClangSub');
+    if (!el) return;
+    if (sb) sb.textContent = sub || '반격 패링!';
+    el.hidden = true;
+    void el.offsetWidth;
+    el.hidden = false;
+    after(720, function () { var e2 = $('pxbClang'); if (e2) e2.hidden = true; });
+  }
+  function resolveBossParry(ok) {
+    var b = BATTLE;
+    if (!b || !b.parry || b.phase !== 'parry') return;
+    var f = b.foe, me = b.me, mv = b.parry.mv || b.tele || { n: '', mul: 1 };
+    var perfect = !!b.parry.perfect;
+    var w = $('pxbPWarn'); if (w) w.hidden = true;
+    b.tele = null;
+    b.phase = 'enemy';
+    paintBattleButtons();
+    if (ok) {
+      /* 패링 성공 — 피해 무효 + 반격 치명타 */
+      b.clang = now();
+      b.critHit = true; b.slash = now(); b.spark = now();
+      var cnt = Math.max(5, me.atk * (perfect ? 2.15 : 1.85));
+      var res = foeTake(cnt, 'phys', { crit: true });
+      animTo('hit'); shakeStage(true);
+      showClang(perfect ? '완벽한 반격 패링!' : '반격 패링!');
+      dmgFloat('-' + res.dmg, '#ffe6a8');
+      sfx('parry'); sfx('crit');
+      blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + mv.n + '을(를) 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
+      checkBossPhase();
+      updateBattleBars();
+      if (f.hp <= 0) {
+        after(560, function () { if (BATTLE === b) winBattle(); });
+        return;
+      }
+      after(780, function () {
+        if (BATTLE !== b || b.phase !== 'enemy') return;
+        endTurn(0);
+      });
+      return;
+    }
+    /* 패링 실패(타이밍 놓침·버튼 안 누름) — 보스의 강공격을 그대로 맞는다 */
+    var mul = mv.mul || 1;
+    if (f.hp < f.maxHp * 0.25) mul *= 1.1;
+    var dmg = Math.max(1, Math.round((f.atk * mul * (0.88 + Math.random() * 0.24)) - me.def * 0.5));
+    me.hp -= dmg;
+    animTo('lunge');
+    dmgFloat('-' + dmg, '#ff9a8a', 'me');
+    shakeStage(true);
+    sfx('hurt');
+    var extra = '';
+    if (mv.st && Math.random() < (mv.ch || 0.2)) {
+      if (mv.st === 'poison') { me.st.poison = 3; extra += ' 독이 스며든다'; }
+      else if (mv.st === 'burn') { me.st.burn = 2; extra += ' 불이 옮겨붙었다'; }
+      else if (mv.st === 'freeze') { me.st.freeze = 1; me.mp = Math.max(0, me.mp - 2); extra += ' 손이 얼어붙었다 (MP -2)'; }
+      else if (mv.st === 'stun') { me.st.stun = 1; extra += ' 몸이 굳었다'; }
+    }
+    if (mv.drain && Math.random() < 0.5) { var dv = Math.round(dmg * 0.4); f.hp = Math.min(f.maxHp, f.hp + dv); extra += ' 생명을 빨아들인다 (+' + dv + ')'; }
+    if (mv.mp) { me.mp = Math.max(0, me.mp + mv.mp); extra += ' MP ' + mv.mp; }
+    blog(f.n + '의 ' + mv.n + '! 패링 실패 — ' + dmg + '의 피해' + (extra ? ' ·' + extra : ''));
+    updateBattleBars();
+    if (me.hp <= 0) { after(650, loseBattle); return; }
+    endTurn(700);
+  }
+
   function enemyTurn() {
     var b = BATTLE;
     if (!b) return;
@@ -4454,6 +4639,7 @@
       var teleChance = diffOf().tele;
       if (pick.tele && Math.random() < Math.min(1, teleChance)) {
         b.tele = pick;
+        if (f.boss) { startBossParry(pick); return; }
         b.phase = 'player';
         animTo('cast');
         blog('⚠ ' + f.n + ' — ' + pick.n + ' 준비! 다음 턴 방어로 받아내면 반격할 수 있다.');

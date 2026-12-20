@@ -1,5 +1,5 @@
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9182개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9203개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -5870,7 +5870,7 @@ window.RG_EN_DICT = {
 "별의 밤":"A Night of Stars",
 "별이 쏟아지는 밤이었다.":"It was a night of pouring stars.",
 "기억":"Memories",
-"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved.",
+"© 2026 흑풍동자(wins1983). All rights reserved. 무단 복제 및 상업적 재배포 금지":"© 2026 Heukpungdongja (wins1983). All rights reserved. Unauthorized copying and commercial redistribution prohibited",
 "첫 부화의 순간":"The Moment of First Hatching",
 "알이 갈라지고 작은 것이 내 손을 핥았다. 그날 나는 혼자가 아니라는 걸 알았다.":"The egg cracked and something small licked my hand. That day I learned I was not alone.",
 "등대 렌즈를 살핀다":"Examine the lighthouse lens",
@@ -8233,6 +8233,23 @@ window.RG_EN_DICT = {
 "귀환 포탈":"Return Portal",
 "용암 화로":"Lava Forge",
 "천공 성전":"Celestial Sanctum",
+"필살 전조":"Final Telegraph",
+"⚡ 반격 패링":"⚡ Counter Parry",
+"반격 패링":"Counter Parry",
+"황금 칸에 맞춰 누르세요!":"Tap when the marker hits the gold zone!",
+"반격 패링!":"Counter Parry!",
+"지금!":"Now!",
+"완벽한 반격 패링!":"Perfect Counter Parry!",
+"! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!":"! Final telegraph — tap Counter Parry as the marker hits the gold zone!",
+"⚡ 반격 패링 성공! ":"⚡ Counter Parry! ",
+"을(를) 받아넘기고 치명타 — ":" turned aside — critical hit — ",
+"! 패링 실패 — ":"! Parry missed — ",
+" · 진":" · True",
+"👑 서랍장에서 여왕의 유품을 꺼내 본다":"👑 Take out the Queen's Keepsake from the dresser",
+"여왕의 유품 · 별빛의 계관 — 2회차 왕실 계승 특전으로 물려받은 장신구. 기본 능력치 +10이 깃들어 있다.":"Queen's Keepsake · Starry Diadem — an accessory inherited through the Royal Legacy Bonus (2nd run). It holds a blessing of +10 to all stats.",
+"여왕의 유품 · 별빛의 계관":"Queen's Keepsake · Starry Diadem",
+"여왕의 유품":"Queen's Keepsake",
+"2회차 왕실 계승 특전":"Royal Legacy Bonus · 2nd Run",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",
@@ -9183,5 +9200,9 @@ window.RG_EN_DICT = {
 "으로 식비":"saved",
 "를 아꼈습니다":"G on food",
 "완성!":"is ready!",
-"세이브 파일을 내보냈습니다 ·":"Save file exported ·"
+"세이브 파일을 내보냈습니다 ·":"Save file exported ·",
+"⚡ 반격 패링 성공!":"⚡ Counter Parry!",
+"을(를) 받아넘기고 치명타 —":"turned aside — critical hit —",
+"! 패링 실패 —":"! Parry missed —",
+"· 진":"· True"
 };

@@ -155,12 +155,33 @@
     }
     return h;
   }
+  /* EN 장면 제목·슬롯 이름이 잘리지 않도록 폰트를 줄여 맞춘다 (2026-12-21 EN 검수) */
+  function fitKicker() {
+    var el = $('scKicker'); if (!el) return;
+    el.style.fontSize = ''; el.style.whiteSpace = ''; el.style.lineHeight = '';
+    var base = 0; try { base = parseFloat(getComputedStyle(el).fontSize) || 21; } catch (e) { base = 21; }
+    var fs = base;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 13) { fs -= 0.5; el.style.fontSize = fs.toFixed(1) + 'px'; }
+    if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.lineHeight = '1.05'; }
+  }
+  function fitSlotNames() {
+    var els = document.querySelectorAll('#sceneLayer .sc-slot .n');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+      var base = 0; try { base = parseFloat(getComputedStyle(el).fontSize) || 11.5; } catch (e) { base = 11.5; }
+      var fs = base;
+      while (el.scrollWidth > el.clientWidth + 1 && fs > 8) { fs -= 0.5; el.style.fontSize = fs.toFixed(1) + 'px'; }
+      if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; }
+    }
+  }
   function paintSlots() {
     var S = RG.S; if (!S) return;
     var sm = $('scMonth'); if (sm) sm.innerHTML = monthStrip();
     var cur = slotIdxNow();
     var fill = $('scBarFill'); if (fill) fill.style.width = Math.round((cur + 0.5) / 3 * 100) + '%';
     var tot = $('scTotal'); if (tot) tot.innerHTML = L('이번 달 진행 ', 'This month ') + '<b>' + (cur + 1) + ' / 3</b>';
+    try { fitSlotNames(); } catch (eF) {}
   }
 
   /* ---------------- 문구/칩 도우미 ---------------- */
@@ -300,6 +321,7 @@
     if (layer && layer.dataset) layer.dataset.season = (function () { try { return RG.season().key; } catch (e) { return ''; } })();
     var bg = $('sceneBg');
     if (bg) bg.src = sceneUrlFor(res.kind, res.item);
+    try { fitKicker(); } catch (eF2) {}
   }
 
   /* ---------------- 무대: 1152×864 월드를 무대에 cover 로 맞춘다 ---------------- */

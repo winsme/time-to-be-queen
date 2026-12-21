@@ -2522,6 +2522,7 @@
   }
 
   /* ---- royal audience ---- */
+  function i18nPart(x) { try { return (window.RG_I18N && RG_I18N.t) ? RG_I18N.t(x) : x; } catch (e) { return x; } }
   function audienceProblems(a) {
     var out = [];
     if (S.audienceLv >= a.lv && a.lv < 3) out.push('이미 만난 자리입니다. 다음 단계 알현에 도전해 보세요');
@@ -2539,7 +2540,7 @@
     AUDIENCE.forEach(function (x) { if (x.id === id) a = x; });
     if (!a) return;
     if (blockedByIllness()) return;
-    if (!audienceAvail(a)) { toast(audienceProblems(a).join(' · ')); return; }
+    if (!audienceAvail(a)) { toast(audienceProblems(a).map(i18nPart).join(' · ')); return; }
     closeSheet();
     var fx = roll(a.fx);
     var res = {
@@ -4493,9 +4494,9 @@
       (tot.filled < tot.n ? ' · 빈 칸은 자유 휴식' : '') +
       '</span><button class="plan-help-btn" data-act="planHelp" aria-label="편성 안내">?</button></div>';
     h += '<div class="plan-help" id="planHelp">' +
-      '<p>한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. <b>한 달 실행</b>을 누르면 세 장면이 이어서 펼쳐집니다.</p>' +
-      '<p>계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다. 비어 있는 칸은 실행할 때 <b>자유 휴식</b>으로 채워집니다.</p>' +
-      '<p>무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다. 미니게임은 <b>기록 &gt; 미니게임</b>에서 언제든 연습할 수 있습니다.</p>' +
+      '<p data-i18n-html="Plan a whole month at once in <b>early · mid · late</b> slots. Press <b>Run Month</b> and three scenes unfold one after another.">한 달을 <b>상순·중순·하순</b> 세 칸으로 한 번에 편성합니다. <b>한 달 실행</b>을 누르면 세 장면이 이어서 펼쳐집니다.</p>' +
+      '<p data-i18n-html="In a month when the season changes (Mar · Jun · Sep · Dec) a choice event visits once; if you don\'t open it that month, it passes quietly. Empty slots are filled with <b>Free Rest</b> when you run.">계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다. 비어 있는 칸은 실행할 때 <b>자유 휴식</b>으로 채워집니다.</p>' +
+      '<p data-i18n-html="Adventure or Royal Audience uses up that part of the month, and the remaining parts go as planned. Mini-games can be practised any time in <b>Record &gt; Mini-games</b>.">무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다. 미니게임은 <b>기록 &gt; 미니게임</b>에서 언제든 연습할 수 있습니다.</p>' +
       '</div>';
     h += '<div class="plan-grid">';
     for (var i = 0; i < 3; i++) h += planCardHTML(i);
@@ -5019,7 +5020,7 @@
   function areaLockNote(a) {
     if (areaUnlocked(a.id)) return '';
     var prev = AREAS[areaIndex(a.id) - 1];
-    return '앞 장 「' + prev.n + '」의 보스를 처치하면 열립니다';
+    return i18nPart('앞 장 「' + prev.n + '」의 보스를 처치하면 열립니다');
   }
 
   function sheetAdventure() {
@@ -5044,7 +5045,7 @@
       h += '<div class="row' + (dis ? ' bad' : '') + '" style="align-items:flex-start">' +
         '<div class="ico">' + a.ico + '</div>' +
         '<div class="txt"><div class="nm">' + a.n + ' ' + note.join(' ') + '</div><div class="sub">' + sub + '</div></div>' +
-        (dis ? '<button class="go locked" data-act="locked" data-lock="' + esc(locked ? areaLockNote(a) : (young ? a.minAge + '세부터 걸어 들어갈 수 있습니다 (지금 ' + S.age + '세)' : '피로가 92를 넘어 출발할 수 없습니다. 먼저 쉬어 주세요')) + '">출발</button>'
+        (dis ? '<button class="go locked" data-act="locked" data-lock="' + esc(i18nPart(locked ? areaLockNote(a) : (young ? a.minAge + '세부터 걸어 들어갈 수 있습니다 (지금 ' + S.age + '세)' : '피로가 92를 넘어 출발할 수 없습니다. 먼저 쉬어 주세요'))) + '">출발</button>'
              : '<button class="go" data-act="trip" data-id="' + a.id + '">출발</button>') +
         '</div>';
     });
@@ -5089,7 +5090,7 @@
       '<div class="cc-top"><span class="cc-ico">' + a.ico + '</span>' +
       '<div class="cc-nm">' + a.n + ' <span class="cc-lv">' + a.lv + '단계</span></div>' +
       (ok ? '<button class="cc-go" data-act="audience" data-id="' + a.id + '">알현</button>'
-          : '<button class="cc-go lock" data-act="locked" data-lock="' + esc(audienceProblems(a).join(' · ')) + '">조건 미달</button>') +
+          : '<button class="cc-go lock" data-act="locked" data-lock="' + esc(audienceProblems(a).map(i18nPart).join(' · ')) + '">조건 미달</button>') +
       '</div>' +
       '<div class="cc-cond">' + conds.join('') + '</div>' +
       '<div class="cc-bar"><b class="' + (pct >= 100 ? 'full' : '') + '" style="width:' + Math.max(3, pct) + '%"></b></div>' +
@@ -5268,7 +5269,8 @@
   function sheetGuide() {
     var rows = [
       ['🕰️', '진행', '한 달을 상순·중순·하순 세 칸으로 나눠 보냅니다. 10세 1월부터 18세 12월까지, 모두 108개월입니다.'],
-      ['📜', '스케줄', '스케줄을 열면 이번 달 세 칸이 보입니다. 칸을 눌러 수업·아르바이트·휴식을 배정하고 <b>한 달 실행</b>을 누르면 상순→중순→하순 장면이 이어서 펼쳐집니다. 예상 수강료·급여·피로를 실행 전에 확인할 수 있습니다.'],
+      ['📜', '스케줄', '스케줄을 열면 이번 달 세 칸이 보입니다. 칸을 눌러 수업·아르바이트·휴식을 배정하고 <b>한 달 실행</b>을 누르면 상순→중순→하순 장면이 이어서 펼쳐집니다. 예상 수강료·급여·피로를 실행 전에 확인할 수 있습니다.',
+        'Open the Schedule to see this month\'s three slots. Tap a slot to assign classes, part-time work or rest, then press <b>Run Month</b> to play the early → mid → late scenes in order. You can check expected tuition, pay and fatigue before running.'],
       ['📜', '수업', '초급·중급·상급으로 숙련도가 오릅니다. 같은 수업을 6회·15회 들으면 단계가 오르고, 수강료와 상승폭이 함께 커집니다.'],
       ['🌾', '아르바이트', '같은 일을 세 번 하면 일솜씨 평가(★)가 오릅니다. 평가가 높으면 급여가 오르고 이름도 알려집니다.'],
       ['👗', '상점', '의상과 장신구를 사서 입을 수 있습니다. 능력치가 조금 오르고, 방 안의 모습이 실제로 바뀝니다.'],
@@ -5301,7 +5303,7 @@
     rows.forEach(function (r) {
       h += '<div class="row" style="align-items:flex-start">' +
         '<div class="ico">' + r[0] + '</div>' +
-        '<div class="txt"><div class="nm">' + r[1] + '</div><div class="sub">' + r[2] + '</div></div></div>';
+        '<div class="txt"><div class="nm">' + r[1] + '</div><div class="sub"' + (r[3] ? ' data-i18n-html="' + escA(r[3]) + '"' : '') + '>' + r[2] + '</div></div></div>';
     });
     openSheet('게임 안내', h);
   }

@@ -217,8 +217,77 @@
     [/^18세 12월 마지막 날, 능력치와 인맥으로 (\d{1,3})가지 결말 중 하나에 닿습니다\. 미발견 결말은 도감에서 힌트를 단계별로 열 수 있습니다\.$/, function (m) {
       return 'On the last day of December at age 18, her stats and connections lead her to one of ' + m[1] +
         ' endings. Undiscovered endings open their hints step by step in the Ending Collection.';
-    }]
+    }],
+    /* --- 2026-12-21 EN 전수검수 보강: 탐험 전투 로그·보스 패링·조립 문장 --- */
+    [/^패링 실패 — (\d+)의 피해$/, function (m) { return 'Parry failed — ' + m[1] + ' damage'; }],
+    [/^(.+?)! 패링 실패 — (\d+)의 피해(?: · (.+))?$/, function (m) { var hs = splitFoeKo(m[1]) || [m[1], '']; return tr(hs[0]) + (hs[1] ? '\'s ' + tr(hs[1]) : '') + '! Parry failed — ' + m[2] + ' damage' + (m[3] ? ' · ' + tr(m[3]) : ''); }],
+    [/^(.+?)! (\d+)의 피해(?: · (.+))?!?$/, function (m) { var hs = splitFoeKo(m[1]) || [m[1], '']; return tr(hs[0]) + (hs[1] ? '\'s ' + tr(hs[1]) : '') + '! ' + m[2] + ' damage' + (m[3] ? ' · ' + tr(m[3]) : ''); }],
+    [/^⚡ 반격 패링 성공! (.+?)을\(를\) 받아넘기고 치명타 — (\d+)의 피해!$/, function (m) { var hs = splitFoeKo(m[1]) || [m[1], '']; return '⚡ Counter Parry! She turned aside ' + tr(hs[0]) + (hs[1] ? '\'s ' + tr(hs[1]) : '') + ' and struck back — ' + m[2] + ' critical damage!'; }],
+    [/^⚠ (.+?) — (.+?) 준비! 다음 턴 방어로 받아내면 반격할 수 있다\.$/, function (m) { return '⚠ ' + tr(m[1]) + ' — ' + tr(m[2]) + ' incoming! Guard next turn to absorb it and counter.'; }],
+    [/^⚠ (.+?) — (.+?)! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!$/, function (m) { return '⚠ ' + tr(m[1]) + ' — ' + tr(m[2]) + '! Final strike incoming — tap Counter Parry as the marker hits the gold zone!'; }],
+    [/^👑 (.+?) — 본모습을 드러낸다! 공격이 거세지고 패턴이 바뀐다\.$/, function (m) { return '👑 ' + tr(m[1]) + ' reveals its true form! Its attacks grow fiercer and its patterns change.'; }],
+    [/^(.+?)에게 (.+?) — (\d+)의 피해(?: \((\d+)연격\))?(?: · (.+))?$/, function (m) { return tr(m[1]) + ' takes ' + tr(m[2]) + ' — ' + m[3] + ' damage' + (m[4] ? ' (' + m[4] + ' hits)' : '') + (m[5] ? ' · ' + tr(m[5]) : ''); }],
+    [/^(.+?)에게 (\d+)의 피해! ?(.*)$/, function (m) { return tr(m[1]) + ' takes ' + m[2] + ' damage!' + (m[3] ? ' ' + tr(m[3]) : ''); }],
+    [/^(.+?) — 공격을 흘려냈다! \(살피면 확실히 맞힌다\)$/, function (m) { return tr(m[1]) + ' dodged the attack! (Scan first to land a sure hit.)'; }],
+    [/^(.+?) — 기세가 올라간다! 공격이 강해졌다\.$/, function (m) { return tr(m[1]) + ' grows bolder! Its attacks are stronger.'; }],
+    [/^(.+?) — 몸을 단단히 굳혔다 \(방어막 2\)$/, function (m) { return tr(m[1]) + ' hardens its body (shield 2).'; }],
+    [/^(.+?) — 상처가 아문다 \(\+(\d+)\)$/, function (m) { return tr(m[1]) + ' heals its wounds (+' + m[2] + ').'; }],
+    [/^(.+?) — 기절해 움직이지 못한다!$/, function (m) { return tr(m[1]) + ' is stunned and cannot move!'; }],
+    [/^(.+?) — 화상으로 타들어간다$/, function (m) { return tr(m[1]) + ' burns from the scorch!'; }],
+    [/^(.+)의 강공격을 흘리고 반격 — (.+?)이\(가\) 쓰러졌다!$/, function (m) { return 'She slipped past ' + tr(m[1]) + '\'s heavy blow and counterattacked — ' + tr(m[2]) + ' is down!'; }],
+    [/^등 뒤에서 덮쳤다! (.+?)이\(가\) 미처 돌아보지 못했다 — 선제공격!$/, function (m) { return 'Strike from behind! ' + tr(m[1]) + ' never saw it coming — first strike!'; }],
+    [/^보스 (.+?)이\(가\) 앞을 막아섰다!$/, function (m) { return 'Boss ' + tr(m[1]) + ' blocks the way!'; }],
+    [/^(.+?)이\(가\) 앞을 막아섰다!$/, function (m) { return tr(m[1]) + ' blocks the way!'; }],
+    [/^물약을 마셨다 — 체력 \+(\d+)$/, function (m) { return 'Drank a potion — Stamina +' + m[1]; }],
+    [/^상태이상으로 피해를 입었다 — (.+)$/, function (m) { return 'Hurt by a status ailment — ' + tr(m[1]); }],
+    [/^단, (\d{1,2})세부터 입장할 수 있습니다 \(지금 (\d{1,2})세\)$/, function (m) { return 'However, she must be at least age ' + m[1] + ' to enter (now ' + m[2] + ').'; }],
+    [/^명성 (\d+) · 방문 (\d+)회$/, function (m) { return 'Fame ' + m[1] + ' · ' + m[2] + ' visits'; }],
+    [/^(.+?) · 10세 1월 · 첫 산책$/, function (m) { return tr(m[1]) + ' · Age 10 · Jan · First Walk'; }],
+    [/^(.+?) 아가씨 (\d{1,2})세 · (\d{1,2})월 (상순|중순|하순) · 난이도 (하|중|상) · (.+)$/, function (m) { return tr(m[1]) + ' · Age ' + m[2] + ' · ' + (MON[+m[3] - 1] || m[3]) + ' (' + (PART[m[4]] || m[4]) + ') · Difficulty ' + ({ '하': 'Low', '중': 'Medium', '상': 'High' }[m[5]] || m[5]) + ' · ' + tr(m[6]); }],
+    [/^피로가 (\d{1,3})입니다\. 이대로 몰아붙이면 다음 순에 앓아누우실 수 있습니다\. 하순 한 칸은 휴식이나 여행으로 비워 두시지요\.$/, function (m) { return 'Fatigue is ' + m[1] + '. Pushing on like this could put her to bed next part. Leave one late-month slot for rest or travel.'; }],
+    [/^피로가 (\d{1,3})까지 올랐습니다\. 저녁 대화나 가벼운 휴식으로 조금 덜어 두시면 다음 달이 편합니다\.$/, function (m) { return 'Fatigue has climbed to ' + m[1] + '. Ease it a little with an evening talk or light rest, and next month will be easier.'; }],
+    [/^(.+?)이 다음 달입니다\. 출전하실 종목을 정하고, 그 능력치에 이번 달 마지막 순을 쓰시면 좋겠습니다\.$/, function (m) { return tr(m[1]) + ' is next month. Pick the event to enter, and spend this month\'s last part on the stat it needs.'; }],
+    [/^금고가 ([\d,]+)G입니다\. 다음 달 수강료를 감당하시려면 이번 순은 알바로 채우시는 편이 안전합니다\.$/, function (m) { return 'The coffers hold ' + m[1] + 'G. To cover next month\'s tuition, filling this part with part-time work is safer.'; }],
+    [/^지금 할 수 있는 일 중에서는 「(.+?)」이 한 순에 ([\d,]+)~([\d,]+)G로 가장 좋습니다\. ?(.+)$/, function (m) { return 'Of the jobs open now, 「' + tr(m[1]) + '」 pays best at ' + m[2] + '~' + m[3] + 'G a part. ' + tr(m[4]); }],
+    [/^온천 요양은 450G·2순이라 지금 소지금 ([\d,]+)G로는 ([\d,]+)G가 모자랍니다\. 먼저 휴식 한 칸과 대화로 피로를 낮추고, 알바로 요양비를 모으신 뒤 병원에 가시는 편이 안전합니다\.$/, function (m) { return 'Hot-spring therapy costs 450G for two parts, so with ' + m[1] + 'G on hand you are ' + m[2] + 'G short. First lower fatigue with a rest slot and a talk, save the fee through part-time work, then go to the hospital.'; }],
+    [/^(.+?) 목표까지 (.+?) \+(\d+)가 남았습니다 \(남은 기간 약 (\d+)개월\)\. (.+?) 수업과 (.+?) 연습이 도움이 됩니다\.$/, function (m) { return 'To reach the ' + tr(m[1]) + ' goal, ' + tr(m[2]) + ' +' + m[3] + ' to go (about ' + m[4] + ' months left). ' + tr(m[5]) + ' classes and ' + tr(m[6]) + ' practice will help.'; }],
+    [/^(.+?)이\(가\) 기다리고 있습니다\. 편성 전에 먼저 확인하시지요\.$/, function (m) { return tr(m[1]) + ' is waiting. Do check it before planning.'; }],
+    [/^기품이 (\d+)에 이르렀습니다\. 다음 단계 알현을 올리실 수 있습니다\. 궁정의 문이 하나 열립니다\.$/, function (m) { return 'Grace has reached ' + m[1] + '. You may move up to the next audience. One more door of the court opens.'; }],
+    [/^난이도 (.+?)에서는 사흘 연속 수업·알바를 몰아넣으면 실패가 늘고 병이 들기 쉽습니다\. 수업-알바-휴식의 세 칸 리듬을 권합니다\.$/, function (m) { return 'On ' + tr(m[1]) + ' difficulty, packing class and work three parts in a row brings more failures and illness. Keep to the class–work–rest rhythm.'; }],
+    /* --- 2026-12-21 EN 전수검수 보강 B: 별장·방 조립 문장 --- */
+    [/^해변 노을 · (.+?) (\d{1,2})세$/, function (m) { return 'Sunset by the sea · ' + tr(m[1]) + ' · Age ' + m[2]; }],
+    /* --- 2026-12-21 EN 전수검수 보강 C: 요리·낚시·도박장 조립 문장 --- */
+    [/^아빠와 함께 만든 (.+)\.$/, function (m) { return 'Made together with Dad: ' + tr(m[1]) + '.'; }],
+    [/^알프레드가 차린 (.+)\.$/, function (m) { return 'Set out by Alfred: ' + tr(m[1]) + '.'; }],
+    [/^내가 처음으로 끝까지 만든 (.+)\.$/, function (m) { return 'The first dish she made from start to finish: ' + tr(m[1]) + '.'; }],
+    [/^(.+?) 한 마리$/, function (m) { return '1 ' + tr(m[1]); }],
+    [/^(.+?) · 이 마을의 꾼$/, function (m) { return tr(m[1]) + ' · this village\'s sharper'; }],
+    /* --- 2026-12-21 EN 전수검수 보강 D: 저장 코드 조립 문장 --- */
+    [/^세이브 코드를 복사했습니다 \((\d+)자\)$/, function (m) { return 'Copied the save code (' + m[1] + ' characters).'; }],
+    [/^지금 자동 저장 (.+?) 이 이 기록으로 바뀝니다\.$/, function (m) { return 'The current autosave (' + m[1] + ') will be replaced by this record.'; }],
+    /* --- 2026-12-21 EN 전수검수 보강 E: 잠금 사유·진로 고민 · 조합 문장 --- */
+    [/^앞 장 「(.+?)」의 보스를 처치하면 열립니다$/, function (m) { return 'Opens after you defeat the boss of the previous area, 「' + tr(m[1]) + '」.'; }],
+    [/^(.+?)이\(가\) (\d+) 모자랍니다 \(지금 (\d+) \/ 필요 (\d+)\)$/, function (m) { return tr(m[1]) + ' is ' + m[2] + ' short (now ' + m[3] + ' / need ' + m[4] + ')'; }],
+    [/^(.+?)이 (\d+) 모자랍니다 \(지금 (\d+) \/ 필요 (\d+)\)$/, function (m) { return tr(m[1]) + ' is ' + m[2] + ' short (now ' + m[3] + ' / need ' + m[4] + ')'; }],
+    [/^(.+?)이 (\d+) 모자랍니다 \(지금 (\d+) \+ 마을 명성 보정 (\d+) \/ 필요 (\d+)\)$/, function (m) { return tr(m[1]) + ' is ' + m[2] + ' short (now ' + m[3] + ' + town fame bonus ' + m[4] + ' / need ' + m[5] + ')'; }],
+    [/^(.+?) (\d+) 모자랍니다 \(지금 (\d+) \+ 마을 명성 보정 (\d+) \/ 필요 (\d+)\)$/, function (m) { return tr(m[1]) + ' is ' + m[2] + ' short (now ' + m[3] + ' + town fame bonus ' + m[4] + ' / need ' + m[5] + ')'; }],
+    [/^골드가 ([\d,]+)G 모자랍니다 \(지금 ([\d,]+)G \/ 필요 ([\d,]+)G\)$/, function (m) { return 'Not enough gold — ' + m[1] + 'G short (now ' + m[2] + 'G / need ' + m[3] + 'G).'; }],
+    [/^(\d{1,2})세부터 나아갈 수 있습니다 \(지금 (\d{1,2})세\)$/, function (m) { return 'Available from age ' + m[1] + ' (now ' + m[2] + ')'; }],
+    /* --- 2026-12-21 EN 전수검수 보강 F: 나이 제한 문장 --- */
+    [/^(\d{1,2})세부터 걸어 들어갈 수 있습니다 \(지금 (\d{1,2})세\)$/, function (m) { return 'She can walk in from age ' + m[1] + ' (now age ' + m[2] + ').'; }],
   ];
+
+  function splitFoeKo(t) {
+    /* '설산의 서릿룡'처럼 이름 안에 '의'가 있는 보스도 정확하게 '이름의 기술'로 나눈다 (2026-12-21 EN 검수) */
+    var cuts = [], p = -1;
+    while ((p = t.indexOf('의 ', p + 1)) >= 0) cuts.push(p);
+    for (var i = 0; i < cuts.length; i++) {
+      var a = t.slice(0, cuts[i]);
+      if (Object.prototype.hasOwnProperty.call(DICT, a)) return [a, t.slice(cuts[i] + 2)];
+    }
+    if (!cuts.length) return null;
+    return [t.slice(0, cuts[0]), t.slice(cuts[0] + 2)];
+  }
 
   function applyRules(s) {
     for (var i = 0; i < RULES.length; i++) {

@@ -24,6 +24,8 @@
   function fmt(v) { return RG.fmt ? RG.fmt(v) : String(v); }
   function now() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function sfx(k) { try { RG.sfx[k] && RG.sfx[k](); } catch (e) { } }
+  /* 📳 햅틱 — 음소거 설정과 미지원 환경을 RG.haptic이 안전하게 처리한다 */
+  function haptic(p) { try { if (RG.haptic) RG.haptic(p); } catch (e) { } }
 
   P.css('rg-pixel-style', P.CSS);
 
@@ -2957,6 +2959,7 @@
   function openChest(t) {
     t.used = 1;
     M.chests++;
+    haptic([12, 16, 12]);   /* 📳 보물상자 열기 */
     var roll = Math.random();
     if (roll < 0.34) {
       RG.S.items.potion = (RG.S.items.potion || 0) + 1;
@@ -3487,6 +3490,7 @@
     M.stam = Math.max(0, M.stam - st);
     flash('덫이 튀어 올랐다! 체력 -' + dmg + ' · 기력 -' + st);
     sfx('hurt');
+    haptic(32);   /* 📳 함정 피격 */
     RG.S.st.stress = Math.min(100, (RG.S.st.stress || 0) + 2);
     saveSoon(); render();
   }
@@ -4425,6 +4429,7 @@
     }
     /* ---- 보통 공격 ---- */
     b.phase = 'enemy'; paintBattleButtons();
+    haptic(14);   /* 📳 무사수행 일반 공격 */
     var trait = f.trait || 'agile';
     var dmg = me.atk * (0.9 + Math.random() * 0.25) - f.atk * 0.1 + rnd(0, 3);
     var miss = (trait === 'agile' && !b.aimed && Math.random() < 0.26);
@@ -4501,6 +4506,7 @@
     if (ws) ws.textContent = mv ? mv.n : '';
     blog('⚠ ' + b.foe.n + ' — ' + mv.n + '! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!');
     sfx('lever');
+    haptic(18);   /* 📳 보스 필살 전조 경고 */
     updateBattleBars();
     paintBattleButtons();
     var pt = b.parry, bb = b;
@@ -4561,6 +4567,7 @@
       showClang(perfect ? '완벽한 반격 패링!' : '반격 패링!');
       dmgFloat('-' + res.dmg, '#ffe6a8');
       sfx('parry'); sfx('crit');
+      haptic([25, 18, 42]);   /* 📳 반격 패링 CLANG! 성공 */
       blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + mv.n + '을(를) 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
       checkBossPhase();
       updateBattleBars();
@@ -4583,6 +4590,7 @@
     dmgFloat('-' + dmg, '#ff9a8a', 'me');
     shakeStage(true);
     sfx('hurt');
+    haptic(32);   /* 📳 패링 실패로 피격 */
     var extra = '';
     if (mv.st && Math.random() < (mv.ch || 0.2)) {
       if (mv.st === 'poison') { me.st.poison = 3; extra += ' 독이 스며든다'; }
@@ -4695,6 +4703,7 @@
     dmgFloat('-' + dmg, '#ff9a8a', 'me');
     shakeStage(wasCharged);
     sfx('hurt');
+    haptic(32);   /* 📳 피격 */
     /* 상태이상 부여 */
     if (mv.st && Math.random() < (mv.ch || 0.2)) {
       if (mv.st === 'poison') { me.st.poison = 3; extra += ' 독이 스며든다'; }
@@ -4715,7 +4724,7 @@
     if (!b) return;
     b.phase = 'win';
     sfx(b.foe && b.foe.boss ? 'bossDown' : 'fanfare');
-    if (b.foe && b.foe.boss) sfx('cheer');
+    if (b.foe && b.foe.boss) { sfx('cheer'); haptic([30, 22, 50]); }   /* 📳 보스 격파 */
     var f = b.foe;
     var g = 0;
     var bgold = (RG.BOSSES[M.area.id] && RG.BOSSES[M.area.id].gold) || [200, 300];

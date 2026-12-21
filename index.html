@@ -15587,6 +15587,10 @@ window.RG_EN_DICT = {
       o.start(t0); o.stop(t0 + dur + 0.03);
     } catch (e) {}
   }
+  /* 📳 햅틱 — 안드로이드 웹/웹뷰 진동. 음소거(settings.muted)면 울리지 않고 미지원 환경은 조용히 넘어간다 */
+  function haptic(pattern) {
+    try { if (!settings.muted && navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
   var sfx = {
     click: function () { tone(520, 0.05, 'triangle', 0.035); },
     ok: function () { tone(660, 0.07, 'triangle', 0.045); tone(880, 0.08, 'triangle', 0.035, 0.06); },
@@ -20042,6 +20046,7 @@ window.RG_EN_DICT = {
 
   function showEnding(e) {
     hideDialog();
+    haptic([20, 18, 20, 18, 45]);   /* 📳 엔딩 달성 — 길게 울리는 여운 */
     $('endingLayer').hidden = false;
     $('endKicker').textContent = '18세 12월 · 마지막 날';
     $('endTitle').textContent = e.title;
@@ -23069,7 +23074,7 @@ window.RG_EN_DICT = {
     store: store, K: { SAVE: K_SAVE, ARCH: K_ARCH, SET: K_SET },
     rnd: rnd, pick: pick, clamp: clamp, fmt: fmt, esc: esc, after: after, round1: round1, A: A,
     roll: roll, applyFx: applyFx, fxSummary: fxSummary, floatList: floatList, floaters: floaters,
-    toast: toast, say: say, sfx: sfx, setExpr: setExpr, currentExpr: currentExpr, exprForState: exprForState, paintExpr: paintExpr, EXPR_LABEL: EXPR_LABEL,
+    toast: toast, say: say, sfx: sfx, haptic: haptic, setExpr: setExpr, currentExpr: currentExpr, exprForState: exprForState, paintExpr: paintExpr, EXPR_LABEL: EXPR_LABEL,
     save: save, renderAll: renderAll, advance: advance, settleTrip: settleTrip,
     statView: statView, equipBonus: equipBonus, bodyBonus: bodyBonus, totalBonus: totalBonus,
     openSheet: openSheet, closeSheet: closeSheet, rowAct: rowAct,
@@ -31365,6 +31370,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function fmt(v) { return RG.fmt ? RG.fmt(v) : String(v); }
   function now() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function sfx(k) { try { RG.sfx[k] && RG.sfx[k](); } catch (e) { } }
+  /* 📳 햅틱 — 음소거 설정과 미지원 환경을 RG.haptic이 안전하게 처리한다 */
+  function haptic(p) { try { if (RG.haptic) RG.haptic(p); } catch (e) { } }
 
   P.css('rg-pixel-style', P.CSS);
 
@@ -34298,6 +34305,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function openChest(t) {
     t.used = 1;
     M.chests++;
+    haptic([12, 16, 12]);   /* 📳 보물상자 열기 */
     var roll = Math.random();
     if (roll < 0.34) {
       RG.S.items.potion = (RG.S.items.potion || 0) + 1;
@@ -34828,6 +34836,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     M.stam = Math.max(0, M.stam - st);
     flash('덫이 튀어 올랐다! 체력 -' + dmg + ' · 기력 -' + st);
     sfx('hurt');
+    haptic(32);   /* 📳 함정 피격 */
     RG.S.st.stress = Math.min(100, (RG.S.st.stress || 0) + 2);
     saveSoon(); render();
   }
@@ -35766,6 +35775,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     }
     /* ---- 보통 공격 ---- */
     b.phase = 'enemy'; paintBattleButtons();
+    haptic(14);   /* 📳 무사수행 일반 공격 */
     var trait = f.trait || 'agile';
     var dmg = me.atk * (0.9 + Math.random() * 0.25) - f.atk * 0.1 + rnd(0, 3);
     var miss = (trait === 'agile' && !b.aimed && Math.random() < 0.26);
@@ -35842,6 +35852,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (ws) ws.textContent = mv ? mv.n : '';
     blog('⚠ ' + b.foe.n + ' — ' + mv.n + '! 필살의 전조다 — 황금 칸에 맞춰 반격 패링!');
     sfx('lever');
+    haptic(18);   /* 📳 보스 필살 전조 경고 */
     updateBattleBars();
     paintBattleButtons();
     var pt = b.parry, bb = b;
@@ -35902,6 +35913,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       showClang(perfect ? '완벽한 반격 패링!' : '반격 패링!');
       dmgFloat('-' + res.dmg, '#ffe6a8');
       sfx('parry'); sfx('crit');
+      haptic([25, 18, 42]);   /* 📳 반격 패링 CLANG! 성공 */
       blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + mv.n + '을(를) 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
       checkBossPhase();
       updateBattleBars();
@@ -35924,6 +35936,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     dmgFloat('-' + dmg, '#ff9a8a', 'me');
     shakeStage(true);
     sfx('hurt');
+    haptic(32);   /* 📳 패링 실패로 피격 */
     var extra = '';
     if (mv.st && Math.random() < (mv.ch || 0.2)) {
       if (mv.st === 'poison') { me.st.poison = 3; extra += ' 독이 스며든다'; }
@@ -36036,6 +36049,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     dmgFloat('-' + dmg, '#ff9a8a', 'me');
     shakeStage(wasCharged);
     sfx('hurt');
+    haptic(32);   /* 📳 피격 */
     /* 상태이상 부여 */
     if (mv.st && Math.random() < (mv.ch || 0.2)) {
       if (mv.st === 'poison') { me.st.poison = 3; extra += ' 독이 스며든다'; }
@@ -36056,7 +36070,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (!b) return;
     b.phase = 'win';
     sfx(b.foe && b.foe.boss ? 'bossDown' : 'fanfare');
-    if (b.foe && b.foe.boss) sfx('cheer');
+    if (b.foe && b.foe.boss) { sfx('cheer'); haptic([30, 22, 50]); }   /* 📳 보스 격파 */
     var f = b.foe;
     var g = 0;
     var bgold = (RG.BOSSES[M.area.id] && RG.BOSSES[M.area.id].gold) || [200, 300];
@@ -44220,6 +44234,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function now() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function after(ms, fn) { if (RG.after) RG.after(ms, fn); else setTimeout(fn, ms); }
   function sfx(k) { try { if (RG.sfx && RG.sfx[k]) RG.sfx[k](); } catch (e) { } }
+  /* 📳 햅틱 — 음소거 설정과 미지원 환경을 RG.haptic이 안전하게 처리한다 */
+  function haptic(p) { try { if (RG.haptic) RG.haptic(p); } catch (e) { } }
   function isEn() { try { return window.LANG === 'en'; } catch (e) { return false; } }
   function L(ko, en) { return isEn() ? en : ko; }
   function A(key) { if (key && key.indexOf('.') < 0) key += '.webp'; try { return window.A ? window.A(key) : ('assets/a/' + key); } catch (e) { return key; } }
@@ -44914,6 +44930,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
           floatAt(e.stage, 72, 46, '-' + cnt, '#ffe6a8', 23);
           if (e.pet) retrigger(e.pet, 'jump', 470);
           sfx(perfect ? 'parry' : 'guard');
+          haptic([22, 16, 36]);   /* 📳 수확제 무투 결투 패링 CLANG! */
           if (e.foe) retrigger(e.foe, 'recoil', 560);
           d.foeState = 'recoil'; d.idleEnd = impact + 620;
           d.nextAtk = d.idleEnd + 520 + Math.random() * 900;
@@ -44927,6 +44944,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
           floatAt(e.stage, 24, 44, '-' + dmg, '#ff9a8a', 23);
           retrigger(e.stage, 'hit', 330);
           sfx('hurt');
+          haptic(32);   /* 📳 결투 피격 */
           d.foeState = 'recover'; d.idleEnd = impact + 380;
           d.nextAtk = d.idleEnd + 680 + Math.random() * 900;
           updateDuelBars();
@@ -45009,6 +45027,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.04 : 0.96));
     if (win) {
       sfx('festWin'); sfx('cheer');
+      if (F.round === 1) haptic([25, 20, 45]);   /* 📳 수확제 대회 우승 */
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('hurt');
     showEndOverlay(win, win ? (F.round === 0 ? L('결승 진출!', 'On to the final!') : L('우승이다!', 'Champion!')) : (F.round === 0 ? L('준결승 탈락…', 'Out in the semifinal…') : L('준우승…', 'Runner-up…')));
@@ -45259,6 +45278,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.03 : 0.97));
     if (win) {
       sfx('festWin'); sfx('cheer');
+      if (F.round === 1) haptic([25, 20, 45]);   /* 📳 수확제 대회 우승 */
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('ok');
     showEndOverlay(win, L('심사 합계 ', 'Judges: ') + meT.toFixed(1) + ' : ' + foeT.toFixed(1) + (meT === foeT ? L(' (동점 — 라이벌 우선)', ' (tie — rival wins)') : ''));

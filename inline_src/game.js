@@ -1185,6 +1185,10 @@
       o.start(t0); o.stop(t0 + dur + 0.03);
     } catch (e) {}
   }
+  /* 📳 햅틱 — 안드로이드 웹/웹뷰 진동. 음소거(settings.muted)면 울리지 않고 미지원 환경은 조용히 넘어간다 */
+  function haptic(pattern) {
+    try { if (!settings.muted && navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
   var sfx = {
     click: function () { tone(520, 0.05, 'triangle', 0.035); },
     ok: function () { tone(660, 0.07, 'triangle', 0.045); tone(880, 0.08, 'triangle', 0.035, 0.06); },
@@ -5640,6 +5644,7 @@
 
   function showEnding(e) {
     hideDialog();
+    haptic([20, 18, 20, 18, 45]);   /* 📳 엔딩 달성 — 길게 울리는 여운 */
     $('endingLayer').hidden = false;
     $('endKicker').textContent = '18세 12월 · 마지막 날';
     $('endTitle').textContent = e.title;
@@ -8667,7 +8672,7 @@
     store: store, K: { SAVE: K_SAVE, ARCH: K_ARCH, SET: K_SET },
     rnd: rnd, pick: pick, clamp: clamp, fmt: fmt, esc: esc, after: after, round1: round1, A: A,
     roll: roll, applyFx: applyFx, fxSummary: fxSummary, floatList: floatList, floaters: floaters,
-    toast: toast, say: say, sfx: sfx, setExpr: setExpr, currentExpr: currentExpr, exprForState: exprForState, paintExpr: paintExpr, EXPR_LABEL: EXPR_LABEL,
+    toast: toast, say: say, sfx: sfx, haptic: haptic, setExpr: setExpr, currentExpr: currentExpr, exprForState: exprForState, paintExpr: paintExpr, EXPR_LABEL: EXPR_LABEL,
     save: save, renderAll: renderAll, advance: advance, settleTrip: settleTrip,
     statView: statView, equipBonus: equipBonus, bodyBonus: bodyBonus, totalBonus: totalBonus,
     openSheet: openSheet, closeSheet: closeSheet, rowAct: rowAct,

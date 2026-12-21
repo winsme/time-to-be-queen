@@ -31,6 +31,8 @@
   function now() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function after(ms, fn) { if (RG.after) RG.after(ms, fn); else setTimeout(fn, ms); }
   function sfx(k) { try { if (RG.sfx && RG.sfx[k]) RG.sfx[k](); } catch (e) { } }
+  /* 📳 햅틱 — 음소거 설정과 미지원 환경을 RG.haptic이 안전하게 처리한다 */
+  function haptic(p) { try { if (RG.haptic) RG.haptic(p); } catch (e) { } }
   function isEn() { try { return window.LANG === 'en'; } catch (e) { return false; } }
   function L(ko, en) { return isEn() ? en : ko; }
   function A(key) { if (key && key.indexOf('.') < 0) key += '.webp'; try { return window.A ? window.A(key) : ('assets/a/' + key); } catch (e) { return key; } }
@@ -725,6 +727,7 @@
           floatAt(e.stage, 72, 46, '-' + cnt, '#ffe6a8', 23);
           if (e.pet) retrigger(e.pet, 'jump', 470);
           sfx(perfect ? 'parry' : 'guard');
+          haptic([22, 16, 36]);   /* 📳 수확제 무투 결투 패링 CLANG! */
           if (e.foe) retrigger(e.foe, 'recoil', 560);
           d.foeState = 'recoil'; d.idleEnd = impact + 620;
           d.nextAtk = d.idleEnd + 520 + Math.random() * 900;
@@ -738,6 +741,7 @@
           floatAt(e.stage, 24, 44, '-' + dmg, '#ff9a8a', 23);
           retrigger(e.stage, 'hit', 330);
           sfx('hurt');
+          haptic(32);   /* 📳 결투 피격 */
           d.foeState = 'recover'; d.idleEnd = impact + 380;
           d.nextAtk = d.idleEnd + 680 + Math.random() * 900;
           updateDuelBars();
@@ -820,6 +824,7 @@
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.04 : 0.96));
     if (win) {
       sfx('festWin'); sfx('cheer');
+      if (F.round === 1) haptic([25, 20, 45]);   /* 📳 수확제 대회 우승 */
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('hurt');
     showEndOverlay(win, win ? (F.round === 0 ? L('결승 진출!', 'On to the final!') : L('우승이다!', 'Champion!')) : (F.round === 0 ? L('준결승 탈락…', 'Out in the semifinal…') : L('준우승…', 'Runner-up…')));
@@ -1070,6 +1075,7 @@
     F.lastScore = Math.round((F.score + petBonus) * (win ? 1.03 : 0.97));
     if (win) {
       sfx('festWin'); sfx('cheer');
+      if (F.round === 1) haptic([25, 20, 45]);   /* 📳 수확제 대회 우승 */
       try { if (window.RG_ALBUM) RG_ALBUM.add('🏆', '수확제 무대에서', '관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.'); } catch (e0) { }
     } else sfx('ok');
     showEndOverlay(win, L('심사 합계 ', 'Judges: ') + meT.toFixed(1) + ' : ' + foeT.toFixed(1) + (meT === foeT ? L(' (동점 — 라이벌 우선)', ' (tie — rival wins)') : ''));

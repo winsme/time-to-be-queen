@@ -2579,6 +2579,7 @@
   }
 
   function advance() {
+    if (demoOn() && S && S.demoDone) { save(); renderAll(); showDemoClear(); return; }
     var prevAge = S.age, prevMonth = S.month;
     try { if (window.EARLY && EARLY.onMonthEnd) EARLY.onMonthEnd(prevAge, prevMonth); } catch (ehE) {}
     markSlotDone();
@@ -2641,6 +2642,10 @@
       S.planUsed = {};
       S.plan = {};
       if (S.month > 12) {
+        if (demoOn() && S.age >= 10) {
+          /* 무료 1년 데모: 별력 1년(10세 1~12월)을 마치면 다음 해로 넘어가지 않고 DEMO CLEAR! 안내를 띄운다 */
+          S.month = 12; S.slot = 2; S.demoDone = 1; batch = null; save(); renderAll(); showDemoClear(); return;
+        }
         S.month = 1;
         S.age++;
         if (S.age === 13 || S.age === 16 || S.age === 18) {
@@ -3692,6 +3697,7 @@
     var a = null;
     AREAS.forEach(function (x) { if (x.id === areaId) a = x; });
     if (!a) return;
+    if (demoOn() && a.id !== 'forest') { toast(demoIsEn() ? '🔒 Full Version — this dungeon is in the full game' : '🔒 Full Version — 이 던전은 정식판에서 열립니다'); return; }
     if (blockedByIllness()) return;
     if (!areaUnlocked(a.id)) { toast(areaLockNote(a) + ' (' + a.n + ')'); return; }
     var questEarly = window.RG_VILLAGE && RG_VILLAGE.questArea && RG_VILLAGE.questArea() === a.id;
@@ -5028,24 +5034,27 @@
     if (window.RG_VILLAGE && RG_VILLAGE.adventureNote) h += RG_VILLAGE.adventureNote();
     h += '<p class="sheet-note">한 순(10일)을 씁니다. 64×48 탐험 맵에서 직접 걸어 다니며 보물과 보스를 찾습니다. 보스를 쓰러뜨리거나 탐험률 35%를 채워야 귀환 포탈로 돌파할 수 있어요. <b>피로 ' + Math.round(S.st.stress) + '</b></p>';
     AREAS.forEach(function (a) {
+      var demoLock = demoOn() && a.id !== 'forest';
       var locked = !areaUnlocked(a.id);
       var young = S.age < a.minAge && !(window.RG_VILLAGE && RG_VILLAGE.questArea && RG_VILLAGE.questArea() === a.id);
       var tired = S.st.stress >= 92;
-      var dis = locked || young || tired;
+      var dis = demoLock || locked || young || tired;
       var cleared = areaCleared(a.id);
       var note = [];
-      if (cleared) note.push('<span class="tag on">돌파</span>');
+      if (demoLock) note.push('<span class="tag warn">🔒 Full Version</span>');
+      else if (cleared) note.push('<span class="tag on">돌파</span>');
       if (locked) note.push('<span class="tag warn">잠김</span>');
-      else if (!young && !cleared) note.push('<span class="tag">해금</span>');
+      else if (!young && !cleared && !demoLock) note.push('<span class="tag">해금</span>');
       var sub = a.desc + '<div style="margin-top:3px">보수 ' + fmt(a.gold[0]) + '~' + fmt(a.gold[1]) + 'G · 피로 +' + a.stress[0] + '~' + a.stress[1] +
         ' · 보스 ' + BOSSES[a.id].n + '</div>' +
-        (locked ? '<div style="margin-top:3px;color:#a44c3a">' + areaLockNote(a) + '</div>' : '') +
-        (young && !locked ? '<div style="margin-top:3px;color:#a44c3a">' + a.minAge + '세부터 걸어 들어갈 수 있습니다 (지금 ' + S.age + '세)</div>' : '') +
-        (tired && !locked ? '<div style="margin-top:3px;color:#a44c3a">피로가 92를 넘어 출발할 수 없습니다. 먼저 쉬어 주세요</div>' : '');
+        (demoLock ? '<div style="margin-top:3px;color:#a44c3a">' + demoLockText() + '</div>' : '') +
+        (locked && !demoLock ? '<div style="margin-top:3px;color:#a44c3a">' + areaLockNote(a) + '</div>' : '') +
+        (young && !locked && !demoLock ? '<div style="margin-top:3px;color:#a44c3a">' + a.minAge + '세부터 걸어 들어갈 수 있습니다 (지금 ' + S.age + '세)</div>' : '') +
+        (tired && !locked && !demoLock ? '<div style="margin-top:3px;color:#a44c3a">피로가 92를 넘어 출발할 수 없습니다. 먼저 쉬어 주세요</div>' : '');
       h += '<div class="row' + (dis ? ' bad' : '') + '" style="align-items:flex-start">' +
         '<div class="ico">' + a.ico + '</div>' +
         '<div class="txt"><div class="nm">' + a.n + ' ' + note.join(' ') + '</div><div class="sub">' + sub + '</div></div>' +
-        (dis ? '<button class="go locked" data-act="locked" data-lock="' + esc(i18nPart(locked ? areaLockNote(a) : (young ? a.minAge + '세부터 걸어 들어갈 수 있습니다 (지금 ' + S.age + '세)' : '피로가 92를 넘어 출발할 수 없습니다. 먼저 쉬어 주세요'))) + '">출발</button>'
+        (dis ? '<button class="go locked" data-act="locked" data-lock="' + esc(demoLock ? demoLockText() : i18nPart(locked ? areaLockNote(a) : (young ? a.minAge + '세부터 걸어 들어갈 수 있습니다 (지금 ' + S.age + '세)' : '피로가 92를 넘어 출발할 수 없습니다. 먼저 쉬어 주세요'))) + '">출발</button>'
              : '<button class="go" data-act="trip" data-id="' + a.id + '">출발</button>') +
         '</div>';
     });
@@ -6124,7 +6133,11 @@
     if (act === 'talk') { doTalk(id); return; }
     if (act === 'rival') { doRival(id); return; }
     if (act === 'drama') { doDrama(id); return; }
-    if (act === 'locked') { toast(el.dataset.lock || '아직 조건을 갖추지 못했습니다'); return; }
+    if (act === 'locked') {
+      var lk = el.dataset.lock || '아직 조건을 갖추지 못했습니다';
+      if (demoOn() && !/Full Version/.test(lk) && /(\d+\s*세|age\s*\d+|\d+\s*yrs)/i.test(lk)) lk += ' · 🔒 Full Version';
+      toast(lk); return;
+    }
     if (act === 'dexview') { sheetDexView(id); return; }
     if (act === 'dexhint') {
       settings.dexHints[id] = Math.min(3, Math.max(1, dexHintLevel(id)) + 1);
@@ -8513,6 +8526,7 @@
   }
 
   function init() {
+    try { demoInit(); } catch (eD0) {}
     mapAssetTables();
     packImages();
     if (!document._assetHook) {
@@ -8667,6 +8681,104 @@
   }
 
   /* ---------------- public API ---------------- */
+
+  /* ================= 무료 1년 데모 (itch.io 데모 빌드 전용) =================
+     window.QUEEN_DEMO 가 true 일 때만 동작한다. 정식판(GitHub Pages·피클 미니앱·itch 정식 ZIP)은
+     이 값이 없어서 아래 어느 것도 실행되지 않는다.
+     - 타이틀·상단 DEMO 배지
+     - 별력 1년(10세 1~12월)을 마치면 다음 해로 넘어가지 않고 DEMO CLEAR! 안내 모달
+     - 별빛 숲(첫 번째 던전)만 출발 가능, 2~8번째 던전은 🔒 Full Version */
+  function demoOn() { try { return window.QUEEN_DEMO === true || window.QUEEN_DEMO === '1'; } catch (e) { return false; } }
+  function demoIsEn() { try { return window.LANG === 'en'; } catch (e) { return false; } }
+  function demoLockText() { return demoIsEn() ? '🔒 Full Version — available in the full game' : '🔒 Full Version — 정식판에서 열립니다'; }
+  function demoCss() {
+    if (document.getElementById('queenDemoCss')) return;
+    var st = document.createElement('style'); st.id = 'queenDemoCss';
+    st.textContent =
+      '.demo-badge{position:absolute;z-index:40;display:inline-flex;align-items:center;justify-content:center;' +
+      'padding:4px 11px;border-radius:999px;font:900 12px/1 "Pretendard",system-ui,sans-serif;letter-spacing:1.5px;' +
+      'color:#1b1026;background:linear-gradient(180deg,#ffe7a8,#f0b84a);border:1.5px solid #fff2c8;' +
+      'box-shadow:0 3px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65)}' +
+      '.demo-badge.title-demo{top:14px;left:14px}' +
+      '.demo-badge.tb-demo{position:static;margin-left:6px;padding:2px 8px;font-size:10px;letter-spacing:1.2px;flex:none}' +
+      '.demo-clear{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;' +
+      'background:radial-gradient(120% 120% at 50% 0%,rgba(60,40,90,.84),rgba(10,7,18,.95));backdrop-filter:blur(3px)}' +
+      '.demo-clear[hidden]{display:none}' +
+      '.dc-card{width:100%;max-width:360px;max-height:92vh;overflow:auto;border-radius:20px;padding:22px 18px 16px;' +
+      'background:linear-gradient(180deg,#2c2040,#1a1226);border:1.5px solid rgba(255,220,150,.55);' +
+      'box-shadow:0 18px 60px rgba(0,0,0,.6);color:#f5ead6;text-align:center}' +
+      '.dc-k{font:800 11px/1 "Pretendard",sans-serif;letter-spacing:2px;color:#f0c56b;margin:0 0 8px}' +
+      '.dc-t{margin:0;font:900 34px/1.05 "Hahmlet","Pretendard",serif;color:#fff2c8;text-shadow:0 2px 0 rgba(0,0,0,.35)}' +
+      '.dc-sub{margin:8px 0 14px;font:700 13px/1.5 "Pretendard",sans-serif;color:#e3cfa8}' +
+      '.dc-list{margin:0 0 14px;padding:0;list-style:none;text-align:left}' +
+      '.dc-list li{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;padding:8px 10px;border-radius:10px;' +
+      'background:rgba(255,224,160,.08);border:1px solid rgba(255,224,160,.18);font:600 12.5px/1.45 "Pretendard",sans-serif;color:#f1e4cc}' +
+      '.dc-list li b{color:#ffe1a0}' +
+      '.dc-bts{display:flex;flex-direction:column;gap:8px;margin-top:4px}' +
+      '.dc-bts button{width:100%;padding:12px 10px;border-radius:12px;font:800 14px/1.2 "Pretendard",sans-serif;cursor:pointer;border:none}' +
+      '.dc-buy{background:linear-gradient(180deg,#ffe7a8,#e8ae3e);color:#21142a;box-shadow:0 4px 0 rgba(0,0,0,.28)}' +
+      '.dc-keep{background:rgba(255,255,255,.08);color:#d3c3e0;border:1px solid rgba(255,255,255,.14) !important}' +
+      '.dc-note{margin:10px 0 0;font:500 10.5px/1.45 "Pretendard",sans-serif;color:#a999c0}';
+    document.head.appendChild(st);
+  }
+  function demoAddBadges() {
+    try {
+      if (!document.querySelector('.demo-badge.title-demo')) {
+        var tl = $('titleLayer');
+        if (tl) { var d = document.createElement('div'); d.className = 'demo-badge title-demo'; d.textContent = 'DEMO'; tl.appendChild(d); }
+      }
+      if (!document.querySelector('.demo-badge.tb-demo')) {
+        var mid = document.querySelector('.topbar .tb-mid');
+        if (mid) { var b = document.createElement('span'); b.className = 'demo-badge tb-demo'; b.textContent = 'DEMO'; mid.appendChild(b); }
+      }
+    } catch (e) {}
+  }
+  var demoClearOpen = false;
+  function demoInit() {
+    if (!demoOn()) return;
+    try {
+      demoCss(); demoAddBadges();
+      window.addEventListener('rg-lang', function () { try { if (demoClearOpen) { demoClearOpen = false; showDemoClear(); } } catch (e) {} });
+    } catch (e) {}
+  }
+  function showDemoClear() {
+    if (!demoOn()) return;
+    if (demoClearOpen) { var e0 = $('demoClearLayer'); if (e0) e0.hidden = false; return; }
+    demoCss();
+    var en = demoIsEn();
+    var layer = $('demoClearLayer');
+    if (!layer) { layer = document.createElement('div'); layer.id = 'demoClearLayer'; layer.className = 'demo-clear'; document.body.appendChild(layer); }
+    var items = en ? [
+      '<b>8 more years</b> — raise her from age 11 to 18 (108 months in all)',
+      '<b>5 great towns</b> — the port, hot springs, desert, sky isle and the capital',
+      '<b>8 large dungeons</b> — with real-time boss parries and counters',
+      '<b>32 endings</b> and the Ending Collection',
+      '<b>New Game+ royal legacy</b> — legacy funds and the Queen\'s Keepsake carry into the next life'
+    ] : [
+      '<b>나머지 8년 육성</b> — 11세부터 18세까지, 총 108개월',
+      '<b>5대 마을</b> — 항구·온천·사막·하늘 섬·왕도',
+      '<b>8대 던전</b> — 실시간 보스 패링·반격까지',
+      '<b>32종 엔딩</b>과 엔딩 도감',
+      '<b>2회차 왕실 계승</b> — 계승 자금과 여왕의 유품이 다음 삶으로 이어집니다'
+    ];
+    layer.innerHTML = '<div class="dc-card" role="dialog" aria-modal="true" aria-label="Demo Clear">' +
+      '<p class="dc-k">FREE 1-YEAR DEMO · YEAR 1 COMPLETE</p>' +
+      '<h2 class="dc-t">DEMO CLEAR!</h2>' +
+      '<p class="dc-sub">' + (en ? 'You have finished Year 1 — 12 months, the first Harvest Festival and the Starlight Forest.' : '별력 1년 — 12개월, 첫 수확제와 별빛 숲을 모두 해냈습니다.') + '</p>' +
+      '<ul class="dc-list">' + items.map(function (x) { return '<li>👑 <span>' + x + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="dc-bts">' +
+      '<button type="button" class="dc-buy" id="demoBuyBtn">' + (en ? 'Get the Full Version' : '정식판 만나보기') + '</button>' +
+      '<button type="button" class="dc-keep" id="demoKeepBtn">' + (en ? 'Stay a little longer' : '조금 더 둘러보기') + '</button>' +
+      '</div>' +
+      '<p class="dc-note">' + (en ? 'Full version on itch.io — https://wins1983.itch.io/time-to-be-queen' : '정식판 안내 — https://wins1983.itch.io/time-to-be-queen') + '</p>';
+    layer.hidden = false;
+    demoClearOpen = true;
+    var buy = $('demoBuyBtn');
+    if (buy) buy.onclick = function () { try { window.open('https://wins1983.itch.io/time-to-be-queen', '_blank', 'noopener'); } catch (e) { try { location.href = 'https://wins1983.itch.io/time-to-be-queen'; } catch (e2) {} } };
+    var keep = $('demoKeepBtn');
+    if (keep) keep.onclick = function () { layer.hidden = true; demoClearOpen = false; };
+  }
+
   var RG = {
     get S() { return S; },
     set S(v) { S = v; },

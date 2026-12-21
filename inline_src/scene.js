@@ -601,6 +601,16 @@
     state: function () { return { beat: beat, playing: playing, res: res, act: actNow, key: res ? keyOf(res.kind, res.item) : '' }; }
   };
 
+  /* i18n 워커가 문자열을 영문으로 바꾼 뒤에도 제목·슬롯 이름을 다시 맞춘다 (2026-12-21 EN 검수) */
+  try {
+    var _fitMo = new MutationObserver(function () {
+      var L0 = document.getElementById('sceneLayer');
+      if (!L0 || L0.hidden) return;
+      try { fitKicker(); } catch (eM1) {}
+      try { fitSlotNames(); } catch (eM2) {}
+    });
+    _fitMo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (eMo) {}
   var layer = document.getElementById('sceneLayer');
   if (layer) {
     layer.addEventListener('click', onTap);

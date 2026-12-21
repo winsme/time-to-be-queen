@@ -16117,7 +16117,9 @@ window.RG_EN_DICT = {
     sick:     { young: '아빠… 몸이 조금 무거워요. 곁에 있어 주세요.', teen: '아빠… 몸이 조금 무거워요. 곁에 있어 주세요.', late: '아빠… 몸이 조금 무겁네요. 곁에 있어 주세요.' },
     audience: { young: '아빠, 왕성에서 인사를 올렸어요. 떨렸지만 해냈어요!', teen: '아빠, 왕성에서 인사를 올렸어요. 떨렸지만 해냈어요!', late: '아빠, 왕성에서 인사를 올렸어요. 해냈어요.' }
   };
-  var voiceAt = 0, voiceEl = null;
+  var voiceAt = 0, voiceEl = null, voiceStopT = 0, voiceSeq = 0;
+  var voiceCtx = null, voiceBuf = null, voiceBufState = 0, voiceBufCbs = null;
+  var voiceSrcNode = null, voiceGainNode = null, voiceWhen = 0, voiceEndAt = 0;
   function voiceBandOf(age) {
     var a = (typeof age === 'number') ? age : ((S && S.age) || 10);
     return a >= 16 ? 'late' : (a >= 13 ? 'teen' : (a >= 11 ? 'young12' : 'young10'));
@@ -16126,29 +16128,250 @@ window.RG_EN_DICT = {
     if (!voiceEl) {
       voiceEl = document.createElement('audio');
       voiceEl.preload = 'none';
+      try { voiceEl.setAttribute('playsinline', ''); } catch (e0) {}
     }
   }
-  function stopVoice() {
-    try { if (voiceEl) { voiceEl.pause(); voiceEl.currentTime = 0; } } catch (e) {}
+  function clearVoiceStop() {
+    if (voiceStopT) { try { clearTimeout(voiceStopT); } catch (e0) {} voiceStopT = 0; }
   }
-  /* 4단계 성우 보이스 — 3연령대(10~12 child / 13~15 teen / 16~18 adult) · 한국어 20키 + 영어 6키 */
+  function voiceStopWebAudio() {
+    voiceEndAt = 0;
+    if (!voiceSrcNode) return;
+    var n = voiceSrcNode; voiceSrcNode = null;
+    try { n.onended = null; } catch (e0) {}
+    try { n.stop(); } catch (e1) {}
+    try { n.disconnect(); } catch (e2) {}
+  }
+  function stopVoice() {
+    clearVoiceStop();
+    voiceSeq++;
+    voiceStopWebAudio();
+    try { if (voiceEl) { voiceEl.pause(); voiceEl.currentTime = 0; } } catch (e) {}
+    voiceLast.seg = null; voiceLast.engine = '';
+  }
+  /* 4단계 성우 보이스 — 3연령대(10~12 child / 13~15 teen / 16~18 adult)
+     · 한국어: 20키×4밴드 = 80개 개별 MP3 (voice_<key>_<band>.mp3)
+     · 영어:   20키×3연령대 = 60구간을 하나의 오디오 스프라이트 assets/a/voice_en_sprite.mp3 에 담고
+               fetch → decodeAudioData(WebAudio) 로 구간 [start, dur](초)을 샘플 단위로 정밀 재생한다
+               (BufferSource.start(when, offset, duration)). itch 평면 ZIP 1,000파일 한도도 준수(파일 1개).
+               WebAudio 를 못 쓰는 환경은 <audio> seek + 타이머 정지로 넘어가되, 구간 탐색이 불가능하면
+               엉뚱한 구간을 재생하지 않고 조용히 멈춘다.
+     · EN 모드에서는 어떤 키가 들어와도 한국어 MP3로 절대 폴백하지 않는다. */
   var VOICE_AGE_OF = { young10: 'child', young12: 'child', teen: 'teen', late: 'adult' };
-  var VOICE_EN_KEYS = { greet: 1, great: 1, birthday: 1, win: 1, festival: 1, ending: 1 };
-  var voiceLast = { file: '', at: 0, ok: true, tries: 0, band: 'young10' };
+  var VOICE_EN_KEYS = { greet: 1, praise: 1, great: 1, win: 1, scold: 1, tired: 1, birthday: 1, night: 1, shy: 1, ageup: 1, rival: 1, ending: 1, festival: 1, adventure: 1, shop: 1, denwin: 1, denlose: 1, goal: 1, sick: 1, audience: 1 };
+  var VOICE_EN_SPRITE_FILE = 'voice_en_sprite.mp3';
+  var VOICE_EN_SPRITE_VER = '?v=3'; /* 2026-12-21 영문 전 보이스(20키) 스프라이트 — 구 음원 캐시 무력화 */
+  /* [start, dur] 초 — 0.30s 무음 간격 사이에서 구간별 0.06s 앞당김·0.12s 여유 정지 */
+  var VOICE_EN_SPRITE = {
+    'greet_child': [0.240, 3.084],
+    'greet_teen': [3.744, 2.910],
+    'greet_adult': [7.074, 2.397],
+    'praise_child': [9.891, 3.315],
+    'praise_teen': [13.626, 3.050],
+    'praise_adult': [17.096, 2.696],
+    'great_child': [20.212, 2.893],
+    'great_teen': [23.524, 2.981],
+    'great_adult': [26.926, 3.950],
+    'win_child': [31.295, 2.343],
+    'win_teen': [34.059, 2.770],
+    'win_adult': [37.249, 4.901],
+    'scold_child': [42.569, 3.941],
+    'scold_teen': [46.931, 3.210],
+    'scold_adult': [50.561, 3.530],
+    'tired_child': [54.511, 3.756],
+    'tired_teen': [58.686, 3.460],
+    'tired_adult': [62.566, 2.660],
+    'birthday_child': [65.646, 3.132],
+    'birthday_teen': [69.198, 4.120],
+    'birthday_adult': [73.738, 3.212],
+    'night_child': [77.370, 4.142],
+    'night_teen': [81.931, 2.530],
+    'night_adult': [84.882, 2.864],
+    'shy_child': [88.165, 2.603],
+    'shy_teen': [91.188, 3.150],
+    'shy_adult': [94.758, 2.957],
+    'ageup_child': [98.135, 3.824],
+    'ageup_teen': [102.379, 4.080],
+    'ageup_adult': [106.879, 4.047],
+    'rival_child': [111.346, 2.892],
+    'rival_teen': [114.658, 3.270],
+    'rival_adult': [118.348, 3.382],
+    'ending_child': [122.150, 2.805],
+    'ending_teen': [125.375, 3.946],
+    'ending_adult': [129.741, 4.864],
+    'festival_child': [135.025, 3.930],
+    'festival_teen': [139.375, 4.440],
+    'festival_adult': [144.235, 5.432],
+    'adventure_child': [150.087, 4.597],
+    'adventure_teen': [155.104, 4.515],
+    'adventure_adult': [160.039, 2.790],
+    'shop_child': [163.249, 2.901],
+    'shop_teen': [166.570, 3.487],
+    'shop_adult': [170.477, 3.126],
+    'denwin_child': [174.023, 3.055],
+    'denwin_teen': [177.498, 3.390],
+    'denwin_adult': [181.308, 3.379],
+    'denlose_child': [185.106, 4.343],
+    'denlose_teen': [189.870, 4.028],
+    'denlose_adult': [194.318, 3.842],
+    'goal_child': [198.580, 2.392],
+    'goal_teen': [201.391, 2.610],
+    'goal_adult': [204.421, 3.078],
+    'sick_child': [207.919, 4.488],
+    'sick_teen': [212.827, 4.320],
+    'sick_adult': [217.567, 4.291],
+    'audience_child': [222.279, 4.218],
+    'audience_teen': [226.917, 5.040],
+    'audience_adult': [232.377, 3.652]
+  };
+  var voiceLast = { file: '', at: 0, ok: true, tries: 0, band: 'young10', seg: null, sprite: '', engine: '' };
+  function voiceIsEn() {
+    try { return (typeof window.LANG === 'string' && window.LANG.toLowerCase().indexOf('en') === 0); } catch (e0) {}
+    return false;
+  }
+  /* 한국어 파일 이름은 KO 모드에서만 쓰인다 — EN 모드에서 한국어 MP3 로의 폴백 경로 자체를 두지 않는다 */
   function voiceFileFor(key, band) {
-    var age = VOICE_AGE_OF[band] || 'child';
-    var en = false;
-    try { en = (typeof window.LANG === 'string' && window.LANG.toLowerCase().indexOf('en') === 0); } catch (e0) {}
-    if (en && VOICE_EN_KEYS[key]) return 'voice_en_' + key + '_' + age + '.mp3';
+    if (voiceIsEn()) return VOICE_EN_SPRITE_FILE;
     return 'voice_' + key + '_' + (band || 'young10') + '.mp3';
+  }
+  function voiceGetCtx() {
+    if (voiceCtx) return voiceCtx;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      voiceCtx = new AC();
+    } catch (e) { voiceCtx = null; }
+    return voiceCtx;
+  }
+  function voiceLoadSprite(cb) {
+    if (voiceBufState === 2) { cb(true); return; }
+    if (voiceBufState === 3) { cb(false); return; }
+    if (voiceBufState === 1) { voiceBufCbs.push(cb); return; }
+    voiceBufState = 1; voiceBufCbs = [cb];
+    var finish = function (ok) {
+      voiceBufState = ok ? 2 : 3;
+      var l = voiceBufCbs || []; voiceBufCbs = null;
+      for (var i = 0; i < l.length; i++) { try { l[i](ok); } catch (e) {} }
+    };
+    try {
+      var ac = voiceGetCtx();
+      if (!ac || typeof fetch !== 'function') { finish(false); return; }
+      var url = A(VOICE_EN_SPRITE_FILE) + VOICE_EN_SPRITE_VER;
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.arrayBuffer();
+      }).then(function (ab) {
+        return new Promise(function (res, rej) {
+          var ok = function (b) { res(b); }, bad = function (e) { rej(e || new Error('decode')); };
+          try { ac.decodeAudioData(ab, ok, bad); } catch (e2) { bad(e2); }
+        });
+      }).then(function (buf) {
+        if (!buf || !buf.duration) { finish(false); return; }
+        voiceBuf = buf; finish(true);
+      }).catch(function () { finish(false); });
+    } catch (e3) { finish(false); }
+  }
+  function voicePlayWebAudio(seg, my, vol) {
+    try {
+      var ac = voiceGetCtx();
+      if (!ac || !voiceBuf) return false;
+      if (ac.state === 'suspended' && ac.resume) {
+        try { var rp = ac.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e0) {}
+      }
+      voiceStopWebAudio();
+      var src = ac.createBufferSource();
+      src.buffer = voiceBuf;
+      var g = ac.createGain();
+      g.gain.value = vol;
+      src.connect(g); g.connect(ac.destination);
+      var when = ac.currentTime + 0.03;
+      src.start(when, seg[0], seg[1]);   /* 구간 시작·길이를 샘플 단위로 지정 — 타이머 정지 불필요 */
+      voiceSrcNode = src; voiceGainNode = g;
+      voiceWhen = when; voiceEndAt = Date.now() + Math.round(seg[1] * 1000);
+      voiceLast.ok = true; voiceLast.engine = 'webaudio';
+      src.onended = function () { if (voiceSrcNode === src) voiceSrcNode = null; };
+      return true;
+    } catch (e) { return false; }
+  }
+  /* WebAudio 를 못 쓸 때의 <audio> 폴백 — 구간 탐색이 가능할 때만 재생하고, 아니면 조용히 멈춘다 */
+  function speakEnAudioFallback(seg, my) {
+    clearVoiceStop();
+    var url = A(VOICE_EN_SPRITE_FILE) + VOICE_EN_SPRITE_VER;
+    voiceLast.engine = 'audio';
+    try {
+      voiceEl.volume = Math.max(0, Math.min(1, settings.voiceVol));
+      if (!voiceEl.src || String(voiceEl.src).indexOf('voice_en_sprite') < 0) { voiceEl.preload = 'auto'; voiceEl.src = url; }
+      var canSeek = function () {
+        try {
+          var sk = voiceEl.seekable;
+          for (var i = 0; i < sk.length; i++) if (seg[0] >= sk.start(i) - 0.01 && seg[0] <= sk.end(i) - 0.05) return true;
+        } catch (e0) {}
+        return false;
+      };
+      var tries = 0;
+      var startAt = function () {
+        if (my !== voiceSeq) return;
+        if (!canSeek()) {
+          if (tries++ < 40 && voiceEl.readyState >= 1) { voiceStopT = after(80, startAt); return; }
+          voiceLast.ok = false; voiceLast.engine = 'audio-unseekable';
+          return;
+        }
+        try {
+          voiceEl.currentTime = seg[0];
+          voiceLast.ok = true; voiceLast.engine = 'audio';
+          var pr = voiceEl.play();
+          if (pr && pr.catch) pr.catch(function () { voiceLast.ok = false; });
+          clearVoiceStop();
+          voiceStopT = after(Math.max(150, seg[1] * 1000 + 60), function () {
+            voiceStopT = 0;
+            if (my !== voiceSeq) return;
+            try { if (voiceEl && !voiceEl.paused) voiceEl.pause(); } catch (e1) {}
+          });
+        } catch (e1) { voiceLast.ok = false; }
+      };
+      if (voiceEl.readyState >= 1) startAt();
+      else {
+        var onMeta = function () { try { voiceEl.removeEventListener('loadedmetadata', onMeta); } catch (e1) {} startAt(); };
+        voiceEl.addEventListener('loadedmetadata', onMeta);
+        try { voiceEl.load(); } catch (e2) {}
+      }
+    } catch (e) {}
+  }
+  function speakEnSprite(key, band, my) {
+    var age = VOICE_AGE_OF[band] || 'child';
+    var segKey = key + '_' + age;
+    var seg = VOICE_EN_SPRITE[segKey] || VOICE_EN_SPRITE['greet_' + age] || VOICE_EN_SPRITE['greet_child'];
+    clearVoiceStop();
+    voiceStopWebAudio();
+    var url = A(VOICE_EN_SPRITE_FILE) + VOICE_EN_SPRITE_VER;
+    voiceLast.file = VOICE_EN_SPRITE_FILE + '#' + segKey;
+    voiceLast.seg = [seg[0], seg[1]];
+    voiceLast.sprite = url;
+    voiceLast.engine = '';
+    var vol = Math.max(0, Math.min(1, settings.voiceVol));
+    var go = function (ok) {
+      if (my !== voiceSeq) return;
+      if (!ok || !voicePlayWebAudio(seg, my, vol)) speakEnAudioFallback(seg, my);
+    };
+    if (voiceBufState === 2) go(true);
+    else {
+      voiceLast.ok = false; voiceLast.engine = 'loading';
+      voiceLoadSprite(go);
+    }
   }
   function speakLine(key, band) {
     if (!VOICE_LINES[key]) key = 'greet';
     if (!VOICE_BANDS[band]) band = 'young10';
     initVoice();
+    var my = ++voiceSeq;
+    voiceLast.at = Date.now(); voiceLast.tries++; voiceLast.band = band;
+    if (voiceIsEn()) { speakEnSprite(key, band, my); return; }   /* EN: 스프라이트 전용 · 한국어 MP3 절대 재생 안 함 */
     try {
+      clearVoiceStop();
+      voiceStopWebAudio();
       var file = voiceFileFor(key, band);
-      voiceLast.file = file; voiceLast.at = Date.now(); voiceLast.tries++; voiceLast.band = band;
+      voiceLast.file = file; voiceLast.seg = null; voiceLast.engine = 'ko';
+      voiceEl.preload = 'none';
       voiceEl.src = A(file) + '?v=2'; /* 2026-12-20 전 연령대 보이스 재녹음 — 구 음원 캐시 무력화 */
       voiceEl.volume = Math.max(0, Math.min(1, settings.voiceVol));
       var pr = voiceEl.play();
@@ -16158,8 +16381,19 @@ window.RG_EN_DICT = {
   }
   function voiceDiag() {
     var b = (typeof voiceBandOf === 'function' && S) ? voiceBandOf() : 'young10';
+    var en = voiceIsEn();
+    var playing = false, pos = 0, ctxState = voiceCtx ? voiceCtx.state : 'none';
+    if (voiceLast.engine === 'webaudio' && voiceSrcNode && voiceCtx && voiceLast.seg) {
+      pos = Math.round((voiceLast.seg[0] + Math.max(0, voiceCtx.currentTime - voiceWhen)) * 1000) / 1000;
+      playing = voiceCtx.currentTime < voiceWhen + voiceLast.seg[1];
+    } else if (voiceEl && !voiceEl.paused && String(voiceEl.src).indexOf('voice_en_sprite') >= 0 && voiceLast.seg) {
+      playing = true; pos = Math.round((voiceEl.currentTime || 0) * 1000) / 1000;
+    }
     return { file: voiceLast.file, tries: voiceLast.tries, band: b, ageBand: VOICE_AGE_OF[b] || 'child',
       lang: (typeof window.LANG === 'string' ? window.LANG : 'ko'), muted: !!settings.muted, voice: settings.voice !== false,
+      mode: en ? 'en-sprite' : 'ko-files', seg: voiceLast.seg, sprite: VOICE_EN_SPRITE_FILE, spriteUrl: voiceLast.sprite,
+      engine: voiceLast.engine, ctxState: ctxState, bufState: voiceBufState, bufDuration: voiceBuf ? Math.round(voiceBuf.duration * 1000) / 1000 : 0,
+      spriteSegments: Object.keys(VOICE_EN_SPRITE).length, spritePlaying: playing, spriteTime: pos,
       enKeys: Object.keys(VOICE_EN_KEYS), ageMap: VOICE_AGE_OF };
   }
   function voice(key) {
@@ -23692,7 +23926,7 @@ window.RG_EN_DICT = {
     sheetButler: sheetButler, butlerAdvice: butlerAdvice,
     commitActivity: commitActivity, rollActivity: rollActivity, finishActivity: finishActivity,
     LABEL: LABEL, SLOTS: SLOTS, AREAS: AREAS, FOES: FOES, BOSSES: BOSSES, FEST: FEST, DIETS: DIETS,
-    WEAPONS: WEAPONS, SPELLS: SPELLS, RIVALS: RIVALS, DRAMAS: DRAMAS, voice: voice, voicePreview: voicePreview, voiceBandOf: voiceBandOf, stopVoice: stopVoice, voiceDiag: voiceDiag, currentWeapon: currentWeapon,
+    WEAPONS: WEAPONS, SPELLS: SPELLS, RIVALS: RIVALS, DRAMAS: DRAMAS, voice: voice, voiceLine: speakLine, voicePreview: voicePreview, voiceBandOf: voiceBandOf, stopVoice: stopVoice, voiceDiag: voiceDiag, currentWeapon: currentWeapon,
     weaponOf: weaponOf, bondOf: bondOf, bondAdd: bondAdd, bondLabel: bondLabel, rivalById: rivalById,
     nightCount: nightCount, clearCount: clearCount, roomBgOf: roomBgOf, doRival: doRival, doDrama: doDrama, dramaTick: dramaTick,
     openDrama: openDrama, sheetDexView: sheetDexView, heroCut: heroCut, showSpells: showSpells, spellOf: spellOf,

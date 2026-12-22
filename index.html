@@ -4528,7 +4528,7 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
 <script>
 /* i18n_dict.js */
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9558개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9561개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -13136,6 +13136,9 @@ window.RG_EN_DICT = {
 "여기선 표정이 곧 패다. …네 얼굴, 아직 읽힌다.":"Here a face is a hand. …Yours still reads easily.",
 "배 위에서":"from the boat",
 "물가에서":"from the shore",
+"받기":"Accept",
+"확정":"Confirm",
+"치료확정":"Confirm treatment",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",
@@ -14289,6 +14292,13 @@ window.RG_EN_DICT = {
     /* --- 팝업 시트 개편(2026-12-14): 조립되는 짧은 표기 --- */
     [/^(\d{1,2})세 · 1순$/, function (m) { return 'Age ' + m[1] + ' · 1 part'; }],
     [/^(\d{1,3})순$/, function (m) { return m[1] + ' part'; }],
+    /* 딸의 스케줄 제안 대사 (2026-12-22) */
+    [/^아빠, 이번엔 (.+?) 배우고 싶어! 진짜야!$/, function (m) { return 'Dad, I want to learn ' + tr(m[1]) + ' this time! Really!'; }],
+    [/^아빠, 나 (.+?) 해 보고 싶어\. 해도 돼\?$/, function (m) { return 'Dad, I want to try ' + tr(m[1]) + '. Can I?'; }],
+    [/^아빠, 이번 달엔 (.+?) 하고 싶어\. 그냥… 하고 싶어서\.$/, function (m) { return 'Dad, this month I want to do ' + tr(m[1]) + '. Just… because I want to.'; }],
+    [/^아빠, 나 (.+?)에 관심 생겼어\. 넣어 줄 수 있어\?$/, function (m) { return 'Dad, I\'ve got interested in ' + tr(m[1]) + '. Could you put it in my plan?'; }],
+    [/^아빠, 이번 달 계획에 (.+?)을 넣고 싶어\. 준비해 두었어\.$/, function (m) { return 'Dad, I\'d like ' + tr(m[1]) + ' on this month\'s plan. I\'ve got it ready.'; }],
+    [/^아빠, (.+?)을 해 보려고 해\. 해 보고 싶어서\.$/, function (m) { return 'Dad, I\'m going to try ' + tr(m[1]) + '. I just want to.'; }],
     [/^(\d{1,3})G \/ 순$/, function (m) { return m[1] + 'G / part'; }],
     [/^(\d{1,3})단계$/, function (m) { return 'Stage ' + m[1]; }],
     [/^기품 (\d{1,3}) 부족$/, function (m) { return 'Grace ' + m[1] + ' short'; }],
@@ -15997,7 +16007,7 @@ window.RG_EN_DICT = {
       '<button class="bk-btn" type="button" data-act="menu" data-id="bkFileSave">💾 파일로 저장(.json)</button>' +
       '</div>';
     if (!bkState.code) h += '<p class="bk-note">코드 한 줄에 지금 진행 기록이 담깁니다. 복사가 막히면 직접 고를 수 있는 입력창이 나타납니다.</p>';
-    h += '<div class="bk-paste"><textarea id="bkPaste" spellcheck="false" autocomplete="off" data-noi18n placeholder="여기에 세이브 코드를 붙여넣으세요 (TTBQ1:…)"></textarea>' +
+    h += '<div class="bk-paste"><textarea id="bkPaste" spellcheck="false" autocomplete="off" data-noi18n placeholder="' + (isEnLang() ? 'Paste your save code here (TTBQ1:…)' : '여기에 세이브 코드를 붙여넣으세요 (TTBQ1:…)') + '"></textarea>' +
       '<button class="bk-btn main" type="button" data-act="menu" data-id="bkLoad">코드로 불러오기</button></div>' +
       (bkState.err ? '<p class="bk-err">' + esc(bkState.err) + '</p>' : '') +
       '<div class="bk-file-row"><span class="bk-file-lb">JSON 파일</span>' +
@@ -17144,7 +17154,17 @@ window.RG_EN_DICT = {
         changed.push({ k: 'stress', v: round1(S.st.stress - before) });
       } else if (LABEL[k]) {
         var old = S.st[k] || 0;
-        S.st[k] = clamp(old + v, 0, 999);
+        var add = v;
+        /* 2026-12-22 밸런스: 능력치가 높을수록 성장폭이 줄어드는 완만한 상한 곡선
+           (80 이하는 그대로, 999에 가까울수록 최대 1/6까지) — 11세 100 돌파·후반 999 도달 완화 */
+        if (v > 0 && k !== 'hp') {
+          var soft = clamp(1 - Math.max(0, old - 80) / 1150, 0.17, 1);
+          add = v * soft;
+        } else if (v > 0 && k === 'hp') {
+          var softH = clamp(1 - Math.max(0, old - 100) / 1300, 0.2, 1);
+          add = v * softH;
+        }
+        S.st[k] = clamp(old + add, 0, 999);
         changed.push({ k: k, v: round1(S.st[k] - old) });
       }
     }
@@ -17956,7 +17976,7 @@ window.RG_EN_DICT = {
     var gold = win ? 120 + 30 * (S.age - 9) : 0;
     var fx2 = roll(win ? { fame: 1, gold: gold, stress: [4, 7] } : { stress: [7, 11], sense: [1, 2] });
     applyFx(fx2);
-    if (win) { S.rivalWins = (S.rivalWins || 0) + 1; bondAdd(r.id, -8); try { if (window.RG_CG) setTimeout(function () { RG_CG.show('harvest', '수확제 우승'); }, 900); } catch (eCG) {} }
+    if (win) { S.rivalWins = (S.rivalWins || 0) + 1; bondAdd(r.id, -8); try { if (window.RG_CG) setTimeout(function () { RG_CG.show('duel', isEnLang() ? ('Duel Victory · vs. ' + ({ kailyn: 'Kailyn', lea: 'Lea', luna: 'Luna' }[r.id] || r.n)) : (r.n + '과의 결투 승리')); }, 900); } catch (eCG) {} }
     else { S.rivalLosses = (S.rivalLosses || 0) + 1; bondAdd(r.id, -4); }
     floaters(floatList(fx2));
     if (win) sfx.fanfare(); else sfx.hurt();
@@ -19614,6 +19634,16 @@ window.RG_EN_DICT = {
     /* 초반 훅: 진로 갈림길 · 이달의 변수 · 새 소식 카드 */
     try { if (window.EARLY && EARLY.planChipHTML) h += EARLY.planChipHTML(); } catch (ehC) {}
     try { if (window.LIVING && LIVING.chipHTML) h += LIVING.chipHTML(); } catch (lvC) {}
+    if (S.ill > 0) {
+      var canPay = S.gold >= 200;
+      h += '<div class="ill-banner" style="display:flex;align-items:center;gap:9px;margin:0 0 9px;padding:10px 11px;border-radius:13px;background:linear-gradient(160deg,rgba(255,226,220,.96),rgba(255,244,236,.9));border:1.5px solid rgba(196,70,60,.6);box-shadow:0 2px 10px rgba(120,20,10,.16)">' +
+        '<span style="font-size:24px;line-height:1">🤒</span><div style="flex:1;min-width:0"><b style="display:block;font-size:13px;color:#7a1f16">' + (isEnLang() ? 'She is ill in bed' : '앓아누워 있습니다') + '</b>' +
+        '<span style="display:block;font-size:11px;line-height:1.45;color:#6a3a30;margin-top:2px">' + (isEnLang() ? 'Only rest-only schedules can run. Visit the hospital (200G) to cure her at once.' : '휴식만 채운 편성만 실행할 수 있습니다. 병원 진찰·치료(200G)로 바로 낫게 해 주세요.') + '</span></div>' +
+        '<button class="btn btn-main ib-go" data-act="illHeal" style="flex:none;padding:9px 11px;border-radius:11px;font-weight:800;white-space:nowrap">' + (isEnLang() ? '🏥 Hospital' : '🏥 병원 가기') + '</button></div>';
+      if (!canPay && S.gold < 200) {
+        h += '<p class="plan-warn">' + (isEnLang() ? 'Treatment costs 200G — you have ' + fmt(S.gold) + 'G. Rest a while to recover.' : '진찰·치료비 200G가 필요합니다 (지금 ' + fmt(S.gold) + 'G). 휴식으로 버티며 골드를 모으세요.') + '</p>';
+      }
+    }
     h += presetRowHTML();
     h += '<div class="plan-hint"><span class="ph-i">❖</span><span>' + season().label + ' <b>' + S.month + '월</b> · ' +
       '칸을 눌러 활동을 고르고 <b>한 달 실행</b>' +
@@ -19746,10 +19776,18 @@ window.RG_EN_DICT = {
     return SLOTS[nx] + (it ? ' · ' + it.n : '');
   }
 
-  function runMonth() {
-    if (!S || S.ended) return;
-    if (batch) return;
-    if (S.ill > 0) { toast('몸져누워 있습니다. 회복한 뒤에 편성해 주세요'); return; }
+  /* 병상일 때는 '남은 칸이 모두 휴식/빈칸'이면 한 달 실행을 허용한다 (소프트락 해소) */
+  function illRestOk() {
+    var rem = planRemain();
+    for (var i = 0; i < rem.length; i++) { var p = planGet(rem[i]); if (p && p.k !== 'rest') return false; }
+    return true;
+  }
+  function planSnapNow() {
+    var snap = [];
+    for (var i = 0; i < 3; i++) { var p = planGet(i); snap.push(p && p.k && p.id && p.k !== 'other' ? { k: p.k, id: p.id } : { k: 'rest', id: 'rest' }); }
+    return snap;
+  }
+  function startBatch(n) {
     var rem = planRemain();
     var auto = 0;
     rem.forEach(function (i) { if (!planGet(i)) { planSet(i, 'rest', 'rest'); auto++; } });
@@ -19757,14 +19795,37 @@ window.RG_EN_DICT = {
     if (tot.cost > S.gold) {
       toast('골드가 ' + fmt(tot.cost - S.gold) + 'G 부족합니다. 편성을 조금 줄여 주세요');
       sheetSchedule();
-      return;
+      return false;
     }
-    batch = { log: [], gold0: S.gold, stress0: S.st.stress, month0: S.month, age0: S.age, auto: auto };
+    var snap = planSnapNow();
+    batch = { log: [], gold0: S.gold, stress0: S.st.stress, month0: S.month, age0: S.age, auto: auto,
+      monthsLeft: Math.max(0, (n || 1) - 1), monthsDone: 1, planned: Math.max(1, n || 1), planSnap: snap,
+      startAge: S.age, startMonth: S.month, endAge: S.age, endMonth: S.month, months: [{ age: S.age, month: S.month }] };
     planEditSlot = null;
     closeSheet();
     if (auto) toast('비어 있던 ' + auto + '칸은 자유 휴식으로 채웠습니다');
     save();
     after(settings.sceneMode === 'all' ? 180 : 50, batchStep);
+    return true;
+  }
+  function runMonth() {
+    if (!S || S.ended) return;
+    if (batch) return;
+    if (S.ill > 0) {
+      if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
+      toast('몸져누워 있어 휴식만 진행합니다');
+    }
+    startBatch(1);
+  }
+  /* 같은 편성(지금 편성)을 n개월 연속 실행 */
+  function runMonths(n) {
+    if (!S || S.ended || batch) return;
+    n = Math.max(1, n || 1);
+    if (S.ill > 0) {
+      if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
+      toast('몸져누워 있어 휴식만 진행합니다');
+    }
+    startBatch(n);
   }
 
   /* 한 달 실행이 paused 상태로 남아 아무것도 못 하는 경우를 스스로 푼다.
@@ -19790,15 +19851,13 @@ window.RG_EN_DICT = {
     if (!batch) return;
     if (!S || S.ended) { batch = null; renderAll(); return; }
     if (S.age !== batch.age0 || S.month !== batch.month0) { finishMonth(); return; }
-    if (S.ill > 0) {
-      batch = null;
-      toast('몸져누워 이번 달을 다 마치지 못했습니다');
-      say('이불 속에서 눈을 떴다. 창밖은 이미 다음 순이 지나 있었다…');
-      save(); renderAll();
-      return;
-    }
     if (festivalDue() && skipFestKey !== festKey()) { batch.paused = true; openFestival(); return; }
     var sp = planGet(S.slot) || specOf('rest', 'rest');
+    if (S.ill > 0 && sp.k !== 'rest') {
+      /* 병상: 이번 달 남은 칸은 휴식으로 대신 진행 (갇힘 없음) */
+      toast('몸져누워 ' + SLOTS[S.slot] + '은(는) 휴식으로 대신합니다');
+      sp = specOf('rest', 'rest');
+    }
     batchExec(sp);
   }
 
@@ -19844,23 +19903,48 @@ window.RG_EN_DICT = {
     if (batch) after(settings.sceneMode === 'all' ? 460 : 120, batchStep);
   }
 
+  /* 연속 실행 스냅샷(그 달에 실제로 돌린 편성)을 다음 달 남은 칸에 다시 채운다 */
+  function applySnapPlan(snap) {
+    if (!snap) return 0;
+    var ok = 0;
+    planRemain().forEach(function (i) {
+      var e = snap[i];
+      if (!e || !e.k || e.k === 'other') return;
+      var it = actDef(e.k, e.id);
+      if (!it) return;
+      if (e.k !== 'rest' && reqProblem(e.k, it)) return;
+      planSet(i, e.k, e.id); ok++;
+    });
+    return ok;
+  }
   function finishMonth() {
     var b = batch;
     if (!b) return;
     b.monthsDone = (b.monthsDone || 1);
-    var stopFor = fun().pending.some(function (p) { return p.type === 'birthday' || p.type === 'goalPick'; });
-    if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopFor) {
+    var _lm = (b.months && b.months.length) ? b.months[b.months.length - 1] : { age: S.age, month: S.month };
+    b.endAge = _lm.age; b.endMonth = _lm.month;
+    var stopWhy = '';
+    var pend = fun().pending;
+    /* 2026-12-22 — 목표 선택(goalPick)은 화면을 막지 않는 1줄 칩으로 바뀌었으므로 연속 실행을 멈추지 않는다.
+       (예전에는 목표 미선택 상태에서 3개월 편성이 1개월 만에 멈췄다) 생일만 잠시 멈춘다. */
+    for (var qi = 0; qi < pend.length; qi++) {
+      if (pend[qi] && pend[qi].type === 'birthday') { stopWhy = 'birthday'; break; }
+    }
+    if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopWhy) {
       b.monthsLeft--;
       b.monthsDone++;
       b.month0 = S.month; b.age0 = S.age;
+      b.months.push({ age: S.age, month: S.month });
+      b.endAge = S.age; b.endMonth = S.month;
       b.log = [];
-      applyLastPlan();
+      applySnapPlan(b.planSnap);
       save();
       renderAll();
       toast('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)');
       after(settings.sceneMode === 'all' ? 420 : 160, batchStep);
       return;
     }
+    b.stopped = stopWhy || (S.ill > 0 ? 'ill' : (S.ended ? 'ended' : ''));
     batch = null;
     save();
     renderAll();
@@ -19869,10 +19953,38 @@ window.RG_EN_DICT = {
     openMonthSummary(b);
   }
 
+  function monthRangeText(b) {
+    var en = isEnLang();
+    var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var sa = b.startAge, sm = b.startMonth, ea = b.endAge, em = b.endMonth;
+    var one = function (a, m) { return en ? (MN[m - 1] || m) + (sa !== ea ? ' (age ' + a + ')' : '') : (m + '월'); };
+    if (b.monthsDone > 1) {
+      var rng = one(sa, sm) + '–' + one(ea, em);
+      return en ? ('Auto-scheduled ' + b.monthsDone + ' months (' + rng + ')') : ('자동 편성 ' + b.monthsDone + '개월 (' + rng + ')');
+    }
+    return en ? ('Auto-scheduled 1 month (' + (MN[sm - 1] || sm) + ')') : ('자동 편성 1개월 (' + sm + '월)');
+  }
   function openMonthSummary(b) {
     var dGold = S.gold - b.gold0;
     var dStress = Math.round(S.st.stress - b.stress0);
-    var h = '<p class="sheet-note"><b>' + b.month0 + '월 월간 결과 요약</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.</p>';
+    var en = isEnLang();
+    var headNote;
+    if (en) {
+      headNote = (b.monthsDone > 1)
+        ? '<b>' + monthRangeText(b) + '</b> · ' + esc(S.name) + ' moves on to age ' + S.age + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][S.month - 1] + ' (early). Below are the ' + b.monthsDone + ' months run and the last month\'s three slots.'
+        : '<b>Monthly Summary · ' + esc(S.name) + '</b> moves on to age ' + S.age + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][S.month - 1] + ' (early). Here are the three slots of the month.';
+    } else {
+      headNote = (b.monthsDone > 1)
+        ? '<b>' + monthRangeText(b) + '</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. ' + b.monthsDone + '개월을 이어서 진행했고, 아래는 마지막 달 세 순의 결과입니다.'
+        : '<b>' + b.month0 + '월 월간 결과 요약</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.';
+    }
+    if (b.monthsDone > 1 && b.stopped) {
+      var whyEn = b.stopped === 'birthday' ? 'birthday' : (b.stopped === 'goalPick' ? 'goal choice' : (b.stopped === 'ill' ? 'illness' : 'a milestone'));
+      var whyKo = b.stopped === 'birthday' ? '생일' : (b.stopped === 'goalPick' ? '목표 선택' : (b.stopped === 'ill' ? '병상' : '중요한 일'));
+      headNote += en ? (' (Stopped after ' + b.monthsDone + ' of ' + b.planned + ' months: ' + whyEn + '.)')
+                     : (' (' + b.planned + '개월 중 ' + b.monthsDone + '개월 진행 후 ' + whyKo + ' 때문에 멈췄습니다.)');
+    }
+    var h = '<p class="sheet-note">' + headNote + '</p>';
     var adv = butlerAdvice().slice(0, 2);
     if (adv.length) {
       h += '<div class="butler-card"><img src="' + A('butler.webp') + '" alt="집사 알프레드">' +
@@ -19909,7 +20021,12 @@ window.RG_EN_DICT = {
       '<button class="pq" data-act="fun" data-id="runMonths:3">같은 편성 3개월 연속</button>' +
       '<button class="pq" data-act="fun" data-id="hub">🎲 미니게임·목표</button></div>';
     h += '<button class="btn btn-ghost wide" data-act="sumClose" style="margin-top:8px">닫기</button>';
-    openSheet(b.month0 + '월 결과 요약', h);
+    var _sumTitle;
+    if (b.monthsDone > 1) {
+      _sumTitle = isEnLang() ? ('Auto-scheduled ' + b.monthsDone + ' months · Summary')
+        : ((b.startAge === b.endAge ? (b.startMonth + '–' + b.endMonth + '월') : (b.startMonth + '월–' + b.endMonth + '월')) + ' · ' + b.monthsDone + '개월 결과 요약');
+    } else _sumTitle = b.month0 + '월 결과 요약';
+    openSheet(_sumTitle, h);
   }
 
   function openSheetPlanFromSummary() {
@@ -20280,7 +20397,10 @@ window.RG_EN_DICT = {
     var h = '<div class="confirm-box"><b>' + m.ico + ' ' + m.n + '을(를) 진행할까요?</b>' +
       '<p>' + m.desc + '<br>비용 <b>' + m.cost + 'G</b> (소지금 ' + fmt(S.gold) + 'G → ' + fmt(S.gold - m.cost) + 'G)<br>' +
       '소요 시간 <b>' + m.slots + '순</b> · 피로 ' + Math.round(S.st.stress) + ' → ' + afterStress + '</p></div>';
-    h += '<button class="btn btn-main wide" data-act="healNow" data-id="' + kind + '">' + m.n + ' 확정 · ' + m.cost + 'G · ' + m.slots + '순</button>';
+    var _enH = isEnLang();
+    var _hn = _enH ? (kind === 'spa' ? 'Hot-Spring Therapy' : 'Examination & Treatment') : m.n;
+    var _slots = _enH ? (m.slots === 1 ? '1 part' : m.slots + ' parts') : (m.slots + '순');
+    h += '<button class="btn btn-main wide" data-act="healNow" data-id="' + kind + '">' + _hn + (_enH ? ' — Confirm' : ' 확정') + ' · ' + m.cost + 'G · ' + _slots + '</button>';
     h += '<button class="btn btn-ghost wide" data-act="healCancel" style="margin-top:8px">취소하고 병원으로 돌아가기</button>';
     openSheet('병원 · 확인', h);
   }
@@ -20826,14 +20946,15 @@ window.RG_EN_DICT = {
           return uri ? '<figure class="pet-end"><img src="' + uri + '" alt="파트너"><figcaption>' + RG_PET.name() + '</figcaption></figure>' : '';
         } catch (e2) { return ''; }
       })();
-    var st = S.st;
+    /* 2026-12-22 — 엔딩 표 수치를 메인 화면과 같은 최종 스탯 소스(statView: 장신구·펫·신체·마을 보너스·계승 포함)로 통일 */
+    var st = statView();
     var order = ['hp', 'str', 'int', 'grace', 'charm', 'moral', 'faith', 'art', 'sense'];
     var h = '';
     order.forEach(function (k) {
-      h += '<div class="es"><span>' + LABEL[k] + '</span><b>' + Math.round(st[k]) + '</b></div>';
+      h += '<div class="es"><span>' + LABEL[k] + '</span><b>' + Math.max(0, Math.round(st[k] || 0)) + '</b></div>';
     });
     h += '<div class="es"><span>소지금</span><b>' + fmt(S.gold) + ' G</b></div>';
-    h += '<div class="es"><span>친밀도 · 명성</span><b>' + S.aff + ' · ' + S.fame + '</b></div>';
+    h += '<div class="es"><span>친밀도 · 명성</span><b>' + Math.round(st.aff || 0) + ' · ' + Math.round(st.fame || 0) + '</b></div>';
     h += '<div class="es"><span>신체</span><b>' + round1(S.body.h) + 'cm · ' + round1(S.body.w) + 'kg</b></div>';
     h += '<div class="es"><span>알현</span><b>' + (S.audienceLv || 0) + '단계</b></div>';
     /* 이번 결말까지 남은 도감 수집률 — 아래 능력치 표에 한 줄 더 */
@@ -21285,6 +21406,7 @@ window.RG_EN_DICT = {
     if (act === 'careerClose') { closeSheet(); renderAll(); return; }
     if (act === 'fest') { doFestival(id); return; }
     if (act === 'heal') { sheetHealConfirm(id); return; }
+    if (act === 'illHeal') { closeSheet(); sheetHospital(); return; }
     if (act === 'healNow') { doHeal(id); return; }
     if (act === 'healCancel') { sheetHospital(); return; }
     if (act === 'audience') { doAudience(id); return; }
@@ -23529,18 +23651,6 @@ window.RG_EN_DICT = {
       ok++;
     });
     return ok;
-  }
-  function runMonths(n) {
-    if (!S || S.ended || batch) return;
-    if (S.ill > 0) { toast('몸져누워 있습니다. 회복한 뒤에 진행해 주세요'); return; }
-    if (n > 1 && !applyLastPlan()) {
-      toast('먼저 이번 달 편성을 정해 한 달 실행해 주세요. 그 편성으로 이어서 돌립니다');
-      sheetSchedule();
-      return;
-    }
-    closeSheet();
-    runMonth();
-    if (batch) batch.monthsLeft = n - 1;
   }
 
   /* ---------------- fun 액션 라우터 ---------------- */
@@ -46471,8 +46581,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function autoRun() {
     /* 한 달 연속 실행: 연출 없이 토너먼트 확률만 계산 */
     var myP = F.score / F.need;
-    var winSemi = Math.random() < clamp(0.35 + (myP - 0.9) * 0.9, 0.15, 0.92);
-    var winFinal = Math.random() < clamp(0.3 + (myP - 1.0) * 0.85, 0.12, 0.9);
+    var winSemi = Math.random() < clamp(0.35 + (myP - 0.9) * 0.9, 0.15, 0.985);
+    var winFinal = Math.random() < clamp(0.3 + (myP - 1.0) * 0.85, 0.12, 0.975);
     var rank = winSemi ? (winFinal ? 1 : 2) : 3;
     var rv = Math.round(F.need * (0.95 + Math.random() * 0.1));
     var out = { rank: rank, score: Math.round(F.score), rival: rv };
@@ -46615,14 +46725,19 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function startDuel(foe) {
     try { if (RG.bgmScene) RG.bgmScene('festival'); } catch (e) { sfx('ok'); }
     var isFinal = F.round === 1;
-    var ratio = clamp(F.score / F.need, 0.35, 1.5);
-    var myMax = Math.round(150 + 45 * ratio);
+    /* 2026-12-22 밸런스: 압도적 실력(score/need)이 승률로 이어지도록 상한을 넓히고
+       우세할수록 아군 HP·공격이 커지고 상대 HP·공격이 줄어든다 (ratio 1.0 = 기존과 동일) */
+    var ratio = clamp(F.score / F.need, 0.35, 3.0);
+    var adv = (ratio - 1.0);
+    var myMax = Math.round((150 + 45 * Math.min(ratio, 1.5)) * clamp(1 + Math.max(0, adv) * 0.55, 1, 2.3));
     var foeBase = clamp(F.foePower / F.need, 0.35, 1.5);
-    var foeMax = Math.round((150 + 70 * foeBase) * (isFinal ? 1.15 : 1));
+    var foeShrink = clamp(1 - Math.max(0, adv) * 0.28, 0.6, 1);
+    var foeMax = Math.round((150 + 70 * foeBase) * (isFinal ? 1.15 : 1) * foeShrink);
     var pet = petInfo();
     var d = F.duel = {
       gen: F.gen, meHp: myMax, meMax: myMax, foeHp: foeMax, foeMax: foeMax, gauge: 0,
-      atk: Math.max(4, Math.round(myMax * 0.05)), foeAtk: Math.round(foeMax * 0.11),
+      atk: Math.max(4, Math.round(myMax * 0.05 * clamp(1 + Math.max(0, adv) * 0.45, 1, 2.4))),
+      foeAtk: Math.round(foeMax * 0.11 * clamp(1 - Math.max(0, adv) * 0.22, 0.65, 1)),
       pet: pet, petBonus: pet ? (5 + pet.st * 5) : 0, phase: 'intro', tIntro: now() + 650,
       foeState: 'idle', nextAtk: 0, windEnd: 0, lungeEnd: 0, idleEnd: 0,
       shieldStart: 0, shieldUntil: 0, shieldCd: 0, lastAtk: 0, atkFlip: false, over: false
@@ -46929,7 +47044,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var pet = petInfo();
     var s = F.show = {
       gen: F.gen, foe: foe, beat: 0, phase: 'intro', introEnd: now() + 520, combo: 0, chip: 'grace',
-      myBase: clamp(F.score / F.need, 0.35, 1.3), foeBase: 2.2 + 6.4 * clamp(F.foePower / F.need, 0.35, 1.3) * 0.97,
+      myBase: clamp(F.score / F.need, 0.35, 1.62), foeBase: 2.2 + 6.4 * clamp(F.foePower / F.need, 0.35, 1.3) * 0.97,
       mine: [], mineJ: [[], [], []], foeAll: [], foeBeat: [], foeJ: [[], [], []],
       mineTotal: 0, foeTotal: 0, pet: pet, gatherStart: 0, targetT: 0, tapDone: false, over: false, fin: false
     };
@@ -56966,7 +57081,9 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     hatch: { t: '첫 부화', s: '알이 갈라지고, 작은 것이 내 손을 핥았다.' },
     harvest: { t: '수확제 우승', s: '관중의 함성이 내 이름을 부르고, 월계관이 조금 무거웠다.' },
     boss: { t: '보스 격파', s: '어둠이 걷히고, 남은 것은 나와 친구의 숨소리뿐이었다.' },
-    star: { t: '별의 밤', s: '별이 쏟아지는 밤이었다.' }
+    star: { t: '별의 밤', s: '별이 쏟아지는 밤이었다.' },
+    duel: { t: '결투 승리', s: '검을 내려놓은 라이벌이 숨을 고르며 말했다. "…이번엔 네가 강했어."',
+            sEn: 'Her rival lowered the blade and caught her breath. "…You were stronger this time."' }
   };
   function cgFamily() {
     var o = ((S() || {}).wardrobe || {}).outfit || 'basic';
@@ -56979,11 +57096,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   }
   function showCG(id, title, famOverride) {
     var uri = '', fam = famOverride || cgFamily();
-    try { uri = RG_A2.uri('cg.' + fam + '.' + id); } catch (e) {}
-    if (!uri) { try { uri = RG_A2.uri('cg.dress.' + id); } catch (e) {} }
+    var artId = (id === 'duel') ? 'boss' : id;   /* 결투 승리 전용 그림은 없어 보스 격파 아트를 빌려 쓴다 */
+    try { uri = RG_A2.uri('cg.' + fam + '.' + artId); } catch (e) {}
+    if (!uri) { try { uri = RG_A2.uri('cg.dress.' + artId); } catch (e) {} }
     if (!uri) return;
     css();
     var d = CG[id] || { t: title || '기억', s: '' };
+    if (d.sEn && window.LANG === 'en') d = { t: 'Duel Victory', s: d.sEn };
     var el = document.createElement('div');
     el.className = 'cg-layer';
     el.innerHTML = '<div class="cg-card"><div class="cg-art"><img src="' + uri + '" alt=""></div>' +
@@ -61181,8 +61300,9 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     RG.openSheet('💬 이번 달 제안', h, false, 'event');
   }
   function resolveProposal(ans) {
-    var s = S(), l = live(); if (!s || !l) return;
+    var s = S(), l = live(); if (!s || !l) { RG.closeSheet(); return; }
     var p = l.prop; if (!p || p.state !== 'open') { RG.closeSheet(); return; }
+    if (ans !== 'yes' && ans !== 'no') ans = 'no';
     var b = band();
     if (ans === 'yes') {
       var slot = -1;
@@ -61313,7 +61433,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       d.months + '개월 · 함께한 시간 ' + num(d.play) + '회 · 대화 ' + num(d.talk) + '회 · 배움 ' + num(d.learn) + '회</div>' +
       '<div class="lv-rows">';
     d.rows.forEach(function (r) {
-      var show = r.unit === '' ? (Math.round(r.v * 100) / 100) + '배' : (num(r.v) + r.unit);
+      var show = r.unit === '' ? (window.LANG === 'en' ? '×' + (Math.round(r.v * 100) / 100) : (Math.round(r.v * 100) / 100) + '배') : ((window.LANG === 'en' ? num(r.v) : num(r.v)) + (window.LANG === 'en' && r.unit === '회' ? ' times' : r.unit));
       h += '<div class="lv-rrow"><span class="lv-rk">' + r.k + '</span><span class="lv-rd">' + show + '</span>' +
         '<b class="lv-rg" style="color:' + (gcol[r.g] || '#fff') + '">' + r.g + '</b></div>';
     });
@@ -61323,11 +61443,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     return h;
   }
   /* 딸의 코멘트 — 패턴 조합 (성적표와 공유 카드가 같은 문장을 쓴다) */
+  var _usedMem = {};
   function commentLines() {
     var s = S(), l = live(); if (!s || !l) return [];
     var d = reportData(); if (!d) return [];
     var c = l.cnt;
     var lines = [];
+    _usedMem = {};
     var b = s.age >= 16 ? 'late' : (s.age >= 13 ? 'teen' : 'child');
     if (d.play < d.months * 0.3) lines.push('아빠는 돈은 잘 벌었지만, 나랑 놀아준 시간은 조금 부족했어.');
     else if (d.play > d.months * 0.9) lines.push('아빠는 늘 내 곁에 있어 줬어. 그게 제일 좋았어.');
@@ -61338,14 +61460,17 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (d.work <= d.rest) lines.push('일만 시키지 않고 쉬게 해 준 건 최고였어.');
     if (c.gift >= 6) lines.push('선물도, 옷도, 펫도… 내가 좋아하는 걸 다 기억해 줬어.');
     if (c.heal) lines.push('아빠가 아팠을 때 내가 간호한 거, 아빠는 기억해? 나는 그날이 제일 어른 같았어.');
+    var MEM_COMMENT = {
+      firstpay: '첫 월급으로 산 목도리, 아직도 아빠 서랍에 있지?',
+      rebel_trust: '13살 때 내가 스케줄을 바꿨을 때, 믿어 줘서 고마웠어.',
+      rebel_strict: '그때 혼난 건 좀 서운했어. 그래도 아빠 말이 맞았어.',
+      porridge: '아빠가 드신 내 죽, 짰는데도 다 드셨잖아.',
+      towel: '물수건 네 번 갈아 드린 거, 나는 안 잊었어.',
+      story: '손 잡고 이야기해 준 밤, 아빠 목소리가 아직 기억나.',
+      peek_caught: '내 일기 몰래 본 건… 아직도 조금 서운해. 그래도 이제 괜찮아.'
+    };
     (l.mem || []).forEach(function (m) {
-      if (m.id === 'firstpay') lines.push('첫 월급으로 산 목도리, 아직도 아빠 서랍에 있지?');
-      if (m.id === 'rebel_trust') lines.push('13살 때 내가 스케줄을 바꿨을 때, 믿어 줘서 고마웠어.');
-      if (m.id === 'rebel_strict') lines.push('그때 혼난 건 좀 서운했어. 그래도 아빠 말이 맞았어.');
-      if (m.id === 'porridge') lines.push('아빠가 드신 내 죽, 짰는데도 다 드셨잖아.');
-      if (m.id === 'towel') lines.push('물수건 네 번 갈아 드린 거, 나는 안 잊었어.');
-      if (m.id === 'story') lines.push('손 잡고 이야기해 준 밤, 아빠 목소리가 아직 기억나.');
-      if (m.id === 'peek_caught') lines.push('내 일기 몰래 본 건… 아직도 조금 서운해. 그래도 이제 괜찮아.');
+      if (MEM_COMMENT[m.id] && !_usedMem[m.id]) { _usedMem[m.id] = 1; lines.push(MEM_COMMENT[m.id]); }
     });
     if (l.peek && l.peek.caught === 0 && l.peek.n > 0) lines.push('내 일기 몰래 본 거, 사실 알고 있었어. 모른 척해 줬어.');
     if ((l.rep.byeolbit || 0) >= 10 || (l.rep.port || 0) >= 10) lines.push('마을 사람들이 아빠 이야기를 하면 나는 조금 자랑스러워.');
@@ -61382,10 +61507,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       rebel_trust: '믿어 준 그 한마디가, 딸에게는 세상 어느 훈장보다 무거웠다.',
       rebel_strict: '그날의 꾸지람은 오래 남았지만, 딸은 결국 아빠의 말이 옳았음을 알았다.'
     };
+    /* 성적표 코멘트에 이미 나온 추억은 엔딩 본문에서 또 쓰지 않는다 (같은 감사 문장 2회 반복 제거) */
+    try { var _txt = commentText(); } catch (eC) { _txt = ''; }
     (l.mem || []).forEach(function (m) {
       /* 같은 추억이 여러 해 쌓여도 문장은 한 번만 (같은 말이 세 번 반복되던 문제) */
       var line = MEM_LINE[m.id];
-      if (!line || seen[m.id]) return;
+      if (!line || seen[m.id] || _usedMem[m.id]) return;
       seen[m.id] = 1;
       out.push(line);
     });
@@ -61451,7 +61578,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       var cand = proposeCandidate();
       if (cand) {
         l.prop = { k: cand.k, id: cand.id, n: cand.n, age: age, month: month, state: 'open' };
-        after(1600, function () { if (s.ended) return; openWhenFree(function () { if (!s.ended) openProposal(cand); }); });
+        after(1600, function () {
+          if (s.ended) return;
+          /* 2026-12-22 — 팝업이 뜨기 전에 이미 처리(수락/보류)했거나 달이 바뀌었으면 다시 띄우지 않는다 */
+          var okNow = function () { var L = live(); return !S().ended && L.prop && L.prop.state === 'open' && L.prop.age === age && L.prop.month === month; };
+          if (!okNow()) return;
+          openWhenFree(function () { if (okNow()) openProposal(cand); });
+        });
       }
     }
     /* 반항기 */
@@ -61463,9 +61596,11 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function chipHTML() {
     var s = S(), l = live(); if (!s || !l) return '';
     var h = '';
-    if (l.prop && (l.prop.state === 'open' || l.prop.state === 'accepted')) {
-      h += '<div class="lv-chip"><span>💬</span><div><b>' + esc(name()) + '의 제안</b><i>' + esc(l.prop.n) + ' · ' + (l.prop.state === 'accepted' ? '편성됨' : '아직 확인 전') + '</i></div>' +
+    if (l.prop && l.prop.state === 'open' && l.prop.age === s.age && l.prop.month === s.month) {
+      h += '<div class="lv-chip"><span>💬</span><div><b>' + esc(name()) + '의 제안</b><i>' + esc(l.prop.n) + ' · ' + '아직 확인 전' + '</i></div>' +
         '<button data-act="lvProposalOpen">보기</button></div>';
+    } else if (l.prop && l.prop.state === 'accepted' && l.prop.age === s.age && l.prop.month === s.month) {
+      h += '<div class="lv-chip"><span>💬</span><div><b>' + esc(name()) + '의 제안</b><i>' + esc(l.prop.n) + ' · ' + '편성됨' + '</i></div></div>';
     }
     var d = live().dad.hp;
     if (d < 55) {
@@ -61535,7 +61670,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     RG.acts.lvCare = function (id) { resolveCare(id); };
     RG.acts.lvProposal = function (id) { resolveProposal(id); };
     RG.acts.lvProposalOpen = function () {
-      var l = live(); if (!l || !l.prop) return;
+      var s = S(), l = live(); if (!s || !l || !l.prop) return;
+      if (l.prop.state !== 'open') { RG.closeSheet(); toast(l.prop.state === 'accepted' ? '이미 이번 달 편성에 넣은 제안입니다' : '이미 정리된 제안입니다'); return; }
       openProposal({ k: l.prop.k, id: l.prop.id, n: l.prop.n });
     };
     RG.acts.lvRumor = function () { openRumor(); };
@@ -61570,7 +61706,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
 <script>
 /* revamp_maps.js */
 /* revamp_maps.js — 여왕 대개편 1단계 마을·인트로·비밀섬 통이미지 보행 데이터 (자동 생성: work/queen_revamp1/maps.json) */
-window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk":[[8.0,27.1,26.2,1.25],[21.6,28.1,2.7,1.4],[24.6,25.2,1.8,2.1],[[21.0,22.0],[25.7,22.0],[25.1,25.3],[21.1,25.3]],[[16.4,19.5],[19.5,19.5],[19.5,17.8],[24.6,17.8],[24.6,19.2],[28.0,19.2],[28.2,21.9],[16.4,21.9]],[25.7,18.5,2.3,0.9],[[8.6,20.4],[12.6,20.4],[12.6,19.85],[15.7,19.85],[15.7,19.4],[19.5,19.4],[19.5,21.9],[8.6,21.85]],[27.8,19.2,7.0,2.5],[[34.2,19.4],[36.8,19.4],[37.8,19.9],[36.6,21.2],[34.2,21.4]],[8.5,16.2,1.95,3.6],[[4.7,14.5],[8.5,14.8],[11.5,15.2],[14.4,15.4],[14.4,16.2],[4.8,16.0]],[12.8,14.2,11.4,1.2],[24.0,14.05,10.6,1.5],[33.8,13.6,1.7,2.1],[[18.2,10.6],[21.5,10.6],[23.0,14.45],[19.1,14.45]],[13.6,10.0,8.0,0.98],[21.4,9.55,5.6,1.35],[[20.0,15.2],[24.2,15.2],[24.5,17.9],[20.5,17.9]],[25.3,25.0,5.9,1.3],[27.6,26.2,1.2,1.1],[30.8,26.3,1.5,1.2],[8.8,25.45,10.0,1.35],[13.2,26.6,1.9,0.9],{"p":[[33.9,14.6],[35.8,13.8],[37.4,12.9],[38.0,13.0]],"r":0.85}],"block":[{"t":"ell","c":[22.9,19.8],"r":[1.85,0.85]}],"doors":[{"id":"castle","x":17,"y":10},{"id":"temple","x":25,"y":10},{"id":"academy","x":11,"y":15},{"id":"tower","x":34,"y":14},{"id":"barracks","x":25,"y":14},{"id":"lea_house","x":29,"y":14},{"id":"luna_house","x":31,"y":14},{"id":"kailyn_house","x":31,"y":26},{"id":"mart","x":10,"y":20},{"id":"tailor","x":14,"y":20},{"id":"guild","x":16,"y":20},{"id":"smith","x":26,"y":19},{"id":"inn","x":28,"y":19},{"id":"home","x":14,"y":25}],"spots":[{"id":"plaza","x":19,"y":20},{"id":"booth","x":24,"y":20},{"id":"gate","x":22,"y":28},{"id":"den","x":33,"y":27},{"id":"garden","x":9,"y":26},{"id":"hill","x":5,"y":15},{"id":"ranch","x":31,"y":27},{"id":"dock","x":19,"y":20},{"id":"trade","x":12,"y":20}],"npcs":[{"id":"prince","x":18,"y":10},{"id":"bard","x":17,"y":20},{"id":"merchant","x":11,"y":20},{"id":"smith","x":27,"y":19},{"id":"priest","x":23,"y":10},{"id":"nun","x":26,"y":10},{"id":"mage","x":29,"y":20},{"id":"librarian","x":30,"y":20},{"id":"instructor","x":24,"y":21},{"id":"barkeep","x":29,"y":19},{"id":"informant","x":32,"y":20},{"id":"lea","x":27,"y":20},{"id":"kailyn","x":23,"y":21},{"id":"luna","x":20,"y":20}]},"port":{"name":"푸른 항구","spawn":[20,19.3],"walk":[[6.0,17.25,31.5,4.8],[5.0,21.3,1.6,1.0],[2.0,21.5,4.5,1.5],[13.5,7.2,11.5,3.4],[9.0,9.2,14.0,1.4],{"p":[[9.5,9.6],[7.6,8.7],[5.4,7.9]],"r":0.8},[3.4,7.0,3.7,1.7],[8.7,10.4,2.6,7.0],[8.0,14.3,4.3,3.2],[3.2,16.5,5.6,1.1],[11.2,16.3,8.6,1.2],[19.5,17.0,9.6,0.9],[31.2,16.5,5.6,1.2],[29.8,3.85,9.4,0.95],[33.0,4.5,2.1,1.0],[33.0,5.4,2.1,2.1],[32.6,7.4,2.9,1.1],[[33.6,7.9],[34.6,8.5],[31.4,11.2],[30.2,10.3]],[34.3,8.2,1.5,4.5],[35.0,12.0,1.5,0.8],[27.6,9.8,3.4,2.2],[28.0,11.6,2.6,3.9],[27.8,15.2,3.8,2.2],[9.8,22.0,2.8,6.5],[24.2,22.0,2.4,6.7],[32.2,22.0,2.7,6.9],[22.8,9.3,5.2,1.3]],"block":[[6.2,19.6,2.6,2.0],[27.6,20.0,2.6,1.4],[34.0,20.4,2.2,1.2],[20.4,19.4,6.4,1.75]],"doors":[{"id":"lighthouse","x":4,"y":7},{"id":"harbortavern","x":14,"y":16},{"id":"tradehall","x":25,"y":17},{"id":"fishmarket","x":23,"y":21},{"id":"marina_house","x":6,"y":16}],"spots":[{"id":"travel","x":19,"y":8},{"id":"trade","x":24,"y":18},{"id":"broker","x":35,"y":21},{"id":"localgarden","x":5,"y":8},{"id":"dock","x":21,"y":21},{"id":"boat","x":25,"y":27},{"id":"beach","x":5,"y":22}],"npcs":[{"id":"keeper","x":5,"y":8},{"id":"trader","x":23,"y":17},{"id":"fishmonger","x":27,"y":21},{"id":"marina","x":9,"y":16},{"id":"captain","x":25,"y":26},{"id":"sailor","x":15,"y":17},{"id":"gull_kid","x":10,"y":18},{"id":"fisherman","x":30,"y":21}]},"onsen":{"name":"안개 온천","spawn":[21,25.5],"walk":[[7.0,14.4,3.2,2.4],[28.2,14.4,4.2,2.4],[7.3,16.4,2.5,3.5],[29.1,16.3,2.5,3.9],[6.4,19.8,3.2,5.6],[29.9,19.8,2.8,5.6],[5.5,24.6,30.0,2.1],[17.4,26.4,5.0,3.2],[33.2,22.4,4.4,2.4],[0.8,22.2,5.6,2.6],[[18.2,19.4],[20.2,19.4],[21.4,20.6],[21.6,23.0],[23.4,23.8],[23.4,24.7],[18.2,24.7],[18.0,22.0],[19.2,20.4]],[21.5,14.3,4.5,1.5],[25.5,14.0,1.4,1.7],[15.0,5.7,9.8,1.1],[18.2,6.6,3.5,5.9],[10.2,12.55,22.6,2.0],[15.0,6.4,9.8,0.8]],"block":[{"t":"ell","c":[14.5,21.5],"r":[3.9,1.8]},{"t":"ell","c":[24.9,21.9],"r":[3.5,1.75]},[[23.0,15.8],[26.0,15.8],[27.6,20.4],[22.6,20.4]]],"doors":[{"id":"bathhouse","x":18,"y":19},{"id":"ryokan","x":29,"y":13},{"id":"herbworkshop","x":1,"y":22},{"id":"teahouse","x":9,"y":14},{"id":"yuna_house","x":36,"y":22}],"spots":[{"id":"travel","x":19,"y":25},{"id":"broker","x":33,"y":25},{"id":"bath","x":19,"y":22},{"id":"localgarden","x":7,"y":21},{"id":"trade","x":9,"y":15}],"npcs":[{"id":"innkeeper","x":30,"y":13},{"id":"bathkeeper","x":19,"y":20},{"id":"herbalist","x":6,"y":22},{"id":"tealady","x":10,"y":14},{"id":"yuna","x":34,"y":22},{"id":"traveler2","x":20,"y":14},{"id":"kid2","x":28,"y":15}]},"desert":{"name":"황금 사막","spawn":[19,26.8],"walk":[[4.6,12.9,31.0,3.1],[17.2,10.9,5.2,2.4],[18.4,6.9,3.4,4.2],[10.4,5.4,17.8,1.5],[27.0,5.6,2.8,2.0],[29.4,6.8,5.0,2.9],[35.4,14.6,2.2,8.7],[9.6,15.3,3.9,6.4],[26.5,15.3,4.0,6.4],[5.6,23.35,31.6,0.9],[9.8,20.8,19.0,1.6],[9.8,22.2,2.4,1.3],[26.4,22.2,2.8,1.3],[18.4,23.9,2.2,2.9],[18.2,26.6,2.9,3.3],[6.8,4.9,1.2,1.8],[5.8,6.4,2.8,1.8],[6.6,7.6,5.6,2.8],[4.6,10.4,2.6,2.6],[10.2,5.6,3.2,2.8],[33.7,9.6,2.0,3.4]],"block":[{"t":"ell","c":[19.95,18.35],"r":[6.65,2.4]},{"t":"ell","c":[13.55,23.25],"r":[0.75,0.55]},{"t":"ell","c":[26.45,23.25],"r":[0.75,0.55]}],"doors":[{"id":"bazaar","x":10,"y":13},{"id":"desert_inn","x":29,"y":13},{"id":"desert_temple","x":20,"y":6},{"id":"desert_oasis","x":24,"y":13},{"id":"zahira_tent","x":7,"y":23},{"id":"desert_stable","x":30,"y":23}],"spots":[{"id":"travel","x":22,"y":21},{"id":"oasisfish","x":19,"y":21},{"id":"dig","x":15,"y":6},{"id":"localgarden","x":11,"y":22},{"id":"pantry","x":15,"y":23},{"id":"desertpet","x":22,"y":22}],"npcs":[{"id":"zahira","x":9,"y":22},{"id":"desert_merchant","x":16,"y":13},{"id":"desert_keeper","x":16,"y":6},{"id":"desert_kid","x":20,"y":14},{"id":"desert_traveler","x":24,"y":14},{"id":"gambler_desert","x":27,"y":21}]},"sky":{"name":"하늘 마을","spawn":[15,26.5],"walk":[[14.6,23.0,3.4,7.0],[5.6,21.5,22.4,1.7],[14.3,11.7,4.6,11.5],[9.8,14.2,10.0,2.4],[7.6,15.5,2.6,1.3],[19.8,14.2,7.6,2.1],[12.2,6.4,9.0,1.6],[14.6,7.9,3.4,3.9],[26.4,10.2,3.3,4.3],[27.0,13.8,3.0,3.6],[29.8,14.85,8.6,2.1],[27.5,17.2,1.8,4.2]],"block":[{"t":"ell","c":[16.65,15.35],"r":[1.9,1.05]}],"doors":[{"id":"sky_temple","x":16,"y":7},{"id":"sky_observatory","x":8,"y":16},{"id":"sky_exchange","x":22,"y":14},{"id":"sky_inn","x":25,"y":14},{"id":"edel_manor","x":25,"y":21}],"spots":[{"id":"travel","x":16,"y":26},{"id":"skyair","x":34,"y":15},{"id":"starwatch","x":7,"y":15},{"id":"skybless","x":16,"y":8},{"id":"skypet","x":28,"y":19},{"id":"trade","x":21,"y":20},{"id":"localgarden","x":7,"y":22}],"npcs":[{"id":"edel","x":24,"y":20},{"id":"sky_keeper","x":31,"y":15},{"id":"sky_stargazer","x":7,"y":14},{"id":"gambler_sky","x":26,"y":20},{"id":"sky_kid","x":17,"y":18}]},"intro":{"name":"별빛 왕도 광장","spawn":[20,27.5],"walk":[[11.5,16.4,17.4,6.6],[13.5,22.4,13.0,1.4],[15.4,22.5,9.2,7.5],[16.6,10.2,6.6,6.8],[16.6,8.6,6.6,1.8]],"block":[{"t":"ell","c":[20,19.6],"r":[3.85,1.7]}],"doors":[],"spots":[{"id":"egg","x":17,"y":21},{"id":"bard","x":23,"y":21}],"npcs":[]},"island":{"name":"비밀 산호섬","spawn":[18.5,23.2],"walk":[[18.6,22.2,2.4,6.6],[7.5,19.1,28.0,5.0],[4.2,14.4,12.6,1.6],[6.4,16.0,28.0,1.6],[15.6,12.0,6.6,5.6],[22.2,12.6,4.0,1.6],[25.4,10.4,11.2,5.7],[18.3,10.4,3.6,2.0],[17.2,5.2,5.2,7.2],[18.3,17.2,3.5,2.2],[9.8,17.4,3.2,3.4]],"block":[{"t":"ell","c":[24.6,6.4],"r":[2.8,1.6]},{"t":"ell","c":[33.5,11.2],"r":[1.3,0.9]}],"doors":[{"id":"island_villa","x":11,"y":14}],"spots":[{"id":"backport","x":19,"y":27},{"id":"pet","x":15,"y":21},{"id":"shrine","x":33,"y":12},{"id":"chest1","x":29,"y":15},{"id":"chest2","x":6,"y":15},{"id":"chest3","x":34,"y":14},{"id":"mons1","x":20,"y":7},{"id":"mons2","x":18,"y":9},{"id":"islandfish","x":20,"y":24}],"npcs":[]}};
+window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk":[[5.6,26.4,29.2,2.3],[21.7,28.6,3.4,1.4],[30.8,26.4,0.8,1.5],[21.7,22.0,4.2,4.5],[16.4,19.3,11.8,2.7],[19.6,17.8,5.2,1.6],[24.8,18.85,9.6,2.45],[5.4,20.3,14.8,1.0],[5.4,19.3,-1.6,-17.1],[5.8,17.3,2.6,2.2],[5.2,15.2,9.0,2.3],[12.5,14.5,7.7,2.7],[20.0,15.2,4.5,2.8],[24.0,14.6,10.6,2.9],[34.4,13.6,2.6,2.2],[[18.4,10.6],[21.6,10.6],[22.9,14.5],[19.1,14.5]],[13.6,10.0,8.0,1.9],[21.4,9.5,5.6,2.4],[13.4,25.4,1.6,1.2]],"block":[{"t":"ell","c":[22.9,19.8],"r":[1.85,0.85]},[5.6,8.4,3.4,-1.4],[9.8,2.0,12.2,8.0],[24.0,1.0,6.0,8.5],[32.8,11.0,2.8,3.3],[23.4,10.8,-14.2,-7.6],[9.2,16.6,10.2,3.5],[23.3,17.0,-19.7,-13.6],[26.9,16.4,-23.6,-13.4],[30.2,15.2,-27.3,-11.6],[9.2,21.3,10.2,4.3],[28.0,21.2,3.3,4.6],[31.4,22.8,3.6,4.5]],"doors":[{"id":"castle","x":17,"y":10},{"id":"temple","x":25,"y":10},{"id":"academy","x":11,"y":15},{"id":"tower","x":34,"y":14},{"id":"barracks","x":25,"y":14},{"id":"lea_house","x":29,"y":14},{"id":"luna_house","x":31,"y":14},{"id":"kailyn_house","x":31,"y":26},{"id":"mart","x":10,"y":20},{"id":"tailor","x":14,"y":20},{"id":"guild","x":16,"y":20},{"id":"smith","x":26,"y":19},{"id":"inn","x":28,"y":19},{"id":"home","x":14,"y":25}],"spots":[{"id":"plaza","x":19,"y":20},{"id":"booth","x":24,"y":20},{"id":"gate","x":22,"y":28},{"id":"den","x":33,"y":27},{"id":"garden","x":9,"y":26},{"id":"hill","x":5,"y":15},{"id":"ranch","x":31,"y":27},{"id":"dock","x":19,"y":20},{"id":"trade","x":12,"y":20}],"npcs":[{"id":"prince","x":18,"y":10},{"id":"bard","x":17,"y":20},{"id":"merchant","x":11,"y":20},{"id":"smith","x":27,"y":19},{"id":"priest","x":23,"y":10},{"id":"nun","x":26,"y":10},{"id":"mage","x":29,"y":20},{"id":"librarian","x":30,"y":20},{"id":"instructor","x":24,"y":21},{"id":"barkeep","x":29,"y":19},{"id":"informant","x":32,"y":20},{"id":"lea","x":27,"y":20},{"id":"kailyn","x":23,"y":21},{"id":"luna","x":20,"y":20}]},"port":{"name":"푸른 항구","spawn":[20,19.3],"walk":[[3.2,7.0,7.0,2.9],[8.6,9.4,1.8,2.0],[9.5,9.9,5.1,1.7],[19.4,10.4,5.4,1.5],[24.8,10.0,6.8,1.9],[19.2,6.8,2.0,3.6],[8.6,11.4,3.6,5.7],[27.6,11.5,1.4,5.9],[3.4,16.9,34.0,2.1],[8.7,19.0,12.1,1.9],[27.6,19.0,6.8,1.9],[5.6,20.9,31.2,2.3],[3.4,21.8,2.4,1.4],[8.5,23.2,2.8,1.7],[11.3,22.9,2.1,4.2],[24.2,22.9,2.4,4.9],[32.5,22.9,2.4,4.5]],"block":[[5.2,1.4,2.6,5.8],[10.6,5.4,3.6,4.9],[26.3,5.0,4.9,5.0],[3.0,12.0,3.2,4.6],[5.2,10.9,3.0,6.0],[12.2,10.2,7.1,6.4],[22.0,11.6,5.6,5.6],[29.0,12.4,3.6,5.0],[32.6,13.5,2.6,3.9],[21.0,19.4,4.2,1.9]],"doors":[{"id":"lighthouse","x":4,"y":7},{"id":"harbortavern","x":14,"y":16},{"id":"tradehall","x":25,"y":17},{"id":"fishmarket","x":23,"y":21},{"id":"marina_house","x":6,"y":16}],"spots":[{"id":"travel","x":19,"y":8},{"id":"trade","x":24,"y":18},{"id":"broker","x":35,"y":21},{"id":"localgarden","x":5,"y":8},{"id":"dock","x":21,"y":21},{"id":"boat","x":25,"y":27},{"id":"beach","x":5,"y":22}],"npcs":[{"id":"keeper","x":5,"y":8},{"id":"trader","x":23,"y":17},{"id":"fishmonger","x":27,"y":21},{"id":"marina","x":9,"y":16},{"id":"captain","x":25,"y":26},{"id":"sailor","x":15,"y":17},{"id":"gull_kid","x":10,"y":18},{"id":"fisherman","x":30,"y":21}]},"onsen":{"name":"안개 온천","spawn":[21,25.5],"walk":[[14.6,5.4,9.8,1.2],[17.9,6.5,3.8,7.9],[5.4,14.2,28.2,1.8],[6.4,16.0,4.2,8.2],[29.2,16.0,2.6,8.2],[21.4,16.0,2.2,3.6],[17.6,19.4,6.3,5.3],[5.5,24.2,30.0,2.5],[17.4,26.7,5.0,3.3],[0.8,22.2,5.6,2.6],[33.2,22.4,4.4,2.4]],"block":[[16.8,1.6,5.8,3.9],[5.4,8.4,7.4,5.8],[24.4,7.2,9.0,7.0],[12.4,14.4,8.0,4.9],[0.5,15.8,4.6,6.4],[34.4,13.6,5.0,8.8],{"t":"ell","c":[14.5,21.5],"r":[3.9,1.8]},{"t":"ell","c":[24.9,21.9],"r":[3.5,1.75]},[[23.6,15.8],[26.2,15.8],[28.0,20.4],[24.0,20.4]]],"doors":[{"id":"bathhouse","x":18,"y":19},{"id":"ryokan","x":29,"y":13},{"id":"herbworkshop","x":1,"y":22},{"id":"teahouse","x":9,"y":14},{"id":"yuna_house","x":36,"y":22}],"spots":[{"id":"travel","x":19,"y":25},{"id":"broker","x":33,"y":25},{"id":"bath","x":19,"y":22},{"id":"localgarden","x":7,"y":21},{"id":"trade","x":9,"y":15}],"npcs":[{"id":"innkeeper","x":30,"y":13},{"id":"bathkeeper","x":19,"y":20},{"id":"herbalist","x":6,"y":22},{"id":"tealady","x":10,"y":14},{"id":"yuna","x":34,"y":22},{"id":"traveler2","x":20,"y":14},{"id":"kid2","x":28,"y":15}]},"desert":{"name":"황금 사막","spawn":[19,26.8],"walk":[[11.4,5.4,15.8,2.7],[17.9,8.1,3.7,6.3],[8.6,14.4,25.0,7.6],[5.6,21.8,28.0,3.4],[18.7,24.1,2.8,5.9]],"block":[[13.6,1.6,10.8,3.8],[6.4,10.2,8.0,4.2],[22.8,10.2,11.2,4.2],{"t":"ell","c":[19.95,18.35],"r":[6.65,2.4]},[5.8,19.8,4.8,3.6],[10.8,21.8,2.8,1.8],[29.2,20.6,4.8,3.8],{"t":"ell","c":[13.55,23.25],"r":[0.75,0.55]},{"t":"ell","c":[26.45,23.25],"r":[0.75,0.55]},[16.4,22.2,2.3,-20.3],[21.5,22.2,1.3,-20.3],[18.7,22.2,2.8,-20.3]],"doors":[{"id":"bazaar","x":10,"y":13},{"id":"desert_inn","x":29,"y":13},{"id":"desert_temple","x":20,"y":6},{"id":"desert_oasis","x":24,"y":13},{"id":"zahira_tent","x":7,"y":23},{"id":"desert_stable","x":30,"y":23}],"spots":[{"id":"travel","x":22,"y":21},{"id":"oasisfish","x":19,"y":21},{"id":"dig","x":15,"y":6},{"id":"localgarden","x":11,"y":22},{"id":"pantry","x":15,"y":23},{"id":"desertpet","x":22,"y":22}],"npcs":[{"id":"zahira","x":9,"y":22},{"id":"desert_merchant","x":16,"y":13},{"id":"desert_keeper","x":16,"y":6},{"id":"desert_kid","x":20,"y":14},{"id":"desert_traveler","x":24,"y":14},{"id":"gambler_desert","x":27,"y":21}]},"sky":{"name":"하늘 마을","spawn":[15,26.5],"walk":[[11.6,6.4,11.4,1.2],[14.6,7.6,3.4,4.6],[14.4,12.2,4.2,2.4],[8.4,14.4,21.0,3.2],[6.8,15.0,3.4,1.8],[16.2,17.4,4.2,4.4],[5.6,21.5,22.4,1.7],[14.6,23.0,3.4,7.0],[26.4,14.4,3.4,4.2],[27.5,17.2,1.9,4.2],[29.8,14.85,8.6,2.1]],"block":[[11.6,1.4,11.2,5.0],[10.0,12.0,4.2,2.4],[20.6,12.0,8.0,2.4],[4.4,9.8,5.2,6.4],[7.2,17.6,9.2,4.2],[20.4,17.4,7.2,4.4],{"t":"ell","c":[16.65,15.35],"r":[1.9,1.05]}],"doors":[{"id":"sky_temple","x":16,"y":7},{"id":"sky_observatory","x":8,"y":16},{"id":"sky_exchange","x":22,"y":14},{"id":"sky_inn","x":25,"y":14},{"id":"edel_manor","x":25,"y":21}],"spots":[{"id":"travel","x":16,"y":26},{"id":"skyair","x":34,"y":15},{"id":"starwatch","x":7,"y":15},{"id":"skybless","x":16,"y":8},{"id":"skypet","x":28,"y":19},{"id":"trade","x":19,"y":20},{"id":"localgarden","x":7,"y":22}],"npcs":[{"id":"edel","x":24,"y":20},{"id":"sky_keeper","x":31,"y":15},{"id":"sky_stargazer","x":7,"y":14},{"id":"gambler_sky","x":26,"y":20},{"id":"sky_kid","x":17,"y":18}]},"intro":{"name":"별빛 왕도 광장","spawn":[20,27.5],"walk":[[11.5,16.4,17.4,6.6],[13.5,22.4,13.0,1.4],[15.4,22.5,9.2,7.5],[16.6,10.2,6.6,6.8],[16.6,8.6,6.6,1.8]],"block":[{"t":"ell","c":[20,19.6],"r":[3.85,1.7]}],"doors":[],"spots":[{"id":"egg","x":17,"y":21},{"id":"bard","x":23,"y":21}],"npcs":[]},"island":{"name":"비밀 산호섬","spawn":[18.5,23.2],"walk":[[18.6,22.2,2.4,6.6],[7.5,19.1,28.0,5.0],[4.2,14.4,12.6,1.6],[6.4,16.0,28.0,1.6],[15.6,12.0,6.6,5.6],[22.2,12.6,4.0,1.6],[25.4,10.4,11.2,5.7],[18.3,10.4,3.6,2.0],[17.2,5.2,5.2,7.2],[18.3,17.2,3.5,2.2],[9.8,17.4,3.2,3.4]],"block":[{"t":"ell","c":[24.6,6.4],"r":[2.8,1.6]},{"t":"ell","c":[33.5,11.2],"r":[1.3,0.9]}],"doors":[{"id":"island_villa","x":11,"y":14}],"spots":[{"id":"backport","x":19,"y":27},{"id":"pet","x":15,"y":21},{"id":"shrine","x":33,"y":12},{"id":"chest1","x":29,"y":15},{"id":"chest2","x":6,"y":15},{"id":"chest3","x":34,"y":14},{"id":"mons1","x":20,"y":7},{"id":"mons2","x":18,"y":9},{"id":"islandfish","x":20,"y":24}],"npcs":[]}};
 </script>
 <script>
 /* revamp1.js */
@@ -61856,7 +61992,7 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
     L.forEach(function (n) {
       var key = n.npc || n.rival || n.id; var r = R[key];
       var nx = r ? Math.round(r.x - 0.5) : n.x, ny = r ? Math.round(r.y - 1) : n.y;
-      if (near(nx, ny)) out.push({ kind: 'npc', n: n });
+      if (near(nx, ny)) out.push({ kind: 'npc', n: n, _prio: n.rival ? 3 : 1 });
     });
     /* 지점 */
     (m.spots || []).forEach(function (s) {
@@ -61873,6 +62009,13 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
         return; /* chest/mons/pet/shrine 은 ISLAND 객체 좌표로 따로 검사 */
       }
       if (near(s.x, s.y)) out.push({ kind: kind });
+    });
+    /* 2026-12-22 — 상호작용 우선순위: 상인·시설 NPC > 지점 > 동행(라이벌) NPC.
+       상점가에서 함께 다니는 라이벌 NPC가 시장·상인 버튼을 가로채지 않도록 뒤로 보낸다. */
+    out.sort(function (a, b) {
+      var pa = a.kind === 'building' ? 0 : (a.kind === 'npc' ? (a._prio || 1) : (a.kind === 'plaza' || a.kind === 'travel' || a.kind === 'trade' ? 2 : 2));
+      var pb = b.kind === 'building' ? 0 : (b.kind === 'npc' ? (b._prio || 1) : (b.kind === 'plaza' || b.kind === 'travel' || b.kind === 'trade' ? 2 : 2));
+      return pa - pb;
     });
     /* 별빛 왕도 광장 — 분수대 둘레 넓은 영역 */
     if (id === 'byeolbit') {

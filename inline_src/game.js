@@ -1111,7 +1111,7 @@
       '<button class="bk-btn" type="button" data-act="menu" data-id="bkFileSave">💾 파일로 저장(.json)</button>' +
       '</div>';
     if (!bkState.code) h += '<p class="bk-note">코드 한 줄에 지금 진행 기록이 담깁니다. 복사가 막히면 직접 고를 수 있는 입력창이 나타납니다.</p>';
-    h += '<div class="bk-paste"><textarea id="bkPaste" spellcheck="false" autocomplete="off" data-noi18n placeholder="여기에 세이브 코드를 붙여넣으세요 (TTBQ1:…)"></textarea>' +
+    h += '<div class="bk-paste"><textarea id="bkPaste" spellcheck="false" autocomplete="off" data-noi18n placeholder="' + (isEnLang() ? 'Paste your save code here (TTBQ1:…)' : '여기에 세이브 코드를 붙여넣으세요 (TTBQ1:…)') + '"></textarea>' +
       '<button class="bk-btn main" type="button" data-act="menu" data-id="bkLoad">코드로 불러오기</button></div>' +
       (bkState.err ? '<p class="bk-err">' + esc(bkState.err) + '</p>' : '') +
       '<div class="bk-file-row"><span class="bk-file-lb">JSON 파일</span>' +
@@ -2258,7 +2258,17 @@
         changed.push({ k: 'stress', v: round1(S.st.stress - before) });
       } else if (LABEL[k]) {
         var old = S.st[k] || 0;
-        S.st[k] = clamp(old + v, 0, 999);
+        var add = v;
+        /* 2026-12-22 밸런스: 능력치가 높을수록 성장폭이 줄어드는 완만한 상한 곡선
+           (80 이하는 그대로, 999에 가까울수록 최대 1/6까지) — 11세 100 돌파·후반 999 도달 완화 */
+        if (v > 0 && k !== 'hp') {
+          var soft = clamp(1 - Math.max(0, old - 80) / 1150, 0.17, 1);
+          add = v * soft;
+        } else if (v > 0 && k === 'hp') {
+          var softH = clamp(1 - Math.max(0, old - 100) / 1300, 0.2, 1);
+          add = v * softH;
+        }
+        S.st[k] = clamp(old + add, 0, 999);
         changed.push({ k: k, v: round1(S.st[k] - old) });
       }
     }
@@ -3070,7 +3080,7 @@
     var gold = win ? 120 + 30 * (S.age - 9) : 0;
     var fx2 = roll(win ? { fame: 1, gold: gold, stress: [4, 7] } : { stress: [7, 11], sense: [1, 2] });
     applyFx(fx2);
-    if (win) { S.rivalWins = (S.rivalWins || 0) + 1; bondAdd(r.id, -8); try { if (window.RG_CG) setTimeout(function () { RG_CG.show('harvest', '수확제 우승'); }, 900); } catch (eCG) {} }
+    if (win) { S.rivalWins = (S.rivalWins || 0) + 1; bondAdd(r.id, -8); try { if (window.RG_CG) setTimeout(function () { RG_CG.show('duel', isEnLang() ? ('Duel Victory · vs. ' + ({ kailyn: 'Kailyn', lea: 'Lea', luna: 'Luna' }[r.id] || r.n)) : (r.n + '과의 결투 승리')); }, 900); } catch (eCG) {} }
     else { S.rivalLosses = (S.rivalLosses || 0) + 1; bondAdd(r.id, -4); }
     floaters(floatList(fx2));
     if (win) sfx.fanfare(); else sfx.hurt();
@@ -4728,6 +4738,16 @@
     /* 초반 훅: 진로 갈림길 · 이달의 변수 · 새 소식 카드 */
     try { if (window.EARLY && EARLY.planChipHTML) h += EARLY.planChipHTML(); } catch (ehC) {}
     try { if (window.LIVING && LIVING.chipHTML) h += LIVING.chipHTML(); } catch (lvC) {}
+    if (S.ill > 0) {
+      var canPay = S.gold >= 200;
+      h += '<div class="ill-banner" style="display:flex;align-items:center;gap:9px;margin:0 0 9px;padding:10px 11px;border-radius:13px;background:linear-gradient(160deg,rgba(255,226,220,.96),rgba(255,244,236,.9));border:1.5px solid rgba(196,70,60,.6);box-shadow:0 2px 10px rgba(120,20,10,.16)">' +
+        '<span style="font-size:24px;line-height:1">🤒</span><div style="flex:1;min-width:0"><b style="display:block;font-size:13px;color:#7a1f16">' + (isEnLang() ? 'She is ill in bed' : '앓아누워 있습니다') + '</b>' +
+        '<span style="display:block;font-size:11px;line-height:1.45;color:#6a3a30;margin-top:2px">' + (isEnLang() ? 'Only rest-only schedules can run. Visit the hospital (200G) to cure her at once.' : '휴식만 채운 편성만 실행할 수 있습니다. 병원 진찰·치료(200G)로 바로 낫게 해 주세요.') + '</span></div>' +
+        '<button class="btn btn-main ib-go" data-act="illHeal" style="flex:none;padding:9px 11px;border-radius:11px;font-weight:800;white-space:nowrap">' + (isEnLang() ? '🏥 Hospital' : '🏥 병원 가기') + '</button></div>';
+      if (!canPay && S.gold < 200) {
+        h += '<p class="plan-warn">' + (isEnLang() ? 'Treatment costs 200G — you have ' + fmt(S.gold) + 'G. Rest a while to recover.' : '진찰·치료비 200G가 필요합니다 (지금 ' + fmt(S.gold) + 'G). 휴식으로 버티며 골드를 모으세요.') + '</p>';
+      }
+    }
     h += presetRowHTML();
     h += '<div class="plan-hint"><span class="ph-i">❖</span><span>' + season().label + ' <b>' + S.month + '월</b> · ' +
       '칸을 눌러 활동을 고르고 <b>한 달 실행</b>' +
@@ -4860,10 +4880,18 @@
     return SLOTS[nx] + (it ? ' · ' + it.n : '');
   }
 
-  function runMonth() {
-    if (!S || S.ended) return;
-    if (batch) return;
-    if (S.ill > 0) { toast('몸져누워 있습니다. 회복한 뒤에 편성해 주세요'); return; }
+  /* 병상일 때는 '남은 칸이 모두 휴식/빈칸'이면 한 달 실행을 허용한다 (소프트락 해소) */
+  function illRestOk() {
+    var rem = planRemain();
+    for (var i = 0; i < rem.length; i++) { var p = planGet(rem[i]); if (p && p.k !== 'rest') return false; }
+    return true;
+  }
+  function planSnapNow() {
+    var snap = [];
+    for (var i = 0; i < 3; i++) { var p = planGet(i); snap.push(p && p.k && p.id && p.k !== 'other' ? { k: p.k, id: p.id } : { k: 'rest', id: 'rest' }); }
+    return snap;
+  }
+  function startBatch(n) {
     var rem = planRemain();
     var auto = 0;
     rem.forEach(function (i) { if (!planGet(i)) { planSet(i, 'rest', 'rest'); auto++; } });
@@ -4871,14 +4899,37 @@
     if (tot.cost > S.gold) {
       toast('골드가 ' + fmt(tot.cost - S.gold) + 'G 부족합니다. 편성을 조금 줄여 주세요');
       sheetSchedule();
-      return;
+      return false;
     }
-    batch = { log: [], gold0: S.gold, stress0: S.st.stress, month0: S.month, age0: S.age, auto: auto };
+    var snap = planSnapNow();
+    batch = { log: [], gold0: S.gold, stress0: S.st.stress, month0: S.month, age0: S.age, auto: auto,
+      monthsLeft: Math.max(0, (n || 1) - 1), monthsDone: 1, planned: Math.max(1, n || 1), planSnap: snap,
+      startAge: S.age, startMonth: S.month, endAge: S.age, endMonth: S.month, months: [{ age: S.age, month: S.month }] };
     planEditSlot = null;
     closeSheet();
     if (auto) toast('비어 있던 ' + auto + '칸은 자유 휴식으로 채웠습니다');
     save();
     after(settings.sceneMode === 'all' ? 180 : 50, batchStep);
+    return true;
+  }
+  function runMonth() {
+    if (!S || S.ended) return;
+    if (batch) return;
+    if (S.ill > 0) {
+      if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
+      toast('몸져누워 있어 휴식만 진행합니다');
+    }
+    startBatch(1);
+  }
+  /* 같은 편성(지금 편성)을 n개월 연속 실행 */
+  function runMonths(n) {
+    if (!S || S.ended || batch) return;
+    n = Math.max(1, n || 1);
+    if (S.ill > 0) {
+      if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
+      toast('몸져누워 있어 휴식만 진행합니다');
+    }
+    startBatch(n);
   }
 
   /* 한 달 실행이 paused 상태로 남아 아무것도 못 하는 경우를 스스로 푼다.
@@ -4904,15 +4955,13 @@
     if (!batch) return;
     if (!S || S.ended) { batch = null; renderAll(); return; }
     if (S.age !== batch.age0 || S.month !== batch.month0) { finishMonth(); return; }
-    if (S.ill > 0) {
-      batch = null;
-      toast('몸져누워 이번 달을 다 마치지 못했습니다');
-      say('이불 속에서 눈을 떴다. 창밖은 이미 다음 순이 지나 있었다…');
-      save(); renderAll();
-      return;
-    }
     if (festivalDue() && skipFestKey !== festKey()) { batch.paused = true; openFestival(); return; }
     var sp = planGet(S.slot) || specOf('rest', 'rest');
+    if (S.ill > 0 && sp.k !== 'rest') {
+      /* 병상: 이번 달 남은 칸은 휴식으로 대신 진행 (갇힘 없음) */
+      toast('몸져누워 ' + SLOTS[S.slot] + '은(는) 휴식으로 대신합니다');
+      sp = specOf('rest', 'rest');
+    }
     batchExec(sp);
   }
 
@@ -4958,23 +5007,48 @@
     if (batch) after(settings.sceneMode === 'all' ? 460 : 120, batchStep);
   }
 
+  /* 연속 실행 스냅샷(그 달에 실제로 돌린 편성)을 다음 달 남은 칸에 다시 채운다 */
+  function applySnapPlan(snap) {
+    if (!snap) return 0;
+    var ok = 0;
+    planRemain().forEach(function (i) {
+      var e = snap[i];
+      if (!e || !e.k || e.k === 'other') return;
+      var it = actDef(e.k, e.id);
+      if (!it) return;
+      if (e.k !== 'rest' && reqProblem(e.k, it)) return;
+      planSet(i, e.k, e.id); ok++;
+    });
+    return ok;
+  }
   function finishMonth() {
     var b = batch;
     if (!b) return;
     b.monthsDone = (b.monthsDone || 1);
-    var stopFor = fun().pending.some(function (p) { return p.type === 'birthday' || p.type === 'goalPick'; });
-    if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopFor) {
+    var _lm = (b.months && b.months.length) ? b.months[b.months.length - 1] : { age: S.age, month: S.month };
+    b.endAge = _lm.age; b.endMonth = _lm.month;
+    var stopWhy = '';
+    var pend = fun().pending;
+    /* 2026-12-22 — 목표 선택(goalPick)은 화면을 막지 않는 1줄 칩으로 바뀌었으므로 연속 실행을 멈추지 않는다.
+       (예전에는 목표 미선택 상태에서 3개월 편성이 1개월 만에 멈췄다) 생일만 잠시 멈춘다. */
+    for (var qi = 0; qi < pend.length; qi++) {
+      if (pend[qi] && pend[qi].type === 'birthday') { stopWhy = 'birthday'; break; }
+    }
+    if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopWhy) {
       b.monthsLeft--;
       b.monthsDone++;
       b.month0 = S.month; b.age0 = S.age;
+      b.months.push({ age: S.age, month: S.month });
+      b.endAge = S.age; b.endMonth = S.month;
       b.log = [];
-      applyLastPlan();
+      applySnapPlan(b.planSnap);
       save();
       renderAll();
       toast('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)');
       after(settings.sceneMode === 'all' ? 420 : 160, batchStep);
       return;
     }
+    b.stopped = stopWhy || (S.ill > 0 ? 'ill' : (S.ended ? 'ended' : ''));
     batch = null;
     save();
     renderAll();
@@ -4983,10 +5057,38 @@
     openMonthSummary(b);
   }
 
+  function monthRangeText(b) {
+    var en = isEnLang();
+    var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var sa = b.startAge, sm = b.startMonth, ea = b.endAge, em = b.endMonth;
+    var one = function (a, m) { return en ? (MN[m - 1] || m) + (sa !== ea ? ' (age ' + a + ')' : '') : (m + '월'); };
+    if (b.monthsDone > 1) {
+      var rng = one(sa, sm) + '–' + one(ea, em);
+      return en ? ('Auto-scheduled ' + b.monthsDone + ' months (' + rng + ')') : ('자동 편성 ' + b.monthsDone + '개월 (' + rng + ')');
+    }
+    return en ? ('Auto-scheduled 1 month (' + (MN[sm - 1] || sm) + ')') : ('자동 편성 1개월 (' + sm + '월)');
+  }
   function openMonthSummary(b) {
     var dGold = S.gold - b.gold0;
     var dStress = Math.round(S.st.stress - b.stress0);
-    var h = '<p class="sheet-note"><b>' + b.month0 + '월 월간 결과 요약</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.</p>';
+    var en = isEnLang();
+    var headNote;
+    if (en) {
+      headNote = (b.monthsDone > 1)
+        ? '<b>' + monthRangeText(b) + '</b> · ' + esc(S.name) + ' moves on to age ' + S.age + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][S.month - 1] + ' (early). Below are the ' + b.monthsDone + ' months run and the last month\'s three slots.'
+        : '<b>Monthly Summary · ' + esc(S.name) + '</b> moves on to age ' + S.age + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][S.month - 1] + ' (early). Here are the three slots of the month.';
+    } else {
+      headNote = (b.monthsDone > 1)
+        ? '<b>' + monthRangeText(b) + '</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. ' + b.monthsDone + '개월을 이어서 진행했고, 아래는 마지막 달 세 순의 결과입니다.'
+        : '<b>' + b.month0 + '월 월간 결과 요약</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.';
+    }
+    if (b.monthsDone > 1 && b.stopped) {
+      var whyEn = b.stopped === 'birthday' ? 'birthday' : (b.stopped === 'goalPick' ? 'goal choice' : (b.stopped === 'ill' ? 'illness' : 'a milestone'));
+      var whyKo = b.stopped === 'birthday' ? '생일' : (b.stopped === 'goalPick' ? '목표 선택' : (b.stopped === 'ill' ? '병상' : '중요한 일'));
+      headNote += en ? (' (Stopped after ' + b.monthsDone + ' of ' + b.planned + ' months: ' + whyEn + '.)')
+                     : (' (' + b.planned + '개월 중 ' + b.monthsDone + '개월 진행 후 ' + whyKo + ' 때문에 멈췄습니다.)');
+    }
+    var h = '<p class="sheet-note">' + headNote + '</p>';
     var adv = butlerAdvice().slice(0, 2);
     if (adv.length) {
       h += '<div class="butler-card"><img src="' + A('butler.webp') + '" alt="집사 알프레드">' +
@@ -5023,7 +5125,12 @@
       '<button class="pq" data-act="fun" data-id="runMonths:3">같은 편성 3개월 연속</button>' +
       '<button class="pq" data-act="fun" data-id="hub">🎲 미니게임·목표</button></div>';
     h += '<button class="btn btn-ghost wide" data-act="sumClose" style="margin-top:8px">닫기</button>';
-    openSheet(b.month0 + '월 결과 요약', h);
+    var _sumTitle;
+    if (b.monthsDone > 1) {
+      _sumTitle = isEnLang() ? ('Auto-scheduled ' + b.monthsDone + ' months · Summary')
+        : ((b.startAge === b.endAge ? (b.startMonth + '–' + b.endMonth + '월') : (b.startMonth + '월–' + b.endMonth + '월')) + ' · ' + b.monthsDone + '개월 결과 요약');
+    } else _sumTitle = b.month0 + '월 결과 요약';
+    openSheet(_sumTitle, h);
   }
 
   function openSheetPlanFromSummary() {
@@ -5394,7 +5501,10 @@
     var h = '<div class="confirm-box"><b>' + m.ico + ' ' + m.n + '을(를) 진행할까요?</b>' +
       '<p>' + m.desc + '<br>비용 <b>' + m.cost + 'G</b> (소지금 ' + fmt(S.gold) + 'G → ' + fmt(S.gold - m.cost) + 'G)<br>' +
       '소요 시간 <b>' + m.slots + '순</b> · 피로 ' + Math.round(S.st.stress) + ' → ' + afterStress + '</p></div>';
-    h += '<button class="btn btn-main wide" data-act="healNow" data-id="' + kind + '">' + m.n + ' 확정 · ' + m.cost + 'G · ' + m.slots + '순</button>';
+    var _enH = isEnLang();
+    var _hn = _enH ? (kind === 'spa' ? 'Hot-Spring Therapy' : 'Examination & Treatment') : m.n;
+    var _slots = _enH ? (m.slots === 1 ? '1 part' : m.slots + ' parts') : (m.slots + '순');
+    h += '<button class="btn btn-main wide" data-act="healNow" data-id="' + kind + '">' + _hn + (_enH ? ' — Confirm' : ' 확정') + ' · ' + m.cost + 'G · ' + _slots + '</button>';
     h += '<button class="btn btn-ghost wide" data-act="healCancel" style="margin-top:8px">취소하고 병원으로 돌아가기</button>';
     openSheet('병원 · 확인', h);
   }
@@ -5940,14 +6050,15 @@
           return uri ? '<figure class="pet-end"><img src="' + uri + '" alt="파트너"><figcaption>' + RG_PET.name() + '</figcaption></figure>' : '';
         } catch (e2) { return ''; }
       })();
-    var st = S.st;
+    /* 2026-12-22 — 엔딩 표 수치를 메인 화면과 같은 최종 스탯 소스(statView: 장신구·펫·신체·마을 보너스·계승 포함)로 통일 */
+    var st = statView();
     var order = ['hp', 'str', 'int', 'grace', 'charm', 'moral', 'faith', 'art', 'sense'];
     var h = '';
     order.forEach(function (k) {
-      h += '<div class="es"><span>' + LABEL[k] + '</span><b>' + Math.round(st[k]) + '</b></div>';
+      h += '<div class="es"><span>' + LABEL[k] + '</span><b>' + Math.max(0, Math.round(st[k] || 0)) + '</b></div>';
     });
     h += '<div class="es"><span>소지금</span><b>' + fmt(S.gold) + ' G</b></div>';
-    h += '<div class="es"><span>친밀도 · 명성</span><b>' + S.aff + ' · ' + S.fame + '</b></div>';
+    h += '<div class="es"><span>친밀도 · 명성</span><b>' + Math.round(st.aff || 0) + ' · ' + Math.round(st.fame || 0) + '</b></div>';
     h += '<div class="es"><span>신체</span><b>' + round1(S.body.h) + 'cm · ' + round1(S.body.w) + 'kg</b></div>';
     h += '<div class="es"><span>알현</span><b>' + (S.audienceLv || 0) + '단계</b></div>';
     /* 이번 결말까지 남은 도감 수집률 — 아래 능력치 표에 한 줄 더 */
@@ -6399,6 +6510,7 @@
     if (act === 'careerClose') { closeSheet(); renderAll(); return; }
     if (act === 'fest') { doFestival(id); return; }
     if (act === 'heal') { sheetHealConfirm(id); return; }
+    if (act === 'illHeal') { closeSheet(); sheetHospital(); return; }
     if (act === 'healNow') { doHeal(id); return; }
     if (act === 'healCancel') { sheetHospital(); return; }
     if (act === 'audience') { doAudience(id); return; }
@@ -8643,18 +8755,6 @@
       ok++;
     });
     return ok;
-  }
-  function runMonths(n) {
-    if (!S || S.ended || batch) return;
-    if (S.ill > 0) { toast('몸져누워 있습니다. 회복한 뒤에 진행해 주세요'); return; }
-    if (n > 1 && !applyLastPlan()) {
-      toast('먼저 이번 달 편성을 정해 한 달 실행해 주세요. 그 편성으로 이어서 돌립니다');
-      sheetSchedule();
-      return;
-    }
-    closeSheet();
-    runMonth();
-    if (batch) batch.monthsLeft = n - 1;
   }
 
   /* ---------------- fun 액션 라우터 ---------------- */

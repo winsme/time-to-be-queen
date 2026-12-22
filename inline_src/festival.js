@@ -462,8 +462,8 @@
   function autoRun() {
     /* 한 달 연속 실행: 연출 없이 토너먼트 확률만 계산 */
     var myP = F.score / F.need;
-    var winSemi = Math.random() < clamp(0.35 + (myP - 0.9) * 0.9, 0.15, 0.92);
-    var winFinal = Math.random() < clamp(0.3 + (myP - 1.0) * 0.85, 0.12, 0.9);
+    var winSemi = Math.random() < clamp(0.35 + (myP - 0.9) * 0.9, 0.15, 0.985);
+    var winFinal = Math.random() < clamp(0.3 + (myP - 1.0) * 0.85, 0.12, 0.975);
     var rank = winSemi ? (winFinal ? 1 : 2) : 3;
     var rv = Math.round(F.need * (0.95 + Math.random() * 0.1));
     var out = { rank: rank, score: Math.round(F.score), rival: rv };
@@ -606,14 +606,19 @@
   function startDuel(foe) {
     try { if (RG.bgmScene) RG.bgmScene('festival'); } catch (e) { sfx('ok'); }
     var isFinal = F.round === 1;
-    var ratio = clamp(F.score / F.need, 0.35, 1.5);
-    var myMax = Math.round(150 + 45 * ratio);
+    /* 2026-12-22 밸런스: 압도적 실력(score/need)이 승률로 이어지도록 상한을 넓히고
+       우세할수록 아군 HP·공격이 커지고 상대 HP·공격이 줄어든다 (ratio 1.0 = 기존과 동일) */
+    var ratio = clamp(F.score / F.need, 0.35, 3.0);
+    var adv = (ratio - 1.0);
+    var myMax = Math.round((150 + 45 * Math.min(ratio, 1.5)) * clamp(1 + Math.max(0, adv) * 0.55, 1, 2.3));
     var foeBase = clamp(F.foePower / F.need, 0.35, 1.5);
-    var foeMax = Math.round((150 + 70 * foeBase) * (isFinal ? 1.15 : 1));
+    var foeShrink = clamp(1 - Math.max(0, adv) * 0.28, 0.6, 1);
+    var foeMax = Math.round((150 + 70 * foeBase) * (isFinal ? 1.15 : 1) * foeShrink);
     var pet = petInfo();
     var d = F.duel = {
       gen: F.gen, meHp: myMax, meMax: myMax, foeHp: foeMax, foeMax: foeMax, gauge: 0,
-      atk: Math.max(4, Math.round(myMax * 0.05)), foeAtk: Math.round(foeMax * 0.11),
+      atk: Math.max(4, Math.round(myMax * 0.05 * clamp(1 + Math.max(0, adv) * 0.45, 1, 2.4))),
+      foeAtk: Math.round(foeMax * 0.11 * clamp(1 - Math.max(0, adv) * 0.22, 0.65, 1)),
       pet: pet, petBonus: pet ? (5 + pet.st * 5) : 0, phase: 'intro', tIntro: now() + 650,
       foeState: 'idle', nextAtk: 0, windEnd: 0, lungeEnd: 0, idleEnd: 0,
       shieldStart: 0, shieldUntil: 0, shieldCd: 0, lastAtk: 0, atkFlip: false, over: false
@@ -920,7 +925,7 @@
     var pet = petInfo();
     var s = F.show = {
       gen: F.gen, foe: foe, beat: 0, phase: 'intro', introEnd: now() + 520, combo: 0, chip: 'grace',
-      myBase: clamp(F.score / F.need, 0.35, 1.3), foeBase: 2.2 + 6.4 * clamp(F.foePower / F.need, 0.35, 1.3) * 0.97,
+      myBase: clamp(F.score / F.need, 0.35, 1.62), foeBase: 2.2 + 6.4 * clamp(F.foePower / F.need, 0.35, 1.3) * 0.97,
       mine: [], mineJ: [[], [], []], foeAll: [], foeBeat: [], foeJ: [[], [], []],
       mineTotal: 0, foeTotal: 0, pet: pet, gatherStart: 0, targetT: 0, tapDone: false, over: false, fin: false
     };

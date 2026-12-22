@@ -1,5 +1,5 @@
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9558개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9561개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -8607,6 +8607,9 @@ window.RG_EN_DICT = {
 "여기선 표정이 곧 패다. …네 얼굴, 아직 읽힌다.":"Here a face is a hand. …Yours still reads easily.",
 "배 위에서":"from the boat",
 "물가에서":"from the shore",
+"받기":"Accept",
+"확정":"Confirm",
+"치료확정":"Confirm treatment",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",

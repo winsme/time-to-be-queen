@@ -460,8 +460,9 @@
     RG.openSheet('💬 이번 달 제안', h, false, 'event');
   }
   function resolveProposal(ans) {
-    var s = S(), l = live(); if (!s || !l) return;
+    var s = S(), l = live(); if (!s || !l) { RG.closeSheet(); return; }
     var p = l.prop; if (!p || p.state !== 'open') { RG.closeSheet(); return; }
+    if (ans !== 'yes' && ans !== 'no') ans = 'no';
     var b = band();
     if (ans === 'yes') {
       var slot = -1;
@@ -592,7 +593,7 @@
       d.months + '개월 · 함께한 시간 ' + num(d.play) + '회 · 대화 ' + num(d.talk) + '회 · 배움 ' + num(d.learn) + '회</div>' +
       '<div class="lv-rows">';
     d.rows.forEach(function (r) {
-      var show = r.unit === '' ? (Math.round(r.v * 100) / 100) + '배' : (num(r.v) + r.unit);
+      var show = r.unit === '' ? (window.LANG === 'en' ? '×' + (Math.round(r.v * 100) / 100) : (Math.round(r.v * 100) / 100) + '배') : ((window.LANG === 'en' ? num(r.v) : num(r.v)) + (window.LANG === 'en' && r.unit === '회' ? ' times' : r.unit));
       h += '<div class="lv-rrow"><span class="lv-rk">' + r.k + '</span><span class="lv-rd">' + show + '</span>' +
         '<b class="lv-rg" style="color:' + (gcol[r.g] || '#fff') + '">' + r.g + '</b></div>';
     });
@@ -602,11 +603,13 @@
     return h;
   }
   /* 딸의 코멘트 — 패턴 조합 (성적표와 공유 카드가 같은 문장을 쓴다) */
+  var _usedMem = {};
   function commentLines() {
     var s = S(), l = live(); if (!s || !l) return [];
     var d = reportData(); if (!d) return [];
     var c = l.cnt;
     var lines = [];
+    _usedMem = {};
     var b = s.age >= 16 ? 'late' : (s.age >= 13 ? 'teen' : 'child');
     if (d.play < d.months * 0.3) lines.push('아빠는 돈은 잘 벌었지만, 나랑 놀아준 시간은 조금 부족했어.');
     else if (d.play > d.months * 0.9) lines.push('아빠는 늘 내 곁에 있어 줬어. 그게 제일 좋았어.');
@@ -617,14 +620,17 @@
     if (d.work <= d.rest) lines.push('일만 시키지 않고 쉬게 해 준 건 최고였어.');
     if (c.gift >= 6) lines.push('선물도, 옷도, 펫도… 내가 좋아하는 걸 다 기억해 줬어.');
     if (c.heal) lines.push('아빠가 아팠을 때 내가 간호한 거, 아빠는 기억해? 나는 그날이 제일 어른 같았어.');
+    var MEM_COMMENT = {
+      firstpay: '첫 월급으로 산 목도리, 아직도 아빠 서랍에 있지?',
+      rebel_trust: '13살 때 내가 스케줄을 바꿨을 때, 믿어 줘서 고마웠어.',
+      rebel_strict: '그때 혼난 건 좀 서운했어. 그래도 아빠 말이 맞았어.',
+      porridge: '아빠가 드신 내 죽, 짰는데도 다 드셨잖아.',
+      towel: '물수건 네 번 갈아 드린 거, 나는 안 잊었어.',
+      story: '손 잡고 이야기해 준 밤, 아빠 목소리가 아직 기억나.',
+      peek_caught: '내 일기 몰래 본 건… 아직도 조금 서운해. 그래도 이제 괜찮아.'
+    };
     (l.mem || []).forEach(function (m) {
-      if (m.id === 'firstpay') lines.push('첫 월급으로 산 목도리, 아직도 아빠 서랍에 있지?');
-      if (m.id === 'rebel_trust') lines.push('13살 때 내가 스케줄을 바꿨을 때, 믿어 줘서 고마웠어.');
-      if (m.id === 'rebel_strict') lines.push('그때 혼난 건 좀 서운했어. 그래도 아빠 말이 맞았어.');
-      if (m.id === 'porridge') lines.push('아빠가 드신 내 죽, 짰는데도 다 드셨잖아.');
-      if (m.id === 'towel') lines.push('물수건 네 번 갈아 드린 거, 나는 안 잊었어.');
-      if (m.id === 'story') lines.push('손 잡고 이야기해 준 밤, 아빠 목소리가 아직 기억나.');
-      if (m.id === 'peek_caught') lines.push('내 일기 몰래 본 건… 아직도 조금 서운해. 그래도 이제 괜찮아.');
+      if (MEM_COMMENT[m.id] && !_usedMem[m.id]) { _usedMem[m.id] = 1; lines.push(MEM_COMMENT[m.id]); }
     });
     if (l.peek && l.peek.caught === 0 && l.peek.n > 0) lines.push('내 일기 몰래 본 거, 사실 알고 있었어. 모른 척해 줬어.');
     if ((l.rep.byeolbit || 0) >= 10 || (l.rep.port || 0) >= 10) lines.push('마을 사람들이 아빠 이야기를 하면 나는 조금 자랑스러워.');
@@ -661,10 +667,12 @@
       rebel_trust: '믿어 준 그 한마디가, 딸에게는 세상 어느 훈장보다 무거웠다.',
       rebel_strict: '그날의 꾸지람은 오래 남았지만, 딸은 결국 아빠의 말이 옳았음을 알았다.'
     };
+    /* 성적표 코멘트에 이미 나온 추억은 엔딩 본문에서 또 쓰지 않는다 (같은 감사 문장 2회 반복 제거) */
+    try { var _txt = commentText(); } catch (eC) { _txt = ''; }
     (l.mem || []).forEach(function (m) {
       /* 같은 추억이 여러 해 쌓여도 문장은 한 번만 (같은 말이 세 번 반복되던 문제) */
       var line = MEM_LINE[m.id];
-      if (!line || seen[m.id]) return;
+      if (!line || seen[m.id] || _usedMem[m.id]) return;
       seen[m.id] = 1;
       out.push(line);
     });
@@ -730,7 +738,13 @@
       var cand = proposeCandidate();
       if (cand) {
         l.prop = { k: cand.k, id: cand.id, n: cand.n, age: age, month: month, state: 'open' };
-        after(1600, function () { if (s.ended) return; openWhenFree(function () { if (!s.ended) openProposal(cand); }); });
+        after(1600, function () {
+          if (s.ended) return;
+          /* 2026-12-22 — 팝업이 뜨기 전에 이미 처리(수락/보류)했거나 달이 바뀌었으면 다시 띄우지 않는다 */
+          var okNow = function () { var L = live(); return !S().ended && L.prop && L.prop.state === 'open' && L.prop.age === age && L.prop.month === month; };
+          if (!okNow()) return;
+          openWhenFree(function () { if (okNow()) openProposal(cand); });
+        });
       }
     }
     /* 반항기 */
@@ -742,9 +756,11 @@
   function chipHTML() {
     var s = S(), l = live(); if (!s || !l) return '';
     var h = '';
-    if (l.prop && (l.prop.state === 'open' || l.prop.state === 'accepted')) {
-      h += '<div class="lv-chip"><span>💬</span><div><b>' + esc(name()) + '의 제안</b><i>' + esc(l.prop.n) + ' · ' + (l.prop.state === 'accepted' ? '편성됨' : '아직 확인 전') + '</i></div>' +
+    if (l.prop && l.prop.state === 'open' && l.prop.age === s.age && l.prop.month === s.month) {
+      h += '<div class="lv-chip"><span>💬</span><div><b>' + esc(name()) + '의 제안</b><i>' + esc(l.prop.n) + ' · ' + '아직 확인 전' + '</i></div>' +
         '<button data-act="lvProposalOpen">보기</button></div>';
+    } else if (l.prop && l.prop.state === 'accepted' && l.prop.age === s.age && l.prop.month === s.month) {
+      h += '<div class="lv-chip"><span>💬</span><div><b>' + esc(name()) + '의 제안</b><i>' + esc(l.prop.n) + ' · ' + '편성됨' + '</i></div></div>';
     }
     var d = live().dad.hp;
     if (d < 55) {
@@ -814,7 +830,8 @@
     RG.acts.lvCare = function (id) { resolveCare(id); };
     RG.acts.lvProposal = function (id) { resolveProposal(id); };
     RG.acts.lvProposalOpen = function () {
-      var l = live(); if (!l || !l.prop) return;
+      var s = S(), l = live(); if (!s || !l || !l.prop) return;
+      if (l.prop.state !== 'open') { RG.closeSheet(); toast(l.prop.state === 'accepted' ? '이미 이번 달 편성에 넣은 제안입니다' : '이미 정리된 제안입니다'); return; }
       openProposal({ k: l.prop.k, id: l.prop.id, n: l.prop.n });
     };
     RG.acts.lvRumor = function () { openRumor(); };

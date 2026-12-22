@@ -280,7 +280,7 @@
     L.forEach(function (n) {
       var key = n.npc || n.rival || n.id; var r = R[key];
       var nx = r ? Math.round(r.x - 0.5) : n.x, ny = r ? Math.round(r.y - 1) : n.y;
-      if (near(nx, ny)) out.push({ kind: 'npc', n: n });
+      if (near(nx, ny)) out.push({ kind: 'npc', n: n, _prio: n.rival ? 3 : 1 });
     });
     /* 지점 */
     (m.spots || []).forEach(function (s) {
@@ -297,6 +297,13 @@
         return; /* chest/mons/pet/shrine 은 ISLAND 객체 좌표로 따로 검사 */
       }
       if (near(s.x, s.y)) out.push({ kind: kind });
+    });
+    /* 2026-12-22 — 상호작용 우선순위: 상인·시설 NPC > 지점 > 동행(라이벌) NPC.
+       상점가에서 함께 다니는 라이벌 NPC가 시장·상인 버튼을 가로채지 않도록 뒤로 보낸다. */
+    out.sort(function (a, b) {
+      var pa = a.kind === 'building' ? 0 : (a.kind === 'npc' ? (a._prio || 1) : (a.kind === 'plaza' || a.kind === 'travel' || a.kind === 'trade' ? 2 : 2));
+      var pb = b.kind === 'building' ? 0 : (b.kind === 'npc' ? (b._prio || 1) : (b.kind === 'plaza' || b.kind === 'travel' || b.kind === 'trade' ? 2 : 2));
+      return pa - pb;
     });
     /* 별빛 왕도 광장 — 분수대 둘레 넓은 영역 */
     if (id === 'byeolbit') {

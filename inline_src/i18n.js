@@ -194,6 +194,13 @@
     /* --- 팝업 시트 개편(2026-12-14): 조립되는 짧은 표기 --- */
     [/^(\d{1,2})세 · 1순$/, function (m) { return 'Age ' + m[1] + ' · 1 part'; }],
     [/^(\d{1,3})순$/, function (m) { return m[1] + ' part'; }],
+    /* 딸의 스케줄 제안 대사 (2026-12-22) */
+    [/^아빠, 이번엔 (.+?) 배우고 싶어! 진짜야!$/, function (m) { return 'Dad, I want to learn ' + tr(m[1]) + ' this time! Really!'; }],
+    [/^아빠, 나 (.+?) 해 보고 싶어\. 해도 돼\?$/, function (m) { return 'Dad, I want to try ' + tr(m[1]) + '. Can I?'; }],
+    [/^아빠, 이번 달엔 (.+?) 하고 싶어\. 그냥… 하고 싶어서\.$/, function (m) { return 'Dad, this month I want to do ' + tr(m[1]) + '. Just… because I want to.'; }],
+    [/^아빠, 나 (.+?)에 관심 생겼어\. 넣어 줄 수 있어\?$/, function (m) { return 'Dad, I\'ve got interested in ' + tr(m[1]) + '. Could you put it in my plan?'; }],
+    [/^아빠, 이번 달 계획에 (.+?)을 넣고 싶어\. 준비해 두었어\.$/, function (m) { return 'Dad, I\'d like ' + tr(m[1]) + ' on this month\'s plan. I\'ve got it ready.'; }],
+    [/^아빠, (.+?)을 해 보려고 해\. 해 보고 싶어서\.$/, function (m) { return 'Dad, I\'m going to try ' + tr(m[1]) + '. I just want to.'; }],
     [/^(\d{1,3})G \/ 순$/, function (m) { return m[1] + 'G / part'; }],
     [/^(\d{1,3})단계$/, function (m) { return 'Stage ' + m[1]; }],
     [/^기품 (\d{1,3}) 부족$/, function (m) { return 'Grace ' + m[1] + ' short'; }],

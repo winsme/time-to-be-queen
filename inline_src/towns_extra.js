@@ -1278,7 +1278,9 @@
     hatch: { t: '첫 부화', s: '알이 갈라지고, 작은 것이 내 손을 핥았다.' },
     harvest: { t: '수확제 우승', s: '관중의 함성이 내 이름을 부르고, 월계관이 조금 무거웠다.' },
     boss: { t: '보스 격파', s: '어둠이 걷히고, 남은 것은 나와 친구의 숨소리뿐이었다.' },
-    star: { t: '별의 밤', s: '별이 쏟아지는 밤이었다.' }
+    star: { t: '별의 밤', s: '별이 쏟아지는 밤이었다.' },
+    duel: { t: '결투 승리', s: '검을 내려놓은 라이벌이 숨을 고르며 말했다. "…이번엔 네가 강했어."',
+            sEn: 'Her rival lowered the blade and caught her breath. "…You were stronger this time."' }
   };
   function cgFamily() {
     var o = ((S() || {}).wardrobe || {}).outfit || 'basic';
@@ -1291,11 +1293,13 @@
   }
   function showCG(id, title, famOverride) {
     var uri = '', fam = famOverride || cgFamily();
-    try { uri = RG_A2.uri('cg.' + fam + '.' + id); } catch (e) {}
-    if (!uri) { try { uri = RG_A2.uri('cg.dress.' + id); } catch (e) {} }
+    var artId = (id === 'duel') ? 'boss' : id;   /* 결투 승리 전용 그림은 없어 보스 격파 아트를 빌려 쓴다 */
+    try { uri = RG_A2.uri('cg.' + fam + '.' + artId); } catch (e) {}
+    if (!uri) { try { uri = RG_A2.uri('cg.dress.' + artId); } catch (e) {} }
     if (!uri) return;
     css();
     var d = CG[id] || { t: title || '기억', s: '' };
+    if (d.sEn && window.LANG === 'en') d = { t: 'Duel Victory', s: d.sEn };
     var el = document.createElement('div');
     el.className = 'cg-layer';
     el.innerHTML = '<div class="cg-card"><div class="cg-art"><img src="' + uri + '" alt=""></div>' +

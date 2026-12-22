@@ -461,6 +461,11 @@
         if (!outs.some(function (x) { return HANG.test(x); })) return lead + outs.join(' ') + trail;
       }
     }
+    /* 2026-12-22 — 문장 안에 섞인 날짜('10세 1월 상순')를 조각 번역( yrs, / early)보다 먼저 통짜 표기로 바꾼다 */
+    if (/(\d{1,2})\s*세\s*(\d{1,2})\s*월/.test(t)) {
+      t = t.replace(/(\d{1,2})\s*세\s*(\d{1,2})\s*월\s*(상순|중순|하순)/g, function (m, a, b, c) { return 'Age ' + a + ' · ' + (MON[+b - 1] || b) + ' (' + (PART[c] || c) + ')'; })
+           .replace(/(\d{1,2})\s*세\s*(\d{1,2})\s*월/g, function (m, a, b) { return 'Age ' + a + ' · ' + (MON[+b - 1] || b); });
+    }
     /* 사전에 통짜 문장이 있으면 날짜 치환보다 먼저 시도한다.
        (예: '12세부터 나아갈 수 있습니다 (지금 10세)' — 'N세부터' 치환이 앞서면 문장 키가 깨진다) */
     var raw = walkDict(t, false);

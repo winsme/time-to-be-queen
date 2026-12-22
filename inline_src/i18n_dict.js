@@ -1,5 +1,5 @@
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9561개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9567개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -8610,6 +8610,12 @@ window.RG_EN_DICT = {
 "받기":"Accept",
 "확정":"Confirm",
 "치료확정":"Confirm treatment",
+"몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요":"She is ill in bed. Visit the hospital, or leave only rest in the plan.",
+"몸져누워 있어 휴식만 진행합니다":"She is ill in bed — only rest will be run.",
+"이미 이번 달 편성에 넣은 제안입니다":"That suggestion is already in this month's plan.",
+"이미 정리된 제안입니다":"That suggestion has already been handled.",
+"진찰·치료비 200G가 필요합니다":"Examination and treatment cost 200G.",
+"앓아누워 있습니다!":"She is ill in bed!",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",

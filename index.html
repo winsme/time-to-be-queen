@@ -4528,7 +4528,7 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
 <script>
 /* i18n_dict.js */
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9561개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9567개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -13139,6 +13139,12 @@ window.RG_EN_DICT = {
 "받기":"Accept",
 "확정":"Confirm",
 "치료확정":"Confirm treatment",
+"몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요":"She is ill in bed. Visit the hospital, or leave only rest in the plan.",
+"몸져누워 있어 휴식만 진행합니다":"She is ill in bed — only rest will be run.",
+"이미 이번 달 편성에 넣은 제안입니다":"That suggestion is already in this month's plan.",
+"이미 정리된 제안입니다":"That suggestion has already been handled.",
+"진찰·치료비 200G가 필요합니다":"Examination and treatment cost 200G.",
+"앓아누워 있습니다!":"She is ill in bed!",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",
@@ -14293,6 +14299,7 @@ window.RG_EN_DICT = {
     [/^(\d{1,2})세 · 1순$/, function (m) { return 'Age ' + m[1] + ' · 1 part'; }],
     [/^(\d{1,3})순$/, function (m) { return m[1] + ' part'; }],
     /* 딸의 스케줄 제안 대사 (2026-12-22) */
+    [/^몸져누워 (상순|중순|하순)은\(는\) 휴식으로 대신합니다$/, function (m) { return 'Bedridden — ' + ({'상순':'early','중순':'mid','하순':'late'}[m[1]]||m[1]) + ' is replaced with rest.'; }],
     [/^아빠, 이번엔 (.+?) 배우고 싶어! 진짜야!$/, function (m) { return 'Dad, I want to learn ' + tr(m[1]) + ' this time! Really!'; }],
     [/^아빠, 나 (.+?) 해 보고 싶어\. 해도 돼\?$/, function (m) { return 'Dad, I want to try ' + tr(m[1]) + '. Can I?'; }],
     [/^아빠, 이번 달엔 (.+?) 하고 싶어\. 그냥… 하고 싶어서\.$/, function (m) { return 'Dad, this month I want to do ' + tr(m[1]) + '. Just… because I want to.'; }],

@@ -195,6 +195,7 @@
     [/^(\d{1,2})세 · 1순$/, function (m) { return 'Age ' + m[1] + ' · 1 part'; }],
     [/^(\d{1,3})순$/, function (m) { return m[1] + ' part'; }],
     /* 딸의 스케줄 제안 대사 (2026-12-22) */
+    [/^몸져누워 (상순|중순|하순)은\(는\) 휴식으로 대신합니다$/, function (m) { return 'Bedridden — ' + ({'상순':'early','중순':'mid','하순':'late'}[m[1]]||m[1]) + ' is replaced with rest.'; }],
     [/^아빠, 이번엔 (.+?) 배우고 싶어! 진짜야!$/, function (m) { return 'Dad, I want to learn ' + tr(m[1]) + ' this time! Really!'; }],
     [/^아빠, 나 (.+?) 해 보고 싶어\. 해도 돼\?$/, function (m) { return 'Dad, I want to try ' + tr(m[1]) + '. Can I?'; }],
     [/^아빠, 이번 달엔 (.+?) 하고 싶어\. 그냥… 하고 싶어서\.$/, function (m) { return 'Dad, this month I want to do ' + tr(m[1]) + '. Just… because I want to.'; }],

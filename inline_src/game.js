@@ -6251,6 +6251,12 @@
         var c = box.children[j];
         if (c.dataset && c.dataset.origin === pickedOrigin) c.classList.add('on');
         else c.classList.remove('on');
+        /* 2026-12-23 — 배경 카드 선택이 위임 핸들러에만 기대지 않도록 카드 자체에도 클릭 핸들러를 단다 */
+        if (c.dataset && c.dataset.origin) {
+          c.onclick = function () {
+            if (pickedOrigin !== this.dataset.origin) { pickedOrigin = this.dataset.origin; syncOrigin(); sfx.click(); }
+          };
+        }
       }
     }
     var og = ORIGINS[pickedOrigin] || ORIGINS.noble;
@@ -9072,6 +9078,19 @@
       if (!el) return;
       pickedOrigin = el.dataset.origin; syncOrigin(); sfx.click();
     });
+    /* 2026-12-23 — 스크롤 직후 탭처럼 click 이벤트가 안 오는 경우를 대비한 pointerup 보완 선택 */
+    if (obox) {
+      var _ogDown = null;
+      obox.addEventListener('pointerdown', function (e) { _ogDown = { x: e.clientX, y: e.clientY, t: e.target }; });
+      obox.addEventListener('pointerup', function (e) {
+        if (!_ogDown) return;
+        var dx = Math.abs(e.clientX - _ogDown.x), dy = Math.abs(e.clientY - _ogDown.y), tgt = _ogDown.t; _ogDown = null;
+        if (dx + dy > 14) return;
+        var el = closestData(tgt, 'origin');
+        if (el && el.dataset.origin && el.dataset.origin !== pickedOrigin) { pickedOrigin = el.dataset.origin; syncOrigin(); sfx.click(); }
+      });
+      obox.addEventListener('pointercancel', function () { _ogDown = null; });
+    }
     if ($('btnButler')) $('btnButler').addEventListener('click', function () { if (S) { sfx.click(); sheetButler(); } });
     var bb = $('introBlood');
     if (bb) bb.addEventListener('click', function (e) {

@@ -4990,16 +4990,21 @@
   function clearStaleBatch() {
     if (!batch) return true;
     if (sheetUp()) return false;
-    var ids = ['festLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
+    /* 2026-12-23 — 활동 장면(sceneLayer)이 떠 있는 것은 정상 진행이다. 장면을 빼먹어서
+       정상 속도(1700+1500+1500ms=4.7초) 장면 도중 4초 만에 '멈춰 있던 진행'으로 잘못 회수됐다. */
+    var ids = ['festLayer', 'sceneLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
     for (var i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e && !e.hidden) return false; }
     var now = Date.now();
     if (!batch.lastBeat) batch.lastBeat = now;
     if (batch.paused) { batch.pausedAt = 0; return false; }
-    if (now - batch.lastBeat < 4000) return false;
+    /* 4초 → 20초: 정상 연출·전환을 회수로 오인하지 않도록 충분히 기다린 뒤에만 먹통으로 본다 */
+    if (now - batch.lastBeat < 20000) return false;
     batch = null;
     try { renderAll(); } catch (e) {}
     return true;
   }
+  /* 장면 연출이 한 박자 진행할 때마다 호출되어 마지막 진행 시각을 갱신한다 (scene.js에서 호출) */
+  function batchBeat() { if (batch && !batch.paused) batch.lastBeat = Date.now(); }
 
   /* 한 달 실행이 paused 상태로 남아 아무것도 못 하는 경우를 스스로 푼다.
      (축제 시트가 다른 시트로 밀리거나 닫히는 경로가 하나라도 어긋나면 진행이 멈춘 것처럼 보였다) */
@@ -6095,6 +6100,9 @@
     /* 2026-12-23 — 엔딩 오버레이 아래에 HUD(메뉴 버튼·목표 칩)가 가려진 채 남지 않게 숨긴다 */
     try {
       document.body.classList.add('ending-on');
+      /* 엔딩 제목을 가리던 상단 진로 알림 배지(toast)를 바로 숨긴다 */
+      var _tEnd = $('toast'); if (_tEnd) { if (_tEnd._h) clearTimeout(_tEnd._h); _tEnd.hidden = true; _tEnd.textContent = ''; }
+      var _fEnd = $('floaters'); if (_fEnd) _fEnd.style.display = 'none';
       var _hcb = $('cmdbar'); if (_hcb) _hcb.style.visibility = 'hidden';
       var _hst = $('stats'); if (_hst) _hst.style.visibility = 'hidden';
       var _hdg = $('dialog'); if (_hdg) _hdg.hidden = true;
@@ -9041,6 +9049,7 @@
         document.body.classList.remove('ending-on');
         var _cb2 = $('cmdbar'); if (_cb2) _cb2.style.visibility = '';
         var _st2 = $('stats'); if (_st2) _st2.style.visibility = '';
+        var _fl2 = $('floaters'); if (_fl2) _fl2.style.display = '';
       } catch (eHid2) {}
       S = null; shownStage = null; shownOutfit = null;
       showTitle();
@@ -9269,7 +9278,7 @@
     openDrama: openDrama, sheetDexView: sheetDexView, heroCut: heroCut, showSpells: showSpells, spellOf: spellOf,
     planGet: planGet, planSet: planSet, planRemain: planRemain, planTotals: planTotals, planItem: planItem,
     specEst: specEst, specCost: specCost, reqProblem: reqProblem, runMonth: runMonth, sheetMonthSummary: openMonthSummary,
-    sayIntro: sayIntro, hideIntro: hideIntro, noteAct: noteAct, batchState: function () { return batch; },
+    sayIntro: sayIntro, hideIntro: hideIntro, noteAct: noteAct, batchState: function () { return batch; }, batchBeat: batchBeat,
     TALKS: TALKS, CLASSES: CLASSES, JOBS: JOBS, RESTS: RESTS, VACATIONS: VACATIONS, AUDIENCE: AUDIENCE,
     CLASS_LV: CLASS_LV, ENDINGS: ENDINGS, ZODIAC: ZODIAC, BLOOD: BLOOD, TIER: TIER, EVENTS: EVENTS,
     season: season, cmds: RG_CMDS, acts: RG_ACTS,

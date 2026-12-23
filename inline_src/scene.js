@@ -524,8 +524,10 @@
     }
   }
 
+  function beatHook() { try { if (window.RG && RG.batchBeat) RG.batchBeat(); } catch (e) {} }
   function arm(ms) {
     clear();
+    beatHook();
     timer = RG.after(ms, function () { timer = null; next(); });
   }
   function clear() {
@@ -545,6 +547,9 @@
     res = r; done = cb; beat = 0; playing = true;
     var layer = $('sceneLayer');
     if (layer) layer.hidden = false;
+    /* 장면 중에는 토스트를 하단으로 내리고(헤더를 가리지 않게), batch 진행 시각을 갱신한다 */
+    try { document.body.classList.add('scene-on'); } catch (eSOn) {}
+    beatHook();
     bindWorldResize();
     paintHead();
     paintSlots();
@@ -586,6 +591,8 @@
     if (RG.bgmScene) RG.bgmScene('');
     var layer = $('sceneLayer');
     if (layer) layer.hidden = true;
+    try { document.body.classList.remove('scene-on'); } catch (eSOf) {}
+    beatHook();
     var castEl = $('scCast'); if (castEl) castEl.innerHTML = '';
     heroActor = null; petActor = null;
     var cb = done;

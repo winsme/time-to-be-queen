@@ -360,7 +360,12 @@
   function rvLine(rv) { return isEn() ? rv.lineEn : rv.line; }
   function labelOf() { return isEn() ? (KIND_EN[F.kind] || 'Stage') : ((F.opt && F.opt.label) || KIND_KO[F.kind] || '무대'); }
   function labelShort() { return isEn() ? (SHORT_EN[F.kind] || 'Stage') : (SHORT_KO[F.kind] || labelOf()); }
-  function festNameOf() { var n = (F.opt && F.opt.festName) || '왕국 수확제'; return isEn() ? (FEST_EN[n] || n) : n; }
+  function festNameOf() {
+    /* 2026-12-23 — 축제 이름을 못 받았을 때 결투(친선 검술제)까지 '왕국 수확제/Harvest Festival'로 잘못 표시되던 문제 */
+    var fb = (F.kind === 'duel' || F.kind === 'ball' || F.kind === 'poem') ? '봄 왕국 축전' : '왕국 수확제';
+    var n = (F.opt && F.opt.festName) || fb;
+    return isEn() ? (FEST_EN[n] || n) : n;
+  }
   function stageName() { return F.round === 0 ? L('준결승', 'Semifinal') : L('결승', 'Final'); }
   function roundBadge() { return F.round === 0 ? 'ROUND 1' : 'ROUND 3'; }
   function footHtml() { return '<footer class="fv2-foot">© 2026 흑풍동자(wins1983). All rights reserved.</footer>'; }

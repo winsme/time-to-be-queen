@@ -42,7 +42,7 @@ Arl the riddling sage
 "Two roads, one answer. Answer my question and I'll give you protection. I'll appraise for you too."
 Doran the wounded knight
 "…What's inside the cave did this to me. Bring me that antler and I'll give you my relic."
-Ria the lost traveller
+Ria the lost traveler
 "I lost my map. But I know the way to the cave. Would you like to hear it?"
 Benen the pilgrim
 "Below here sleeps an old prayer. Shall I let your body rest a while?"
@@ -60,7 +60,7 @@ The knight handed over the relic
 The knight handed her two potions
 The knight has already given his relic. "Thank you."
 Quest accepted — defeat the boss deep in the cave and bring back the antler
-Correct! She received the sage's protection (22 steps · attack and defence up) · 
+Correct! She received the sage's protection (22 steps · attack and defense up) · 
 …Wrong. The sage shook his head quietly.
 "What walks on four legs in the morning, two at noon and three in the evening?"
 A person
@@ -115,7 +115,7 @@ The blue flame seeped into the back of her hand — attack +4 (for a while)
 Blood wet the altar — 
  gained (Stamina -
 An old monument
-— rumour of this region: 
+— rumor of this region: 
 A sealed iron door lies in the deep wood, and its key is on some lever.
 Two of the magic circles in the temple corridor are linked.
 The narrower the path, the more traps. Watch your feet.
@@ -159,7 +159,7 @@ Reveals the appraisal of one unidentified piece of gear
  · The price is the same even inside the cave.
 There is no gear to appraise — the fee was returned
 Attack
-Defence
+Defense
 Morals
 Adventure gear · Relics
 Equipping these affects her stats. Unappraised gear has its name and power hidden.
@@ -200,7 +200,7 @@ Still full of fight
 Breathing a little hard
 Staggering — now is the chance
  · The next attack is strong! Block it with guard
-She raised her shield and caught her breath. (Defence up · MP +2)
+She raised her shield and caught her breath. (Defense up · MP +2)
 No potion!
 Drank a potion — Stamina +
  (iron wall — halved)
@@ -229,7 +229,7 @@ Takes a deep breath
  Drains her vigour (MP -3)
  Breaks through her guard
  Heals its wounds (+
- A curse weakens her defence
+ A curse weakens her defense
 's attack! 
 's damage
 Boss defeated

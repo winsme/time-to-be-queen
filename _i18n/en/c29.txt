@@ -1,7 +1,7 @@
-The Village Rumours
+The Village Rumors
  · visits 
 Nothing is being said yet. Try doing something at the gambling hall, the temple, an adventure or a festival.
-🗣️ Hear rumours
+🗣️ Hear rumors
 Time Together
 Talk · warmth
 Support for learning
@@ -13,7 +13,7 @@ Gifts · thoughtfulness
  · learning 
 times
 Dad earned money well, but the time you spent playing with me was a little short.
-Dad was always beside me. That was my favourite part.
+Dad was always beside me. That was my favorite part.
 Thank you for making time for me even when you were busy.
 It was always reassuring that you spoke to me and looked after me.
 I wish you'd spoken to me a little more. I like your voice, Dad.
@@ -51,7 +51,7 @@ Not checked yet
 Father's condition 
 He must rest today
 He is pushing himself a little
-Village rumours 
+Village rumors 
 items
 Father is in good condition now
 🫖 Father rested a moment (condition +18)
@@ -60,14 +60,14 @@ Wave Trading Company
 The Saltwater Tavern
 The Morning Fish Market
 Marina's Cabin
-Harbour Child
+Harbor Child
 Fisherman
 The Open-air Hot Spring
 Moonlight Ryokan
 The Mountain Herbal Workshop
 The Steaming Tea House
 Yuna's House
-Hot-spring Traveller
+Hot-spring Traveler
 Mountain Child
 The Blue Sea
 Secret Coral Island
@@ -77,7 +77,7 @@ The Caravan Inn
 The Oasis Water's Edge
 Camel Stables · Trade Road
 Desert Child
-Caravan Traveller
+Caravan Traveler
 Cloud Trading Post · Airship Station
 The Cloud Inn
 The Star Observatory
@@ -110,19 +110,19 @@ Wave Slime
 Fight 
 🐾 Approach the coral otter
 🔮 Examine the coral altar
-⛵ Take the boat back to the harbour
+⛵ Take the boat back to the harbor
 They cannot open the trade ledger
 The door is locked
 You cannot talk now
 reached. From the carriage stop you can go to another village.
-Carriages and airships link the five villages. Travelling does not use an outing, and the fare is charged only once a month.
+Carriages and airships link the five villages. Traveling does not use an outing, and the fare is charged only once a month.
 Airship fare 
 Carriage fare 
  · fare paid today
 🐎 Travel to another village
 Not enough for the carriage fare (
 reached
-The annex and small field on the hill east of the harbour
+The annex and small field on the hill east of the harbor
 The annex and herb field on the edge of the hot-spring village
 . Buy once and you can tend a garden and rest in this village too.
 You already own the annex and land in this village. You can tend six garden squares right away.
@@ -146,7 +146,7 @@ She is too tired to put out the boat
 Out to the blue sea
 Once we left the pier the sound of the water changed. Spray breaking at the bow touched her fingertips.
 🏝️ Landed on the secret coral island
-⚓ Returned to Blue Harbour
+⚓ Returned to Blue Harbor
 An island not on the map
 She stepped onto the sand and left footprints. That she reached an island no one knew, first, would stay with her a long time.
  at 
@@ -203,7 +203,7 @@ Choose herbs
 Ask for tea
 "The sea is wider and quieter than you think. The quiet side is the more frightening."
 "That animal, set at the bow, would find the way well. Sailors say so."
-"If you want to put out a boat, get used to the smell of salt first. The harbour must remember your smell."
+"If you want to put out a boat, get used to the smell of salt first. The harbor must remember your smell."
 Hear stories of the sea
 "When a storm comes you tie down the people first, not the sails. That's the old rule."
 Dig for the secret island's story

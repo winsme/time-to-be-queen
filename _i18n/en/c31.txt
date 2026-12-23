@@ -9,7 +9,7 @@ Look at the spice jars
 Opening the lid, a sharp smell catches at the nose.
 The inside of the tent is cool without sun.
 Look at the date-palm tea
-The cup glints sand-coloured.
+The cup glints sand-colored.
 Light the lamp
 A lamp hung on the tent pole.
 Look at the water jar
@@ -26,8 +26,8 @@ Even at night the road shows bright.
 Lean on the wall cushion
 Leaning back, the smell of sand.
 Beyond the window the stars are clear.
-Look at the travellers' shelf
-A few books left by travellers.
+Look at the travelers' shelf
+A few books left by travelers.
 Look at the storage chest
 Unclaimed luggage is piled there.
 Draw water (fishing)
@@ -122,7 +122,7 @@ Lie on the cloud quilt
 Ask for warm tea
 Pluck the harp once
 The room turns a faint blue.
-Look at the travellers' bookcase
+Look at the travelers' bookcase
 A book someone was reading lies open.
 Clouds flow beyond the window.
 Light the small lamp
@@ -229,15 +229,15 @@ Sweets shaped like seasonal flowers. Popular as gift boxes.
 Starlight Silk
 Silk woven with threads of the night sky. Hard to find outside the capital.
 Salted Gulbi
-Gulbi salted the harbour way. It keeps a long time.
-Harbour Pearl
-A pink pearl from a harbour oyster. It turns inside when the light catches it.
+Gulbi salted the harbor way. It keeps a long time.
+Harbor Pearl
+A pink pearl from a harbor oyster. It turns inside when the light catches it.
 Sea Mandarin Syrup
-Syrup reduced from harbour mandarins. Mixed with cold water it cools the throat.
+Syrup reduced from harbor mandarins. Mixed with cold water it cools the throat.
 Sulphur Hot-spring Egg
 An egg cooked in spring water. They say half-boiled is the truth.
 Mountain Herb Pill
-A pill ground from mountain herbs. Rumoured to be good for fatigue.
+A pill ground from mountain herbs. Rumored to be good for fatigue.
 Misty Tea Leaves
 Leaves grown in mist. The scent lasts long.
 Desert Spice
@@ -245,18 +245,18 @@ A bag of mixed spices. Essential at desert inns.
 Date-palm Wine
 Sweet wine made from dates. Ripened under the sand.
 Sand Glass Bottle
-A bottle made of melted sand. Colour flows in the sunlight.
+A bottle made of melted sand. Color flows in the sunlight.
 Cloud Cotton
 Cotton gathered from clouds. They say dreams are lighter in a pillow of it.
 Stardust
 Dust gathered at the Starlight Temple. It glows faintly at night.
 An orchid that blooms only among clouds. Its scent is thin and long.
 Starlight
-Harbour
+Harbor
 Hot spring
 Desert
 Sky
-Blue Harbour is
+Blue Harbor is
 Misty Hot Spring is
 ▲▲ Boom
 ▲ Strong

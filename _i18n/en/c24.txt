@@ -66,7 +66,7 @@ Put her hand among the jars.
 "Oh ho, a merchant's nose. I'll take the price down for that. In return, tell me some prices from other villages."
 ⚖️ Examine the scale's markings
 "The markings don't lie. Only the hand cheats the markings." He adjusted her grip on the handle.
-"On the road, scent knows a person first. Yours is still a traveller's smell. No offence meant."
+"On the road, scent knows a person first. Yours is still a traveler's smell. No offense meant."
 The Name the Sand Covered
 "This temple swallows sand in summer and spits it back in winter. That's why it has a slightly different face each year."
 Beneath the pillar, half-exposed letters glisten in the sun. "Don't read them. Sweep with your feet first. The stone speaks first."
@@ -119,7 +119,7 @@ Stand side by side at the railing.
 ☁️ Take her hand
 Edel was startled for a moment, then took her hand. "It's because the railing is low. …Thank you."
 🔭 Point out each village below
-"Starlight Capital, the harbour, the hot spring, the desert. And up there is our home." Her fingertip pointed last at the sky.
+"Starlight Capital, the harbor, the hot spring, the desert. And up there is our home." Her fingertip pointed last at the sky.
 "Clouds turn to water when you touch them. That's the strangest part. Your hands seem like that too."
 Today's Constellation
 "Those who watch the stars see not the stars but their own shadow. That's all right. The shadow is starlight too."

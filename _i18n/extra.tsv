@@ -477,7 +477,7 @@ Language / 언어	Language
 마을 사람들이 아빠 이야기를 하면 나는 조금 자랑스러워.	When the village people talk about you, Dad, I feel a little proud.
 도박장 이야기는… 아빠한테만 하는 거야. 엄마한테는 말하지 마.	The gambling den is… something I only tell you, Dad. Don't tell Mother.
 …고마웠어. 이런 말 잘 안 하는데. 진짜야.	…Thank you. I don't say this often. It's true.
-아빠, 나 아직 아빠가 제일 좋아!	Dad, you're still my favourite!
+아빠, 나 아직 아빠가 제일 좋아!	Dad, you're still my favorite!
 아빠, 그동안 고마웠어.	Thank you for everything, Dad.
 어서 오세요.	Welcome.
 촛불 자리는 가볍게 즐기는 곳입니다.	The candle seat is for easy play.
@@ -861,7 +861,7 @@ MP가 부족하다	Not enough MP
 비늘이 파랗다	Scales of blue
 팔이 길다	Long arms
 두 사람이 들어야 한다	Takes two people to lift
-알록달록하다	Brightly coloured
+알록달록하다	Brightly colored
 비늘빛이 형형하다	Dazzling scales
 작고 단단하다	Small and firm
 미끄럽고 길다	Slippery and long
@@ -903,7 +903,7 @@ MP가 부족하다	Not enough MP
 피로 추가 회복	Extra fatigue recovery
 프라이팬이 지글지글… 생선 살이 하얗게 익어 갑니다.	The pan sizzles… the fish turns white as it cooks.
 고급 냄비에 황금빛 기운이 돕니다… 재료가 어우러집니다.	A golden glow rises from the fine pot… the ingredients come together.
-냄비가 보글보글… 채소 색이 국물에 번집니다.	The pot bubbles… vegetable colours bleed into the broth.
+냄비가 보글보글… 채소 색이 국물에 번집니다.	The pot bubbles… vegetable colors bleed into the broth.
 재료: 	Ingredients: 
 그만	Stop
 보유 식자재 	Pantry ingredients 
@@ -1125,9 +1125,9 @@ JSON 파일	JSON file
 재료 부족 · 생선 {N}/{N} · 채소 {N}/{N}	Not enough ingredients · Fish {N}/{N} · Veg {N}/{N}
 재료 부족 · 생선 {N}/{N} · 채소 {N}/{N} · 특산 {N}/{N}	Not enough ingredients · Fish {N}/{N} · Veg {N}/{N} · Special {N}/{N}
 계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다.	It comes once whenever the season changes (March, June, September, December).
-계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.	It comes once whenever the season changes (March, June, September, December). Press the notice chip 「🎲 This month's event · Open」 on the main screen; if you don't open it that month, it passes quietly. Choices in guest, rumour and rival scenes change stats, gold and bonds — or you can let it pass.
+계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.	It comes once whenever the season changes (March, June, September, December). Press the notice chip 「🎲 This month's event · Open」 on the main screen; if you don't open it that month, it passes quietly. Choices in guest, rumor and rival scenes change stats, gold and bonds — or you can let it pass.
 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다.	Press the main screen's notice chip 「🎲 This month's event · Open」; if you don't open it that month, it passes quietly.
-손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.	Choices in guest, rumour and rival scenes change stats, gold and bonds — or you can let it pass.
+손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.	Choices in guest, rumor and rival scenes change stats, gold and bonds — or you can let it pass.
 계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다.	In a month when the season changes (March, June, September, December) a choice event visits once; if you don't open it that month, it passes quietly.
 무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다.	Adventure or Royal Audience uses up that part of the month, and the remaining parts go as planned.
 한 달을 상순·중순·하순 세 칸으로 나눠 보냅니다. 10세 1월부터 18세 12월까지, 모두 108개월입니다.	A month is split into three slots — early, mid and late. From January at age 10 to December at age 18, that is 108 months in all.
@@ -1143,14 +1143,14 @@ JSON 파일	JSON file
 매년 10월 중순에 열립니다. 무투·예술·미인 중 하나에 출전해 능력치로 등수를 정합니다.	Held every year in mid-October. Enter the martial, arts or beauty contest, and your stats decide the placing.
 주문을 누르면 화염구·빙결창·번개 연쇄·치유의 빛·보호 결계·별의 참격 여섯 가지 속성 마법을 고를 수 있습니다. 상점에서 무기를 사면 검격과 주문이 함께 강해집니다.	Tap Skill to choose from six elemental spells: Fireball, Ice Lance, Chain Lightning, Light of Healing, Protection Barrier and Star Slash. Buying a weapon at the shop strengthens both sword strikes and spells.
 상점에서 텐트를 사면 무사수행 중 모닥불을 피우고 기력을 크게 회복할 수 있습니다. 밤에는 몬스터가 몰려올 수도 있습니다.	With a tent from the shop, she can light a campfire during adventures and recover a great deal of energy. Monsters may swarm at night.
-17세부터 밤 아르바이트가 열립니다. 보수는 매우 높지만 도덕성과 기품이 깎이고, 단속·소문 같은 위험이 따릅니다.	Night part-time jobs open at age 17. The pay is very high, but morals and grace drop, and risks like raids and rumours follow.
+17세부터 밤 아르바이트가 열립니다. 보수는 매우 높지만 도덕성과 기품이 깎이고, 단속·소문 같은 위험이 따릅니다.	Night part-time jobs open at age 17. The pay is very high, but morals and grace drop, and risks like raids and rumors follow.
 마을 버튼을 누르면 세라를 직접 움직여 광장·시장·사원·탑·병영·밤 마을을 걸어 다닙니다. D-pad·스와이프·탭 이동이 되고, 건물 앞에서는 들어가기, NPC 앞에서는 말 걸기가 뜹니다. 아래 「🐎 다른 마을 이동 · 지도」 버튼으로 항구·온천·사막·하늘 마을로 갈 수 있습니다.	Pressing Village lets you walk Sera herself around the square, market, temple, tower, barracks and night village. Use the D-pad, swipes or tap-to-move; in front of buildings 'Enter' appears and beside NPCs 'Talk'. The 「🐎 Other villages · map」 button below takes you to the port, hot-spring, desert and sky villages.
 상인·음유시인·왕자·대장장이·사제·마법사 선생·병영 교관 등과 대화하면 친밀도가 오릅니다. 친해지면 선물·할인·전용 이벤트와 능력치 보너스가 생기고 결말 판정에도 더해집니다.	Talking with merchants, bards, the prince, blacksmith, priest, mage teacher, barracks instructor and others raises closeness. Get close and you gain gifts, discounts, exclusive events and stat bonuses, which also count toward ending checks.
 4월 봄 축제, 7월 여름 밤 시장, 10월 가을 수확제, 12월 겨울 눈 축제가 그 달에만 열립니다. 축제 종목은 실제 미니게임으로 겨루고, 한정 아이템도 살 수 있습니다.	The April spring festival, July summer night market, October autumn harvest festival and December winter snow festival open only in their months. Festival events are real mini-games, and limited items go on sale.
 10~12세, 13~15세, 16~18세 나이대마다 무술 대회·왕궁 무도회·마법 시험 중 하나를 목표로 고릅니다. 세 고비를 넘을 때마다 보상과 라이벌 장면이 이어집니다.	For each age band — 10–12, 13–15 and 16–18 — pick one goal among the martial tournament, palace ball and magic exam. Each milestone you pass brings a reward and a rival scene.
 활쏘기(움직이는 과녁+바람), 시장 흥정 블랙잭(베팅금을 걸고 상인과 룬 카드 대결), 룬 외우기(순서 기억), 검술 대련(방향 막기+반격), 요리 대결(레시피 순서+불 조절). 보상은 한 달에 게임마다 한 번, 연습은 언제든 가능합니다. 기록 > 미니게임에서 열 수 있습니다.	Archery (moving targets + wind), Market Haggling Blackjack (stake gold and face a merchant with rune cards), Rune Memory (remember the order), Fencing Match (block the direction + counter) and Cooking Contest (recipe order + heat control). Each pays once a month; practice is always open. Open them in Record > Mini-games.
 상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도로 값이 내려가고, 시장 흥정 블랙잭에서 이기면 이번 달 추가 할인이 붙습니다.	Shop prices change every month. The child of a merchant father sees next month's prices in advance and gets an extra discount. Town fame and merchant closeness lower prices, and winning Market Haggling Blackjack adds a discount for the month.
-광장에서 소문을 듣고 NPC에게 의뢰를 받으세요. 의뢰는 무사수행 지역 해금·보스전과 이어지고, 전리품은 마을 상인에게 팔 수 있습니다. 보스를 잡으면 마을에서 축하 행사가 열립니다.	Hear rumours in the square and take requests from NPCs. Requests lead to unlocking regions and boss fights, and loot can be sold to village merchants. Defeat a boss and the village holds a celebration.
+광장에서 소문을 듣고 NPC에게 의뢰를 받으세요. 의뢰는 무사수행 지역 해금·보스전과 이어지고, 전리품은 마을 상인에게 팔 수 있습니다. 보스를 잡으면 마을에서 축하 행사가 열립니다.	Hear rumors in the square and take requests from NPCs. Requests lead to unlocking regions and boss fights, and loot can be sold to village merchants. Defeat a boss and the village holds a celebration.
 15세부터 야시장·뒷골목이 열리고, 무사수행 탐험을 많이 하면 더 일찍 열립니다. 밤 전용 희귀 물품, 별보기, 비밀 이벤트가 있습니다. 뒷골목 지하에는 간판 없는 사설 도박장이 숨어 있는데, 블랙잭·포커(족보 대결·블러핑·표정 읽기)·바카라(플레이어/뱅커/타이, 타이 8:1)를 합니다. 칩 교환소에서 게임 돈(G)을 칩으로 바꿔 소액·중액·고액 테이블에서 겨루고, 연승 기록과 도박장 평판이 쌓입니다. 실제 돈은 들어가지 않습니다.	From age 15 the night market and back alleys open — sooner if she explores a lot. There are night-only rarities, stargazing and secret events. Hidden in the back alley's basement is an unmarked private gambling den offering blackjack, poker (hand ranking, bluffing, reading faces) and baccarat (player/banker/tie, tie pays 8:1). Exchange game gold (G) for chips at the counter and play at low, middle or high tables; win streaks and the den's reputation build up. No real money is involved.
 자동 저장과 수동 슬롯 3개가 분리되어 있습니다. 기록 메뉴의 저장 슬롯에서 이름·나이·월·저장 시각을 보고 저장·불러오기·삭제할 수 있습니다.	The autosave and three manual slots are separate. In Record's Save slots you can see name, age, month and saved time, and save, load or delete.
 스케줄의 빠른 편성(균형·집중·돈벌이·회복)으로 세 칸을 한 번에 채우고, 같은 편성으로 다음 달 실행이나 3개월 연속 실행도 할 수 있습니다. 기록 > 설정에서 모두 보기·빠른 진행·장면 스킵도 고를 수 있습니다.	Use the Schedule's quick plans (Balanced, Focused, Earnings, Recovery) to fill all three slots at once, then run the next month with the same plan or three months in a row. In Record > Settings you can also pick Show all, Fast or Skip scenes.
@@ -1244,7 +1244,7 @@ JSON 파일	JSON file
 교역품 통을 살핀다	Check the goods barrel
 뚜껑을 열자 향신료 냄새가 훅 끼친다.	Lifting the lid, a rush of spice fills the air.
 짐 상자를 살핀다	Check the crates
-항구에서 막 올라온 짐이다.	Goods just brought up from the harbour.
+항구에서 막 올라온 짐이다.	Goods just brought up from the harbor.
 향신료 단지를 연다	Open the spice jar
 사막에서 실어 온 천이 단지 사이에 접혀 있다.	Cloth carried in from the desert is folded between the jars.
 응접 탁자에서 차를 마신다	Drink tea at the reception table
@@ -1252,7 +1252,7 @@ JSON 파일	JSON file
 카펫 위에 앉아 계산을 맞춰 본다	Sit on the carpet and check the figures
 융단이 두껍다. 숫자가 잘못 세어지지 않는다.	The carpet is thick; the numbers never seem to miscount here.
 거래처에서 온 화분을 살핀다	Examine the planter from a trading partner
-먼 항구의 흙이 아직 마르지 않았다.	The soil from a far harbour is not dry yet.
+먼 항구의 흙이 아직 마르지 않았다.	The soil from a far harbor is not dry yet.
 큰 침대에 눕는다	Lie on the big bed
 벽난로에 장작을 넣는다	Add a log to the fireplace
 장작이 낮게 타고 있다. 겨울이면 이 앞에서 잔다.	The logs burn low. In winter she sleeps in front of it.
@@ -1337,8 +1337,8 @@ JSON 파일	JSON file
 향을 피운다	Light the incense
 🏝️ 비밀 산호섬에 상륙했습니다 — 백사장에 배를 대었습니다	🏝️ Landed on the secret coral island — the boat rests on the white sand
 ⛵ 돛을 올렸습니다 · 비밀 산호섬으로 출항	⛵ Sail raised · setting out for the Secret Coral Island
-부두에서 배를 띄워 곧장 섬에 닿았다. 물빛이 항구보다 두 배는 맑았다.	The boat ran straight from the dock to the island. The water was twice as clear as the harbour's.
-⚓ 푸른 항구 부두에 닻을 내렸습니다	⚓ Dropped anchor at the Blue Harbour dock
+부두에서 배를 띄워 곧장 섬에 닿았다. 물빛이 항구보다 두 배는 맑았다.	The boat ran straight from the dock to the island. The water was twice as clear as the harbor's.
+⚓ 푸른 항구 부두에 닻을 내렸습니다	⚓ Dropped anchor at the Blue Harbor dock
 채소	Vegetables
 · 생선	· Fish
 · 특산	· Special
@@ -1435,7 +1435,7 @@ JSON 파일	JSON file
 숨은 도박장 (블랙잭·포커·바카라)	Hidden gambling den (blackjack · poker · baccarat)
 기대	Expectation
 공연	Performance
-소문	Rumours
+소문	Rumors
 대련	Sparring
 지도	Map
 시작 복장	Starting outfit
@@ -1549,7 +1549,7 @@ JSON 파일	JSON file
 감수성의 표정 읽기	Sensitivity · face reading
 저 자신감, 진짜로 패가 좋아 보인다.	That confidence — the hand really does look strong.
 저 표정, 어딘가 허세 냄새가 난다.	That face smells a little like a bluff.
-수수료 5% · 대신 조금 유리	5% commission · slightly favourable otherwise
+수수료 5% · 대신 조금 유리	5% commission · slightly favorable otherwise
 무승부 맞추면 고배당	High payout if you call a tie
 내추럴! 세 번째 카드는 없습니다.	Natural! No third card.
 세 번째 카드 규칙을 봅니다…	Checking the third-card rule…
@@ -1579,3 +1579,26 @@ JSON 파일	JSON file
 실력으로 겨룹니다. 이기면 명성과 골드, 지면 자극을 받습니다.	Test your skill against her. Win and you earn fame and gold; lose and your rival gains the upper hand.
 직접 만든 케이크	A Handmade Cake
 를 누르면 남은 칸이 같은 활동으로 한 번에 채워집니다.	 — tap it to fill the remaining slots with the same activity at once.
+의 첫 반응	's first reaction
+리아의 첫 소절 — 	Ria's first line — 
+리아의 첫 소절 —	Ria's first line —
+광장의 첫 소절	The first line in the square
+광장 공연	Square show
+🎤 광장 공연 완료 · +	🎤 Square show finished · +
+광장에서 주문을 시험하다 말고 이쪽을 보았다. "한 번 겨뤄 볼래요?"	She stopped testing a spell in the square and looked this way. "Care for a duel?"
+고맙다, 딸아	Thank you, dear.
+알겠다, 딸아	I understand, dear.
+열 살의 첫 봄. 	The first winter of her tenth year. 
+열 살의 첫 봄.	The first winter of her tenth year.
+아직 정하지 않았습니다. 열 살 첫 겨울에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.	Not chosen yet. Choosing in her first winter opens her first gift and her rival's first reaction.
+자동 저장	autosave
+열 살의 첫 겨울. 	The first winter of her tenth year. 
+열 살의 첫 겨울.	The first winter of her tenth year.
+수락하면 이번 달 빈 칸에 바로 편성됩니다. 미뤄도 이번 달 스케줄 실행은 그대로 할 수 있어요.	If you accept, it goes into an empty slot this month right away. You can put it off and still run this month's schedule.
+수락하면 이번 달 빈 칸에 바로 편성됩니다. 무시하고 다른 활동만 하면 딸이 조금 삐칩니다.	If you accept, it goes into an empty slot this month right away. If you ignore it, she will sulk a little.
+📜 의뢰 받기: 	📜 Take request: 
+📜 의뢰 받기	📜 Take the request
+📜 의뢰 보고하기	📜 Report the request
+⚔️ 무사수행 대결 약속	⚔️ Promise an adventure duel
+">⚔️ 무사수행 대결 약속	">⚔️ Promise an adventure duel
+📜 의뢰 받기: 	📜 Take request: 

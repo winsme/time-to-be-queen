@@ -1030,7 +1030,7 @@
     }
     h.items.push({ id: key });
     sfx('ok');
-    toast('🛋️ ' + it.n + '을(를) 방에 들였습니다');
+    toast('🛋️ ' + JW(it.n, '을') + ' 방에 들였습니다');
     refreshMyRoom();
     try { RG.save && RG.save(); } catch (e) {}
   }

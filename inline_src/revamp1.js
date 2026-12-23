@@ -607,12 +607,18 @@
       n.y = Math.max(3, Math.min(r.h - 4, p[1]));
     });
   }
+  /* 2026-12-23 — rv(통이미지) 방 충돌: 그림 속 가구·카운터·벽 앞 소품(objs)과 NPC가 있는 칸은
+     건너갈 수 없다. 예전에는 이 함수가 objs 를 전혀 막지 않아 침대·화덕·찻상·옷장 위를 걸어 다녔다. */
   function roomBlocked(ST, x, y) {
     var r = ST.room; if (!r) return true;
     if (x < 1 || x > r.w - 2 || y < 3 || y > r.h - 2) return true;
-    for (var i = 0; i < r.objs.length; i++) { var o = r.objs[i]; if (o.x === x && o.y === y && o.ghost && !o.ghostPass) continue; }
-    for (var j = 0; j < r.npcs.length; j++) { if (r.npcs[j].x === x && r.npcs[j].y === y) return false; } /* NPC 뒤쪽 칸은 못 지나가지 않도록 아래에서 처리 */
-    for (var k = 0; k < r.npcs.length; k++) { if (r.npcs[k].x === x && r.npcs[k].y === y) return true; }
+    var objs = r.objs || [];
+    for (var i = 0; i < objs.length; i++) {
+      var o = objs[i];
+      if (o.x === x && o.y === y) { if (o.ghostPass) continue; return true; }
+    }
+    var npcs = r.npcs || [];
+    for (var k = 0; k < npcs.length; k++) { if (npcs[k].x === x && npcs[k].y === y) return true; }
     return false;
   }
   function drawRoomNpc(ctx, n, ox, oy, ts2, t, sc, W, H) {

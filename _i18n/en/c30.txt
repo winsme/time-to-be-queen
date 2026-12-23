@@ -43,7 +43,7 @@ Ask about the mountain view
 "When the mist lifts you can see the village breathe the mountain in."
 "Have you been on a boat? …You don't have to say. Your eyes tell me."
 "I'm going to be the fastest kid in the square! Want to run with me?"
-"Standing at the harbour a long time, I only think of islands I may never see."
+"Standing at the harbor a long time, I only think of islands I may never see."
 Let's go on a boat together
 "All right! I have an old boat in my cabin. It doesn't have a name yet."
 Show her the shells you gathered
@@ -60,7 +60,7 @@ Share hot-spring eggs
 Let's both enter the harvest festival
 "On stage I won't lose. But afterwards you buy the tea."
 A child
-"Have you seen the biggest ship in this harbour? It only comes in at evening."
+"Have you seen the biggest ship in this harbor? It only comes in at evening."
 "There are so many fun things around here!"
 "In our village the wind is different in every spot. That's the fun of it."
  · prices elsewhere +
@@ -93,7 +93,7 @@ Examine the trade cargo
 Open the salt jar
 Look at the dried-fish net
 Examine the import chest
-A chest stamped at a distant harbour.
+A chest stamped at a distant harbor.
 Look at the oil jars
 A price tag is stuck on the lid.
 Look at the sample shelf
@@ -114,7 +114,7 @@ Cards scattered carelessly.
 Light the bar lamps
 The oil lamp reddens the glasses.
 Look at the sailor's chest
-An old chest of travelling gear.
+An old chest of traveling gear.
 Look at the window seat
 The night sea shows beyond the window.
 Sit on an empty barrel
@@ -133,7 +133,7 @@ She is stitching a torn net.
 Examine the empty barrel
 Today's stock has all gone.
 Look at the shipping crate
-A crate to be sent out by harbour boat.
+A crate to be sent out by harbor boat.
 Open the voyage chest
 Sit on the bed
 She sets a small light with her back to the sound of the waves.
@@ -188,7 +188,7 @@ Mortar and sieve side by side.
 Open the hay chest
 The smell of hay is faint.
 Light the lamp
-Turned bright so the herbs' colour shows.
+Turned bright so the herbs' color shows.
 Look at the infusion jar
 The boiled herb water has cooled.
 Open the seed drawer
@@ -211,4 +211,4 @@ Fold the bedding
 Look at her feet
 Hot-spring steam seeps between her toes.
 Water that warms her fingertips.
-Yuna's favourite cup sits at the very front.
+Yuna's favorite cup sits at the very front.

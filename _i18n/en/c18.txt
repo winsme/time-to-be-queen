@@ -97,7 +97,7 @@ Monsters in the Cave
 Bram strikes iron. "Cave monsters are blocking the ore carts. Break through the cave and I'll repay you in good steel."
 Break through the Crystal Cave
 Treasure of the Desert Ruins
-The merchant whispers. "There is a rumour of treasure in the desert ruins… break through and I'll buy it dear."
+The merchant whispers. "There is a rumor of treasure in the desert ruins… break through and I'll buy it dear."
 Break through the Desert Ruins
 The Pilgrim's Road
 The priest asks, "Open the old temple's pilgrim road. Break through the temple and I will give you a blessing."
@@ -117,7 +117,7 @@ Three prayers at the temple
 A Festival with the Prince
 The prince says, "Show well at the next festival. Your story is going round the court too."
 Enter a festival mini-game
-Collecting Night Rumours
+Collecting Night Rumors
 The informant smiles. "Three nights of stargazing and I'll tell you one secret of the night sky."
 Three nights of stargazing
 📜 Request accepted: 
@@ -170,7 +170,7 @@ A boss breakthrough celebration will be held in the square!
 The closer you are to a merchant, the better the price for spoils.
 Square performance
 Song and dance for gold and village fame
-Hear rumours
+Hear rumors
 Market, festival and request news + sensitivity
 Bet gold and face the merchant over rune cards · win for a discount
 Sell spoils
@@ -196,7 +196,7 @@ Not enough for the 20G lesson fee
 🔮 Magic lesson done · Intellect +3 · Sensitivity +1 · -20G
 ⚔️ Martial training done · Strength +3 · Stamina +1
 🎤 Square performance done · +
-👂 Rumour: 
+👂 Rumor: 
  · Sensitivity +2
 🌌 Stargazing done · Sensitivity +3 · Fatigue -8
  · ✨ Secret event! She picked up a fallen star shard +120G · Sensitivity +2

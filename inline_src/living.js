@@ -53,6 +53,7 @@
     if (typeof l.visits !== 'number') l.visits = 0;
     if (typeof l.lastSeen !== 'number') l.lastSeen = 0;
     if (l.prop === undefined) l.prop = null;
+    if (!Array.isArray(l.propHist)) l.propHist = [];
     if (l.reb === undefined) l.reb = null;
     if (typeof l.rebelRisk !== 'number') l.rebelRisk = 0;
     return l;
@@ -443,6 +444,10 @@
     (RG.JOBS || []).forEach(function (j) { if (!j.req || !j.req.age || s.age >= j.req.age) pool.push({ k: 'job', id: j.id, n: j.n }); });
     (RG.RESTS || []).forEach(function (r) { if (r.id !== 'vacation') pool.push({ k: 'rest', id: r.id, n: r.n }); });
     if (!pool.length) return null;
+    /* 2026-12-23 — 최근에 냈던 제안은 다시 고르지 않는다(같은 제안 반복 방지) */
+    var hist = (l.propHist || []).slice(-4);
+    var fresh = pool.filter(function (x) { return hist.indexOf(x.k + ':' + x.id) < 0; });
+    if (fresh.length) pool = fresh;
     /* 성향 반영: 능력치가 낮은 쪽 수업을 조금 더 고른다 */
     var want = pool[(Math.random() * pool.length) | 0];
     return want;
@@ -452,7 +457,7 @@
     var b = band();
     var line = pick(PROPOSE_LINES[b]).replace('{x}', cand.n);
     var h = '<div class="lv-card"><div class="lv-ico">💬</div><div><b>' + esc(name()) + '의 제안</b><p>' + esc(line) + '</p></div></div>' +
-      '<p class="sheet-note">수락하면 이번 달 빈 칸에 바로 편성됩니다. 무시하고 다른 활동만 하면 딸이 조금 삐칩니다.</p>' +
+      '<p class="sheet-note">수락하면 이번 달 빈 칸에 바로 편성됩니다. 미뤄도 이번 달 스케줄 실행은 그대로 할 수 있어요.</p>' +
       '<div class="lv-choices">' +
       '<button class="lv-ch" data-act="lvProposal" data-id="yes"><b>스케줄에 넣는다</b><span>“좋아, 이번 달은 그걸 해 보자.”</span><i>' + esc(cand.n) + ' 편성 · 실행하면 친밀도 보너스</i></button>' +
       '<button class="lv-ch" data-act="lvProposal" data-id="no"><b>이번 달은 미룬다</b><span>“다음에 하자. 이번 달은 다른 걸 하자.”</span><i>살짝 서운함 · 다음 달 반응 변화</i></button>' +
@@ -467,7 +472,7 @@
     if (ans === 'yes') {
       var slot = -1;
       for (var i = (s.slot || 0); i < 3; i++) { if (!s.plan || !s.plan[i]) { slot = i; break; } }
-      if (slot < 0) { toast('이번 달은 이미 세 칸이 다 찼습니다'); RG.closeSheet(); return; }
+      if (slot < 0) { p.state = 'declined'; toast('이번 달은 이미 세 칸이 다 찼습니다'); RG.closeSheet(); RG.save && RG.save(); return; }
       try { RG.planSet(slot, p.k, p.id); } catch (e) { }
       p.state = 'accepted';
       var line = b === 'child' ? '“진짜? 신난다! 나 잘할 거야!” 딸이 방 안을 한 바퀴 돌았다.'
@@ -701,6 +706,13 @@
     l.cnt.talk++; dadHp(+4); l.cnt.play++;
     RG.save && RG.save();
   }
+  /* 마을 공연·거리 활동도 「함께한 시간」에 잡히게 (2026-12-23) */
+  function onPlay(tag) {
+    var l = live(); if (!l) return;
+    l.cnt.play++;
+    if (tag === 'walk') l.cnt.walk++;
+    RG.save && RG.save();
+  }
   function onGift(g) {
     var s = S(), l = live(); if (!s || !l) return;
     l.cnt.gift++;
@@ -738,6 +750,9 @@
       var cand = proposeCandidate();
       if (cand) {
         l.prop = { k: cand.k, id: cand.id, n: cand.n, age: age, month: month, state: 'open' };
+        if (!Array.isArray(l.propHist)) l.propHist = [];
+        l.propHist.push(cand.k + ':' + cand.id);
+        if (l.propHist.length > 8) l.propHist = l.propHist.slice(-8);
         after(1600, function () {
           if (s.ended) return;
           /* 2026-12-22 — 팝업이 뜨기 전에 이미 처리(수락/보류)했거나 달이 바뀌었으면 다시 띄우지 않는다 */
@@ -849,7 +864,7 @@
 
   window.LIVING = {
     css: css, greet: greet, onSessionStart: onSessionStart,
-    onActivity: onActivity, onTalk: onTalk, onGift: onGift, onPet: onPet, onClothes: onClothes, onOuting: onOuting,
+    onActivity: onActivity, onTalk: onTalk, onPlay: onPlay, onGift: onGift, onPet: onPet, onClothes: onClothes, onOuting: onOuting,
     onMonthStart: onMonthStart,
     chipHTML: chipHTML, newsItems: newsItems, rumor: rumor,
     reportHTML: reportHTML, reportData: reportData, commentText: commentText, cardQuote: cardQuote,

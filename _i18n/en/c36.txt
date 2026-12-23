@@ -1,4 +1,4 @@
-The harbour cat
+The harbor cat
 A cat sleeping on the nets stretched and rubbed against her feet.
 🤲 Brush its fur
 Cat hair stuck to her hand. The day felt a little slower.
@@ -80,7 +80,7 @@ Look at the incense jar
 Smell the incense in the burner
 Examine the ceremonial shelf
 Examine the incense burner
-Look at the guard of honour's spear
+Look at the guard of honor's spear
 Look at the wall plaque with a prayer
 Look at the temple's banner
 Look at the jar of incense candles
@@ -217,7 +217,7 @@ Care
 Not yet 
  more times to play
 That's enough playing for today
-You have not met any friends yet. Hatch an egg or look for companions at the harbour and the hot spring.
+You have not met any friends yet. Hatch an egg or look for companions at the harbor and the hot spring.
 Walking together
 ">🤲 Play +4]
 ">🎾 Train +3 · 20G]

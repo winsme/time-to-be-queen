@@ -40,7 +40,7 @@ Spring Flower Viewing
 She lay all day on a hill heavy with blossoms. Petals covered her like a blanket.
 She picked up a petal and pressed it in her book. Spring stayed there.
 Summer Sea
-The sea wind pushed at her skirt. The colour of the water broke in her fingers.
+The sea wind pushed at her skirt. The color of the water broke in her fingers.
 She walked out to the lighthouse. The sound of the waves followed all day.
 Autumn Leaves
 She walked a road of turning leaves. Fallen leaves piled to her ankles and sounded under every step.
@@ -59,7 +59,7 @@ Challenging
 Tuition rises and fatigue and illness are harsher. Lea and the bosses are one step stronger.
 Noble House in Its Prime
 Noble House
-Grace +8 · Morals +4 · Royal audience favour
+Grace +8 · Morals +4 · Royal audience favor
 Gold-trimmed velvet noble dress
 An ornate medieval noble dress of gold embroidery, velvet and lace
 A house once invited to the royal court. Now only a small manor and the name remain.

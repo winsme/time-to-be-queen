@@ -566,6 +566,8 @@
       if (!s.village.talk) s.village.talk = {};
       s.village.talk[id] = (s.village.talk[id] || 0) + 1;
       c.talks = s.village.talk[id];
+      /* 2026-12-23 — 마을 사람과의 대화도 성적표 「함께한 시간·대화」에 잡히게 */
+      try { if (window.LIVING && LIVING.onTalk) LIVING.onTalk(id); } catch (eLt) {}
     }
     RG.openSheet(data.ico + ' ' + data.n, sheetFor(data, c, true));
     var body = document.getElementById('sheetBody');

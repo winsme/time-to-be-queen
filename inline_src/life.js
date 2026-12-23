@@ -883,7 +883,7 @@
     LIFE.got.push(f2);
     ensure().fish[f2.id] = (ensure().fish[f2.id] || 0) + 1;
     sfx(f2.price >= 120 ? 'fanfare' : 'coin');
-    toast(f2.ico + ' ' + f2.n + '을(를) 낚았다! (' + f2.size + ')');
+    toast(f2.ico + ' ' + JW(f2.n, '을') + ' 낚았다! (' + f2.size + ')');
     try { if (RG_ALBUM && f2.price >= 150) RG_ALBUM.add('🐟', '큰 물고기', '물 위로 튀어 오른 것은 생각보다 무거웠다. 손아귀에 남은 비늘을 오래 들여다보았다.'); } catch (e) {}
     /* 물고기가 물에서 튀어 오르는 연출 — 찌 자리에서 물보라와 함께 세라(와 아빠) 쪽으로 */
     LIFE.jump = { f: f2, t0: Date.now(), dur: LIFE.dad ? 1200 : 1050 };
@@ -2286,7 +2286,7 @@
     if (!window.RG_PET || !RG_PET.hasPet || !RG_PET.hasPet()) { toast('함께하는 펫이 없습니다'); return; }
     if (!pantryValue()) { toast('선물할 것이 없습니다'); return; }
     takeOne(); RG_PET.addBond(5, 'gift'); sfx('petFeed');
-    toast('🎁 ' + RG_PET.name() + '이(가) 맛있게 먹었다 · 유대 +5');
+    toast('🎁 ' + JW(RG_PET.name(), '이') + ' 맛있게 먹었다 · 유대 +5');
     try { RG.save && RG.save(); } catch (e) {}
     pantry();
   }
@@ -2358,7 +2358,7 @@
         (find < 0.74 ? { id: 'searose', ico: '🌺', n: '산호 조각', g: 45 } : { id: 'goldpearl', ico: '🟡', n: '황금 진주 조개', g: 140 });
       L.produce[item.id] = (L.produce[item.id] || 0) + 1;
       try { RG.applyFx({ stress: -6, sense: 1 }); } catch (e) {}
-      h += '<p class="l2-note">물이 발목을 스치고, 모래에서 ' + item.ico + ' ' + item.n + '을(를) 주웠습니다. (피로 -6 · 감수성 +1)</p>' +
+      h += '<p class="l2-note">물이 발목을 스치고, 모래에서 ' + item.ico + ' ' + JW(item.n, '을') + ' 주웠습니다. (피로 -6 · 감수성 +1)</p>' +
         '<div class="l2-seeds"><button disabled>' + item.ico + ' ' + item.n + ' · ' + item.g + 'G</button></div>';
       sfx('coin');
       try { RG.save && RG.save(); } catch (e) {}

@@ -151,7 +151,7 @@ No crop is fully grown yet
 !
 G worth)
 Golden crop
-The fingertips that touched the soil turned yellow. The superb crop differed in both size and colour.
+The fingertips that touched the soil turned yellow. The superb crop differed in both size and color.
 Cheap where it is grown, dear in a far village. Counted at this village's prices.
 Nothing gathered yet. Try the fishing spots and the garden.
 💰 Sell all (+
@@ -199,7 +199,7 @@ Steam rises. Fatigue eases away as if seeping out.
 ❤️ Stamina +3
 ✨ Charm +1
 Starlight Capital
-Blue Harbour
+Blue Harbor
 Golden Desert
 Sky Village
 Rest
@@ -236,7 +236,7 @@ Time goes strangely fast in the afternoon. How about you, Dad?
 Dad, can you spend a little of the afternoon with me?
 The afternoon sun is lovely. Dad, will you sit by the window a while?
 Dad, it's evening! How was your day?
-Talking with you in the evening is my favourite.
+Talking with you in the evening is my favorite.
 It's evening. …Today wasn't great. How about yours?
 Dad, let's talk over dinner.
 The day is closing. Dad, well done today.

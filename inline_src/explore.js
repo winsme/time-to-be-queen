@@ -3264,7 +3264,7 @@
       if (M.quest === 'done' && !M.questReward) {
         M.questReward = true;
         var rel = BOSS_RELIC[M.area.id];
-        if (rel && !hasGear(rel)) { addGear(rel, false); flash('기사가 유물 ' + (GEAR_BY_ID[rel] || {}).n + '을(를) 건넸다'); }
+        if (rel && !hasGear(rel)) { addGear(rel, false); flash('기사가 유물 ' + JW((GEAR_BY_ID[rel] || {}).n, '을') + ' 건넸다'); }
         else { RG.S.items.potion = (RG.S.items.potion || 0) + 2; flash('기사가 물약 두 병을 건넸다'); }
         RG.S.fame = Math.min(20, (RG.S.fame || 0) + 1);
         sfx('fanfare'); saveSoon(); closeModal('pxDialog'); render(); return;
@@ -3453,7 +3453,7 @@
         var price2 = Math.round(it2.price * 1.5);
         if (RG.S.gold < price2) { flash('은화가 모자란다'); return; }
         RG.S.gold -= price2; addGear(it2.id);
-        flash(it2.n + '을(를) 샀다'); sfx('coin'); saveSoon();
+        flash(JW(it2.n, '을') + ' 샀다'); sfx('coin'); saveSoon();
         b4.disabled = true; b4.textContent = '판매됨';
         render();
       };
@@ -3538,7 +3538,7 @@
             if (!done) { RG.S.gold += it.price; flash('감정할 장비가 없다 — 값을 돌려받았다'); }
           }
           sfx('coin'); saveSoon(); paint(); render();
-          flash(it.n + '을(를) 샀다');
+          flash(JW(it.n, '을') + ' 샀다');
         };
       });
       el.querySelector('[data-close]').onclick = function () { closeModal('pxShop'); render(); };
@@ -3668,7 +3668,7 @@
     var nameEl = $('pxbFoeName');
     if (nameEl) nameEl.textContent = foe.n + (foe.boss ? ' · 지역 보스' : (foe.elite ? ' · 우두머리' : ''));
     drawBattleStage(0);
-    blog(pre ? '등 뒤에서 덮쳤다! ' + foe.n + '이(가) 미처 돌아보지 못했다 — 선제공격!' : ((kind === 'boss' ? '보스 ' : '') + foe.n + '이(가) 앞을 막아섰다!'));
+    blog(pre ? '등 뒤에서 덮쳤다! ' + JW(foe.n, '이') + ' 미처 돌아보지 못했다 — 선제공격!' : ((kind === 'boss' ? '보스 ' : '') + JW(foe.n, '이') + ' 앞을 막아섰다!'));
     updateBattleBars();
     after(420, function () { if (BATTLE) { BATTLE.phase = 'player'; paintBattleButtons(); battleLoop(); } });
   }
@@ -4568,7 +4568,7 @@
       dmgFloat('-' + res.dmg, '#ffe6a8');
       sfx('parry'); sfx('crit');
       haptic([25, 18, 42]);   /* 📳 반격 패링 CLANG! 성공 */
-      blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + mv.n + '을(를) 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
+      blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + JW(mv.n, '을') + ' 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
       checkBossPhase();
       updateBattleBars();
       if (f.hp <= 0) {
@@ -4693,7 +4693,7 @@
         b.critHit = true; b.spark = now(); shakeStage(true);
         if (f.hp <= 0) {
           updateBattleBars();
-          blog(f.n + '의 강공격을 흘리고 반격 — ' + f.n + '이(가) 쓰러졌다!');
+          blog(f.n + '의 강공격을 흘리고 반격 — ' + JW(f.n, '이') + ' 쓰러졌다!');
           after(520, winBattle); return;
         }
       }

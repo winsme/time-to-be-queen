@@ -4038,6 +4038,45 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
   #sceneLayer .sc-panel{min-height:80px;padding:8px 10px}
 }
 </style>
+<style id="fix20261223">
+/* ===== 2026-12-23 2차 검수(20개 항목) 수정 ===== */
+/* #10 미발견 결말: 일러스트·그림 가리기 */
+.dex-card.locked .dex-art img{display:none !important}
+.dex-hero.locked img{display:none !important}
+.dex-hero.locked{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;gap:4px;background:radial-gradient(60% 60% at 50% 46%,#3a3252 0%,#171126 72%,#0d0a14 100%);border-radius:14px}
+.dex-hero-q{font-family:var(--font-title);font-size:44px;font-weight:800;color:#8f7fc0;opacity:.85}
+.dex-hero-t{font-size:11px;letter-spacing:.08em;color:#c8b48a}
+/* #11 빠른 편성 카드: 설명이 옆 카드로 넘치지 않게 2×2 그리드 */
+.preset-row{display:grid !important;grid-template-columns:1fr 1fr;gap:6px}
+.preset-row button{min-width:0 !important;width:100%;white-space:normal !important;overflow-wrap:anywhere;word-break:keep-all;line-height:1.3}
+.preset-row button b{white-space:normal}
+/* #11 마을 안내문: 잘림 방지(3줄까지) */
+.town-log{height:auto !important;min-height:34px !important;max-height:none !important;-webkit-line-clamp:3 !important;line-clamp:3;display:-webkit-box}
+/* #12 마을 상호작용 버튼이 방향 패드 위에서 잘리지 않게 */
+.town-interact{height:auto !important;min-height:0 !important;max-height:172px !important}
+.town-interact .town-act{padding-top:6px;padding-bottom:6px;font-size:11.5px}
+/* #3 3개월 미리보기 박스 */
+.plan-pv{margin:8px 0 6px;padding:9px 11px;border-radius:12px;background:rgba(255,250,235,.88);border:1px dashed rgba(170,130,70,.6);font-size:11.5px;line-height:1.5;color:#4a3620;text-align:left}
+.plan-pv b{display:block;font-size:12px;color:#3d2a16;margin-bottom:2px}
+.plan-pv span{display:block;color:#6a5640;font-size:11px}
+.plan-pv i{font-style:normal;font-weight:700;color:#3d2a16}
+/* #11 타이틀 문구가 캐릭터·제목에 묻히지 않게 어두운 판 + 대비 */
+.title-top{position:relative;padding:10px 8px 12px;width:100%;max-width:380px}
+.title-top:before{content:'';position:absolute;left:-6px;right:-6px;top:0;bottom:-4px;z-index:-1;border-radius:18px;background:radial-gradient(90% 85% at 50% 55%,rgba(10,6,18,.72),rgba(10,6,18,.28) 62%,rgba(10,6,18,0) 86%)}
+.title-kicker{position:relative;font-size:10px;letter-spacing:.30em;color:#ffe9c4;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.title-logo{position:relative;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+/* #11 하단 저작권 좌우 잘림: 한 줄 고정 대신 줄바꿈 허용 */
+#titleCopyright{white-space:normal !important;line-height:1.5;padding:0 4px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+/* #11 대화창: '터치하면 전체 표시 ▼' 가 본문과 겹치지 않게 문서 흐름에 둔다 */
+.dialog .dlg-next{position:static;display:block;text-align:right;margin-top:3px;animation:bob 1.3s ease-in-out infinite}
+.dialog{padding-bottom:12px}
+.dialog .dlg-text{padding-bottom:0}
+/* #4 등급·명성 표시가 좁은 화면에서 넘치지 않게 */
+.hs{min-width:0}
+.hs small,.hs em{white-space:nowrap}
+/* #2 제안 시트 안내 */
+.lv-putoff-hint{margin:6px 0 0;font-size:11px;color:#8a7660}
+</style>
 </head>
 <body translate="no" class="notranslate">
 <div class="opening-bg" id="openingBg" hidden aria-hidden="true">
@@ -4528,7 +4567,7 @@ html[data-lang="en"] #sceneLayer .sc-slot .n{font-size:11.5px;line-height:1.1}
 <script>
 /* i18n_dict.js */
 /* ================= 여왕이 되는 시간 — i18n_dict.js =================
-   한국어 -> English 사전. 9567개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
+   한국어 -> English 사전. 9575개. i18n_build.py 로 생성한다 (직접 고치지 말 것).
    ================================================================ */
 window.RG_EN_DICT = {
 "세라":"Sera",
@@ -4724,12 +4763,12 @@ window.RG_EN_DICT = {
 "증류기에 푸른 불꽃이 올랐다. 실패한 세 번째 시도에서야 냄새가 달라졌다.":"A blue flame rose in the retort. Only on the third failed attempt did the smell change.",
 "변환진의 글자를 다시 그렸다. 손끝이 저리고 등줄기가 서늘했다.":"She redrew the letters of the transmutation circle. Her fingertips tingled and her spine went cold.",
 "폭발이 있었다. 눈썹 절반이 타고, 다음 주문은 더 조심스러웠다.":"There was an explosion. Half an eyebrow burned, and the next spell was more careful.",
-"변환진이 두 바퀴 돌았다. 액체 색이 예상과 달라 조금 더 보았다.":"The circle turned twice. The colour of the liquid was not what she expected, so she watched a while longer.",
+"변환진이 두 바퀴 돌았다. 액체 색이 예상과 달라 조금 더 보았다.":"The circle turned twice. The color of the liquid was not what she expected, so she watched a while longer.",
 "늙은 연금술사가 처음으로 자신의 노트를 넘겨주었다. “여기서부터는 당신 몫.”":"The old alchemist handed her his notebook for the first time. \"From here, this part is yours.\"",
 "궁정 사교술":"Court Society",
 "어떤 말을 하지 않고 넘기는 것이 예법인지 배웠다. 침묵이 대답이 되는 밤이 있었다.":"She learned which words are etiquette to let pass. There was a night when silence was the answer.",
 "대화의 빈틈을 찾아 한마디를 얹었다. 테이블의 시선이 그쪽으로 모였다.":"She found the gap in the conversation and set a word into it. The eyes at the table turned her way.",
-"웃는 얼굴로 거절하는 법을 연습했다. 손님은 웃으면서도 물러섰다.":"She practised refusing with a smile on her face. The guest smiled and stepped back.",
+"웃는 얼굴로 거절하는 법을 연습했다. 손님은 웃으면서도 물러섰다.":"She practiced refusing with a smile on her face. The guest smiled and stepped back.",
 "말이 미끄러졌다. 누가 웃자 방이 조용해졌다.":"A word slipped. Someone laughed, and the room went quiet.",
 "두 사람 사이에 놓인 긴장을 문장 하나로 풀었다.":"One sentence loosened the tension between the two of them.",
 "사교의 교사가 부채를 접으며 말했다. “이제 제가 배울 차례군요.”":"The social tutor folded her fan and said, \"Now it is my turn to learn.\"",
@@ -4772,7 +4811,7 @@ window.RG_EN_DICT = {
 "벚꽃이 흐드러진 언덕에서 종일 누워 있었다. 꽃잎이 이불처럼 덮여 왔다.":"She lay all day on a hill heavy with blossoms. Petals covered her like a blanket.",
 "꽃잎을 주워 책갈피에 끼웠다. 봄이 그대로 남았다.":"She picked up a petal and pressed it in her book. Spring stayed there.",
 "여름 바다":"Summer Sea",
-"바닷바람이 치맛자락을 밀어냈다. 물빛이 손끝에서 부서졌다.":"The sea wind pushed at her skirt. The colour of the water broke in her fingers.",
+"바닷바람이 치맛자락을 밀어냈다. 물빛이 손끝에서 부서졌다.":"The sea wind pushed at her skirt. The color of the water broke in her fingers.",
 "등대까지 걸어갔다. 파도 소리가 하루 종일 따라왔다.":"She walked out to the lighthouse. The sound of the waves followed all day.",
 "가을 단풍":"Autumn Leaves",
 "단풍 든 길을 걸었다. 낙엽이 발목까지 쌓여 걸음마다 소리가 났다.":"She walked a road of turning leaves. Fallen leaves piled to her ankles and sounded under every step.",
@@ -4791,7 +4830,7 @@ window.RG_EN_DICT = {
 "수강료가 오르고 피로·질병이 사납습니다. 레아와 보스가 한 단계 강해집니다.":"Tuition rises and fatigue and illness are harsher. Lea and the bosses are one step stronger.",
 "전성기 누린 명문 귀족":"Noble House in Its Prime",
 "명문 귀족":"Noble House",
-"기품 +8 · 도덕성 +4 · 왕실 알현 호감":"Grace +8 · Morals +4 · Royal audience favour",
+"기품 +8 · 도덕성 +4 · 왕실 알현 호감":"Grace +8 · Morals +4 · Royal audience favor",
 "금장식 벨벳 귀족 드레스":"Velvet Noble Dress",
 "금자수·벨벳·레이스가 있는 화려한 중세 귀족 드레스":"An ornate medieval noble dress of gold embroidery, velvet and lace",
 "한때 왕실의 초대를 받던 가문. 지금은 작은 저택이지만 이름은 아직 남아 있다.":"A house once invited to the royal court. Now only a small manor and the name remain.",
@@ -4930,7 +4969,7 @@ window.RG_EN_DICT = {
 "기품과 매력이 별빛처럼 빛나는 자리.":"A stage where grace and charm shine like starlight.",
 "길에서 은화 몇 닢이 든 낡은 지갑을 주웠다.":"She found a worn purse with a few silver coins in the street.",
 "광장의 떠돌이 악단 연주를 한참 들었다.":"She listened a long while to a wandering band in the square.",
-"이웃집 아주머니가 갓 구운 과자를 건넸다.":"The neighbour handed her freshly baked cookies.",
+"이웃집 아주머니가 갓 구운 과자를 건넸다.":"The neighbor handed her freshly baked cookies.",
 "밤새 뒤척이며 잠을 설쳤다.":"She tossed all night and hardly slept.",
 "창가에 앉은 새끼 고양이와 한참을 마주 보았다.":"She and a kitten at the window looked at each other for a long while.",
 "책방 주인이 오래된 시집을 빌려 주었다.":"The bookshop owner lent her an old book of poems.",
@@ -5003,7 +5042,7 @@ window.RG_EN_DICT = {
 "세 라이벌의 맹세":"The Vow of Three Rivals",
 "축제의 마지막 밤, 네 사람은 무대 뒤편에서 몰래 손을 포갰다. 레아는 부채를 접었고, 카일린은 목검을 내려놓았고, 루나는 수첩을 덮었다. \"다음 십 년도, 서로를 이기려고 애쓰자.\" 그 약속은 왕관보다 단단했다. 훗날 왕국의 큰일마다 네 사람의 이름이 함께 불렸고, 사람들은 그들을 두고 네 개의 별이라 했다.":"On the last night of the festival, the four of them quietly folded their hands together behind the stage. Lea closed her fan, Kailyn set down her wooden sword, Luna shut her notebook. \"For the next ten years too, let's keep trying to beat each other.\" That promise was firmer than a crown. In later years their four names were called together whenever the kingdom faced something great, and people called them four stars.",
 "레아와 왈츠를":"A Waltz with Lea",
-"무도회의 마지막 곡이 흘렀다. 레아가 먼저 손을 내밀었다. \"오늘은 경쟁이 아니에요. 그냥, 같이 춰요.\" 두 사람의 왈츠에 홀 전체가 숨을 죽였다. 공작가의 외동딸과 몰락한 가문의 딸. 그날 이후 사교계의 중심은 언제나 두 사람 사이, 그 반 걸음의 거리였다.":"The last piece of the ball began to play. Lea held out her hand first. \"Tonight isn't a contest. Let's just dance.\" The whole hall held its breath for their waltz. The only daughter of a ducal house and the daughter of a fallen one. Ever since that day the centre of society was always the half-step between the two of them.",
+"무도회의 마지막 곡이 흘렀다. 레아가 먼저 손을 내밀었다. \"오늘은 경쟁이 아니에요. 그냥, 같이 춰요.\" 두 사람의 왈츠에 홀 전체가 숨을 죽였다. 공작가의 외동딸과 몰락한 가문의 딸. 그날 이후 사교계의 중심은 언제나 두 사람 사이, 그 반 걸음의 거리였다.":"The last piece of the ball began to play. Lea held out her hand first. \"Tonight isn't a contest. Let's just dance.\" The whole hall held its breath for their waltz. The only daughter of a ducal house and the daughter of a fallen one. Ever since that day the center of society was always the half-step between the two of them.",
 "카일린과 나란히":"Side by Side with Kailyn",
 "변경의 성벽 위, 두 사람은 나란히 서서 새벽을 맞았다. 카일린이 말했다. \"등을 맡길 수 있는 사람이 생길 줄은 몰랐어.\" 검을 맞대던 사이에서 등을 맞대는 사이로. 기사단은 두 사람을 쌍둥이 검이라 불렀고, 그 이름은 국경의 마을마다 전해졌다.":"On the wall of the frontier they stood side by side to meet the dawn. Kailyn said, \"I never thought I'd have someone I could trust with my back.\" From crossing swords to guarding each other's backs. The knights called them the twin blades, and the name passed through every village along the border.",
 "루나와 별을 세며":"Counting Stars with Luna",
@@ -5011,7 +5050,7 @@ window.RG_EN_DICT = {
 "별의 기록자":"Keeper of the Stars",
 "아빠와 함께 본 별똥별의 이름을, 그녀는 끝내 찾아냈다. 관측소의 큰 책에 아홉 해의 하늘을 한 줄 한 줄 적어 내려간 기록은 왕국의 보물이 되었다. 마지막 페이지에는 이렇게 적혀 있었다. \"별은 멀리 있지만, 기록하는 손은 곁에 있었다. 아빠, 고마워요.\"":"She found at last the name of the shooting star she had watched with her father. The record of nine years of sky, written line by line into the observatory's great book, became a treasure of the kingdom. On the last page it said: \"The stars are far away, but the hand that wrote them down was always beside me. Thank you, Dad.\"",
 "축제의 여왕":"Queen of the Festival",
-"꽃관을 쓴 그녀가 무대에 오르자 광장이 환호로 뒤덮였다. 봄의 무도회도, 가을의 수확제도, 그녀가 서는 자리가 곧 축제의 중심이었다. 왕관은 없었지만 백성들은 이미 그녀를 여왕이라 불렀다. 축제의 여왕. 그 이름은 해마다 꽃이 필 때 함께 피어났다.":"When she came onto the stage wearing a wreath of flowers, the square was drowned in cheers. The spring ball, the autumn harvest — wherever she stood became the centre of the festival. There was no crown, but the people already called her queen. The Queen of the Festival. The name bloomed again each year when the flowers did.",
+"꽃관을 쓴 그녀가 무대에 오르자 광장이 환호로 뒤덮였다. 봄의 무도회도, 가을의 수확제도, 그녀가 서는 자리가 곧 축제의 중심이었다. 왕관은 없었지만 백성들은 이미 그녀를 여왕이라 불렀다. 축제의 여왕. 그 이름은 해마다 꽃이 필 때 함께 피어났다.":"When she came onto the stage wearing a wreath of flowers, the square was drowned in cheers. The spring ball, the autumn harvest — wherever she stood became the center of the festival. There was no crown, but the people already called her queen. The Queen of the Festival. The name bloomed again each year when the flowers did.",
 "빠른 진행":"Fast",
 "장면 스킵":"Skip scenes",
 "모두 보기":"Show all",
@@ -5149,7 +5188,7 @@ window.RG_EN_DICT = {
 "몸져누워 있습니다. 병원에 가거나 휴식이 필요합니다.":"She is bedridden. She needs the hospital or rest.",
 "이불 속에서 일어나지 못한다. 머리가 무겁다…":"She cannot get out of bed. Her head is heavy…",
 "단속이 들어왔다. 잔금 ":"A raid came. A fine of ",
-"G를 뜯기고, 소문이 조금 번졌다.":"G was taken, and a rumour spread a little.",
+"G를 뜯기고, 소문이 조금 번졌다.":"G was taken, and a rumor spread a little.",
 "취한 손님과 실랑이가 붙었다. ":"She scuffled with a drunk guest. ",
 "G를 손해 봤다.":"G lost.",
 "밤의 손님들이 그녀의 이름을 기억했다. 팁이 두둑했다.":"The night's guests remembered her name. The tips were generous.",
@@ -5230,7 +5269,7 @@ window.RG_EN_DICT = {
 "길거리에서 손을 들어 인사했다. 손바닥에 굳은살이 가득했다.":"She raised a hand in greeting on the street. Her palm was full of calluses.",
 "서고에서 마주쳤다. 안경 너머로 책을 내려다보았다.":"They met in the library. She looked down at a book over her glasses.",
 "탑 계단에서 마주쳤다. 손끝에 작은 별이 떠 있었다. \"읽어 봤어요?\"":"They met on the tower stairs. A small star floated at her fingertips. \"Have you read it?\"",
-"광장에서 주문을 시험하다 말고 이쪽을 보았다. \"한 번 겨뤄 볼래요?\"":"She stopped testing a spell in the square and looked this way. \"Care to try me once?\"",
+"광장에서 주문을 시험하다 말고 이쪽을 보았다. \"한 번 겨뤄 볼래요?\"":"She stopped testing a spell in the square and looked this way. \"Care for a duel?\"",
 " 라이벌 (":" rival (",
 " 라이벌":" rival]",
 "지금 사이 · ":"Bond now · ",
@@ -5355,7 +5394,7 @@ window.RG_EN_DICT = {
 "생일 · ":"Birthday · ",
 "생일이 조용히 지나갔다":"The birthday passed quietly.",
 "이(가) 선물을 받아 들고 한참을 들여다보았다.":" took the gift and looked at it for a long while.",
-"고맙다, 딸아":"Thank you, my daughter.",
+"고맙다, 딸아":"Thank you, dear.",
 "생일 · 선물":"Birthday · Gift",
 "별력 ":"Year ",
 "년을 마쳤다.":" came to a close.",
@@ -5775,7 +5814,7 @@ window.RG_EN_DICT = {
 "들어 주셔서 고마워요. 말하고 나니 조금 가벼워졌어요.":"Thank you for listening. It feels a little lighter now that I've said it.",
 "들어 주셔서 감사합니다. 말하다 보니 정리가 되었습니다.":"Thank you for hearing me out. Saying it aloud sorted it out.",
 "피로 -6 · 감수성 +1 · 친밀도 +8":"Fatigue -6 · Sensitivity +1 · Closeness +8",
-"알겠다, 딸아":"I understand, my daughter.",
+"알겠다, 딸아":"I understand, dear.",
 "진로 · 이야기":"Future · Talk",
 "앞 장 「":"Unlocks after defeating the boss of “",
 "」의 보스를 처치하면 열립니다":"”",
@@ -5882,7 +5921,7 @@ window.RG_EN_DICT = {
 "딸의 일기장":"Her Diary",
 "그달의 활동과 속마음이 쌓입니다. 몰래 훔쳐볼 수도 있습니다(들키면 크게 서운해합니다).":"Her month's activities and private thoughts pile up. You can peek at it (she will be very hurt if she finds out).",
 "펼치기":"Open",
-"마을 소문 듣기":"Hear village rumours",
+"마을 소문 듣기":"Hear village rumors",
 "도박장·신전·무사수행·축제에서 한 일이 다섯 마을에 어떻게 도는지 봅니다.":"See how what she did at the gambling hall, the temple, adventures and festivals travels through the five villages.",
 "아빠 컨디션":"Father's condition",
 "무리하면 쓰러집니다. 지금 컨디션 ":"Push too hard and he collapses. Condition now ",
@@ -5934,7 +5973,7 @@ window.RG_EN_DICT = {
 "텐트":"Tent",
 "상점에서 텐트를 사면 무사수행 중 모닥불을 피우고 기력을 크게 회복할 수 있습니다. 밤에는 몬스터가 몰려올 수도 있습니다.":"With a tent from the shop, she can light a campfire during adventures and recover a great deal of energy. Monsters may swarm at night.",
 "밤일":"Night Work",
-"17세부터 밤 아르바이트가 열립니다. 보수는 매우 높지만 도덕성과 기품이 깎이고, 단속·소문 같은 위험이 따릅니다.":"Night part-time jobs open at age 17. The pay is very high, but morals and grace drop, and risks like raids and rumours follow.",
+"17세부터 밤 아르바이트가 열립니다. 보수는 매우 높지만 도덕성과 기품이 깎이고, 단속·소문 같은 위험이 따릅니다.":"Night part-time jobs open at age 17. The pay is very high, but morals and grace drop, and risks like raids and rumors follow.",
 "마을 직접 이동":"Walking the Village",
 "마을 버튼을 누르면 세라를 직접 움직여 광장·시장·사원·탑·병영·밤 마을을 걸어 다닙니다. D-pad·스와이프·탭 이동이 되고, 건물 앞에서는 들어가기, NPC 앞에서는 말 걸기가 뜹니다. 아래 「🐎 다른 마을 이동 · 지도」 버튼으로 항구·온천·사막·하늘 마을로 갈 수 있습니다.":"Pressing Village lets you walk Sera herself around the square, market, temple, tower, barracks and night village. Use the D-pad, swipes or tap-to-move; in front of buildings 'Enter' appears and beside NPCs 'Talk'. The 「🐎 Other villages · map」 button below takes you to the port, hot-spring, desert and sky villages.",
 "마을 NPC":"Village NPCs",
@@ -5942,15 +5981,15 @@ window.RG_EN_DICT = {
 "계절 축제":"Seasonal Festivals",
 "4월 봄 축제, 7월 여름 밤 시장, 10월 가을 수확제, 12월 겨울 눈 축제가 그 달에만 열립니다. 축제 종목은 실제 미니게임으로 겨루고, 한정 아이템도 살 수 있습니다.":"The April spring festival, July summer night market, October autumn harvest festival and December winter snow festival open only in their months. Festival events are real mini-games, and limited items go on sale.",
 "매달 사건":"Monthly Events",
-"매달 선택 사건이 하나씩 찾아옵니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라집니다. 가볍게 넘길 수도 있습니다.":"One choice event comes every month. Guests, rumours, scenes with rivals and the like change her stats, gold and bonds depending on your choice. You can also let them pass lightly.",
+"매달 선택 사건이 하나씩 찾아옵니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라집니다. 가볍게 넘길 수도 있습니다.":"One choice event comes every month. Guests, rumors, scenes with rivals and the like change her stats, gold and bonds depending on your choice. You can also let them pass lightly.",
 "중반 목표":"Mid-game Goals",
 "10~12세, 13~15세, 16~18세 나이대마다 무술 대회·왕궁 무도회·마법 시험 중 하나를 목표로 고릅니다. 세 고비를 넘을 때마다 보상과 라이벌 장면이 이어집니다.":"For each age band — 10–12, 13–15 and 16–18 — pick one goal among the martial tournament, palace ball and magic exam. Each milestone you pass brings a reward and a rival scene.",
 "미니게임 5종":"Five Mini-games",
 "활쏘기(움직이는 과녁+바람), 시장 흥정 블랙잭(베팅금을 걸고 상인과 룬 카드 대결), 룬 외우기(순서 기억), 검술 대련(방향 막기+반격), 요리 대결(레시피 순서+불 조절). 보상은 한 달에 게임마다 한 번, 연습은 언제든 가능합니다. 기록 > 미니게임에서 열 수 있습니다.":"Archery (moving targets + wind), Market Haggling Blackjack (stake gold and face a merchant with rune cards), Rune Memory (remember the order), Fencing Match (block the direction + counter) and Cooking Contest (recipe order + heat control). Each pays once a month; practice is always open. Open them in Record > Mini-games.",
 "시장 가격":"Market Prices",
 "상점 물가가 매달 바뀝니다. 상인 아빠의 자녀는 다음 달 가격을 미리 보고 추가 할인도 받습니다. 마을 명성과 상인 친밀도로 값이 내려가고, 시장 흥정 블랙잭에서 이기면 이번 달 추가 할인이 붙습니다.":"Shop prices change every month. The child of a merchant father sees next month's prices in advance and gets an extra discount. Town fame and merchant closeness lower prices, and winning Market Haggling Blackjack adds a discount for the month.",
-"소문·의뢰":"Rumours · Requests",
-"광장에서 소문을 듣고 NPC에게 의뢰를 받으세요. 의뢰는 무사수행 지역 해금·보스전과 이어지고, 전리품은 마을 상인에게 팔 수 있습니다. 보스를 잡으면 마을에서 축하 행사가 열립니다.":"Hear rumours in the square and take requests from NPCs. Requests lead to unlocking regions and boss fights, and loot can be sold to village merchants. Defeat a boss and the village holds a celebration.",
+"소문·의뢰":"Rumors · Requests",
+"광장에서 소문을 듣고 NPC에게 의뢰를 받으세요. 의뢰는 무사수행 지역 해금·보스전과 이어지고, 전리품은 마을 상인에게 팔 수 있습니다. 보스를 잡으면 마을에서 축하 행사가 열립니다.":"Hear rumors in the square and take requests from NPCs. Requests lead to unlocking regions and boss fights, and loot can be sold to village merchants. Defeat a boss and the village holds a celebration.",
 "밤 마을":"Night Village",
 "15세부터 야시장·뒷골목이 열리고, 무사수행 탐험을 많이 하면 더 일찍 열립니다. 밤 전용 희귀 물품, 별보기, 비밀 이벤트가 있습니다. 뒷골목 지하에는 간판 없는 사설 도박장이 숨어 있는데, 블랙잭·포커(족보 대결·블러핑·표정 읽기)·바카라(플레이어/뱅커/타이, 타이 8:1)를 합니다. 칩 교환소에서 게임 돈(G)을 칩으로 바꿔 소액·중액·고액 테이블에서 겨루고, 연승 기록과 도박장 평판이 쌓입니다. 실제 돈은 들어가지 않습니다.":"From age 15 the night market and back alleys open — sooner if she explores a lot. There are night-only rarities, stargazing and secret events. Hidden in the back alley's basement is an unmarked private gambling den offering blackjack, poker (hand ranking, bluffing, reading faces) and baccarat (player/banker/tie, tie pays 8:1). Exchange game gold (G) for chips at the counter and play at low, middle or high tables; win streaks and the den's reputation build up. No real money is involved.",
 "자동 저장과 수동 슬롯 3개가 분리되어 있습니다. 기록 메뉴의 저장 슬롯에서 이름·나이·월·저장 시각을 보고 저장·불러오기·삭제할 수 있습니다.":"The autosave and three manual slots are separate. In Record's Save slots you can see name, age, month and saved time, and save, load or delete.",
@@ -6038,8 +6077,8 @@ window.RG_EN_DICT = {
 "특별한 조건 없이 맞이하는 결말입니다.":"An ending met with no special conditions.",
 "다른 결말 조건을 채우지 않으면 이 결말이 됩니다.":"If no other ending's conditions are met, this is the one.",
 "밤의 루트":"Night route",
-"밤일과 소문을 쌓되 도덕성은 낮아집니다. 매력이 중요합니다.":"Build up night work and rumours while morals fall. Charm matters.",
-"도덕성 30 이하, 밤일 8회 이상, 매력 420·소문 3 안팎이 필요합니다.":"Needs morals 30 or less, eight or more night jobs, roughly Charm 420 and 3 rumours.",
+"밤일과 소문을 쌓되 도덕성은 낮아집니다. 매력이 중요합니다.":"Build up night work and rumors while morals fall. Charm matters.",
+"도덕성 30 이하, 밤일 8회 이상, 매력 420·소문 3 안팎이 필요합니다.":"Needs morals 30 or less, eight or more night jobs, roughly Charm 420 and 3 rumors.",
 "재상 루트":"Chancellor route",
 "지력·기품·알현·제왕학을 함께 갖추세요.":"Bring together intellect, grace, audiences and statecraft.",
 "지력 700·기품 520·알현 3단계·명성 5·제왕학 중급 이상이 필요합니다.":"Needs Intellect 700, Grace 520, audience stage 3, fame 5 and intermediate statecraft or better.",
@@ -6055,7 +6094,7 @@ window.RG_EN_DICT = {
 "도박장 루트 · 숨겨진 결말":"Gambling route · hidden ending",
 "밤 마을 지하 도박장에서 평판을 끝까지 쌓고, 이긴 채로 마치세요.":"Build your reputation to the top in the underground hall of the night village and finish while ahead.",
 "도박장 평판 110(전설의 승부사) 이상, 30판 이상, 누적 손익이 플러스여야 합니다.":"Needs gambling-hall reputation 110 (Legendary Gambler) or more, 30 or more games and a positive running total.",
-"도박장 귀빈이 되고 큰돈과 매력을 함께 갖추세요.":"Become a guest of honour at the hall, with both money and charm.",
+"도박장 귀빈이 되고 큰돈과 매력을 함께 갖추세요.":"Become a guest of honor at the hall, with both money and charm.",
 "도박장 평판 60 이상, 소지금 8,000G 이상, 매력 380 안팎이 필요합니다.":"Needs gambling-hall reputation 60 or more, 8,000G or more and roughly Charm 380.",
 "도박장에서 크게 잃고 빈손으로 마치면 닿는 결말입니다.":"This is the ending reached by losing heavily at the hall and finishing empty-handed.",
 "25판 이상, 누적 손실 3,000칩 이상, 소지금 800G 이하로 마치면 됩니다.":"30 or more games, a running loss of 3,000 chips or more, and finishing with 800G or less.",
@@ -6078,8 +6117,8 @@ window.RG_EN_DICT = {
 "봄·가을 축제에서 여러 번 우승하고 매력·기품을 올리세요.":"Win the spring and autumn festivals several times and raise charm and grace.",
 "축제 우승 4회 이상, 매력 420·기품 380·명성 4 안팎이 필요합니다.":"Needs four or more festival wins and roughly Charm 420, Grace 380 and fame 4.",
 "밤 사교 루트":"Night society route",
-"밤일을 이어 가며 매력·기품·소지금을 쌓으세요. 도덕성이 너무 낮고 소문이 번지면 다른 밤의 결말이 먼저 옵니다.":"Keep up night work and build charm, grace and gold. Morals too low and rumours spreading will bring another night ending first.",
-"밤일 7회 이상, 매력 460·기품 340·소지금 3,500G 안팎이 필요합니다. 도덕성 30 이하·소문 3 이상이면 검은 왕관 쪽으로 기울어요.":"Needs seven or more night jobs and roughly Charm 460, Grace 340 and 3,500G. With morals 30 or less and 3 or more rumours it tilts toward the black crown.",
+"밤일을 이어 가며 매력·기품·소지금을 쌓으세요. 도덕성이 너무 낮고 소문이 번지면 다른 밤의 결말이 먼저 옵니다.":"Keep up night work and build charm, grace and gold. Morals too low and rumors spreading will bring another night ending first.",
+"밤일 7회 이상, 매력 460·기품 340·소지금 3,500G 안팎이 필요합니다. 도덕성 30 이하·소문 3 이상이면 검은 왕관 쪽으로 기울어요.":"Needs seven or more night jobs and roughly Charm 460, Grace 340 and 3,500G. With morals 30 or less and 3 or more rumors it tilts toward the black crown.",
 "발견한 결말 ":"Endings found ",
 "미발견 결말은 카드를 눌러 힌트를 단계별로 열 수 있습니다. 처음에는 루트만, 다음에는 핵심 능력, 마지막에는 대략적인 수치를 알려줍니다.":"Endings you have not found can be opened for hints step by step by tapping the card. At first only the route, then the key stat, and at last the rough numbers.",
 "아직 알려지지 않은 루트":"A route not yet known",
@@ -6175,10 +6214,10 @@ window.RG_EN_DICT = {
 "이 찾아오고, 나이대마다 ":" arrives, and for each age range you choose a ",
 "목표":"goal",
 "를 고릅니다. 활쏘기·흥정 블랙잭·룬 외우기·검술 대련·요리 대결 ":". Archery, haggling blackjack, rune memory, fencing and cooking ",
-"은 기록 메뉴에서 언제든 연습할 수 있어요.":" can be practised any time from the Record menu.",
+"은 기록 메뉴에서 언제든 연습할 수 있어요.":" can be practiced any time from the Record menu.",
 "저장과 수집":"Saving and collecting",
 "진행은 ":"Progress is ",
-"자동 저장":"autosaved",
+"자동 저장":"autosave",
 "되고, 수동 슬롯 3개도 따로 있습니다. 표지의 ":", and there are three separate manual slots. From the title's ",
 "이어하기·저장 슬롯":"Continue and Save slots",
 "으로 언제든 돌아오세요. ":" you can come back any time. ",
@@ -6325,7 +6364,7 @@ window.RG_EN_DICT = {
 "검과 몸을 단련해 대회 무대에서 카일린과 어깨를 나란히 한다.":"Train sword and body and stand shoulder to shoulder with Kailyn on the tournament stage.",
 "대회 결승 무대에 서는 것":"Standing on the final stage of the tournament",
 "왕궁 무도회":"Palace Ball",
-"예법과 매력을 갈고닦아 무도회의 중심에 서고, 레아를 넘어선다.":"Polish etiquette and charm, stand at the centre of the ball and go beyond Lea.",
+"예법과 매력을 갈고닦아 무도회의 중심에 서고, 레아를 넘어선다.":"Polish etiquette and charm, stand at the center of the ball and go beyond Lea.",
 "무도회 첫 곡의 주인공이 되는 것":"Becoming the star of the ball's first waltz",
 "마법 시험":"Magic Examination",
 "주문과 학문을 파고들어 탑의 시험을 통과하고, 루나와 겨룬다.":"Dig into spells and scholarship, pass the tower's trial and match yourself against Luna.",
@@ -6356,7 +6395,7 @@ window.RG_EN_DICT = {
 " · 사이 ":" · bond ",
 " · 남은 기간 약 ":" · about ",
 "개월":" months left",
-" 연습":" practise",
+" 연습":" practice",
 "미니게임 전체":"All mini-games",
 "목표는 이 나이대가 끝날 때까지 이어지고, 고비를 넘을 때마다 골드·명성·친밀도가 옵니다. ":"The goal runs until this age range ends, and each hurdle brings gold, fame and closeness. ",
 "지금 가장 높은 쪽을 고르면 수월하고, 약한 쪽을 고르면 그만큼 크게 자랍니다.":"Choosing her strongest path is the easier way; choosing a weak one makes her grow that much more.",
@@ -6383,15 +6422,15 @@ window.RG_EN_DICT = {
 "피곤하다며 일찍 방으로 보낸다":"Say she is tired and send her to bed early",
 "피로↓ · 기품 조금↓":"Fatigue ↓ · Grace slightly ↓",
 "조용한 밤을 얻었지만, 문 닫히는 소리가 조금 오래 남았다.":"She gained a quiet night, but the sound of the closing door stayed a while.",
-"마을에 도는 소문":"A Rumour in the Village",
+"마을에 도는 소문":"A Rumor in the Village",
 "시장에서 그녀의 이름이 오르내린다는 소문이 들려왔다. 좋은 말 반, 부풀려진 말 반이었다.":"Word came that her name was being passed around the market. Half good, half exaggerated.",
 "광장에 나가 직접 모습을 보인다":"Go out to the square and be seen",
 "매력·명성 기회 · 피로↑":"Chance of Charm · Fame ↑ · Fatigue ↑",
-"사람들이 그녀를 보고 수군거림을 멈췄다. 소문은 얼굴을 보면 힘을 잃는다.":"People saw her and stopped whispering. A rumour loses its strength when it meets a face.",
+"사람들이 그녀를 보고 수군거림을 멈췄다. 소문은 얼굴을 보면 힘을 잃는다.":"People saw her and stopped whispering. A rumor loses its strength when it meets a face.",
 "신경 쓰지 않고 할 일을 한다":"Ignore it and do her work",
 "도덕성·감수성↑":"Morals · Sensitivity ↑",
-"며칠 뒤 소문은 다른 이야기에 밀려 사라졌다.":"In a few days the rumour was pushed aside by other stories and faded.",
-"소문의 출처를 캐묻는다":"Trace where the rumour came from",
+"며칠 뒤 소문은 다른 이야기에 밀려 사라졌다.":"In a few days the rumor was pushed aside by other stories and faded.",
+"소문의 출처를 캐묻는다":"Trace where the rumor came from",
 "지력↑ · 피로↑":"Intellect ↑ · Fatigue ↑",
 "출처는 질투 많은 상인의 입이었다. 알고 나니 허무했다.":"The source was the mouth of an envious merchant. Knowing it felt hollow.",
 "비 오는 오후":"A Rainy Afternoon",
@@ -6453,8 +6492,8 @@ window.RG_EN_DICT = {
 "무대 꾸미기를 돕는다":"Help decorate the stage",
 "예술성·마을 명성↑ · 피로↑":"Artistry · Village fame ↑ · Fatigue ↑",
 "꽃과 천으로 꾸민 무대가 완성됐다. 축제 날, 그 무대를 보면 뿌듯할 것이다.":"The stage was finished with flowers and cloth. On festival day, seeing it will fill her with pride.",
-"출전 종목을 정해 연습한다":"Choose an event and practise",
-"목표 능력치 연습 · 피로↑":"Practise the goal stat · Fatigue ↑",
+"출전 종목을 정해 연습한다":"Choose an event and practice",
+"목표 능력치 연습 · 피로↑":"Practice the goal stat · Fatigue ↑",
 "축제까지 남은 시간을 세어 보며 연습 계획을 세웠다.":"Counting the days to the festival, she made a practice plan.",
 "집에서 조용히 쉰다":"Rest quietly at home",
 "피로 크게↓":"Fatigue down a lot",
@@ -6492,7 +6531,7 @@ window.RG_EN_DICT = {
 "낙엽 밟는 소리가 하루 종일 따라왔다.":"The sound of leaves underfoot followed her all day.",
 "꽃피는 봄날":"A Flowering Spring Day",
 "저택 뒤 언덕에 꽃이 만발했다. 바람이 불 때마다 꽃잎이 방 안까지 날아들었다.":"The hill behind the manor was in full bloom. Each time the wind blew, petals flew through the window.",
-"활쏘기 연습을 한다":"Practise archery",
+"활쏘기 연습을 한다":"Practice archery",
 "활쏘기 미니게임 · 체력·명성":"Archery mini-game · Stamina · Fame",
 "꽃잎 흩날리는 언덕에 과녁을 세웠다.":"She set a target on the hill where the petals drifted.",
 "꽃다발을 만들어 아빠에게 준다":"Make a bouquet and give it to her father",
@@ -6512,14 +6551,14 @@ window.RG_EN_DICT = {
 "제자리에 돌려놓는다":"Put it back where it was",
 "피로↓":"Fatigue ↓",
 "아직은 알 때가 아닌 것 같았다. 책은 그 자리에 남았다.":"It did not seem time to know yet. The book stayed where it was.",
-"다친 여행자":"An Injured Traveller",
-"저택 앞길에서 발목을 다친 여행자가 주저앉아 있었다. 다음 마을까지는 한참이었다.":"A traveller sat down in the road before the manor with an injured ankle. The next village was far.",
+"다친 여행자":"An Injured Traveler",
+"저택 앞길에서 발목을 다친 여행자가 주저앉아 있었다. 다음 마을까지는 한참이었다.":"A traveler sat down in the road before the manor with an injured ankle. The next village was far.",
 "부축해 저택에서 쉬게 한다":"Help him up and let him rest at the manor",
 "도덕성·신앙↑ · 피로↑":"Morals · Faith ↑ · Fatigue ↑",
-"여행자는 떠나며 작은 부적을 건넸다. \"은혜는 갚는 법입니다.\"":"As he left the traveller gave her a small charm. \"A kindness must be repaid.\"",
+"여행자는 떠나며 작은 부적을 건넸다. \"은혜는 갚는 법입니다.\"":"As he left the traveler gave her a small charm. \"A kindness must be repaid.\"",
 "물과 빵만 건네고 길을 알려 준다":"Give him water and bread and point the way",
 "도덕성↑":"Morals ↑",
-"여행자는 고맙다며 절뚝이며 길을 떠났다.":"Thanking her, the traveller limped off down the road.",
+"여행자는 고맙다며 절뚝이며 길을 떠났다.":"Thanking her, the traveler limped off down the road.",
 "바쁘다며 지나친다":"Say she is busy and pass by",
 "도덕성↓ · 피로↓":"Morals ↓ · Fatigue ↓",
 "뒤돌아보지 않으려 했지만, 그 모습이 자꾸 떠올랐다.":"She tried not to look back, but his figure kept coming to mind.",
@@ -6620,7 +6659,7 @@ window.RG_EN_DICT = {
 "옆머리 땋기를 조금 다르게 묶어 보았다. 거울 속 그녀가 살짝 웃었다.":"She tied her side braid a little differently. The girl in the mirror smiled faintly.",
 "자세를 바로잡고 걸어 본다":"Straighten her posture and walk",
 "기품·체력↑":"Grace · Stamina ↑",
-"레아처럼 걷는 연습을 했다. 아직은 어색했지만, 어제보다는 나았다.":"She practised walking like Lea. Still awkward, but better than yesterday.",
+"레아처럼 걷는 연습을 했다. 아직은 어색했지만, 어제보다는 나았다.":"She practiced walking like Lea. Still awkward, but better than yesterday.",
 "일기에 지금의 마음을 적는다":"Write her present feelings in her diary",
 "적어 두니 막연하던 기분이 문장이 되었다. 몇 년 뒤 읽으면 웃을지도 모른다.":"Written down, the vague feeling became sentences. In a few years she may laugh at them.",
 "책 사이에 낀 편지":"A Letter Between the Pages",
@@ -6634,7 +6673,7 @@ window.RG_EN_DICT = {
 "상상 속 편지는 해피엔딩이었다. 실제로는 어땠을까.":"The letter in her imagination had a happy ending. How had it really been?",
 "괜히 서러운 날":"A Pointlessly Sorrowful Day",
 "별일도 없는데 눈물이 났다. 아빠의 잔소리 한마디가 유난히 크게 들린 날이었다. 방 문을 닫고 한참 앉아 있었다.":"She cried though nothing had happened. It was a day when one of her father's scoldings sounded unusually loud. She shut her door and sat a long while.",
-"먼저 사과하러 나간다":"Go out and apologise first",
+"먼저 사과하러 나간다":"Go out and apologize first",
 "도덕성·친밀도↑":"Morals · Closeness ↑",
 "아빠도 마침 차를 들고 오던 참이었다. 둘 다 조금 웃었다.":"Her father had just been bringing her tea. They both smiled a little.",
 "산책하며 마음을 가라앉힌다":"Walk until her heart settles",
@@ -6661,7 +6700,7 @@ window.RG_EN_DICT = {
 "\"아직 아빠가 맡아 주세요\"라고 한다":"\"Please keep them a while longer, Dad.\"",
 "아빠는 웃으며 열쇠를 도로 넣었다. \"그래, 천천히 가자꾸나.\"":"Her father smiled and put the keys back. \"Yes, let's take it slowly.\"",
 "봄 정원의 초대":"An Invitation to the Spring Garden",
-"왕궁 정원이 봄꽃으로 가득 찼다는 소식이 왔다. 분수 곁에서는 악단이 연습을 하고, 꽃잎이 물 위에 떠다녔다.":"Word came that the palace garden was full of spring flowers. A band was practising by the fountain and petals drifted on the water.",
+"왕궁 정원이 봄꽃으로 가득 찼다는 소식이 왔다. 분수 곁에서는 악단이 연습을 하고, 꽃잎이 물 위에 떠다녔다.":"Word came that the palace garden was full of spring flowers. A band was practicing by the fountain and petals drifted on the water.",
 "정원을 거닐며 꽃 이름을 외운다":"Walk the garden and learn the flowers' names",
 "감수성·지력↑ · 피로↓":"Sensitivity · Intellect ↑ · Fatigue ↓",
 "꽃 이름 스무 개를 외웠다. 루나에게 자랑할 거리가 생겼다.":"She learned twenty flower names. Now she had something to boast of to Luna.",
@@ -6675,7 +6714,7 @@ window.RG_EN_DICT = {
 "체력·매력↑ · 골드 조금↓":"Stamina · Charm ↑ · Gold slightly ↓",
 "차가운 과일 한 입에 더위가 물러갔다.":"One bite of cold fruit pushed the heat back.",
 "등불 거리를 그림으로 남긴다":"Paint the lantern street",
-"밤의 색을 종이에 옮기는 법을 배운 밤이었다.":"It was the night she learned to put the colour of night onto paper.",
+"밤의 색을 종이에 옮기는 법을 배운 밤이었다.":"It was the night she learned to put the color of night onto paper.",
 "광장에 얼음 백조가 서고, 노점마다 따뜻한 등불이 켜졌다. 겨울 축제가 시작된 것이다.":"An ice swan stood in the square and warm lights burned at every stall. The winter festival had begun.",
 "얼음 백조 앞에서 소원을 빈다":"Make a wish before the ice swan",
 "신앙·감수성↑ · 피로↓":"Faith · Sensitivity ↑ · Fatigue ↓",
@@ -6710,7 +6749,7 @@ window.RG_EN_DICT = {
 "왕국 수확제가 내일이다. 광장에는 무대가 세워지고, 마을 사람들은 마지막 점검에 분주했다.":"The kingdom harvest festival is tomorrow. A stage was going up in the square and the villagers were busy with the last checks.",
 "무대 점검을 돕는다":"Help check the stage",
 "조명 등불의 위치를 손봐 주었다. 내일 무대가 더 빛날 것이다.":"She adjusted the positions of the lantern lights. Tomorrow the stage will shine brighter.",
-"출전 종목을 마지막으로 연습한다":"Practise her event one last time",
+"출전 종목을 마지막으로 연습한다":"Practice her event one last time",
 "손끝의 감각이 살아났다. 남은 건 무대뿐이다.":"The feeling came back to her fingertips. All that is left is the stage.",
 "축제 음식을 미리 맛본다":"Taste the festival food in advance",
 "수확제의 맛은 역시 전날 밤이 제일 설렌다.":"The taste of the harvest festival is most exciting the night before.",
@@ -6756,7 +6795,7 @@ window.RG_EN_DICT = {
 "피로 크게↓ · 신앙↑":"Fatigue down a lot · Faith ↑",
 "종소리와 벌 소리 사이에서 마음이 가라앉았다.":"Between the bell and the bees her heart settled.",
 "마법사 선생의 숙제":"The Magic Teacher's Homework",
-"마법사 선생이 룬 문자가 적힌 카드를 부채처럼 펼쳤다. \"오늘은 이걸 다 외우면 합격이다.\"":"The magic teacher fanned out cards marked with runes. \"Today, memorise all of these and you pass.\"",
+"마법사 선생이 룬 문자가 적힌 카드를 부채처럼 펼쳤다. \"오늘은 이걸 다 외우면 합격이다.\"":"The magic teacher fanned out cards marked with runes. \"Today, memorize all of these and you pass.\"",
 "룬 외우기에 도전한다":"Try the rune memory challenge",
 "카드를 응시하며 순서를 머릿속에 새겼다.":"She fixed her eyes on the cards and pressed the order into her mind.",
 "룬의 뜻부터 질문한다":"Ask what the runes mean first",
@@ -6819,13 +6858,13 @@ window.RG_EN_DICT = {
 "\"현명한 선택입니다. 테이블은 도망가지 않아요.\"":"\"A wise choice. The table won't run away.\"",
 "정보꾼의 쪽지":"The Informant's Note",
 "정보꾼이 쪽지 한 장을 슬쩍 건넸다. 왕궁의 인사 이동과, 누군가 그녀의 이름을 언급했다는 내용이 적혀 있었다.":"The informant slipped her a note. It described changes at the palace and said someone had mentioned her name.",
-"쪽지를 외우고 불태운다":"Memorise the note and burn it",
+"쪽지를 외우고 불태운다":"Memorize the note and burn it",
 "지력·감수성↑ · 정보꾼과 가까워짐":"Intellect · Sensitivity ↑ · closer to the informant",
 "정보는 머릿속에, 증거는 재 속에. 정보꾼이 만족스럽게 끄덕였다.":"The information in her head, the evidence in the ashes. The informant nodded in satisfaction.",
 "정보 값을 후하게 쳐준다":"Pay well for the information",
 "매력↑ · 골드↓ · 정보꾼과 가까워짐":"Charm ↑ · Gold ↓ · closer to the informant",
 "\"아가씨와는 거래할 맛이 나지요.\"":"\"It's worth dealing with the young lady.\"",
-"\"소문은 소문일 뿐\"이라며 웃는다":"Laugh and say \"A rumour is only a rumour\"",
+"\"소문은 소문일 뿐\"이라며 웃는다":"Laugh and say \"A rumor is only a rumor\"",
 "정보꾼이 어깨를 으쓱했다. \"그 여유, 오래 가시길.\"":"The informant shrugged. \"May that ease last you a long time.\"",
 "검은 장갑의 초대":"An Invitation from the Black Gloves",
 "간판 없는 지하 문 앞에서 검은 장갑의 딜러가 기다리고 있었다. \"고액 테이블의 자리가 비었습니다. 아가씨를 모시러 왔습니다.\"":"Before the unmarked underground door the black-gloved dealer was waiting. \"A seat has opened at the high table. I came to escort the young lady.\"",
@@ -6837,12 +6876,12 @@ window.RG_EN_DICT = {
 "정중히 사양하고 집으로 간다":"Politely decline and go home",
 "도덕성·기품↑ · 피로↓":"Morals · Grace ↑ · Fatigue ↓",
 "\"멈출 줄 아는 분이 진짜 승부사지요.\" 딜러가 고개를 숙였다.":"\"One who knows when to stop is the true gambler.\" The dealer bowed.",
-"테이블의 소문":"Rumours at the Table",
+"테이블의 소문":"Rumors at the Table",
 "지하 살롱에서 그녀의 별명이 오르내린다는 소문이 들려왔다. 이긴 판보다, 멈춘 판이 더 유명하다는 이야기였다.":"Word came that her nickname was going around the underground salon. The story was not of the hands she won but of the hand she folded.",
-"소문을 즐기며 한 판 더 한다":"Enjoy the rumour and play one more hand",
+"소문을 즐기며 한 판 더 한다":"Enjoy the rumor and play one more hand",
 "매력↑ · 도박장 평판↑ · 피로↑":"Charm ↑ · gambling-hall reputation ↑ · Fatigue ↑",
 "관중이 모여들었다. 별명은 오늘 밤 더 단단해졌다.":"Onlookers gathered. Her nickname grew firmer tonight.",
-"소문의 출처를 찾아간다":"Go and find where the rumour came from",
+"소문의 출처를 찾아간다":"Go and find where the rumor came from",
 "감수성·지력↑":"Sensitivity · Intellect ↑",
 "출처는 그녀에게 진 귀족이었다. 알고 나니 허무했다.":"The source was a noble who had lost to her. Knowing it felt hollow.",
 "조용히 칩을 환전하고 나온다":"Quietly cash in her chips and leave",
@@ -6872,7 +6911,7 @@ window.RG_EN_DICT = {
 "검술 대련을 받아들인다":"Accept the fencing match",
 "검술 대련 미니게임 · 카일린과 겨룸":"Fencing mini-game · match against Kailyn",
 "목검을 쥐고 마주 섰다. 카일린의 눈이 빛났다.":"She took the wooden sword and faced her. Kailyn's eyes shone.",
-"함께 기초 자세를 연습한다":"Practise the basic stance together",
+"함께 기초 자세를 연습한다":"Practice the basic stance together",
 "근력·체력↑ · 가까워짐":"Strength · Stamina ↑ · closer",
 "\"자세는 나쁘지 않네.\" 카일린의 칭찬은 늘 짧았다.":"\"Your stance isn't bad.\" Kailyn's praise was always short.",
 "다음에 하자며 물러난다":"Back off, saying next time",
@@ -6919,14 +6958,14 @@ window.RG_EN_DICT = {
 "움직이는 과녁과 바람을 읽고 타이밍 맞춰 쏜다. 화살 5발.":"Read the moving target and the wind and shoot at the right moment. Five arrows.",
 "과녁이 좌우로 움직입니다. ":"The target moves left and right. ",
 "쏘기":"Shoot",
-"를 누른 순간 화살이 날아가고, 바람 표시만큼 옆으로 밀립니다. 가운데에 가까울수록 높은 점수예요. 체력이 높으면 과녁이 조금 느려집니다.":"Press it and the arrow flies, pushed sideways by the wind shown. The nearer the centre, the higher the score. Higher stamina slows the target a little.",
+"를 누른 순간 화살이 날아가고, 바람 표시만큼 옆으로 밀립니다. 가운데에 가까울수록 높은 점수예요. 체력이 높으면 과녁이 조금 느려집니다.":"Press it and the arrow flies, pushed sideways by the wind shown. The nearer the center, the higher the score. Higher stamina slows the target a little.",
 "시장 흥정 블랙잭":"Market Haggling Blackjack",
 "상인과 룬 카드 블랙잭 한 판. 베팅금을 걸고, 이기면 할인+회수, 지면 베팅금을 잃고 정가.":"One round of rune-card blackjack with a merchant. Place a bet: win for a discount and your money back, lose for your bet and full price.",
 "베팅금(G)을 걸고 검·잔·동전·지팡이 룬 카드로 ":"Bet gold (G) and use sword, cup, coin and staff rune cards to get ",
 "21에 가깝게":"as close to 21 as you can",
 " 만드세요. 21을 넘으면 버스트 패배, 상인은 17 이상에서 멈춥니다. 히트·스탠드·더블 다운·항복을 고를 수 있고, 처음 두 장이 21인 블랙잭이면 큰 할인이 붙어요. 이기면 할인에 베팅금 회수+상금, 지면 베팅금을 잃고 정가, 비기면 베팅금만 돌려받습니다. 상인 아빠면 할인율 +3% 보너스!":". Going over 21 loses as a bust, and the merchant stands on 17 or more. You can hit, stand, double down or surrender, and a blackjack — 21 on the first two cards — brings a big discount. Win: discount plus your bet back and a prize. Lose: your bet and full price. Draw: your bet back. A merchant father adds a 3% bonus to the discount!",
 "룬 주문 외우기":"Rune Spell Memory",
-"빛나는 룬의 순서를 외워 그대로 누른다. 세 라운드, 점점 길어진다.":"Memorise the order in which the runes glow and press them the same way. Three rounds, each longer.",
+"빛나는 룬의 순서를 외워 그대로 누른다. 세 라운드, 점점 길어진다.":"Memorize the order in which the runes glow and press them the same way. Three rounds, each longer.",
 "룬이 하나씩 빛나는 순서를 잘 보세요. 끝나면 같은 순서로 눌러야 합니다. 틀리면 그 라운드는 거기서 끝나요. 지력이 높으면 빛나는 속도가 조금 느려집니다.":"Watch the order as the runes light one by one. When it ends, press them in the same order. One mistake ends that round. Higher intellect slows the glowing a little.",
 "상대의 공격 방향을 읽고 막아 낸 뒤 반격한다. 여덟 번의 공방.":"Read the direction of your opponent's attack and block it, then counter. Eight exchanges.",
 "상대가 몸을 기울이는 방향을 보고 ":"Watch which way your opponent leans and press ",
@@ -6934,13 +6973,13 @@ window.RG_EN_DICT = {
 "를 누르세요. 막으면 바로 ":". If you block, the ",
 "반격":"Counter",
 " 버튼이 빛납니다. 빨리 반격할수록 점수가 높아요. 근력이 높으면 반응 시간이 길어집니다.":" button lights up. The faster you counter, the higher the score. Higher strength gives you more reaction time.",
-"레시피 순서를 외워 재료를 넣고, 마지막 불 조절까지 맞힌다.":"Memorise the recipe order, add the ingredients and finish by timing the heat.",
+"레시피 순서를 외워 재료를 넣고, 마지막 불 조절까지 맞힌다.":"Memorize the recipe order, add the ingredients and finish by timing the heat.",
 "레시피가 잠깐 보였다가 가려집니다. 재료를 ":"The recipe shows briefly and is hidden. Press the ingredients ",
 "순서대로":"in order",
 " 누르고, 마지막에는 움직이는 불 바늘이 초록 구간에 올 때 멈추세요. 감수성이 높으면 레시피를 더 오래 볼 수 있어요.":", and at the end stop the moving heat needle in the green band. Higher sensitivity shows the recipe longer.",
 "축제·시장·훈련장에서 즐기는 짧은 게임입니다. ":"Short games to enjoy at festivals, the market and the training yard. ",
 "보상은 한 달에 게임마다 한 번":"Each game rewards once a month",
-"만 받을 수 있고, 연습은 언제든 할 수 있어요. 능력치가 높으면 게임이 조금 쉬워집니다.":" only, and you can practise any time. Higher stats make the games a little easier.",
+"만 받을 수 있고, 연습은 언제든 할 수 있어요. 능력치가 높으면 게임이 조금 쉬워집니다.":" only, and you can practice any time. Higher stats make the games a little easier.",
 "최고 ":"Best ",
 "점 · ":" points · ",
 "등급":"rank",
@@ -6953,7 +6992,7 @@ window.RG_EN_DICT = {
 "이번 달 사건으로 이어진 도전입니다.":"A challenge that came from this month's event.",
 "과(와)의 대결입니다. 잘하면 사이가 가까워져요.":" — a match with her. Do well and your bond grows closer.",
 "이번 달 보상을 받을 수 있습니다.":"You can take this month's reward.",
-"이번 달 보상은 이미 받았어요. 연습으로 기록을 노려 보세요.":"You have already taken this month's reward. Practise for a record.",
+"이번 달 보상은 이미 받았어요. 연습으로 기록을 노려 보세요.":"You have already taken this month's reward. Practice for a record.",
 " 시작하기":" — start",
 "오늘은 여기까지 하기로 했다. 다음 기회에 다시 도전하면 된다.":"She decided to stop for today. She can try again next time.",
 "이번 달 상점 가격 -":"Shop prices this month -",
@@ -6975,7 +7014,7 @@ window.RG_EN_DICT = {
 "점 · 누적 ":" points · total ",
 "한 번 더 (연습)":"Once more (practice)",
 "마치기":"Finish",
-"바람을 읽고, 과녁이 가운데 올 때 쏘세요":"Read the wind and shoot when the target is in the centre",
+"바람을 읽고, 과녁이 가운데 올 때 쏘세요":"Read the wind and shoot when the target is in the center",
 "🏹 쏘기":"🏹 Shoot",
 "바람 없음":"No wind",
 "바람 → ":"Wind → ",
@@ -6985,8 +7024,8 @@ window.RG_EN_DICT = {
 "기록 ":"Record ",
 "첫 발을 노려 보세요":"Aim for the first shot",
 "조준":"Aim",
-"🎯 정중앙! 완벽한 한 발!":"🎯 Dead centre! A perfect shot!",
-"훌륭합니다! 중심 가까이 꽂혔어요":"Excellent! Right near the centre",
+"🎯 정중앙! 완벽한 한 발!":"🎯 Dead center! A perfect shot!",
+"훌륭합니다! 중심 가까이 꽂혔어요":"Excellent! Right near the center",
 "좋은 한 발입니다":"A good shot",
 "과녁에 맞혔어요":"Hit the target",
 "겨우 맞혔어요":"Just barely hit",
@@ -7099,17 +7138,17 @@ window.RG_EN_DICT = {
 "라운드 ":"Round ",
 "잘 보세요…":"Watch closely…",
 "순서대로 누르세요":"Press them in order",
-"룬이 빛나는 순서를 외우세요":"Memorise the order the runes glow",
+"룬이 빛나는 순서를 외우세요":"Memorize the order the runes glow",
 " · 룬 ":" · runes: ",
-"개를 외우세요":" to memorise",
+"개를 외우세요":" to memorize",
 "이제 같은 순서로 눌러 보세요 (":"Now press them in the same order (",
 "개)":")",
-"세 라운드를 모두 외워 냈습니다. 주문의 흐름이 손에 익었어요.":"She memorised all three rounds. The flow of the spell is in her hands.",
+"세 라운드를 모두 외워 냈습니다. 주문의 흐름이 손에 익었어요.":"She memorized all three rounds. The flow of the spell is in her hands.",
 "전부 맞혔습니다!":"All correct!",
 "맞혔습니다! 다음 라운드는 더 길어져요":"Correct! The next round is longer",
 " …좋아요, 계속하세요":" …Good, keep going",
 "틀렸습니다… 이 라운드는 여기까지예요":"Wrong… this round ends here",
-"룬의 순서를 끝까지 외우지는 못했지만, 감각은 늘었습니다.":"She did not memorise the order to the end, but the feel of it has grown.",
+"룬의 순서를 끝까지 외우지는 못했지만, 감각은 늘었습니다.":"She did not memorize the order to the end, but the feel of it has grown.",
 "상대가 자세를 잡습니다…":"Your opponent takes a stance…",
 "카일린":"Kailyn",
 "루나":"Luna",
@@ -7151,7 +7190,7 @@ window.RG_EN_DICT = {
 "넣은 재료 ":"ingredients added ",
 "실수 ":" · mistakes ",
 "번째":"th",
-"레시피 순서를 외우세요!":"Memorise the recipe order!",
+"레시피 순서를 외우세요!":"Memorize the recipe order!",
 "재료를 순서대로 눌러 넣으세요":"Press the ingredients in order",
 "좋아요! 다음 재료는 무엇이었죠?":"Good! What was the next ingredient?",
 "앗, 순서가 틀렸어요. 다시 떠올려 보세요 (실수 ":"Oops, wrong order. Think again (mistake ",
@@ -7195,7 +7234,7 @@ window.RG_EN_DICT = {
 "깃발이 펄럭이는 돌바닥. 왕성의 종소리가 발밑까지 울린다.":"Flagstones where banners flutter. The castle bell rings right down to your feet.",
 "왕자":"The Prince",
 "음유시인":"The Minstrel",
-"공연 · 소문 · 왕실 인연":"Performances · Rumours · Royal connections",
+"공연 · 소문 · 왕실 인연":"Performances · Rumors · Royal connections",
 "번화가 · 상점가":"The Busy Quarter · Shops",
 "구운 빵과 향신료 냄새, 값 부르는 소리. 하루가 가장 빨리 흐르는 곳.":"The smell of baked bread and spice, the calls of prices. The place where a day goes fastest.",
 "대장장이":"The Blacksmith",
@@ -7281,12 +7320,12 @@ window.RG_EN_DICT = {
 "성문 수문장":"The Gate Captain",
 "아빠, 수문장 아저씨가 나한테 인사해 줬어!":"Dad, the gate captain greeted me!",
 "수문장이 제 이름을 기억하더라구요. 성문을 지날 때마다 보셨대요.":"The captain remembered my name. He said he saw me every time I passed the gate.",
-"수문장이 창을 세우고 길을 비켜 주었습니다. 성 안의 소문이 그에게 모입니다.":"The captain set his spear upright and stepped aside. The rumours of the castle gather with him.",
+"수문장이 창을 세우고 길을 비켜 주었습니다. 성 안의 소문이 그에게 모입니다.":"The captain set his spear upright and stepped aside. The rumors of the castle gather with him.",
 "\"이름이? 별빛 숲에 혼자 갔다는 아이가 너구나.\"":"\"Your name? You're the child who went into the Starlight Wood alone.\"",
 "\"요즘 성 안에서 네 이야기가 돌아. 좋은 쪽으로도, 나쁜 쪽으로도.\"":"\"Your story is going round the castle these days. For good and for ill.\"",
 "\"오늘은 조용합니다. 다만 밤이 되면 뒷골목이 시끄러워지죠. 아가씨는 거기 가지 마시지요.\"":"\"It's quiet today. Only, the back alley gets loud at night. Don't go there, young lady.\"",
 "이야기 더 듣기":"Hear more stories",
-"성 안 소문 물어보기":"Ask about rumours in the castle",
+"성 안 소문 물어보기":"Ask about rumors in the castle",
 "궁정의 상황을 묻기":"Ask about the state of the court",
 "수문장이 낮은 목소리로 재밌는 이야기를 해줬어요!":"The gate captain told me something funny in a low voice!",
 "수문장이 \"왕자님이 요즘 광장에 자주 나온다더라\" 하고 웃었어요.":"The captain laughed, \"They say the prince comes to the square often these days.\"",
@@ -7314,7 +7353,7 @@ window.RG_EN_DICT = {
 "다음 기회로 미루기":"Put it off to next time",
 "준비가 될 때 하겠다고 하기":"Say she will when she is ready",
 "그래도 용기 낸 것만으로 좋았어요.":"Even so, having the courage was good.",
-"오늘은 연습만 하고 돌아왔어요. 다음엔 꼭 해볼래요.":"Today she only practised and came back. Next time she will surely do it.",
+"오늘은 연습만 하고 돌아왔어요. 다음엔 꼭 해볼래요.":"Today she only practiced and came back. Next time she will surely do it.",
 "준비되지 않은 무대는 오히려 품위를 깎습니다. 옳은 판단이었습니다.":"A stage she is not ready for only dims her dignity. It was the right judgement.",
 "아빠, 저 사람 망토를 이렇게 뒤집어쓰고 있어! 저기 뭐가 있지?":"Dad, that person has his cloak turned inside out like that! What's over there?",
 "저 상인, 좀 수상한데요. 손님이 오자마자 천을 덮었어요.":"That merchant looks suspicious. He covered the cloth the moment a customer came.",
@@ -7324,7 +7363,7 @@ window.RG_EN_DICT = {
 "\"값은 제가 부릅니다. 다만 들어 보고 원치 않으면 바로 돌려 드리지요.\"":"\"I name the price. But look first, and if you don't want it, I'll hand it straight back.\"",
 "아빠! 저기 노래하는 아저씨! 내 이야기도 노래로 만들어 줄까?":"Dad! That man singing over there! Would he make a song of my story too?",
 "음유시인이 방금 제 별자리 이야기를 노래로 불렀어요. 신기하지 않아요?":"The minstrel just sang my constellation story. Isn't that amazing?",
-"음유시인의 노래에는 왕국 소문이 다 들어 있습니다. 값은 이야기 하나면 족합니다.":"The minstrel's songs hold every rumour of the kingdom. The price is one story, and that is enough.",
+"음유시인의 노래에는 왕국 소문이 다 들어 있습니다. 값은 이야기 하나면 족합니다.":"The minstrel's songs hold every rumor of the kingdom. The price is one story, and that is enough.",
 "\"너, 앞으로 여왕이 될 상인데? 내 노래에 넣어 줄까?\"":"\"You look like a future queen. Shall I put you in a song?\"",
 "\"네 이름으로 이미 한 소절을 지어 뒀어. 오늘은 왕자의 광장 이야기가 유행이야.\"":"\"I've already written a phrase under your name. Today the prince-and-the-square story is the fashion.\"",
 "\"명성은 곡조를 타고 퍼집니다. 오늘 이 소절이 열두 걸음 안에 성벽을 넘을 겁니다.\"":"\"Fame travels on a tune. Today this phrase will cross the wall in twelve steps.\"",
@@ -7336,7 +7375,7 @@ window.RG_EN_DICT = {
 "그녀의 이름이 광장에서 성문까지 이어졌습니다. 미루와 명성은 동의어입니다.":"Her name carried from the square to the gate. Rium and fame are synonyms here.",
 "별 이야기 들어주기":"Listen to a story about stars",
 "오늘 있었던 일 들려주기":"Tell him what happened today",
-"궁정 소문을 물어보기":"Ask about rumours of the court",
+"궁정 소문을 물어보기":"Ask about rumors of the court",
 "재밌는 이야기 많이 들었어요!":"She heard a lot of good stories!",
 "이야기를 들려줬더니 다음 곡에 넣겠대요.":"She told him a story and he said he would put it in his next song.",
 "왕자와 왕비의 오래된 이야기를 들었습니다. 여기저기 쓸 데가 있을 겁니다.":"She heard an old story of the prince and the queen. It will be useful somewhere.",
@@ -7345,7 +7384,7 @@ window.RG_EN_DICT = {
 "아이가 떨어진 단추를 주워서 제 손에 쥐여 줬어요. 뭔가 그리고 있더라구요.":"The child picked up a fallen button and put it in my hand. He was drawing something.",
 "구석에서 아이가 벽에 별을 그립니다. 손에는 몽당연필 하나뿐입니다.":"In the corner a child draws stars on the wall. All he has is one stub of a pencil.",
 "\"누, 누나… 이거. 네 별이랑 닮았지.\" 손에 든 건 부러진 초가루였습니다.":"\"B-big sister… this. It looks like your star, doesn't it.\" What he held was broken chalk.",
-"\"이거, 그림인데… 초를 갈아서 그렸어요. 누나 옷이 이 색인 걸 본 적 있어서.\"":"\"This is a picture… I ground up a candle to draw it. I saw once that your clothes are this colour.\"",
+"\"이거, 그림인데… 초를 갈아서 그렸어요. 누나 옷이 이 색인 걸 본 적 있어서.\"":"\"This is a picture… I ground up a candle to draw it. I saw once that your clothes are this color.\"",
 "아이가 줄을 놓치지 않으려는 듯 말합니다. \"도시에 큰 그림 그리는 사람이 되어서 벽에 그리고 싶어요.\"":"The child talks as if afraid to lose the thread. \"I want to be someone who paints big pictures in the city, and paint on walls.\"",
 "칭찬하고 안아주기":"Praise him and hug him",
 "초 몽당이를 받고 칭찬하기":"Take the chalk stub and praise him",
@@ -7428,10 +7467,10 @@ window.RG_EN_DICT = {
 "졌지만 엄청 재밌었어요! 카일린이 칭찬해 줬어요!":"She lost, but it was enormous fun! Kailyn praised her!",
 "두 번 쓰러졌지만 마지막에 한 번 맞혔어요. 카일린이 웃었어요.":"She fell twice but landed one hit at the end. Kailyn smiled.",
 "세 합 만에 끝났습니다. 카일린이 검을 내리며 \"다음엔 다르겠군요\" 하고 말했습니다.":"It ended in three exchanges. Lowering her sword, Kailyn said, \"Next time will be different.\"",
-"연습하는 모습 지켜보기":"Watch her practise",
+"연습하는 모습 지켜보기":"Watch her practice",
 "훈련을 관찰하고 조언 구하기":"Observe the training and ask for advice",
 "카일린이 검을 휘두르는 게 너무 멋졌어요!":"Kailyn swinging her sword was so beautiful!",
-"카일린이 혼자 연습하는 모습을 봤어요. 발 디딤이 정말 예뻐요.":"I saw Kailyn practising alone. Her footwork is really lovely.",
+"카일린이 혼자 연습하는 모습을 봤어요. 발 디딤이 정말 예뻐요.":"I saw Kailyn practicing alone. Her footwork is really lovely.",
 "카일린의 발디딤과 호흡이 기교가 아니라 체력에서 나온다는 걸 알았습니다.":"She learned that Kailyn's footwork and breathing come from stamina, not technique.",
 "아빠, 기사들이 나를 보고 \"훈련할 거냐\"고 물었어!":"Dad, the knights looked at me and asked if I want to train!",
 "근위 기사들이 제 자세를 봐 주고 발 위치를 알려 줬어요. 재밌었어요!":"The royal guards looked at my stance and told me where to put my feet. It was fun!",
@@ -7643,22 +7682,22 @@ window.RG_EN_DICT = {
 "이름 없는 정보꾼":"The Nameless Informant",
 "아빠, 저 사람이 우리 얘기하고 있어. 무서워.":"Dad, that person is talking about us. I'm scared.",
 "골목에서 제 이름이 들렸어요. 돌아보니 아무도 없었지만요.":"I heard my name in the alley. When I turned there was no one.",
-"골목의 말들은 그녀의 이름과 밤일 소문을 함께 쓰고 있습니다.":"The mouths of the alley use her name and the rumours of night work in the same sentence.",
+"골목의 말들은 그녀의 이름과 밤일 소문을 함께 쓰고 있습니다.":"The mouths of the alley use her name and the rumors of night work in the same sentence.",
 "\"시끄러워. 아이가 다 들었잖아.\"":"\"Quiet. The child heard everything.\"",
-"\"아가씨, 소문은 값이 싸요. 오늘은 반값에 팔지요.\"":"\"Young lady, rumours are cheap. Today I'll sell at half price.\"",
+"\"아가씨, 소문은 값이 싸요. 오늘은 반값에 팔지요.\"":"\"Young lady, rumors are cheap. Today I'll sell at half price.\"",
 "\"밤 이야기는 낮에 안 씁니다. 특히 이름이 걸린 밤에는 더.\"":"\"Night talk is not used by day. Especially on a night with a name in it.\"",
 "아빠에게 사실대로 말하기":"Tell her father the truth",
 "들은 말을 그대로 옮기기":"Repeat exactly what she heard",
 "출처를 확인하려 들기":"Try to trace where it came from",
 "아빠가 꼭 안아 줬어요. 덜 무서워졌어요.":"Her father held her tight. It was less frightening.",
 "말하고 나니 마음이 무거웠지만, 숨기는 것보다 나았어요.":"Saying it made her heart heavy, but it was better than hiding it.",
-"이름이 도는 경로를 역으로 추적했습니다. 위험은 줄었지만 완전히 사라지지 않았습니다.":"She traced the path her name was travelling in reverse. The danger shrank but did not vanish.",
+"이름이 도는 경로를 역으로 추적했습니다. 위험은 줄었지만 완전히 사라지지 않았습니다.":"She traced the path her name was traveling in reverse. The danger shrank but did not vanish.",
 "모른 척 돌아가기":"Pretend not to know and go back",
 "무시하고 지나가기":"Ignore it and pass by",
 "골목에서 자리를 피하기":"Step out of the alley",
 "그냥 빨리 걸어왔어요. 무서웠어요.":"I just walked quickly. I was scared.",
 "아무 일 없는 척했어요. 그런데 계속 뒤를 돌아봤어요.":"I pretended nothing happened. But I kept looking back.",
-"소문은 지나갑니다. 다만 밤의 말은 오래 남습니다.":"Rumours pass. But night words stay long.",
+"소문은 지나갑니다. 다만 밤의 말은 오래 남습니다.":"Rumors pass. But night words stay long.",
 "아빠, 저 아저씨가 내 이야기 한다면서 자꾸 웃어!":"Dad, that man keeps laughing while saying he's talking about me!",
 "바텐더가 제 앞에 잔을 놓았어요. 주스인데도 분위기가 이상해요.":"The bartender set a glass before me. It was juice, but the mood was strange.",
 "바텐더는 그녀가 앉자마자 잔을 내려놓았습니다. 이 집의 신뢰는 값이 옵니다.":"The bartender set the glass down the moment she sat. This house's trust has a price.",
@@ -7666,10 +7705,10 @@ window.RG_EN_DICT = {
 "\"여기서는 이름 안 팔고, 누가 다녔는지만 팝니다. 그걸 듣고 싶으세요?\"":"\"Here we don't sell names, only who has been coming. Do you want to hear that?\"",
 "\"궁정 사람들은 여기 자주 오지 않습니다. 오면 대개 무슨 이유가 있지요.\"":"\"Court people don't come here often. When they do there is usually a reason.\"",
 "정보를 듣기":"Hear the information",
-"오늘의 소문을 묻기":"Ask today's rumours",
+"오늘의 소문을 묻기":"Ask today's rumors",
 "단골들의 이야기를 청하기":"Ask for the regulars' stories",
 "어른들이 하는 이야기를 엿들었어요. 무슨 말인지 반은 몰라요.":"I overheard the grown-ups' talk. I don't understand half of it.",
-"바텐더가 오늘의 소문을 골라서 들려줬어요. 실례는 아니었어요.":"The bartender picked today's rumours to tell me. It wasn't rude.",
+"바텐더가 오늘의 소문을 골라서 들려줬어요. 실례는 아니었어요.":"The bartender picked today's rumors to tell me. It wasn't rude.",
 "귀족가의 채무와 궁정의 취향, 그리고 위험한 이름 하나를 싼값에 샀습니다.":"She bought a noble house's debts, the court's tastes and one dangerous name, cheaply.",
 "그냥 앉아 있기":"Just sit there",
 "잔만 만지고 일어나기":"Only touch the glass and get up",
@@ -7735,7 +7774,7 @@ window.RG_EN_DICT = {
 "다른 마을":"another village",
 "로 갈 수 있습니다. 마을을 옮겨도 외출 횟수는 그대로이고, 한 달에 한 번만 삯을 받습니다.":". Moving villages does not change your outings, and the fare is charged once a month.",
 "👑 별빛 왕도":"👑 Starlight Capital",
-"⛵ 푸른 항구":"⛵ Blue Harbour",
+"⛵ 푸른 항구":"⛵ Blue Harbor",
 "♨️ 안개 온천":"♨️ Misty Hot Spring",
 "🐪 황금 사막":"🐪 Golden Desert",
 "🛩️ 하늘 마을":"🛩️ Sky Village",
@@ -7884,7 +7923,7 @@ window.RG_EN_DICT = {
 "브람이 쇠를 두드립니다. \"동굴 마물이 광석 운반을 막고 있어. 동굴을 돌파하면 좋은 쇠로 보답하지.\"":"Bram strikes iron. \"Cave monsters are blocking the ore carts. Break through the cave and I'll repay you in good steel.\"",
 "수정 동굴 돌파":"Break through the Crystal Cave",
 "사막 유적의 보물":"Treasure of the Desert Ruins",
-"상인이 속삭입니다. \"사막 유적에 보물이 있다는 소문이… 돌파해 오면 비싸게 사 드리죠.\"":"The merchant whispers. \"There is a rumour of treasure in the desert ruins… break through and I'll buy it dear.\"",
+"상인이 속삭입니다. \"사막 유적에 보물이 있다는 소문이… 돌파해 오면 비싸게 사 드리죠.\"":"The merchant whispers. \"There is a rumor of treasure in the desert ruins… break through and I'll buy it dear.\"",
 "사막 유적 돌파":"Break through the Desert Ruins",
 "순례자의 길":"The Pilgrim's Road",
 "사제가 부탁합니다. \"옛 신전의 순례길을 열어 주십시오. 신전을 돌파하면 축복을 드리겠습니다.\"":"The priest asks, \"Open the old temple's pilgrim road. Break through the temple and I will give you a blessing.\"",
@@ -7904,7 +7943,7 @@ window.RG_EN_DICT = {
 "왕자와 축제":"A Festival with the Prince",
 "왕자가 말합니다. \"다음 축제에서 좋은 모습을 보여 주게. 궁에서도 자네 이야기가 돌고 있네.\"":"The prince says, \"Show well at the next festival. Your story is going round the court too.\"",
 "축제 미니게임 참가":"Enter a festival mini-game",
-"밤의 소문 수집":"Collecting Night Rumours",
+"밤의 소문 수집":"Collecting Night Rumors",
 "정보꾼이 웃습니다. \"별보기 세 번이면 밤하늘의 비밀을 하나 알려 드리죠.\"":"The informant smiles. \"Three nights of stargazing and I'll tell you one secret of the night sky.\"",
 "밤 마을 별보기 3회":"Three nights of stargazing",
 "📜 의뢰 수락: ":"📜 Request accepted: ",
@@ -7955,9 +7994,9 @@ window.RG_EN_DICT = {
 "뒷골목 지하에서 카드 섞는 소리가 난대요. 간판은 없는데, 등불 옆 지하 문이 사설 도박장이라더라구요. 블랙잭이랑 포커, 바카라를 한대요.":"You can hear cards being shuffled under the back alley. There is no sign, but the underground door by the lantern is a private gambling hall, they say. Blackjack, poker and baccarat.",
 "보스 돌파 축하 행사가 광장에서 열릴 거래요!":"A boss breakthrough celebration will be held in the square!",
 "전리품은 상인 친밀도가 높을수록 비싸게 쳐 준대요.":"The closer you are to a merchant, the better the price for spoils.",
-"광장 공연":"Square performance",
+"광장 공연":"Square show",
 "노래와 춤으로 골드·마을 명성":"Song and dance for gold and village fame",
-"소문 듣기":"Hear rumours",
+"소문 듣기":"Hear rumors",
 "시장·축제·의뢰 정보 + 감수성":"Market, festival and request news + sensitivity",
 "베팅금을 걸고 상인과 룬 카드 대결 · 이기면 할인":"Bet gold and face the merchant over rune cards · win for a discount",
 "전리품 팔기":"Sell spoils",
@@ -7982,8 +8021,8 @@ window.RG_EN_DICT = {
 "수업료 20G가 부족합니다":"Not enough for the 20G lesson fee",
 "🔮 마법 수업 완료 · 지력 +3 · 감수성 +1 · -20G":"🔮 Magic lesson done · Intellect +3 · Sensitivity +1 · -20G",
 "⚔️ 무술 훈련 완료 · 근력 +3 · 체력 +1":"⚔️ Martial training done · Strength +3 · Stamina +1",
-"🎤 광장 공연 완료 · +":"🎤 Square performance done · +",
-"👂 소문: ":"👂 Rumour: ",
+"🎤 광장 공연 완료 · +":"🎤 Square show finished · +",
+"👂 소문: ":"👂 Rumor: ",
 " · 감수성 +2":" · Sensitivity +2",
 "🌌 별보기 완료 · 감수성 +3 · 피로 -8":"🌌 Stargazing done · Sensitivity +3 · Fatigue -8",
 " · ✨ 비밀 이벤트! 떨어진 별조각을 주웠습니다 +120G · 감수성 +2":" · ✨ Secret event! She picked up a fallen star shard +120G · Sensitivity +2",
@@ -8034,7 +8073,7 @@ window.RG_EN_DICT = {
 "정보꾼 실라스":"Silas the Informant",
 "“여기선 표정이 곧 패다. …네 얼굴, 아직 읽힌다.”":"\"Here a face is a hand. …Yours still reads easily.\"",
 "선원 선실 승부장":"The Sailors' Cabin Table",
-"푸른 항구 · 선술집 뒷문 너머":"Blue Harbour · beyond the tavern's back door",
+"푸른 항구 · 선술집 뒷문 너머":"Blue Harbor · beyond the tavern's back door",
 "삐걱이는 선실, 등유 램프, 파도 소리. 선원들이 주사위와 카드를 펼친다.":"A creaking cabin, an oil lamp, the sound of waves. Sailors spread out dice and cards.",
 "선실의 주인 · 선술집 바텐더":"Master of the cabin · tavern bartender",
 "육지에선 못 하는 판이야. 여긴 배 위라서, 이긴 놈이 돛을 잡지.":"A game you can't play on land. Here on the ship, the winner takes the tiller.",
@@ -8053,7 +8092,7 @@ window.RG_EN_DICT = {
 "황금 사막 · 천막 시장 안쪽":"Golden Desert · inside the tent market",
 "붉은 벨벳 쿠션, 놋 촛대, 융단 위에 놓인 주사위.":"Red velvet cushions, brass candlesticks, dice on a carpet.",
 "천막의 여주인 · 향신료 상인":"Mistress of the tent · spice merchant",
-"사막에서는 물보다 소문이 비싸지. 여기 앉으면 둘 다 걸게 되는 거야.":"In the desert rumour costs more than water. Sit here and you wager both.",
+"사막에서는 물보다 소문이 비싸지. 여기 앉으면 둘 다 걸게 되는 거야.":"In the desert rumor costs more than water. Sit here and you wager both.",
 "{tier}, 오늘은 어느 쪽에 걸겠어? 태양인가, 그림자인가.":"{tier}, which side will you take today? The sun, or the shadow.",
 "라시드":"Rashid",
 "“주사위는 정직해. 굴리는 손이 문제지.”":"\"Dice are honest. It's the throwing hand that's the problem.\"",
@@ -8126,7 +8165,7 @@ window.RG_EN_DICT = {
 "여기선 목소리를 낮추지요. 별이 듣고 있으니까.":"Here we lower our voices. The stars are listening.",
 "낯선 손님":"A Stranger",
 "단골":"A Regular",
-"테이블의 귀빈":"The table's guest of honour",
+"테이블의 귀빈":"The table's guest of honor",
 "하이카드":"High card",
 "원페어":"One pair",
 "투페어":"Two pair",
@@ -8164,7 +8203,7 @@ window.RG_EN_DICT = {
 "」까지 평판 ":"” at reputation ",
 " 남음 · ":" left · ",
 "최고 단계에 올랐습니다 · ":"Reached the highest stage · ",
-"단골(15)부터 항복 반환 55%, 카드꾼(30)부터 고액 테이블 해금, 귀빈(60)부터 항복 반환 60%, 전설의 승부사(110)부터 블랙잭 배당 2:1":"From regular (15) surrender returns 55%, from card sharp (30) the high table opens, from guest of honour (60) surrender returns 60%, from legendary gambler (110) blackjack pays 2:1",
+"단골(15)부터 항복 반환 55%, 카드꾼(30)부터 고액 테이블 해금, 귀빈(60)부터 항복 반환 60%, 전설의 승부사(110)부터 블랙잭 배당 2:1":"From regular (15) surrender returns 55%, from card sharp (30) the high table opens, from guest of honor (60) surrender returns 60%, from legendary gambler (110) blackjack pays 2:1",
 "🪙 칩 교환소":"🪙 Chip counter",
 "게임 돈 ":"Game gold ",
 "1G = 칩 1개":"1G = 1 chip",
@@ -8372,7 +8411,7 @@ window.RG_EN_DICT = {
 "플레이어":"Player",
 "이기면 베팅 칩만큼 이익":"Win for a profit equal to your bet",
 "뱅커":"Banker",
-"수수료 5% · 대신 조금 유리":"5% commission · slightly favourable otherwise",
+"수수료 5% · 대신 조금 유리":"5% commission · slightly favorable otherwise",
 "타이":"Tie",
 "무승부 맞추면 고배당":"High payout if you call a tie",
 "“플레이어와 뱅커, 9에 가까운 쪽이 이깁니다. 합이 10을 넘으면 10을 빼고 셉니다.”":"\"Player and banker: nearer 9 wins. If the total passes 10, subtract 10 and count.\"",
@@ -8460,7 +8499,7 @@ window.RG_EN_DICT = {
 "\">📜 의뢰 받기: ":"\">📜 Take the request: ",
 "🎒 전리품 팔기 (":"🎒 Sell spoils (",
 "에게 말 걸기 (호감 ":"Speak to  (affection ",
-"\">⚔️ 무사수행 대결 약속":"\">⚔️ Promise an adventure duel]",
+"\">⚔️ 무사수행 대결 약속":"\">⚔️ Promise an adventure duel",
 "🎣 낚시하기":"🎣 Go fishing",
 "🎒 수확물·물고기":"🎒 Harvest and fish",
 "🌱 텃밭·꽃밭 가꾸기":"🌱 Tend the garden and flowerbed",
@@ -8533,7 +8572,7 @@ window.RG_EN_DICT = {
 "옷장을 살펴본다":"Look through the wardrobe",
 "재단대에서 옷을 고른다":"Choose cloth at the cutting table",
 "천 보관장을 연다":"Open the fabric cabinet",
-"비단 · 모직 · 별자수 천이 색별로 가지런하다.":"Silk, wool and star-embroidered cloth lie neat by colour.",
+"비단 · 모직 · 별자수 천이 색별로 가지런하다.":"Silk, wool and star-embroidered cloth lie neat by color.",
 "장식 리본함을 본다":"Look at the ribbon box",
 "리본과 단추가 작은 칸마다 나뉘어 있다.":"Ribbons and buttons are sorted into little compartments.",
 "촛불을 밝힌다":"Light the candle",
@@ -8583,7 +8622,7 @@ window.RG_EN_DICT = {
 "소금 통을 살핀다":"Examine the salt jar",
 "뚜껑을 열자 짠 냄새가 확 올라온다.":"Opening the lid, a sharp salty smell rises.",
 "향신료 단지를 본다":"Look at the spice jars",
-"단지마다 다른 색 뚜껑이 덮여 있다.":"Each jar has a different coloured lid.",
+"단지마다 다른 색 뚜껑이 덮여 있다.":"Each jar has a different colored lid.",
 "노점 천을 살핀다":"Examine the stall cloth",
 "줄무늬 천이 바람에 조금씩 흔들린다.":"The striped cloth sways a little in the wind.",
 "과일 통을 살핀다":"Examine the fruit crate",
@@ -8707,7 +8746,7 @@ window.RG_EN_DICT = {
 "통을 살핀다":"Examine the barrel",
 "뚜껑을 열자 바다 냄새가 난다.":"Opening the lid brings the smell of the sea.",
 "상자를 살핀다":"Examine the box",
-"항구에서 온 짐이 들어 있다.":"Yard goods from the harbour are inside.",
+"항구에서 온 짐이 들어 있다.":"Yard goods from the harbor are inside.",
 "등불을 밝힌다":"Light the lamp",
 "따뜻한 빛이 김이랑 섞인다.":"Warm light mixes with the steam.",
 "방석에 앉는다":"Sit on the cushion",
@@ -8826,7 +8865,7 @@ window.RG_EN_DICT = {
 "가을":"Autumn",
 "기본 드레스":"Basic dress",
 "기사 갑주":"Knight's armour",
-"여행 망토":"Travelling cloak",
+"여행 망토":"Traveling cloak",
 "휴양지 원피스":"Resort dress",
 "정장":"Formal wear",
 "학당 교복":"Academy uniform",
@@ -8856,10 +8895,10 @@ window.RG_EN_DICT = {
 "“옷은 사람을 바꾸지 않아. 다만 숨겨 둔 것을 꺼내 줄 뿐이지.”":"\"Clothes don't change a person. They only bring out what was hidden.\"",
 "옷을 맞춘다":"Have a dress made",
 "“허리는 이만큼, 어깨는 이만큼. …좋아, 이건 네 몸이 아니라 네 걸음에 맞춘 거야.”":"\"Waist this much, shoulders this much. …Good. This is fitted not to your body but to your walk.\"",
-"색을 상담한다":"Consult her on colour",
+"색을 상담한다":"Consult her on color",
 "“자주색은 기품, 연분홍은 사교, 먹색은 결심. 무대에 따라 골라.”":"\"Purple is grace, pale pink is society, ink black is resolve. Choose by the stage.\"",
 "요즘 유행을 묻는다":"Ask about the current fashion",
-"“요즘 귀족가에서는 별자수 자락이 유행이야. 다음 계절엔 네 옷에도 넣어 줄까.”":"\"These days the noble houses favour star-embroidered hems. Shall I add them to your clothes next season?\"",
+"“요즘 귀족가에서는 별자수 자락이 유행이야. 다음 계절엔 네 옷에도 넣어 줄까.”":"\"These days the noble houses favor star-embroidered hems. Shall I add them to your clothes next season?\"",
 "“성의 기록에 그대 이름이 자주 오릅니다. 좋은 뜻으로요.”":"\"Your name comes up often in the castle records. In a good way.\"",
 "“환수를 데리고 알현실에 오시다니. 왕자님은 좋아하시겠지만, 서기는 곤란해하겠군요.”":"\"Bringing a familiar to the audience chamber. The prince would like it; the clerk would not.\"",
 "“어린 손님이 알현실 복도를 이렇게 당당히 걷다니. 저도 허리를 펴야겠습니다.”":"\"A young guest walking the audience corridor so confidently. I should straighten my back too.\"",
@@ -8886,7 +8925,7 @@ window.RG_EN_DICT = {
 "레아와의 이야기는 무대 이후로 이어집니다":"Talks with Lea continue after the stage",
 "“밥은 먹고 다니나? …훈련만 하는 얼굴이다. 내가 이 한 갈래, 나눠 주지.”":"\"Are you eating properly? …You look like nothing but training. Here, I'll share this one loaf.\"",
 "“손이 얼어 칼자루가 아플 거야. 손목을 감아 둬. 그게 실력이다.”":"\"Your hands will be cold and the hilt will hurt. Wrap your wrists. That's skill too.\"",
-"“동굴에서 큰 것을 잡았더군. …소문은 빠르다. 다음엔 같이 가라.”":"\"I hear you caught something big in the cave. …Rumours travel fast. Next time go with someone.\"",
+"“동굴에서 큰 것을 잡았더군. …소문은 빠르다. 다음엔 같이 가라.”":"\"I hear you caught something big in the cave. …Rumors travel fast. Next time go with someone.\"",
 "“그 녀석, 전투 중에 네 뒤를 지켰겠지. 좋은 동료야. …내 말은, 진짜 전투에서는 말이다.”":"\"That one guarded your back in the fight, didn't it. A good companion. …I mean in a real fight.\"",
 "“말은 짧게. 대신 훈련은 길게.”":"\"Words short. Training long.\"",
 "훈련 비법을 묻는다":"Ask for a training secret",
@@ -8905,7 +8944,7 @@ window.RG_EN_DICT = {
 "“암기보다 연결이야. 별자리와 축제와 사람을 연결하면 마법보다 오래 남아.”":"\"Connecting matters more than memorising. Link constellations, festivals and people and it lasts longer than magic.\"",
 "별자리 운세를 묻는다":"Ask about her constellation fortune",
 "“네 별은 이번 달 회합 자리에 있어. 움직이면 커지고, 가만히 있으면 식어.”":"\"Your star sits in the meeting place this month. Move and it grows; stay still and it cools.",
-"이번 달은 알현·외출이 유리합니다":"This month favours audiences and outings.\"",
+"이번 달은 알현·외출이 유리합니다":"This month favors audiences and outings.",
 "그동안의 도움에 감사한다":"Thank her for the help so far",
 "“…그런 말은 수첩에 적어 둘게. 지우지 않을 자신 있어.”":"\"…I'll put that in my notebook. I'm sure I won't erase it.\"",
 "“어린 영혼이 계단을 오르는 소리가 들리는 듯하군요. 신전은 늘 열려 있습니다.”":"\"I seem to hear a young soul climbing the steps. The temple is always open.\"",
@@ -8941,7 +8980,7 @@ window.RG_EN_DICT = {
 "장비를 점검받는다":"Have gear checked",
 "“…봐라, 이 자국. 아껴 썼구나. 오늘은 무료로 다듬어 주지.”":"\"…Look at this mark. You've used it carefully. I'll true it for free today.\"",
 "무기 이야기를 듣는다":"Hear about weapons",
-"“젊었을 때 왕실 무구를 손봤지. 그때 만든 검 하나가 아직 어딘가 돌아다닌다더라.”":"\"I tended the royal arms when I was young. One sword I made then is still travelling somewhere, they say.\"",
+"“젊었을 때 왕실 무구를 손봤지. 그때 만든 검 하나가 아직 어딘가 돌아다닌다더라.”":"\"I tended the royal arms when I was young. One sword I made then is still traveling somewhere, they say.\"",
 "“어린 손님은 처음이군. 첫 손님은 값을 반으로 깎아 주지… 농담이야, 반은 손해라.”":"\"A young customer, first time. A first customer gets half off… a joke. Half off is a loss.\"",
 "“수확제 철에는 씨앗값이 오르지. 사 두면 이득일걸?”":"\"At harvest time seed prices rise. Buying now would pay, you know?\"",
 "“자네가 오면 나도 값을 못 속이겠어. …진짜로 이득은 여기서 봤네.”":"\"When you come I can't inflate prices. …My real profit came from you.\"",
@@ -8950,7 +8989,7 @@ window.RG_EN_DICT = {
 "물가 정보를 묻는다":"Ask about prices",
 "“가죽은 내릴 거고, 씨앗은 오를 거야. 필요한 건 지금이야.”":"\"Leather will fall, seed will rise. What you need, buy now.\"",
 "이번 달 물가 정보를 갱신했습니다":"This month's price information is updated",
-"수상한 소문을 묻는다":"Ask about suspicious rumours",
+"수상한 소문을 묻는다":"Ask about suspicious rumors",
 "“밤 마을 뒷골목 문이 열린다더군. 주머니가 두둑할 때만 말이지.”":"\"They say the back-alley door of the night village opens. Only when your purse is heavy.\"",
 "값을 깎아 달라 조른다":"Beg for a discount",
 "“하아… 자네 앞에서는 장사꾼 체면이 서질 않아. 5%만!”":"\"Haah… In front of you a merchant has no face left. Five percent only!\"",
@@ -8985,7 +9024,7 @@ window.RG_EN_DICT = {
 "“이번엔 『별의 발자국』을 권해요. 길을 잃은 사람이 별을 읽는 이야기죠.”":"\"This time I recommend 『Footprints of Stars』. It's the story of someone lost reading the stars.\"",
 "공부 요령을 묻는다":"Ask for study tips",
 "“한 시간에 한 권보다, 한 권을 세 번 읽는 게 좋아요. 세 번째에야 내 것이 돼요.”":"\"Better to read one book three times than one book an hour. By the third it becomes yours.",
-"지력 수업은 반복이 유리합니다":"Intellect lessons favour repetition.\"",
+"지력 수업은 반복이 유리합니다":"Intellect lessons favor repetition.",
 "함께 조용히 읽는다":"Read quietly together",
 "“…이런 시간도 도서관의 일부네요.”":"\"…This kind of time is part of the library too.\"",
 "“어린 것치고 눈이 살아 있군. 오늘은 목검부터 쥐어 봐라.”":"\"You've got living eyes for a small one. Take up a wooden sword today.\"",
@@ -9001,15 +9040,15 @@ window.RG_EN_DICT = {
 "“병사들이 요즘 별자리 이야기를 한다. …그걸 두려움이 아니라 희망으로 바꾸는 게 내 일이지.”":"\"The soldiers talk of constellations these days. …Turning that from fear into hope is my job.\"",
 "“어린 손님에게는 주스지. 대신 나쁜 소식은 무료로 들려주지.”":"\"For a young customer it's juice. But bad news isn't free.\"",
 "“그 동물, 내 술잔 냄새를 기억하네. 손님보다 인사성이 좋아.”":"\"That animal remembers my glass. Better manners than some guests.\"",
-"“여름밤은 손님이 많아. 소문도 많고, 계산은 더러워지지.”":"\"Summer nights bring many guests. Many rumours too, and the accounts get dirtier.\"",
+"“여름밤은 손님이 많아. 소문도 많고, 계산은 더러워지지.”":"\"Summer nights bring many guests. Many rumors too, and the accounts get dirtier.\"",
 "“당신이 오면 조용한 자리를 비워 둬. 그건 내 방식의 신뢰야.”":"\"When you come I keep a quiet seat empty. That's my kind of trust.\"",
-"“왕국의 소문은 잔보다 빨리 돌아.”":"\"Kingdom rumours travel faster than a glass.\"",
-"왕국 소문을 묻는다":"Ask about kingdom rumours",
+"“왕국의 소문은 잔보다 빨리 돌아.”":"\"Kingdom rumors travel faster than a glass.\"",
+"왕국 소문을 묻는다":"Ask about kingdom rumors",
 "“북쪽 변경의 세리가 최근 움직인다더군. 좋은 뜻은 아닐 거야.”":"\"They say the north frontier's magistrate is moving. Not for any good reason.\"",
 "따뜻한 음료를 청한다":"Ask for a warm drink",
 "“여기, 오늘의 잔. 값은 이야기로 받지.”":"\"Here, today's glass. I'll take the price in a story.\"",
 "팁을 남긴다":"Leave a tip",
-"“이 정도면 다음 소문은 먼저 알려주지.”":"\"For this, I'll bring the next rumour to you first.\"",
+"“이 정도면 다음 소문은 먼저 알려주지.”":"\"For this, I'll bring the next rumor to you first.\"",
 "“어린 아이가 이런 골목에. …뭐, 나쁜 사람은 아니야. 아직은.”":"\"A little child in an alley like this. …Well, you're not bad people. Not yet.\"",
 "“동굴 지도를 세 번이나 들고 나왔다지. 내 정보보다 정확하군. 자존심 상해.”":"\"You carried the cave map out three times, they say. More accurate than my information. My pride hurts.\"",
 "“그 환수, 숨은 문 냄새를 맡는다고? …나보다 나은데.”":"\"That familiar can smell hidden doors? …Better than me.\"",
@@ -9027,7 +9066,7 @@ window.RG_EN_DICT = {
 "행상인":"A Pedlar",
 "“그 동료, 이 근처에서 냄새를 맡더니 보물을 찾아냈어. 거래는 다음에 하지, 지금은 봐주는 중이야.”":"\"That companion sniffed around here and found treasure. We'll trade next time; for now I'm being lenient.\"",
 "“사슴 뿔을 가져왔다는 소문을 들었어. 그런 손님은 값을 잘 안 따져서 좋아.”":"\"I heard you brought back a stag's antler. Customers like that don't haggle, which suits me.\"",
-"“자네 같은 여행자를 보면 나도 한 번쯤은 지도 없이 가 보고 싶어져.”":"\"Seeing a traveller like you makes me want to go once without a map.\"",
+"“자네 같은 여행자를 보면 나도 한 번쯤은 지도 없이 가 보고 싶어져.”":"\"Seeing a traveler like you makes me want to go once without a map.\"",
 "“길 위에서 만난 인연은 값이 없지. 팔 순 없지만.”":"\"Meeting on the road is beyond price. Not that I can sell it.\"",
 "물건을 구경한다":"Look over the goods",
 "“좋은 물건이 있어. 다만 이번 지갑보다는 다음 지갑이 더 잘 맞겠군.”":"\"I have good things. Though next month's purse will suit them better than this one.\"",
@@ -9050,7 +9089,7 @@ window.RG_EN_DICT = {
 "“뜨거운 차와 뜨거운 마음은 함께 두면 다칠 것이네.”":"\"Hot tea and a hot heart kept together will hurt you.\"",
 "리아":"Ria",
 "“우리 또 만났네. 길 위에서 세 번째 만남이면, 이제 친구라고 불러도 되지?”":"\"We meet again. Three meetings on the road and I may call you friend.\"",
-"“너희 둘 보면 한 쌍의 여행자 같아. 지도 없이도 길을 잃지 않을 것 같아.”":"\"Seeing the two of you, you look like a pair of travellers. You seem unable to lose the way even without a map.\"",
+"“너희 둘 보면 한 쌍의 여행자 같아. 지도 없이도 길을 잃지 않을 것 같아.”":"\"Seeing the two of you, you look like a pair of travelers. You seem unable to lose the way even without a map.\"",
 "“여름 강변길은 시원하지만, 모래가 발목을 잡아. 발목을 조심해.”":"\"The summer riverside road is cool but the sand catches your ankles. Watch your ankles.\"",
 "“멀리 가는 내내, 난 가끔 뒤를 돌아봐. 집이 아직 있는지 확인하느라.”":"\"All the way far from home, I sometimes look back. To check that home is still there.\"",
 "길을 묻는다":"Ask the way",
@@ -9065,7 +9104,7 @@ window.RG_EN_DICT = {
 "“설산은 발자국이 빨리 지워져. 길을 잃으면 바람을 등지고 서.”":"\"Footprints on the snowfield vanish fast. If you're lost, stand with your back to the wind.\"",
 "“기사는 이기는 사람이 아니라 돌아오는 사람입니다.”":"\"A knight is not one who wins but one who comes back.\"",
 "의뢰를 받는다":"Take the request",
-"“동굴 안쪽 큰뿔을 가져와 주게. 부탁은 하나뿐이네.”":"\"Bring me the great antlers from inside the cave. One favour, that's all.\"",
+"“동굴 안쪽 큰뿔을 가져와 주게. 부탁은 하나뿐이네.”":"\"Bring me the great antlers from inside the cave. One favor, that's all.\"",
 "“적의 강공격 전조를 보면 방어로 받아내게. 받아내고 나면 반격의 기회가 온다.”":"\"See the tell of a heavy attack and block it. Once you block, the chance to counter comes.",
 "방어는 전조를 흘리고 반격합니다":"Blocking lets the tell pass and opens a counter.\"",
 "치안에 감사한다":"Thank him for the peace",
@@ -9079,12 +9118,12 @@ window.RG_EN_DICT = {
 "“별빛이 그대의 다음 걸음을 지켜 주기를.”":"\"May the starlight watch your next step.\"",
 "동굴 이야기를 나눈다":"Talk about the cave",
 "“이곳의 비석은 잊힌 이름을 새긴 것이지요. 잊지 않는 것이 가장 오래된 기도입니다.”":"\"The monuments here carry forgotten names. Not forgetting is the oldest prayer.\"",
-"여행자":"A Traveller",
+"여행자":"A Traveler",
 "“이 근처에서 길을 잃었나 보군요.”":"\"You seem to have lost your way around here.\"",
 "헤어진다":"Part",
 "“조심히 가세요.”":"\"Travel safely.\"",
 "함께: ":"Together: ",
-"📰 요즘 소문 · ":"📰 Rumours lately · ",
+"📰 요즘 소문 · ":"📰 Rumors lately · ",
 "👗 내 딸의 지금 모습":"👗 My daughter as she is now",
 "인사하고 헤어진다":"Bow and part",
 "💗 친밀도 +":"💗 Closeness +",
@@ -9195,7 +9234,7 @@ window.RG_EN_DICT = {
 "“호오, 코가 상인 같소. 이건 값을 깎아 드리지. 대신 다른 마을 값 좀 알려 주시오.”":"\"Oh ho, a merchant's nose. I'll take the price down for that. In return, tell me some prices from other villages.\"",
 "⚖️ 저울의 눈금을 살핀다":"⚖️ Examine the scale's markings",
 "“눈금은 거짓말을 안 하오. 다만 손이 눈금을 속이지.” 손잡이를 고쳐 잡아 주었다.":"\"The markings don't lie. Only the hand cheats the markings.\" He adjusted her grip on the handle.",
-"“길 위에서는 향이 먼저 사람을 알아보오. 네 냄새는 아직 여행자 냄새요. 나쁜 뜻이 아니오.”":"\"On the road, scent knows a person first. Yours is still a traveller's smell. No offence meant.\"",
+"“길 위에서는 향이 먼저 사람을 알아보오. 네 냄새는 아직 여행자 냄새요. 나쁜 뜻이 아니오.”":"\"On the road, scent knows a person first. Yours is still a traveler's smell. No offense meant.\"",
 "모래가 덮은 이름":"The Name the Sand Covered",
 "“이 신전은 여름에 모래를 삼키고, 겨울에 다시 토해 낸다. 그래서 매년 조금씩 다른 얼굴이지.”":"\"This temple swallows sand in summer and spits it back in winter. That's why it has a slightly different face each year.\"",
 "기둥 아래, 반쯤 드러난 글자가 햇빛에 번들거린다. “읽지 마라. 먼저 발로 훑어라. 돌이 말을 걸어 온다.”":"Beneath the pillar, half-exposed letters glisten in the sun. \"Don't read them. Sweep with your feet first. The stone speaks first.\"",
@@ -9248,7 +9287,7 @@ window.RG_EN_DICT = {
 "☁️ 손을 잡아 준다":"☁️ Take her hand",
 "에델이 잠깐 놀랐다가 손을 맞잡았다. “난간이 낮아서 그런 거지. …고마워.”":"Edel was startled for a moment, then took her hand. \"It's because the railing is low. …Thank you.\"",
 "🔭 아래 마을을 하나씩 짚는다":"🔭 Point out each village below",
-"“별빛 왕도, 항구, 온천, 사막. 그리고 저 위가 우리 집.” 손끝이 마지막에 하늘을 가리켰다.":"\"Starlight Capital, the harbour, the hot spring, the desert. And up there is our home.\" Her fingertip pointed last at the sky.",
+"“별빛 왕도, 항구, 온천, 사막. 그리고 저 위가 우리 집.” 손끝이 마지막에 하늘을 가리켰다.":"\"Starlight Capital, the harbor, the hot spring, the desert. And up there is our home.\" Her fingertip pointed last at the sky.",
 "“구름은 만지면 물이 돼. 그게 제일 신기해. 네 손도 그런 것 같아.”":"\"Clouds turn to water when you touch them. That's the strangest part. Your hands seem like that too.\"",
 "오늘의 별자리":"Today's Constellation",
 "“별을 보는 사람은 별이 아니라 자기 그림자를 봐요. 그래도 괜찮아요. 그림자도 별빛이니까.”":"\"Those who watch the stars see not the stars but their own shadow. That's all right. The shadow is starlight too.\"",
@@ -9385,7 +9424,7 @@ window.RG_EN_DICT = {
 "봉인된 왕좌 옆에 세워져 있던 검. 무게만큼 신뢰가 간다.":"The sword that stood beside the sealed throne. Its weight carries trust.",
 "새벽의 성검":"The Sword of Dawn",
 "동트기 직전의 빛을 담았다는 전설의 검. 유물급.":"A legendary blade said to hold the light just before sunrise. Relic grade.",
-"가죽 여행 조끼":"Leather Travelling Vest",
+"가죽 여행 조끼":"Leather Traveling Vest",
 "바느질이 거친 가죽 조끼. 그래도 없느니 낫다.":"A vest with rough stitching. Still better than nothing.",
 "은빛 사슬 갑옷":"Silver Chain Armour",
 "가는 사슬을 촘촘히 엮었다. 움직임이 가볍다.":"Fine chain woven tight. Movement is light.",
@@ -9501,7 +9540,7 @@ window.RG_EN_DICT = {
 "부상당한 기사 도란":"\"Two roads, one answer. Answer my question and I'll give you protection. I'll appraise for you too.\"",
 "“…동굴 안의 그것이 나를 이렇게 만들었다. 네가 그 뿔을 가져온다면, 내 유물을 주마.”":"Doran the wounded knight",
 "길 잃은 여행자 리아":"\"…What's inside the cave did this to me. Bring me that antler and I'll give you my relic.\"",
-"“지도를 잃어버렸어요. 대신 동굴로 가는 길은 알아요. 들어 보실래요?”":"Ria the lost traveller",
+"“지도를 잃어버렸어요. 대신 동굴로 가는 길은 알아요. 들어 보실래요?”":"Ria the lost traveler",
 "순례자 베넨":"\"I lost my map. But I know the way to the cave. Would you like to hear it?\"",
 "“이 아래는 오래된 기도가 잠든 곳입니다. 몸을 좀 쉬게 해 드릴까요?”":"Benen the pilgrim",
 "거래한다":"\"Below here sleeps an old prayer. Shall I let your body rest a while?\"",
@@ -9519,7 +9558,7 @@ window.RG_EN_DICT = {
 "기사가 물약 두 병을 건넸다":"The knight handed her two potions",
 "기사는 이미 유물을 주었다. “고맙네.”":"The knight has already given his relic. \"Thank you.\"",
 "퀘스트 수락 — 동굴 깊은 곳의 보스를 쓰러뜨리고 뿔을 가져오자":"Quest accepted — defeat the boss deep in the cave and bring back the antler",
-"정답! 현자의 가호를 받았다 (22걸음 · 공격/방어 상승) · ":"Correct! She received the sage's protection (22 steps · attack and defence up) · ",
+"정답! 현자의 가호를 받았다 (22걸음 · 공격/방어 상승) · ":"Correct! She received the sage's protection (22 steps · attack and defense up) · ",
 "…틀렸다. 현자가 조용히 고개를 저었다":"…Wrong. The sage shook his head quietly.",
 "“아침에는 네 발, 낮에는 두 발, 저녁에는 세 발로 걷는 것은?”":"\"What walks on four legs in the morning, two at noon and three in the evening?\"",
 "사람":"A person",
@@ -9574,7 +9613,7 @@ window.RG_EN_DICT = {
 "피가 제단을 적셨다 — ":"Blood wet the altar — ",
 " 획득 (체력 -":" gained (Stamina -",
 "낡은 비석":"An old monument",
-"— 이 지역의 소문: ":"— rumour of this region: ",
+"— 이 지역의 소문: ":"— rumor of this region: ",
 "깊은 숲에 잠긴 철문이 있고, 그 열쇠는 어딘가의 지렛대에 있다.":"A sealed iron door lies in the deep wood, and its key is on some lever.",
 "신전 회랑의 마법진은 두 곳이 이어져 있다.":"Two of the magic circles in the temple corridor are linked.",
 "좁은 길일수록 함정이 많다. 발밑을 살펴라.":"The narrower the path, the more traps. Watch your feet.",
@@ -9659,7 +9698,7 @@ window.RG_EN_DICT = {
 "숨이 조금 가빠졌다":"Breathing a little hard",
 "휘청이고 있다 — 지금이 기회다":"Staggering — now is the chance",
 " · 다음 공격은 강력하다! 방어로 받아내라":" · The next attack is strong! Block it with guard",
-"방패를 세우고 숨을 골랐다. (방어 상승 · MP +2)":"She raised her shield and caught her breath. (Defence up · MP +2)",
+"방패를 세우고 숨을 골랐다. (방어 상승 · MP +2)":"She raised her shield and caught her breath. (Defense up · MP +2)",
 "물약이 없다!":"No potions left!",
 "물약을 마셨다 — 체력 +":"You drink a potion — HP +",
 " (철벽 — 반감)":" (iron wall — halved)",
@@ -9688,7 +9727,7 @@ window.RG_EN_DICT = {
 " 기운을 빨아들인다 (MP -3)":" Drains her vigour (MP -3)",
 " 방어를 뚫는다":" Breaks through her guard",
 " 상처를 아물린다 (+":" Heals its wounds (+",
-" 저주로 방어가 약해진다":" A curse weakens her defence",
+" 저주로 방어가 약해진다":" A curse weakens her defense",
 "의 공격! ":"'s attack! ",
 "의 피해":" damage",
 "보스 격파":"Boss defeated",
@@ -9853,7 +9892,7 @@ window.RG_EN_DICT = {
 "개!":"!",
 "G 상당)":"G worth)",
 "황금 작물":"Golden crop",
-"흙을 만지던 손끝이 노랗게 물들었다. 특급 작물은 크기도 빛깔도 달랐다.":"The fingertips that touched the soil turned yellow. The superb crop differed in both size and colour.",
+"흙을 만지던 손끝이 노랗게 물들었다. 특급 작물은 크기도 빛깔도 달랐다.":"The fingertips that touched the soil turned yellow. The superb crop differed in both size and color.",
 "산지에서 싸고, 먼 마을에서 비쌉니다. 지금 이 마을 시세로 계산했습니다.":"Cheap where it is grown, dear in a far village. Counted at this village's prices.",
 "아직 모은 것이 없습니다. 낚시터와 텃밭을 들러 보세요.":"Nothing gathered yet. Try the fishing spots and the garden.",
 "💰 모두 팔기 (+":"💰 Sell all (+",
@@ -9901,7 +9940,7 @@ window.RG_EN_DICT = {
 "❤️ 체력 +3":"❤️ Stamina +3",
 "✨ 매력 +1":"✨ Charm +1",
 "별빛 왕도":"Starlight Capital",
-"푸른 항구":"Blue Harbour",
+"푸른 항구":"Blue Harbor",
 "황금 사막":"Golden Desert",
 "하늘 마을":"Sky Village",
 "쉼":"Rest",
@@ -9938,7 +9977,7 @@ window.RG_EN_DICT = {
 "아빠, 오늘 오후는 나랑 좀 있어 줄 수 있어?":"Dad, can you spend a little of the afternoon with me?",
 "오후 햇살이 좋아. 아빠, 잠깐 창가에 앉아 있을래?":"The afternoon sun is lovely. Dad, will you sit by the window a while?",
 "아빠, 저녁이다! 오늘 하루 어땠어?":"Dad, it's evening! How was your day?",
-"저녁엔 아빠랑 이야기하는 게 제일 좋아.":"Talking with you in the evening is my favourite.",
+"저녁엔 아빠랑 이야기하는 게 제일 좋아.":"Talking with you in the evening is my favorite.",
 "저녁이야. …오늘은 별로였어. 아빠는?":"It's evening. …Today wasn't great. How about yours?",
 "아빠, 저녁 먹으면서 이야기하자.":"Dad, let's talk over dinner.",
 "하루가 저물었네. 아빠, 오늘 수고했어.":"The day is closing. Dad, well done today.",
@@ -10048,7 +10087,7 @@ window.RG_EN_DICT = {
 "들켰다":"Caught",
 "친밀도 -":"Closeness -",
 " · 다음 달 반항기가 일어나기 쉬워졌습니다.":" · Rebellion is more likely next month.",
-"사과한다":"Apologise",
+"사과한다":"Apologize",
 "💢 들켰다":"💢 Caught",
 "아빠가 바닥에 앉은 채로 눈을 감고 있었어. “아빠? 아빠!” 부르는데 대답이 늦었어.":"Dad was sitting on the floor with his eyes closed. \"Dad? Dad!\" I called, but he answered slowly.",
 "아빠가 식탁에 엎드린 채 일어나지 못했다. 손목을 잡아 보니 차가웠다. “아빠, 일어나 봐. 나 여기 있어.”":"Dad was slumped over the table and could not get up. His wrist was cold. \"Dad, wake up. I'm here.\"",
@@ -10085,7 +10124,7 @@ window.RG_EN_DICT = {
 "아빠, 이번 달 계획에 {x}을 넣고 싶어. 준비해 두었어.":"Dad, I'd like {x} in this month's plan. I've prepared.",
 "아빠, {x}을 해 보려고 해. 해 보고 싶어서.":"Dad, I'm going to try {x}. Because I want to.",
 "의 제안":"'s suggestion",
-"수락하면 이번 달 빈 칸에 바로 편성됩니다. 무시하고 다른 활동만 하면 딸이 조금 삐칩니다.":"If you accept, it goes straight into this month's empty slot. Ignore it and she pouts a little.",
+"수락하면 이번 달 빈 칸에 바로 편성됩니다. 무시하고 다른 활동만 하면 딸이 조금 삐칩니다.":"If you accept, it goes into an empty slot this month right away. If you ignore it, she will sulk a little.",
 "스케줄에 넣는다":"Put it in the schedule",
 "“좋아, 이번 달은 그걸 해 보자.”":"\"All right, let's do that this month.\"",
 " 편성 · 실행하면 친밀도 보너스":" planned · closeness bonus when run",
@@ -10115,11 +10154,11 @@ window.RG_EN_DICT = {
 "온천탕 처마 밑에서 — ":"Under the eaves of the hot-spring bath — ",
 "시장 천막 그늘에서 — ":"In the shade of the market tents — ",
 "구름 정거장에서 — ":"At the cloud station — ",
-"의 소문":"'s rumour",
-"마을의 소문":"The Village Rumours",
+"의 소문":"'s rumor",
+"마을의 소문":"The Village Rumors",
 " · 방문 ":" · visits ",
 "아직 들리는 이야기가 없습니다. 도박장·신전·무사수행·축제에서 무언가를 해 보세요.":"Nothing is being said yet. Try doing something at the gambling hall, the temple, an adventure or a festival.",
-"🗣️ 소문 듣기":"🗣️ Hear rumours",
+"🗣️ 소문 듣기":"🗣️ Hear rumors",
 "함께한 시간":"Time Together",
 "대화·다정함":"Talk & Warmth",
 "배움 응원":"Lessons Cheered",
@@ -10131,7 +10170,7 @@ window.RG_EN_DICT = {
 "회 · 배움 ":" · learning ",
 "배":"times",
 "아빠는 돈은 잘 벌었지만, 나랑 놀아준 시간은 조금 부족했어.":"You earned money well, Dad, but we had a little too little time to play.",
-"아빠는 늘 내 곁에 있어 줬어. 그게 제일 좋았어.":"Dad was always beside me. That was my favourite part.",
+"아빠는 늘 내 곁에 있어 줬어. 그게 제일 좋았어.":"Dad was always beside me. That was my favorite part.",
 "바쁜 와중에도 나랑 시간을 내 줘서 고마웠어.":"Thank you for making time for me even when you were busy.",
 "매번 말 걸어 주고 챙겨 줘서 늘 든든했어.":"You spoke to me and looked after me every time, and that always made me feel safe.",
 "말을 조금만 더 걸어 줬으면 했어. 나는 아빠 목소리가 좋아.":"I wish you had spoken to me a little more. I like your voice, Dad.",
@@ -10151,7 +10190,7 @@ window.RG_EN_DICT = {
 "도박장 이야기는… 아빠한테만 하는 거야. 엄마한테는 말하지 마.":"The gambling den is… something I only tell you, Dad. Don't tell Mother.",
 "이제 내가 아빠를 챙길 차례야. 그동안 고마웠어, 아빠.":"Now it's my turn to look after you. Thank you for all of it, Dad.",
 "…고마웠어. 이런 말 잘 안 하는데. 진짜야.":"…Thank you. I don't say this often. It's true.",
-"아빠, 나 아직 아빠가 제일 좋아!":"Dad, you're still my favourite!",
+"아빠, 나 아직 아빠가 제일 좋아!":"Dad, you're still my favorite!",
 "아빠, 그동안 고마웠어.":"Thank you for everything, Dad.",
 "생일에 아빠가 건넨 선물을, 딸은 아직 상자째 간직하고 있었다.":"The gift Dad gave on her birthday, her daughter still kept in its box.",
 "첫 월급으로 산 목도리는, 그 뒤로 매 겨울 아빠의 목에 걸렸다.":"The scarf bought with her first pay hung at her father's neck every winter after.",
@@ -10169,7 +10208,7 @@ window.RG_EN_DICT = {
 "아빠 컨디션 ":"Father's condition ",
 "오늘은 꼭 쉬어야 합니다":"He must rest today",
 "조금 무리하고 있습니다":"He is pushing himself a little",
-"마을 소문 ":"Village rumours ",
+"마을 소문 ":"Village rumors ",
 "건":"items",
 "아빠는 지금 컨디션이 좋습니다":"Father is in good condition now",
 "🫖 아빠가 잠깐 쉬었습니다 (컨디션 +18)":"🫖 Father rested a moment (condition +18)",
@@ -10178,14 +10217,14 @@ window.RG_EN_DICT = {
 "소금물 선술집":"The Saltwater Tavern",
 "아침 수산시장":"The Morning Fish Market",
 "마리나의 오두막":"Marina's Cabin",
-"항구 아이":"Harbour Child",
+"항구 아이":"Harbor Child",
 "어부":"Fisherman",
 "노천 온천장":"The Open-air Hot Spring",
 "달빛 료칸":"Moonlight Ryokan",
 "산약초 공방":"The Mountain Herbal Workshop",
 "김이 서린 찻집":"The Steaming Tea House",
 "유나의 집":"Yuna's House",
-"온천 여행자":"Hot-spring Traveller",
+"온천 여행자":"Hot-spring Traveler",
 "산골 아이":"Mountain Child",
 "푸른 바다":"The Blue Sea",
 "비밀 산호섬":"Secret Coral Island",
@@ -10195,7 +10234,7 @@ window.RG_EN_DICT = {
 "오아시스 물가":"The Oasis Water's Edge",
 "낙타 마구간 · 대상로":"Camel Stables · Trade Road",
 "사막 아이":"Desert Child",
-"카라반 여행자":"Caravan Traveller",
+"카라반 여행자":"Caravan Traveler",
 "구름 교역소 · 비행선 정거장":"Cloud Trading Post · Airship Station",
 "구름 여관":"The Cloud Inn",
 "별 관측소":"The Star Observatory",
@@ -10228,19 +10267,19 @@ window.RG_EN_DICT = {
 "와 싸운다":"Fight ",
 "🐾 산호 해달에게 다가간다":"🐾 Approach the coral otter",
 "🔮 산호 신단을 살핀다":"🔮 Examine the coral altar",
-"⛵ 배를 타고 항구로 돌아간다":"⛵ Take the boat back to the harbour",
+"⛵ 배를 타고 항구로 돌아간다":"⛵ Take the boat back to the harbor",
 "교역 장부를 펼칠 수 없습니다":"They cannot open the trade ledger",
 "문이 잠겨 있습니다":"The door is locked",
 "지금은 이야기할 수 없습니다":"You cannot talk now",
 "에 도착했습니다. 마차 정류장에서 다른 마을로 갈 수 있어요.":"reached. From the carriage stop you can go to another village.",
-"마차와 비행선이 다섯 마을을 잇습니다. 이동에는 외출 횟수를 쓰지 않고, 한 달에 한 번까지 값을 받습니다.":"Carriages and airships link the five villages. Travelling does not use an outing, and the fare is charged only once a month.",
+"마차와 비행선이 다섯 마을을 잇습니다. 이동에는 외출 횟수를 쓰지 않고, 한 달에 한 번까지 값을 받습니다.":"Carriages and airships link the five villages. Traveling does not use an outing, and the fare is charged only once a month.",
 "비행선 삯 ":"Airship fare ",
 "마차값 ":"Carriage fare ",
 " · 오늘 값 지불됨":" · fare paid today",
 "🐎 다른 마을로 이동":"🐎 Travel to another village",
 "마차값이 부족합니다 (":"Not enough for the carriage fare (",
 "에 도착했습니다":"reached",
-"항구 동쪽 언덕의 별채와 작은 밭":"The annex and small field on the hill east of the harbour",
+"항구 동쪽 언덕의 별채와 작은 밭":"The annex and small field on the hill east of the harbor",
 "온천 마을 외곽의 별채와 약초밭":"The annex and herb field on the edge of the hot-spring village",
 "을 소개합니다. 한 번 사 두면 이 마을에서도 텃밭을 가꾸고 쉴 수 있습니다.":". Buy once and you can tend a garden and rest in this village too.",
 "이미 이 마을의 별채와 땅을 가지고 있습니다. 텃밭 6칸을 바로 가꿀 수 있어요.":"You already own the annex and land in this village. You can tend six garden squares right away.",
@@ -10264,7 +10303,7 @@ window.RG_EN_DICT = {
 "푸른 바다로":"Out to the blue sea",
 "부두를 떠나자 물소리가 달라졌다. 뱃머리에서 부서지는 파도가 손끝에 닿았다.":"Once we left the pier the sound of the water changed. Spray breaking at the bow touched her fingertips.",
 "🏝️ 비밀 산호섬에 상륙했습니다":"🏝️ Landed on the secret coral island",
-"⚓ 푸른 항구로 돌아왔습니다":"⚓ Returned to Blue Harbour",
+"⚓ 푸른 항구로 돌아왔습니다":"⚓ Returned to Blue Harbor",
 "지도에 없는 섬":"An island not on the map",
 "모래 위에 내려 발자국을 남겼다. 아무도 모르는 섬에 내가 먼저 닿았다는 사실이 오래 남을 것 같았다.":"She stepped onto the sand and left footprints. That she reached an island no one knew, first, would stay with her a long time.",
 "에서 ":" at ",
@@ -10321,7 +10360,7 @@ window.RG_EN_DICT = {
 "차를 청한다":"Ask for tea",
 "“바다는 네가 생각하는 것보다 넓고, 조용하다. 조용한 쪽이 더 무섭지.”":"\"The sea is wider and quieter than you think. The quiet side is the more frightening.\"",
 "“그 동물, 뱃머리에 세워 두면 길을 잘 찾을 거다. 선원들이 그러거든.”":"\"That animal, set at the bow, would find the way well. Sailors say so.\"",
-"“배를 띄우고 싶으면 소금 냄새부터 익혀. 항구가 네 냄새를 기억해야 해.”":"\"If you want to put out a boat, get used to the smell of salt first. The harbour must remember your smell.\"",
+"“배를 띄우고 싶으면 소금 냄새부터 익혀. 항구가 네 냄새를 기억해야 해.”":"\"If you want to put out a boat, get used to the smell of salt first. The harbor must remember your smell.\"",
 "바다 이야기를 듣는다":"Hear stories of the sea",
 "“폭풍이 오면 돛이 아니라 사람을 먼저 매달아야 한다. 그게 오래된 규칙이지.”":"\"When a storm comes you tie down the people first, not the sails. That's the old rule.\"",
 "비밀 섬 이야기를 캐낸다":"Dig for the secret island's story",
@@ -10371,7 +10410,7 @@ window.RG_EN_DICT = {
 "“안개가 걷힐 때, 마을이 산에 들이쉬는 게 보여.”":"\"When the mist lifts you can see the village breathe the mountain in.\"",
 "“너, 배 타 봤어? …말은 안 해도 돼. 그 눈이면 알겠어.”":"\"Have you been on a boat? …You don't have to say. Your eyes tell me.\"",
 "“광장에서 내가 제일 빠른 애가 될 거야! 너도 같이 뛰어 볼래?”":"\"I'm going to be the fastest kid in the square! Want to run with me?\"",
-"“항구를 오래 서 있으면, 언제 가볼 수 있을지 모를 섬만 생각나.”":"\"Standing at the harbour a long time, I only think of islands I may never see.\"",
+"“항구를 오래 서 있으면, 언제 가볼 수 있을지 모를 섬만 생각나.”":"\"Standing at the harbor a long time, I only think of islands I may never see.\"",
 "같이 배를 타 보자":"Let's go on a boat together",
 "“좋아! 내 오두막에 낡은 배가 하나 있어. 이름은 아직 안 정했어.”":"\"All right! I have an old boat in my cabin. It doesn't have a name yet.\"",
 "모은 소라를 보여준다":"Show her the shells you gathered",
@@ -10388,7 +10427,7 @@ window.RG_EN_DICT = {
 "수확제에 같이 나가자":"Let's both enter the harvest festival",
 "“무대에서 만나면 내가 지지 않을게. 대신 끝나고 차는 네가 사.”":"\"On stage I won't lose. But afterwards you buy the tea.\"",
 "아이":"A child",
-"“이 항구에서 제일 큰 배를 봤어? 그건 저녁에만 들어온다네.”":"\"Have you seen the biggest ship in this harbour? It only comes in at evening.\"",
+"“이 항구에서 제일 큰 배를 봤어? 그건 저녁에만 들어온다네.”":"\"Have you seen the biggest ship in this harbor? It only comes in at evening.\"",
 "“이 근처에는 재밌는 게 정말 많아요!”":"\"There are so many fun things around here!\"",
 "“우리 마을은 서는 곳마다 바람이 달라요. 그게 재밌어요.”":"\"In our village the wind is different in every spot. That's the fun of it.\"",
 " · 타지 시세 +":" · prices elsewhere +",
@@ -10421,7 +10460,7 @@ window.RG_EN_DICT = {
 "소금 통을 연다":"Open the salt jar",
 "건어물 그물을 본다":"Look at the dried-fish net",
 "수입 상자를 살핀다":"Examine the import chest",
-"먼 항구의 낙인이 찍힌 상자다.":"A chest stamped at a distant harbour.",
+"먼 항구의 낙인이 찍힌 상자다.":"A chest stamped at a distant harbor.",
 "기름 단지를 본다":"Look at the oil jars",
 "뚜껑에 값표가 붙어 있다.":"A price tag is stuck on the lid.",
 "견본 선반을 본다":"Look at the sample shelf",
@@ -10442,7 +10481,7 @@ window.RG_EN_DICT = {
 "바 등불을 밝힌다":"Light the bar lamps",
 "기름 등불이 술잔을 붉게 비춘다.":"The oil lamp reddens the glasses.",
 "선원의 궤짝을 본다":"Look at the sailor's chest",
-"여행 짐이 든 낡은 궤짝이다.":"An old chest of travelling gear.",
+"여행 짐이 든 낡은 궤짝이다.":"An old chest of traveling gear.",
 "창가 자리를 본다":"Look at the window seat",
 "창밖으로 밤바다가 보인다.":"The night sea shows beyond the window.",
 "빈 통에 걸터앉는다":"Sit on an empty barrel",
@@ -10461,7 +10500,7 @@ window.RG_EN_DICT = {
 "빈 통을 살핀다":"Examine the empty barrel",
 "오늘 물량이 다 나갔다.":"Today's stock has all gone.",
 "운반 상자를 본다":"Look at the shipping crate",
-"항구 배로 실어 보낼 상자다.":"A crate to be sent out by harbour boat.",
+"항구 배로 실어 보낼 상자다.":"A crate to be sent out by harbor boat.",
 "항해 상자를 연다":"Open the voyage chest",
 "침대에 걸터앉는다":"Sit on the bed",
 "파도 소리를 등지고 작은 불을 켠다.":"She sets a small light with her back to the sound of the waves.",
@@ -10516,7 +10555,7 @@ window.RG_EN_DICT = {
 "건초 상자를 연다":"Open the hay chest",
 "건초 냄새가 은은하다.":"The smell of hay is faint.",
 "불을 밝힌다":"Light the lamp",
-"약초 색이 잘 보이도록 밝게 켠다.":"Turned bright so the herbs' colour shows.",
+"약초 색이 잘 보이도록 밝게 켠다.":"Turned bright so the herbs' color shows.",
 "달인 물통을 본다":"Look at the infusion jar",
 "끓인 약초 물이 식어 있다.":"The boiled herb water has cooled.",
 "씨앗 서랍을 연다":"Open the seed drawer",
@@ -10539,7 +10578,7 @@ window.RG_EN_DICT = {
 "발을 살핀다":"Look at her feet",
 "온천 김이 발 사이로 스민다.":"Hot-spring steam seeps between her toes.",
 "손끝이 따뜻해지는 물이다.":"Water that warms her fingertips.",
-"유나가 아끼는 잔이 맨 앞에 있다.":"Yuna's favourite cup sits at the very front.",
+"유나가 아끼는 잔이 맨 앞에 있다.":"Yuna's favorite cup sits at the very front.",
 "작은 궤짝을 본다":"Look at the small chest",
 "손편지가 가지런히 묶여 있다.":"Handwritten letters tied neatly.",
 "향신료 단지를 살핀다 (교역소)":"Examine the spice jars (trading post)",
@@ -10551,7 +10590,7 @@ window.RG_EN_DICT = {
 "뚜껑을 열자 매운 냄새가 훅 끼친다.":"Opening the lid, a sharp smell catches at the nose.",
 "천막 안쪽은 볕이 들지 않아 서늘하다.":"The inside of the tent is cool without sun.",
 "대추야자 차를 본다":"Look at the date-palm tea",
-"찻잔이 모래빛으로 반짝인다.":"The cup glints sand-coloured.",
+"찻잔이 모래빛으로 반짝인다.":"The cup glints sand-colored.",
 "등잔을 밝힌다":"Light the lamp",
 "천막 기둥에 매단 등잔이다.":"A lamp hung on the tent pole.",
 "물 항아리를 본다":"Look at the water jar",
@@ -10568,8 +10607,8 @@ window.RG_EN_DICT = {
 "벽 쿠션에 기댄다":"Lean on the wall cushion",
 "기대면 모래 냄새가 난다.":"Leaning back, the smell of sand.",
 "창밖으로 별이 또렷하다.":"Beyond the window the stars are clear.",
-"여행자 서가를 본다":"Look at the travellers' shelf",
-"여행자가 두고 간 책이 몇 권 있다.":"A few books left by travellers.",
+"여행자 서가를 본다":"Look at the travelers' shelf",
+"여행자가 두고 간 책이 몇 권 있다.":"A few books left by travelers.",
 "보관 궤짝을 본다":"Look at the storage chest",
 "주인 없는 짐이 쌓여 있다.":"Unclaimed luggage is piled there.",
 "물을 길어 올린다 (낚시)":"Draw water (fishing)",
@@ -10664,7 +10703,7 @@ window.RG_EN_DICT = {
 "따뜻한 차를 청한다":"Ask for warm tea",
 "하프를 한 번 튕긴다":"Pluck the harp once",
 "방이 은은한 푸른빛이 된다.":"The room turns a faint blue.",
-"여행자 책장을 본다":"Look at the travellers' bookcase",
+"여행자 책장을 본다":"Look at the travelers' bookcase",
 "누가 읽던 책이 펼쳐져 있다.":"A book someone was reading lies open.",
 "창밖으로 구름이 흐른다.":"Clouds flow beyond the window.",
 "작은 등불을 켠다":"Light the small lamp",
@@ -10771,15 +10810,15 @@ window.RG_EN_DICT = {
 "별빛 비단":"Starlight Silk",
 "밤하늘 실을 섞어 짠 비단. 왕도 밖에서는 구하기 어렵다.":"Silk woven with threads of the night sky. Hard to find outside the capital.",
 "소금 굴비":"Salted Gulbi",
-"항구식으로 소금에 절인 굴비. 오래 두고 먹을 수 있다.":"Gulbi salted the harbour way. It keeps a long time.",
-"항구 진주":"Harbour Pearl",
-"항구 진주조개에서 나온 분홍 진주. 빛을 받으면 속이 돈다.":"A pink pearl from a harbour oyster. It turns inside when the light catches it.",
+"항구식으로 소금에 절인 굴비. 오래 두고 먹을 수 있다.":"Gulbi salted the harbor way. It keeps a long time.",
+"항구 진주":"Harbor Pearl",
+"항구 진주조개에서 나온 분홍 진주. 빛을 받으면 속이 돈다.":"A pink pearl from a harbor oyster. It turns inside when the light catches it.",
 "바다 감귤청":"Sea Mandarin Syrup",
-"항구 감귤을 졸여 만든 청. 찬물에 타 마시면 목이 시원하다.":"Syrup reduced from harbour mandarins. Mixed with cold water it cools the throat.",
+"항구 감귤을 졸여 만든 청. 찬물에 타 마시면 목이 시원하다.":"Syrup reduced from harbor mandarins. Mixed with cold water it cools the throat.",
 "유황 온천달걀":"Sulphur Hot-spring Egg",
 "온천수에 익힌 달걀. 반숙이 진리라고들 한다.":"An egg cooked in spring water. They say half-boiled is the truth.",
 "산약초 환":"Mountain Herb Pill",
-"산속 약초를 갈아 빚은 환. 피로에 좋다고 소문났다.":"A pill ground from mountain herbs. Rumoured to be good for fatigue.",
+"산속 약초를 갈아 빚은 환. 피로에 좋다고 소문났다.":"A pill ground from mountain herbs. Rumored to be good for fatigue.",
 "안개 찻잎":"Misty Tea Leaves",
 "안개 속에서 자란 찻잎. 향이 오래 남는다.":"Leaves grown in mist. The scent lasts long.",
 "사막 향신료":"Desert Spice",
@@ -10787,18 +10826,18 @@ window.RG_EN_DICT = {
 "대추야자 술":"Date-palm Wine",
 "대추야자로 빚은 달콤한 술. 모래 밑에서 익힌다.":"Sweet wine made from dates. Ripened under the sand.",
 "모래 유리병":"Sand Glass Bottle",
-"모래를 녹여 만든 유리병. 햇빛에 색이 흐른다.":"A bottle made of melted sand. Colour flows in the sunlight.",
+"모래를 녹여 만든 유리병. 햇빛에 색이 흐른다.":"A bottle made of melted sand. Color flows in the sunlight.",
 "구름 솜":"Cloud Cotton",
 "구름에서 거둔 솜. 베개 속에 넣으면 꿈이 가볍다 한다.":"Cotton gathered from clouds. They say dreams are lighter in a pillow of it.",
 "별가루":"Stardust",
 "별빛 신전에서 모은 가루. 밤에 은은히 빛난다.":"Dust gathered at the Starlight Temple. It glows faintly at night.",
 "구름 사이에서만 피는 난초. 향이 얇고 길다.":"An orchid that blooms only among clouds. Its scent is thin and long.",
 "별빛":"Starlight",
-"항구":"Harbour",
+"항구":"Harbor",
 "온천":"Hot spring",
 "사막":"Desert",
 "하늘":"Sky",
-"푸른 항구는":"Blue Harbour is",
+"푸른 항구는":"Blue Harbor is",
 "안개 온천은":"Misty Hot Spring is",
 "▲▲ 대유행":"▲▲ Boom",
 "▲ 호황":"▲ Strong",
@@ -10994,9 +11033,9 @@ window.RG_EN_DICT = {
 "첫 항해":"The First Voyage",
 "마리나의 배가 마침내 물에 떴다. 그녀가 뱃전에 손을 얹고 말했다. \"같이 가 줄래? 첫 항해는 혼자 하면 안 된대.\"":"Marina's boat finally floated. She laid a hand on the hull and said, \"Will you come with me? They say a first voyage shouldn't be made alone.\"",
 "같이 탄다":"Go aboard with her",
-"항구를 나서자 바람이 돛을 채웠다. 마리나가 웃으며 소리쳤다. “우리, 여기서부터 시작이야!”":"Once out of the harbour the wind filled the sail. Marina laughed and shouted, \"We start here!\"",
-"마리나의 낡은 배가 처음으로 항구를 나섰다. 뱃머리에 둘이 서 있었다.":"Marina's old boat left the harbour for the first time. Two of them stood at the bow.",
-"항구에서 배웅한다":"See her off from the harbour",
+"항구를 나서자 바람이 돛을 채웠다. 마리나가 웃으며 소리쳤다. “우리, 여기서부터 시작이야!”":"Once out of the harbor the wind filled the sail. Marina laughed and shouted, \"We start here!\"",
+"마리나의 낡은 배가 처음으로 항구를 나섰다. 뱃머리에 둘이 서 있었다.":"Marina's old boat left the harbor for the first time. Two of them stood at the bow.",
+"항구에서 배웅한다":"See her off from the harbor",
 "“첫 항해는 네 거야.” 마리나가 고개를 끄덕였다. “돌아오면 제일 먼저 너한테 보여 줄게.”":"\"The first voyage is yours.\" Marina nodded. \"When I come back I'll show you first.\"",
 "증기 너머":"Beyond the Steam",
 "노천탕 너머로 유나가 손을 흔들었다. 수증기 때문에 얼굴이 흐릿했다. \"이쪽은 뜨거워. 조심해.\"":"Across the open-air bath Yuna waved. Her face was blurred by the steam. \"This side is hot. Careful.\"",
@@ -11037,7 +11076,7 @@ window.RG_EN_DICT = {
 "“여기 남는 것보다, 네가 원하는 곳에 같이 가는 게 좋아.” 자히라가 고개를 끄덕였다. “그것도 좋네.”":"\"Rather than staying here, I'd like to go with you where you want to be.\" Zahira nodded. \"That's good too.\"",
 "에델이 정거장 난간에 기대어 아래를 내려다보고 있었다. \"여기서 보면 다섯 마을이 다 보여. 작지?\"":"Edel was leaning on the station railing, looking down. \"From here all five villages show. Small, aren't they?\"",
 "같이 내려다본다":"Look down with her",
-"“저기 별빛 왕도, 저기 항구. 우리 집은 저 위야.” 에델이 손끝으로 하나씩 짚었다. “네 집도 보여.”":"\"There's Starlight Capital, there's the harbour. My home is up there.\" Edel pointed with her fingertip one by one. \"I can see your home too.\"",
+"“저기 별빛 왕도, 저기 항구. 우리 집은 저 위야.” 에델이 손끝으로 하나씩 짚었다. “네 집도 보여.”":"\"There's Starlight Capital, there's the harbor. My home is up there.\" Edel pointed with her fingertip one by one. \"I can see your home too.\"",
 "손을 잡아 준다":"Take her hand",
 "별의 이름":"The Name of a Star",
 "관측소에서 에델이 망원경을 비켜 줬다. \"오늘은 특별한 게 보여. …내일이면 안 보일지도 몰라.\"":"At the observatory Edel stepped aside from the telescope. \"Something special shows today. …Tomorrow it might not.\"",
@@ -11089,11 +11128,11 @@ window.RG_EN_DICT = {
 "5대 마을 그랜드 축제":"The Grand Festival of the Five Villages",
 "다섯 마을 그랜드 축제":"The Grand Festival of Five Villages",
 "📸 다섯 마을 그랜드 축제":"📸 The Grand Festival of the Five Villages",
-"오색 깃발 아래, 다섯 마을의 얼굴이 한자리에 모였다. 별빛·소금·김이·모래·구름이 한 광장에서 섞였다.":"Under five-coloured banners the faces of five villages gathered in one place. Starlight, salt, steam, sand and cloud mixed in one square.",
+"오색 깃발 아래, 다섯 마을의 얼굴이 한자리에 모였다. 별빛·소금·김이·모래·구름이 한 광장에서 섞였다.":"Under five-colored banners the faces of five villages gathered in one place. Starlight, salt, steam, sand and cloud mixed in one square.",
 "\" alt=\"그랜드 축제 광장\">":"\" alt=\"The grand festival square\">",
 "다섯 마을이 한 광장에 모인 밤":"The night five villages gathered in one square",
-"별빛·항구·온천·사막·하늘의 인물과 라이벌 딸들이 모두 모였습니다. 다섯 깃발 아래에서 오늘 밤 한 번뿐인 축제가 열립니다.":"The people of Starlight, the harbour, the hot spring, the desert and the sky, and the rival daughters, all gathered. Under five banners the one-night-only festival opens.",
-"오색 깃발 퍼레이드":"The Five-Colour Banner Parade",
+"별빛·항구·온천·사막·하늘의 인물과 라이벌 딸들이 모두 모였습니다. 다섯 깃발 아래에서 오늘 밤 한 번뿐인 축제가 열립니다.":"The people of Starlight, the harbor, the hot spring, the desert and the sky, and the rival daughters, all gathered. Under five banners the one-night-only festival opens.",
+"오색 깃발 퍼레이드":"The Five-Color Banner Parade",
 "다섯 마을의 깃발 아래를 함께 걷습니다 · 기품·매력 판정":"Walk beneath the banners of five villages together · Grace · Charm check",
 "마을 대항 릴레이":"The Inter-Village Relay",
 "라이벌들과 한 팀이 되어 다른 마을과 겨룹니다":"Team up with the rivals and compete against other villages",
@@ -11111,7 +11150,7 @@ window.RG_EN_DICT = {
 "G · 마을 명성 상승":"G · village fame rises",
 "🏹 마을 대항 릴레이 ":"🏹 Inter-village relay ",
 "점 · +":"points · +",
-"다섯 마을이 한 광장에 모였습니다. 별빛·항구·온천·사막·하늘의 깃발이 나란히 걸리고, 라이벌 딸들이 손을 흔듭니다. 일 년에 한 번뿐인 밤입니다.":"Five villages gathered in one square. The banners of Starlight, the harbour, the hot spring, the desert and the sky hang side by side, and the rival daughters wave. A night that comes only once a year.",
+"다섯 마을이 한 광장에 모였습니다. 별빛·항구·온천·사막·하늘의 깃발이 나란히 걸리고, 라이벌 딸들이 손을 흔듭니다. 일 년에 한 번뿐인 밤입니다.":"Five villages gathered in one square. The banners of Starlight, the harbor, the hot spring, the desert and the sky hang side by side, and the rival daughters wave. A night that comes only once a year.",
 "광장으로 나간다":"Go out to the square",
 "퍼레이드 · 릴레이 · 기념 촬영":"Parade · relay · group photo",
 "광장으로 나서자 다섯 깃발이 바람에 펼쳐졌다. 오늘 밤은 누구의 무대도 아니고, 모두의 무대였다.":"Stepping into the square, five banners opened in the wind. Tonight was no one's stage — it was everyone's.",
@@ -11124,7 +11163,7 @@ window.RG_EN_DICT = {
 "라이벌들의 서사":"The tales of the rivals",
 "레아·카일린·루나·마리나·유나·자히라·에델 — 각 3장 · 지금 ":"Lea, Kailyn, Luna, Marina, Yuna, Zahira, Edel — 3 chapters each · now ",
 "/21장 · 가까워지면 새 장이 열립니다":"/21 chapters · new chapters open as you grow closer",
-"별빛·항구·온천·사막·하늘의 인물과 라이벌 딸들이 한 광장에 모입니다":"The people of Starlight, the harbour, the hot spring, the desert and the sky, and the rival daughters, gather in one square",
+"별빛·항구·온천·사막·하늘의 인물과 라이벌 딸들이 한 광장에 모입니다":"The people of Starlight, the harbor, the hot spring, the desert and the sky, and the rival daughters, gather in one square",
 " · 올해 참가 완료":" · joined this year",
 "가기":"Go",
 "5대 마을 승부장":"The five villages' gambling rooms",
@@ -11142,7 +11181,7 @@ window.RG_EN_DICT = {
 "뒷골목 지하":"The back-alley cellar",
 "별빛 왕도 · 야간 주점 옆 숨은 문":"Starlight Capital · the hidden door beside the night tavern",
 "선원 선실":"The sailors' cabin",
-"푸른 항구 · 소금물 선술집 뒷문":"Blue Harbour · the back door of the Saltwater Tavern",
+"푸른 항구 · 소금물 선술집 뒷문":"Blue Harbor · the back door of the Saltwater Tavern",
 "다다미 비밀방":"The tatami secret room",
 "안개 온천 · 달빛 료칸 2층":"Misty Hot Spring · second floor of the Moonlight Ryokan",
 "방문":"visited",
@@ -11181,12 +11220,12 @@ window.RG_EN_DICT = {
 "🎨 \"나는 아름다운 걸 만들고 싶어요.\"":"🎨 \"I want to make beautiful things.\"",
 "\"아름다움을 고르는 아이는 오래 기억되지. 레아의 무대를 한 번 보렴. 그다음엔 네 차례야.\"":"\"A child who chooses beauty is remembered a long time. Watch Lea's stage once. Then it's your turn.\"",
 "🧭 \"나는 세상을 보고 싶어요.\"":"🧭 \"I want to see the world.\"",
-"\"세상을 보겠다면 신발부터. 항구의 소금 냄새, 사막의 모래, 하늘의 바람 — 다섯 마을이 너를 기다려.\"":"\"If you mean to see the world, start with shoes. The salt of the harbour, the sand of the desert, the wind of the sky — five villages wait for you.\"",
+"\"세상을 보겠다면 신발부터. 항구의 소금 냄새, 사막의 모래, 하늘의 바람 — 다섯 마을이 너를 기다려.\"":"\"If you mean to see the world, start with shoes. The salt of the harbor, the sand of the desert, the wind of the sky — five villages wait for you.\"",
 "첫 산책은 여기까지. ":"That's enough of the first walk for now. ",
 "저택으로 돌아가":"Return to the manor",
 " 이번 달을 편성해 보자.":" Let's plan this month.",
-"리아의 첫 소절 — ":"Ria's first phrase — ",
-"광장의 첫 소절":"The first phrase in the square",
+"리아의 첫 소절 — ":"Ria's first line — ",
+"광장의 첫 소절":"The first line in the square",
 "\"의 이름이 시인의 노래에 한 줄 올랐습니다. ":"\"'s name has been added to a poet's song. ",
 " · 10세 1월 · 첫 산책":" · Age 10 · January · first walk",
 "아직 아무것도 정해지지 않은 아침. ":"A morning with nothing decided yet. ",
@@ -11213,9 +11252,9 @@ window.RG_EN_DICT = {
 "길과 시장 · 감수성·소지금":"Roads and Markets · Sensitivity + Gold",
 "닫힌 것을 여는 열쇠, 소금과 향신료 냄새, 지도에 없는 길을 걷는 법.":"The key that opens what is closed, the smell of salt and spice, how to walk a road not on the map.",
 "길을 떠날 주머니 (260G)":"A purse for the road (260G)",
-"\"항구로 나와. 내 배가 읽는 바람과 네가 읽는 지도, 어느 쪽이 정확한지 겨뤄 보자.\"":"\"Come out to the harbour. Let's see whether the wind my boat reads or the map you read is more accurate.\"",
+"\"항구로 나와. 내 배가 읽는 바람과 네가 읽는 지도, 어느 쪽이 정확한지 겨뤄 보자.\"":"\"Come out to the harbor. Let's see whether the wind my boat reads or the map you read is more accurate.\"",
 "길을 골랐다":"She chose the road",
-"열 살의 첫 봄. ":"The first spring of her tenth year. ",
+"열 살의 첫 봄. ":"The first winter of her tenth year. ",
 "이(가) 처음으로 물었습니다.":" asked for the first time.",
 "\"나는 어떤 여왕이 될까요?\"":"\"What kind of queen will I become?\"",
 "고른 갈래에 맞춰 첫 선물과 라이벌의 첫 반응이 열립니다. 되돌릴 수는 없지만, 언제든 다른 길도 배울 수 있습니다.":"Your chosen path opens her first gift and the first reaction of her rivals. It cannot be undone, but she can learn other paths any time.",
@@ -11230,7 +11269,7 @@ window.RG_EN_DICT = {
 "하프가 방 한쪽에 놓였다. 손끝으로 줄을 훑자 방이 조금 넓어진 것 같았다.":"A harp was set in a corner of the room. Running her fingers along the strings, the room seemed a little larger.",
 "가는 길에 쓸 주머니를 받았다. 무게가 있었고, 그 무게가 이상하게 든든했다.":"She received a purse for the road. It had weight, and strangely that weight was reassuring.",
 "의 길":"The road of ",
-"의 첫 반응":" meets it for the first time",
+"의 첫 반응":"'s first reaction",
 "이제 초반부터 열려 있습니다 — ":"Now open from the start — ",
 "다섯 마을 구경":"A tour of the five villages",
 "기초 무사수행":"Basic adventure",
@@ -11249,8 +11288,8 @@ window.RG_EN_DICT = {
 "끈적한 금가루가 손에 묻었다. ":"Sticky gold dust stained her hands. ",
 "놓쳤다":"Lost it",
 "풀숲이 흔들리더니 노란 그림자가 숲 깊이 사라졌다. 피로 +7.":"The grass shook and a yellow shadow vanished deep into the wood. Fatigue +7.",
-"항구 특산물 반값 세일":"Harbour Specialty Half-Price",
-"항구의 아침 시장에서 오늘만 절반 값이라며 상자째 들고 나왔다. 별빛 왕도에 가져가면 값을 받을 수 있을 것 같다.":"At the harbour's morning market they said it was half price today only, and she carried a whole box away. Taken to Starlight Capital it should fetch a price.",
+"항구 특산물 반값 세일":"Harbor Specialty Half-Price",
+"항구의 아침 시장에서 오늘만 절반 값이라며 상자째 들고 나왔다. 별빛 왕도에 가져가면 값을 받을 수 있을 것 같다.":"At the harbor's morning market they said it was half price today only, and she carried a whole box away. Taken to Starlight Capital it should fetch a price.",
 "🐟 상자를 산다 (70G)":"🐟 Buy the box (70G)",
 "지갑이 얇다":"Her purse is thin",
 "상인은 어깨를 으쓱했다. 은화 70G가 필요합니다.":"The merchant shrugged. 70G of silver is needed.",
@@ -11258,8 +11297,8 @@ window.RG_EN_DICT = {
 "오늘은 상자가 다 나갔다고 합니다.":"They say all the boxes are gone today.",
 "짐칸이 가득":"The hold is full",
 "짐을 내려놓을 자리가 없습니다.":"There is no room to set the goods down.",
-"항구 반값 상자, 별빛으로":"The harbour half-price box, to Starlight",
-"항구 시장의 반값 상자가 별빛 왕도로 넘어왔습니다. 다른 마을에 가져가면 차익이 남습니다.":"The harbour market's half-price box came over to Starlight Capital. Taken to another village it leaves a margin.",
+"항구 반값 상자, 별빛으로":"The harbor half-price box, to Starlight",
+"항구 시장의 반값 상자가 별빛 왕도로 넘어왔습니다. 다른 마을에 가져가면 차익이 남습니다.":"The harbor market's half-price box came over to Starlight Capital. Taken to another village it leaves a margin.",
 " 두 상자":" two boxes",
 "짐칸에 ":" in the hold ",
 " ×2를 실었습니다. 다른 마을에서 팔면 차익이 남습니다. (-70G)":" ×2 loaded. Selling in another village leaves a margin. (-70G)",
@@ -11413,7 +11452,7 @@ window.RG_EN_DICT = {
 "합 만에 승부가 났습니다.":" rounds — match decided.",
 "체력이 먼저 다했습니다.":"Her stamina gave out first.",
 "수확제 무대에서":"On the harvest festival stage",
-"관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.":"The crowd's roar called her name. The stage lights were blinding, but I was smiling. I trembled only as much as I had practised.",
+"관중의 함성이 이름을 불렀다. 무대 조명이 눈부셨지만, 나는 웃고 있었다. 연습한 만큼만 떨렸다.":"The crowd's roar called her name. The stage lights were blinding, but I was smiling. I trembled only as much as I had practiced.",
 "패배…":"Defeat…",
 " — 심사위원 세 사람이 점수를 매깁니다.":" — three judges give their scores.",
 "왕국 예술가":"Kingdom Artist",
@@ -11421,7 +11460,7 @@ window.RG_EN_DICT = {
 "궁정 귀족":"Court Noble",
 "무대의 불이 켜졌다. 심사위원이 점수판을 든다.":"The stage lights came on. The judges raise their scoreboards.",
 "박자":"Beat",
-"중앙":"Centre",
+"중앙":"Center",
 "무대에 집중한다":"Focus on the stage",
 "완벽한 타이밍! 심사위원이 고개를 끄덕인다.":"Perfect timing! The judge nods.",
 "좋은 박자였다.":"That was a good beat.",
@@ -11476,7 +11515,7 @@ window.RG_EN_DICT = {
 "여왕이 되는 시간 · 명예의 전당":"Time to Be Queen · Hall of Fame",
 "홍염 아기용":"Crimson Hatchling Dragon",
 "무예 · 화력":"Martial · Fire",
-"불꽃을 뿜어 적의 단단한 방어를 녹인다. 무예가 뛰어난 아이의 기질을 닮았다.":"Breathes flame to melt the enemy's hard defence. Its temper resembles a child with a gift for combat.",
+"불꽃을 뿜어 적의 단단한 방어를 녹인다. 무예가 뛰어난 아이의 기질을 닮았다.":"Breathes flame to melt the enemy's hard defense. Its temper resembles a child with a gift for combat.",
 "화염 브레스":"Flame Breath",
 "별빛 여우":"Star Fox",
 "마법 · 매력":"Magic · Charm",
@@ -11534,7 +11573,7 @@ window.RG_EN_DICT = {
 " 맛있는 간식! 유대 ":"'s tasty treat! bond ",
 "💎 별빛 알을 얻었다! 저택에서 부화시킬 수 있다":"💎 She found a starlight egg! She can hatch it at the manor",
 "🥚 신비한 알을 얻었다! 저택에서 부화시킬 수 있다":"🥚 She found a mysterious egg! She can hatch it at the manor",
-"의 화염 브레스! 방어를 녹이며 ":"'s Flame Breath! Melts the defence and ",
+"의 화염 브레스! 방어를 녹이며 ":"'s Flame Breath! Melts the defense and ",
 "의 별빛 노래 — 마력 +":"'s Starlight Song — mana +",
 ", 적의 기세가 꺾였다":", the enemy's spirit broke",
 "의 달빛 추적 — 약점을 짚었다 (+":"'s Moonlight Tracking — struck the weak spot (+",
@@ -11610,7 +11649,7 @@ window.RG_EN_DICT = {
 "파도가 밀어 온 쪽지가 난간 발치에 붙어 있다. 글씨가 반쯤 번졌다.":"A note the waves pushed in sticks at the foot of the railing. The writing is half blurred.",
 "👀 펴서 읽는다":"👀 Unfold and read",
 "“다음 항해는…” 뒤는 읽을 수 없었다. 끝에 별이 하나 그려져 있었다.":"\"The next voyage will be…\" The rest could not be read. At the end a single star was drawn.",
-"항구 고양이":"The harbour cat",
+"항구 고양이":"The harbor cat",
 "그물 위에서 자던 고양이가 기지개를 켜고 내 발 옆에 몸을 비볐다.":"A cat sleeping on the nets stretched and rubbed against her feet.",
 "🤲 털을 털어 준다":"🤲 Brush its fur",
 "고양이 털이 손에 붙었다. 하루가 조금 느려진 기분이었다.":"Cat hair stuck to her hand. The day felt a little slower.",
@@ -11692,7 +11731,7 @@ window.RG_EN_DICT = {
 "향로의 향을 맡는다":"Smell the incense in the burner",
 "의전 서가를 살핀다":"Examine the ceremonial shelf",
 "향로를 살핀다":"Examine the incense burner",
-"의장대의 창을 본다":"Look at the guard of honour's spear",
+"의장대의 창을 본다":"Look at the guard of honor's spear",
 "기도 문구를 새긴 벽패를 본다":"Look at the wall plaque with a prayer",
 "신전의 깃발을 본다":"Look at the temple's banner",
 "향초 단지를 본다":"Look at the jar of incense candles",
@@ -11829,7 +11868,7 @@ window.RG_EN_DICT = {
 "아직 ":"Not yet ",
 "번 더 함께 놀 수 있어요":" more times to play",
 "오늘은 충분히 놀았어요":"That's enough playing for today",
-"아직 만난 친구가 없습니다. 알을 부화시키거나 항구·온천에서 인연을 찾아보세요.":"You have not met any friends yet. Hatch an egg or look for companions at the harbour and the hot spring.",
+"아직 만난 친구가 없습니다. 알을 부화시키거나 항구·온천에서 인연을 찾아보세요.":"You have not met any friends yet. Hatch an egg or look for companions at the harbor and the hot spring.",
 "동행 중":"Walking together",
 "\">🤲 놀기 +4":"\">🤲 Play +4]",
 "\">🎾 훈련 +3·20G":"\">🎾 Train +3 · 20G]",
@@ -12557,7 +12596,7 @@ window.RG_EN_DICT = {
 "비늘이 파랗다":"Scales of blue",
 "팔이 길다":"Long arms",
 "두 사람이 들어야 한다":"Takes two people to lift",
-"알록달록하다":"Brightly coloured",
+"알록달록하다":"Brightly colored",
 "비늘빛이 형형하다":"Dazzling scales",
 "작고 단단하다":"Small and firm",
 "미끄럽고 길다":"Slippery and long",
@@ -12599,7 +12638,7 @@ window.RG_EN_DICT = {
 "피로 추가 회복":"Extra fatigue recovery",
 "프라이팬이 지글지글… 생선 살이 하얗게 익어 갑니다.":"The pan sizzles… the fish turns white as it cooks.",
 "고급 냄비에 황금빛 기운이 돕니다… 재료가 어우러집니다.":"A golden glow rises from the fine pot… the ingredients come together.",
-"냄비가 보글보글… 채소 색이 국물에 번집니다.":"The pot bubbles… vegetable colours bleed into the broth.",
+"냄비가 보글보글… 채소 색이 국물에 번집니다.":"The pot bubbles… vegetable colors bleed into the broth.",
 "재료: ":"Ingredients: ",
 "보유 식자재 ":"Pantry ingredients ",
 "개 ":" x ",
@@ -12814,9 +12853,9 @@ window.RG_EN_DICT = {
 "재료 부족 · 생선 {N}/{N} · 채소 {N}/{N}":"Not enough ingredients · Fish {N}/{N} · Veg {N}/{N}",
 "재료 부족 · 생선 {N}/{N} · 채소 {N}/{N} · 특산 {N}/{N}":"Not enough ingredients · Fish {N}/{N} · Veg {N}/{N} · Special {N}/{N}",
 "계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다.":"It comes once whenever the season changes (March, June, September, December).",
-"계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.":"It comes once whenever the season changes (March, June, September, December). Press the notice chip 「🎲 This month's event · Open」 on the main screen; if you don't open it that month, it passes quietly. Choices in guest, rumour and rival scenes change stats, gold and bonds — or you can let it pass.",
+"계절이 바뀔 때(3·6·9·12월) 한 번 찾아옵니다. 메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다. 손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.":"It comes once whenever the season changes (March, June, September, December). Press the notice chip 「🎲 This month's event · Open」 on the main screen; if you don't open it that month, it passes quietly. Choices in guest, rumor and rival scenes change stats, gold and bonds — or you can let it pass.",
 "메인 화면의 알림 칩 「🎲 이번 달 사건 · 열기」를 누르면 열리고, 그 달에 열지 않으면 조용히 지나갑니다.":"Press the main screen's notice chip 「🎲 This month's event · Open」; if you don't open it that month, it passes quietly.",
-"손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.":"Choices in guest, rumour and rival scenes change stats, gold and bonds — or you can let it pass.",
+"손님·소문·라이벌과의 장면 등 선택에 따라 능력치·골드·인연이 달라지고, 가볍게 넘길 수도 있습니다.":"Choices in guest, rumor and rival scenes change stats, gold and bonds — or you can let it pass.",
 "계절이 바뀌는 달(3·6·9·12월)에 선택 사건이 한 번 찾아오고, 그 달에 열지 않으면 조용히 지나갑니다.":"In a month when the season changes (March, June, September, December) a choice event visits once; if you don't open it that month, it passes quietly.",
 "무사수행·왕실 알현을 다녀오면 그 순을 쓰고, 남은 순은 편성한 대로 이어집니다.":"Adventure or Royal Audience uses up that part of the month, and the remaining parts go as planned.",
 "상점 &gt; 모험 탭에서 회복 물약·휴대용 텐트·고급 영약을 한 번에 여러 개 살 수 있습니다. −/+ 버튼이나 숫자를 직접 입력해 수량을 정하면 총 가격과 소지금으로 살 수 있는 최대 개수가 함께 표시됩니다.":"In Shop &gt; Adventure you can buy healing potions, portable tents and fine elixirs in bulk. Set the quantity with −/+ or by typing a number, and the total price and the most you can afford are shown together.",
@@ -12886,7 +12925,7 @@ window.RG_EN_DICT = {
 "보물 상자를 연다":"Open the treasure chest",
 "금화가 아니라 표본 동전이 종류별로 들어 있다.":"Not gold coins but sample coins of many kinds.",
 "교역품 통을 살핀다":"Check the goods barrel",
-"항구에서 막 올라온 짐이다.":"Goods just brought up from the harbour.",
+"항구에서 막 올라온 짐이다.":"Goods just brought up from the harbor.",
 "향신료 단지를 연다":"Open the spice jar",
 "사막에서 실어 온 천이 단지 사이에 접혀 있다.":"Cloth carried in from the desert is folded between the jars.",
 "응접 탁자에서 차를 마신다":"Drink tea at the reception table",
@@ -12894,7 +12933,7 @@ window.RG_EN_DICT = {
 "카펫 위에 앉아 계산을 맞춰 본다":"Sit on the carpet and check the figures",
 "융단이 두껍다. 숫자가 잘못 세어지지 않는다.":"The carpet is thick; the numbers never seem to miscount here.",
 "거래처에서 온 화분을 살핀다":"Examine the planter from a trading partner",
-"먼 항구의 흙이 아직 마르지 않았다.":"The soil from a far harbour is not dry yet.",
+"먼 항구의 흙이 아직 마르지 않았다.":"The soil from a far harbor is not dry yet.",
 "큰 침대에 눕는다":"Lie on the big bed",
 "장작이 낮게 타고 있다. 겨울이면 이 앞에서 잔다.":"The logs burn low. In winter she sleeps in front of it.",
 "나무 침대에 눕는다":"Lie on the wooden bed",
@@ -12964,8 +13003,8 @@ window.RG_EN_DICT = {
 "향을 피운다":"Light the incense",
 "🏝️ 비밀 산호섬에 상륙했습니다 — 백사장에 배를 대었습니다":"🏝️ Landed on the secret coral island — the boat rests on the white sand",
 "⛵ 돛을 올렸습니다 · 비밀 산호섬으로 출항":"⛵ Sail raised · setting out for the Secret Coral Island",
-"부두에서 배를 띄워 곧장 섬에 닿았다. 물빛이 항구보다 두 배는 맑았다.":"The boat ran straight from the dock to the island. The water was twice as clear as the harbour's.",
-"⚓ 푸른 항구 부두에 닻을 내렸습니다":"⚓ Dropped anchor at the Blue Harbour dock",
+"부두에서 배를 띄워 곧장 섬에 닿았다. 물빛이 항구보다 두 배는 맑았다.":"The boat ran straight from the dock to the island. The water was twice as clear as the harbor's.",
+"⚓ 푸른 항구 부두에 닻을 내렸습니다":"⚓ Dropped anchor at the Blue Harbor dock",
 "채소":"Vegetables",
 "· 생선":"· Fish",
 "· 특산":"· Special",
@@ -13032,7 +13071,7 @@ window.RG_EN_DICT = {
 "숨은 도박장 (블랙잭·포커·바카라)":"Hidden gambling den (blackjack · poker · baccarat)",
 "기대":"Expectation",
 "공연":"Performance",
-"소문":"Rumours",
+"소문":"Rumors",
 "대련":"Sparring",
 "지도":"Map",
 "시작 복장":"Starting outfit",
@@ -13145,6 +13184,15 @@ window.RG_EN_DICT = {
 "이미 정리된 제안입니다":"That suggestion has already been handled.",
 "진찰·치료비 200G가 필요합니다":"Examination and treatment cost 200G.",
 "앓아누워 있습니다!":"She is ill in bed!",
+"리아의 첫 소절 —":"Ria's first line —",
+"열 살의 첫 봄.":"The first winter of her tenth year.",
+"아직 정하지 않았습니다. 열 살 첫 겨울에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.":"Not chosen yet. Choosing in her first winter opens her first gift and her rival's first reaction.",
+"열 살의 첫 겨울. ":"The first winter of her tenth year. ",
+"열 살의 첫 겨울.":"The first winter of her tenth year.",
+"수락하면 이번 달 빈 칸에 바로 편성됩니다. 미뤄도 이번 달 스케줄 실행은 그대로 할 수 있어요.":"If you accept, it goes into an empty slot this month right away. You can put it off and still run this month's schedule.",
+"📜 의뢰 받기: ":"📜 Take request: ",
+"📜 의뢰 받기":"📜 Take the request",
+"⚔️ 무사수행 대결 약속":"⚔️ Promise an adventure duel",
 "봄의 별빛 왕국,":"The Spring Starlight Kingdom,",
 "가을의 별빛 왕국,":"The Autumn Starlight Kingdom,",
 "자동 저장 완료 ·":"Autosaved ·",
@@ -13390,7 +13438,7 @@ window.RG_EN_DICT = {
 "· 세 고비를 모두 넘었습니다":"· all three hurdles cleared",
 "· 사이":"· bond",
 "· 남은 기간 약":"· about",
-"연습":"practise",
+"연습":"practice",
 "목표는 이 나이대가 끝날 때까지 이어지고, 고비를 넘을 때마다 골드·명성·친밀도가 옵니다.":"The goal runs until this age range ends, and each hurdle brings gold, fame and closeness.",
 "고비 ·":"Hurdle ·",
 "· 관련 미니게임":"· mini-game",
@@ -13509,7 +13557,7 @@ window.RG_EN_DICT = {
 "🎒 전리품":"🎒 Spoils",
 "기간이에요! 미니게임과 한정 아이템을 놓치지 마세요.":"season! Don't miss the mini-games and limited items.",
 "다음 축제는":"The next festival is in",
-"👂 소문:":"👂 Rumour:",
+"👂 소문:":"👂 Rumor:",
 "· 감수성 +2":"· Sensitivity +2",
 "· ✨ 비밀 이벤트! 떨어진 별조각을 주웠습니다 +120G · 감수성 +2":"· ✨ Secret event! She picked up a fallen star shard +120G · Sensitivity +2",
 "이미":"You already have",
@@ -13656,7 +13704,7 @@ window.RG_EN_DICT = {
 "마을 명성":"Village fame",
 "· 왕국 명성":"· Kingdom fame",
 "함께:":"Together:",
-"📰 요즘 소문 ·":"📰 Rumours lately ·",
+"📰 요즘 소문 ·":"📰 Rumors lately ·",
 "관측 일지를 넘긴다. “이 계절에는":"She turns a page of the observation log. \"In this season",
 "이 잘 보여요.":"shows well. \"",
 "🔭 망원경으로":"🔭 Through the telescope, track",
@@ -13685,10 +13733,10 @@ window.RG_EN_DICT = {
 "낡은 비석 아래에서 은화":"The spring water glints quietly (energy +8)",
 "비석의 글을 읽었다 —":"Someone had left a potion beside the monument (🧪 +1)",
 "기사가 유물":"Ria traced the road to the cave entrance with her finger",
-"정답! 현자의 가호를 받았다 (22걸음 · 공격/방어 상승) ·":"Correct! She received the sage's protection (22 steps · attack and defence up) ·",
+"정답! 현자의 가호를 받았다 (22걸음 · 공격/방어 상승) ·":"Correct! She received the sage's protection (22 steps · attack and defense up) ·",
 "피가 제단을 적셨다 —":"Blood wet the altar —",
 "획득 (체력 -":"gained (Stamina -",
-"— 이 지역의 소문:":"— rumour of this region:",
+"— 이 지역의 소문:":"— rumor of this region:",
 "“고맙습니다… 이걸 받으세요. 그리고 조심하세요,":"\"Thank you… take this. And be careful, \"",
 "· 물약 +1":"· Potion +1",
 "낡은 좌판에 비싼 물건만 늘어놓았다. 소지금":"His worn stall holds only expensive goods. Gold",
@@ -13718,7 +13766,7 @@ window.RG_EN_DICT = {
 "기운을 빨아들인다 (MP -3)":"Drains her vigour (MP -3)",
 "방어를 뚫는다":"Breaks through her guard",
 "상처를 아물린다 (+":"Heals its wounds (+",
-"저주로 방어가 약해진다":"A curse weakens her defence",
+"저주로 방어가 약해진다":"A curse weakens her defense",
 "의 공격!":"'s attack!",
 "칭호":"Title",
 "획득 · 물약 +1":"gained · Potion +1",
@@ -13771,7 +13819,7 @@ window.RG_EN_DICT = {
 "회 · 대화":"· talk",
 "회 · 배움":"· learning",
 "친밀도 -2":"Closeness -2",
-"마을 소문":"Village rumours",
+"마을 소문":"Village rumors",
 "비행선 삯":"Airship fare",
 "마차값":"Carriage fare",
 "· 오늘 값 지불됨":"· fare paid today",
@@ -13829,14 +13877,12 @@ window.RG_EN_DICT = {
 "저편,":"Over there,",
 "첫 산책은 여기까지.":"That's enough of the first walk for now.",
 "이번 달을 편성해 보자.":"Let's plan this month.",
-"리아의 첫 소절 —":"Ria's first phrase —",
 "\"의 이름이 시인의 노래에 한 줄 올랐습니다.":"\"'s name has been added to a poet's song.",
 "· 10세 1월 · 첫 산책":"· Age 10 · January · first walk",
 "아직 아무것도 정해지지 않은 아침.":"A morning with nothing decided yet.",
 "광장을 걸어 보자.":"Walk the square.",
 "저 앞, 돌바닥에":"Just ahead, on the flagstones,",
 "이번 달 세 칸을 짜고":"Plan this month's three slots and press",
-"열 살의 첫 봄.":"The first spring of her tenth year.",
 "· 선물":"· Gift:",
 "지금 고르지 않으면 이달 말에":"If nothing is chosen now, at the end of this month",
 "열 살의":"of her tenth year",
@@ -13885,7 +13931,7 @@ window.RG_EN_DICT = {
 "탄생!":"birth!",
 "기뻐한다 · 유대":"is happy · bond",
 "맛있는 간식! 유대":"'s tasty treat! bond",
-"의 화염 브레스! 방어를 녹이며":"'s Flame Breath! Melts the defence and",
+"의 화염 브레스! 방어를 녹이며":"'s Flame Breath! Melts the defense and",
 "파트너 펫":"Partner pet",
 "· 유대":"· bond",
 "/ 100 — 눌러서 관리":"/ 100 — tap to manage",
@@ -14097,7 +14143,8 @@ window.RG_EN_DICT = {
 "물고기 {N} · 채소 {N} — 다음 순 식비에서":"Fish {N} · Veg {N} — next period you can save",
 "해변 노을 ·":"Sunset by the sea ·",
 "🌅 아침이 밝았습니다 · 피로":"🌅 Morning came · Fatigue",
-"수동 슬롯은 비어 있는 칸에만 채웁니다 · 담긴 기록":"Manual slots are filled only where empty · filled:"
+"수동 슬롯은 비어 있는 칸에만 채웁니다 · 담긴 기록":"Manual slots are filled only where empty · filled:",
+"📜 의뢰 받기:":"📜 Take request:"
 };
 </script>
 <script>
@@ -14124,6 +14171,46 @@ window.RG_EN_DICT = {
   }
   var lang = readLang();
   window.LANG = lang;
+
+  /* ---------------- 한국어 조사 선택 (2026-12-23) ----------------
+     JW('세라','이') -> '세라가', JW('세라','은') -> '세라는' ...
+     영어 모드에서는 기존 번역 규칙(이(가)/은(는) 자리표시자)이 그대로 돌도록 자리표시자를 붙여 돌려준다. */
+  function _hasBatchim(w) {
+    var s = String(w == null ? '' : w).trim();
+    if (!s) return false;
+    var ch = s.charAt(s.length - 1);
+    var c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) !== 0;
+    if (c >= 0x3131 && c <= 0x3163) {
+      /* ㄱ ㄲ ㄳ ㄴ ㄵ ㄶ ㄷ ㄹ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅁ ㅂ ㅄ ㅅ ㅆ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ */
+      return 'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'.indexOf(ch) >= 0;
+    }
+    if (/[0-9]/.test(ch)) return '013678'.indexOf(ch) >= 0;   /* 영 일 삼 육 칠 팔 */
+    if (/[a-z]/i.test(ch)) return 'bcdfghjklmnpqrstvwxyz'.indexOf(ch.toLowerCase()) >= 0;
+    if (ch === '」' || ch === '』' || ch === '”' || ch === '"' || ch === ')' ) return false;
+    return false;
+  }
+  var _JOSA_PH = { '이': '이(가)', '은': '은(는)', '을': '을(를)', '와': '와(과)', '과': '과(와)', '으로': '으로(로)', '이다': '이다(다)' };
+  window.JW = function (word, k) {
+    var w = (word == null) ? '' : String(word);
+    if (window.LANG === 'en') return w + (_JOSA_PH[k] || '');
+    var b = _hasBatchim(w);
+    switch (k) {
+      case '이': return w + (b ? '이' : '가');
+      case '은': return w + (b ? '은' : '는');
+      case '을': return w + (b ? '을' : '를');
+      case '와': return w + (b ? '과' : '와');
+      case '과': return w + (b ? '과' : '와');
+      case '으로': return w + (b ? '으로' : '로');
+      case '이다': return w + (b ? '이다' : '다');
+    }
+    return w;
+  };
+  window.JOJ = function (word, k) {
+    var w = (word == null) ? '' : String(word);
+    var full = window.JW(w, k);
+    return full.slice(w.length);
+  };
 
   /* ---------------- 사전 색인 ---------------- */
   var byFirst = Object.create(null);
@@ -14447,6 +14534,16 @@ window.RG_EN_DICT = {
     [/^🔥 (.+?)이\(가\) 칩 ([\d,]+)개를 더 밀어 넣었다\. “레이즈\.” (.+)$/, function (m) { return '🔥 ' + tr(m[1]) + ' pushes in ' + m[2] + ' more chips. "Raise." ' + tr(m[3]); }],
     [/^“받지\.” (.+?)이\(가\) 칩 ([\d,]+)개를 밀어 넣었다\. 쇼다운!$/, function (m) { return '"I\'ll take that." ' + tr(m[1]) + ' pushes in ' + m[2] + ' chips. Showdown!'; }],
     [/^⬆️ ([\d,]+)칩 레이즈! (.+?)이\(가\) 카드를 다시 보고 있다…$/, function (m) { return '⬆️ Raise of ' + m[1] + ' chips! ' + tr(m[2]) + ' is looking at the cards again…'; }],
+    /* --- 2026-12-23 2차 검수(EN 문법·표기) --- */
+    [/^(\d{1,2})세 생일$/, function (m) { var n = +m[1]; var suf = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] || 'th'); return n + suf + ' birthday'; }],
+    [/^(\d{1,2})월 편성하기$/, function (m) { return 'Plan ' + (MON[+m[1] - 1] || m[1]); }],
+    [/^(\d{1,2})월 (\d{1,2})일$/, function (m) { return (MON[+m[1] - 1] || m[1]) + ' ' + m[2]; }],
+    [/^이번 달 외출 (\d{1,2})회 남음$/, function (m) { return +m[1] === 1 ? '1 outing left this month' : m[1] + ' outings left this month'; }],
+    [/^(\d{1,2})회 남음$/, function (m) { return +m[1] === 1 ? '1 left this month' : m[1] + ' left this month'; }],
+    [/^(\d{1,3})가지 결말$/, function (m) { return +m[1] === 1 ? '1 ending' : m[1] + ' endings'; }],
+    [/^(\d{1,3})회 남음$/, function (m) { return +m[1] === 1 ? '1 left' : m[1] + ' left'; }],
+    [/^(.+?) \((\d{1,2})~(\d{1,2})세\)$/, function (m) { return tr(m[1]) + ' (' + tr(m[2] + '~' + m[3] + '세') + ')'; }],
+    [/^아빠, 나 (.+?)에 관심 생겼어\. 넣어 줄 수 있어\?$/, function (m) { return 'Dad, I\'m interested in ' + tr(m[1]) + '. Could you add it to my plan?'; }],
   ];
 
   function splitFoeKo(t) {
@@ -14820,7 +14917,21 @@ window.RG_EN_DICT = {
     lang = next;
     window.LANG = lang;
     try { localStorage.setItem(LS, lang); } catch (e) {}
-    if (lang === 'ko') restore(document.body);
+    if (lang === 'ko') {
+      restore(document.body);
+      /* 2026-12-23 — 영어 기본 이름 'Sera'가 한글판에 남지 않게: 입력칸 기본값과 저장된 기본 이름을 '세라'로 되돌린다 */
+      try {
+        var _ni = document.getElementById('nameInput');
+        if (_ni && !(_ni.dataset && _ni.dataset.i18nTouched) && _ni.value === 'Sera') { _ni.value = '세라'; _ni.defaultValue = '세라'; }
+      } catch (eN1) {}
+      try {
+        if (window.RG && RG.S && RG.S.name === 'Sera') {
+          RG.S.name = '세라';
+          if (RG.S.plan && RG.S.fun && RG.S.fun.pending) { /* noop */ }
+          if (typeof RG.save === 'function') RG.save();
+        }
+      } catch (eN2) {}
+    }
     applyDocLang();
     if (lang === 'en') {
       walk(document.body); translateInputs();
@@ -14941,6 +15052,8 @@ window.RG_EN_DICT = {
     var t = String(v || '').replace(/[<>&"'\\\/]/g, '').trim().slice(0, 8);
     return t || '세라';
   }
+  var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STAT_CEIL = { 10: 66, 11: 110, 12: 220, 13: 345, 14: 480, 15: 620, 16: 770, 17: 900, 18: 1000 };
   function waGwa(name) {
     var c = String(name).charCodeAt(String(name).length - 1);
     if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? '과' : '와';
@@ -16054,7 +16167,7 @@ window.RG_EN_DICT = {
     save();
     renderAll();
     playBgm();
-    say(label + '을(를) 불러왔습니다. ' + S.name + ' ' + S.age + '세 ' + S.month + '월 ' + SLOTS[S.slot || 0] + '부터 이어갑니다.');
+    say(JW(label, '을') + ' 불러왔습니다. ' + S.name + ' ' + S.age + '세 ' + S.month + '월 ' + SLOTS[S.slot || 0] + '부터 이어갑니다.');
     funBootstrap(false);
     try { if (window.EARLY && EARLY.onLoad) EARLY.onLoad(); } catch (ehL) {}
     try { if (window.LIVING) setTimeout(function () { LIVING.onSessionStart(); }, 1800); } catch (lvL) {}
@@ -16938,10 +17051,13 @@ window.RG_EN_DICT = {
         var nx = $('dlgNext');
         if (nx) { nx.hidden = false; nx.textContent = sayPageIdx < sayPages.length - 1 ? '다음 터치 ▼' : '닫기 터치 ✕'; }
       }
+      /* 2026-12-23 — 타이핑 중에도 마지막 줄이 잘려 보이지 않게 아래로 따라 스크롤 */
+      try { if (dlg && dlg.scrollHeight > dlg.clientHeight + 1) dlg.scrollTop = dlg.scrollHeight; } catch (eSc) {}
     };
     if ($('dlgNext')) { $('dlgNext').hidden = false; $('dlgNext').textContent = '터치하면 전체 표시 ▼'; }
     step();
-    if (i < sayFull.length) sayTimer = setInterval(step, 20);
+    /* 2026-12-23 — 영문 번역문이 한글 원문보다 길 때 글자 수가 모자라 문장이 잘리던 문제: 표시 길이 기준으로 찍는다 */
+    if (i < sayShown.length) sayTimer = setInterval(step, 20);
   }
   /* ---------------- 대화 순서 지키기 ----------------
      대화창이 떠 있는 동안 다른 연출(인사·제안·드라마·라이벌 조우)이 끼어들면
@@ -17150,6 +17266,7 @@ window.RG_EN_DICT = {
   function applyFx(fx, opt) {
     opt = opt || {};
     var changed = [];
+    var _goldTouched = false;
     for (var k in fx) {
       var v = fx[k];
       if (!v) { changed.push({ k: k, v: 0 }); continue; }
@@ -17157,6 +17274,7 @@ window.RG_EN_DICT = {
         var before0 = S.gold;
         S.gold = Math.max(0, S.gold + v);
         changed.push({ k: 'gold', v: S.gold - before0 });
+        if (S.gold !== before0) _goldTouched = true;
       } else if (k === 'fame') {
         S.fame = Math.max(0, Math.min(20, S.fame + v));
         changed.push({ k: 'fame', v: v });
@@ -17167,19 +17285,20 @@ window.RG_EN_DICT = {
       } else if (LABEL[k]) {
         var old = S.st[k] || 0;
         var add = v;
-        /* 2026-12-22 밸런스: 능력치가 높을수록 성장폭이 줄어드는 완만한 상한 곡선
-           (80 이하는 그대로, 999에 가까울수록 최대 1/6까지) — 11세 100 돌파·후반 999 도달 완화 */
-        if (v > 0 && k !== 'hp') {
-          var soft = clamp(1 - Math.max(0, old - 80) / 1150, 0.17, 1);
-          add = v * soft;
-        } else if (v > 0 && k === 'hp') {
-          var softH = clamp(1 - Math.max(0, old - 100) / 1300, 0.2, 1);
-          add = v * softH;
+        /* 2026-12-23 밸런스 2차: 나이대마다 완만한 성장 한계(소프트 상한)를 둔다.
+           어린 시절엔 천천히, 나이가 들며 한계가 올라가 마지막 해에 ~1,000에 닿는다.
+           (한 스탯 몰빵으로 11세 100 돌파·후반 999·경연 점수 폭주가 나오던 문제) */
+        if (v > 0) {
+          var _ageC = STAT_CEIL[Math.max(10, Math.min(18, S.age || 10))] || 900;
+          var _soft = clamp((_ageC - old) / Math.max(40, _ageC - 40), 0.05, 1);
+          add = v * _soft;
         }
         S.st[k] = clamp(old + add, 0, 999);
         changed.push({ k: k, v: round1(S.st[k] - old) });
       }
     }
+    /* 2026-12-23 — 골드 변화는 화면에 바로 반영(경연 상금·진로 선물·모험 보상 지연 제거) */
+    if (_goldTouched) { try { renderTop(); } catch (eRT) {} }
     return changed;
   }
   function fxSummary(fx) {
@@ -17333,6 +17452,7 @@ window.RG_EN_DICT = {
   function planSet(slot, kind, id) {
     if (!S.plan || typeof S.plan !== 'object') S.plan = {};
     S.plan[slot] = { k: kind, id: id };
+    try { save(); } catch (ePS) {}   /* 2026-12-23 — 편성 중인 계획도 즉시 저장(새로고침 후 복원) */
   }
   function planDel(slot) { if (S.plan) { try { delete S.plan[slot]; } catch (e) { S.plan[slot] = null; } } }
   function planMark(slot, sp) {
@@ -17387,7 +17507,7 @@ window.RG_EN_DICT = {
     if (r.age && S.age < r.age) return r.age + '세부터 할 수 있습니다 (지금 ' + S.age + '세, ' + (r.age - S.age) + '년 남음)';
     var map = { grace: '기품', int: '지력', charm: '매력', str: '근력', hp: '체력', moral: '도덕성', art: '예술성', sense: '감수성', faith: '신앙심' };
     for (var k in map) {
-      if (r[k] && (S.st[k] || 0) < r[k]) return map[k] + '이(가) ' + (r[k] - Math.round(S.st[k] || 0)) + ' 모자랍니다 (지금 ' + Math.round(S.st[k] || 0) + ' / 필요 ' + r[k] + ')';
+      if (r[k] && (S.st[k] || 0) < r[k]) return JW(map[k], '이') + ' ' + (r[k] - Math.round(S.st[k] || 0)) + ' 모자랍니다 (지금 ' + Math.round(S.st[k] || 0) + ' / 필요 ' + r[k] + ')';
     }
     return null;
   }
@@ -17875,7 +17995,7 @@ window.RG_EN_DICT = {
           S.bondGift[id + after2] = true;
           applyFx(g.fx);
           after(420, function () {
-            toast('🎁 ' + g.n + ' — ' + (rivalById(id) || {}).n + '과(와) ' + STAGE_NAME[after2]);
+            toast('🎁 ' + g.n + ' — ' + JW((rivalById(id) || {}).n, '과') + ' ' + STAGE_NAME[after2]);
             say(g.line + '\n\n' + fxSummary(g.fx));
           });
         }
@@ -17992,7 +18112,7 @@ window.RG_EN_DICT = {
     else { S.rivalLosses = (S.rivalLosses || 0) + 1; bondAdd(r.id, -4); }
     floaters(floatList(fx2));
     if (win) sfx.fanfare(); else sfx.hurt();
-    say((win ? '⚔ ' + r.n + '을(를) 이겼다!' : '⚔ ' + r.n + '에게 졌다.') +
+    say((win ? '⚔ ' + JW(r.n, '을') + ' 이겼다!' : '⚔ ' + r.n + '에게 졌다.') +
       '\n\n내 점수 ' + fmt(mine) + ' · ' + r.n + ' ' + fmt(their) +
       '\n' + (fxSummary(fx2) || '') + '\n' + r.field + ' 라이벌 · 사이 ' + bondLabel(bondOf(r.id)));
     renderAll(); save();
@@ -18176,14 +18296,16 @@ window.RG_EN_DICT = {
     h += '<p class="sheet-note">딸의 생일입니다. 어떤 선물을 건네시겠습니까? 선물마다 마음이 움직이는 방향이 다릅니다.</p>';
     h += '<div class="gift-grid">';
     BDAY_GIFTS.forEach(function (g) {
-      var own = g.outfit && S.wardrobe && S.wardrobe.own.indexOf(g.outfit) >= 0;
-      var ownA = g.acc && S.wardrobe && S.wardrobe.ownA.indexOf(g.acc) >= 0;
+      var own = !!(g.outfit && S.wardrobe && S.wardrobe.own.indexOf(g.outfit) >= 0);
+      var ownA = !!(g.acc && S.wardrobe && S.wardrobe.ownA.indexOf(g.acc) >= 0);
+      var dupe = own || ownA;
       var afford = S.gold >= g.cost;
-      h += '<button class="gift-card' + (afford ? '' : ' off') + '" data-act="bday" data-id="' + g.id + '"' + (afford ? '' : ' disabled') + '>' +
+      var can = afford && !dupe;
+      h += '<button class="gift-card' + (can ? '' : ' off') + '" data-act="bday" data-id="' + g.id + '"' + (can ? '' : ' disabled') + '>' +
         '<span class="gc-ico">' + g.ico + '</span>' +
-        '<b>' + g.n + (own ? ' <i>보유</i>' : (ownA ? ' <i>보유</i>' : '')) + '</b>' +
+        '<b>' + g.n + (dupe ? ' <i>' + (isEnLang() ? 'Owned' : '보유') + '</i>' : '') + '</b>' +
         '<span class="gc-desc">' + g.desc + '</span>' +
-        '<span class="gc-cost">' + g.cost + 'G · 친밀도 +' + g.aff + (Object.keys(g.fx).length ? ' · ' + fxSummary(g.fx) : '') + '</span>' +
+        '<span class="gc-cost">' + (dupe ? (isEnLang() ? 'Already owned — cannot buy again' : '이미 보유 중 · 중복 구매 불가') : (g.cost + 'G · 친밀도 +' + g.aff + (Object.keys(g.fx).length ? ' · ' + fxSummary(g.fx) : ''))) + '</span>' +
         '</button>';
     });
     h += '</div>';
@@ -18195,6 +18317,9 @@ window.RG_EN_DICT = {
     var g = null;
     BDAY_GIFTS.forEach(function (x) { if (x.id === id) g = x; });
     if (!g) return;
+    /* 2026-12-23 — 이미 가진 드레스·장신구를 생일 선물로 또 사지 못하게 막는다 */
+    var _dupe = (g.outfit && S.wardrobe && S.wardrobe.own.indexOf(g.outfit) >= 0) || (g.acc && S.wardrobe && S.wardrobe.ownA.indexOf(g.acc) >= 0);
+    if (_dupe) { toast(isEnLang() ? 'You already own this — pick another gift' : '이미 보유 중인 선물입니다 · 다른 선물을 골라 주세요'); return; }
     if (S.gold < g.cost) { toast('소지금이 부족합니다'); return; }
     S.gold -= g.cost;
     applyFx(g.fx);
@@ -18212,7 +18337,7 @@ window.RG_EN_DICT = {
       S.wardrobe.acc.push(g.acc);
     }
     var line = giftReaction(g);
-    var extra = esc(S.name) + '이(가) 선물을 받아 들고 한참을 들여다보았다.';
+    var extra = JW(esc(S.name), '이') + ' 선물을 받아 들고 한참을 들여다보았다.';
     var h = '<div class="bday-say">' + esc(line) + '</div>' +
       '<p class="sheet-note">' + esc(extra) + '</p>' +
       '<p class="sheet-note">친밀도 +' + g.aff + (Object.keys(g.fx).length ? ' · ' + fxSummary(g.fx) : '') + ' · -' + g.cost + 'G</p>' +
@@ -18546,7 +18671,7 @@ window.RG_EN_DICT = {
     if ($('btFoeIco')) $('btFoeIco').textContent = B.foe.ico || '';
     if (rgBgmScene) rgBgmScene('battle');
     B.log = [];
-    bLog((B.boss ? '👑 ' : '') + '<b>' + esc(f.n) + '</b>' + (B.boss ? '이(가) 앞을 가로막았다!' : '이(가) 덤벼들었다.'), 'sys');
+    bLog((B.boss ? '👑 ' : '') + '<b>' + esc(f.n) + '</b>' + JOJ(f.n, '이') + (B.boss ? ' 앞을 가로막았다!' : ' 덤벼들었다.'), 'sys');
     $('btActs').hidden = false;
     if ($('btContinue')) $('btContinue').hidden = true;
     if (window.RG_ACTOR && RG_ACTOR.setLook) RG_ACTOR.setLook(stageOf(S.age), outfitOf());
@@ -18729,7 +18854,7 @@ window.RG_EN_DICT = {
 
     if (foe.hp <= 0) {
       B.kills++;
-      bLog('✔ ' + esc(foe.n) + '을(를) 쓰러뜨렸다.', 'gold');
+      bLog('✔ ' + JW(esc(foe.n), '을') + ' 쓰러뜨렸다.', 'gold');
       sfx.lvl();
       endBattle('win');
       return;
@@ -18781,7 +18906,7 @@ window.RG_EN_DICT = {
     }
     if (sk === 'shield') {
       foe.shield = 3;
-      bLog('🛡 ' + esc(foe.n) + '이(가) ' + FOE_SKILL_NAME.shield + '을 두르며 다음 타격을 막아 세운다', 'sys');
+      bLog('🛡 ' + JW(esc(foe.n), '이') + ' ' + FOE_SKILL_NAME.shield + '을 두르며 다음 타격을 막아 세운다', 'sys');
       return true;
     }
     if (sk === 'double') {
@@ -18853,7 +18978,7 @@ window.RG_EN_DICT = {
     if (blockedByIllness()) return;
     if (!areaUnlocked(a.id)) { toast(areaLockNote(a) + ' (' + a.n + ')'); return; }
     var questEarly = window.RG_VILLAGE && RG_VILLAGE.questArea && RG_VILLAGE.questArea() === a.id;
-    if (S.age < a.minAge && !questEarly) { toast(a.n + '은(는) ' + a.minAge + '세부터 걸어 들어갈 수 있습니다'); return; }
+    if (S.age < a.minAge && !questEarly) { toast(JW(a.n, '은') + ' ' + a.minAge + '세부터 걸어 들어갈 수 있습니다'); return; }
     if (window.RG_VILLAGE && RG_VILLAGE.onTripStart) RG_VILLAGE.onTripStart(a);
     if (S.st.stress >= 92) { toast('너무 지쳐 있습니다. 먼저 쉬어야 합니다'); return; }
     closeSheet();
@@ -18897,7 +19022,7 @@ window.RG_EN_DICT = {
       text = a.n + '의 보스를 쓰러뜨리고 돌파해 돌아왔다.';
       sfx.fanfare();
     } else if (result === 'explore') {
-      text = a.n + '을(를) 탐험률 ' + (extra.exploreRate || 35) + '%까지 살펴보고 귀환했다. 보스는 아직 남아 있다.';
+      text = JW(a.n, '을') + ' 탐험률 ' + (extra.exploreRate || 35) + '%까지 살펴보고 귀환했다. 보스는 아직 남아 있다.';
       sfx.ok();
     } else if (result === 'flee') {
       text = '숨을 몰아쉬며 저택으로 돌아왔다.';
@@ -18923,7 +19048,7 @@ window.RG_EN_DICT = {
     var nx = nextAreaOf(a.id);
     var h = '<div class="chapter-clear">' +
       '<div class="cc-badge">👑 지역 돌파</div>' +
-      '<b class="cc-title">' + esc(a.n) + '의 ' + esc((BOSSES[a.id] || {}).n || '보스') + '을(를) 쓰러뜨렸습니다</b>' +
+      '<b class="cc-title">' + esc(a.n) + '의 ' + JW(esc((BOSSES[a.id] || {}).n || '보스'), '을') + ' 쓰러뜨렸습니다</b>' +
       '<p class="cc-sub">' + esc(S.name) + '의 이름이 이 변경에 조금 더 남았습니다.' +
       (extra && extra.kills ? ' 전투 ' + extra.kills + '승.' : '') + '</p></div>';
     if (nx) {
@@ -19037,10 +19162,10 @@ window.RG_EN_DICT = {
       checkAchv();
       var fr2 = festRival(kind);
       var rivalLine = rank === 1
-        ? fr2.n + '이(가) 잠시 숨을 삼키더니, 이내 고개를 숙였다. "…다음엔 이대로 두지 않아. 축하해, ' + S.name + '."'
+        ? JW(fr2.n, '이') + ' 잠시 숨을 삼키더니, 이내 고개를 숙였다. "…다음엔 이대로 두지 않아. 축하해, ' + S.name + '."'
         : (rank === 2
-          ? fr2.n + '이(가) 다가와 말했다. "아깝네요. 반 걸음 차이예요. 다음 무대에서 봐요."'
-          : fr2.n + '은(는) 무대 위에서 한 번도 이쪽을 보지 않았다. 그게 가장 아팠다.');
+          ? JW(fr2.n, '이') + ' 다가와 말했다. "아깝네요. 반 걸음 차이예요. 다음 무대에서 봐요."'
+          : JW(fr2.n, '은') + ' 무대 위에서 한 번도 이쪽을 보지 않았다. 그게 가장 아팠다.');
       var head = rank === 1 ? '🏆 ' + f.n + ' 우승!' : (rank === 2 ? '🥈 ' + f.n + ' 준우승' : '🎗 ' + f.n + ' 참가');
       var body = rank === 1
         ? '관중석이 일어났다. 왕국 전체가 그녀의 이름을 외쳤다.'
@@ -19114,17 +19239,21 @@ window.RG_EN_DICT = {
 
   var STAT_ICON = { hp: '❤️', str: '⚔️', int: '📖', grace: '👑', charm: '🌸',
     moral: '🕊️', faith: '✨', art: '🎨', sense: '🌿', fame: '⭐' };
-  var GRADE_STEPS = [[400, 'EX'], [250, 'SSS'], [150, 'SS'], [100, 'S'], [70, 'A'],
-    [50, 'B'], [35, 'C'], [20, 'D'], [0, 'E']];
-  function gradeOf(v) {
-    for (var i = 0; i < GRADE_STEPS.length; i++) {
-      if (v >= GRADE_STEPS[i][0]) {
-        var next = i > 0 ? GRADE_STEPS[i - 1] : null;
-        return { g: GRADE_STEPS[i][1], next: next ? (next[0] - v) : 0, nextG: next ? next[1] : '' };
+  /* 2026-12-23 등급 기준을 새 성장 곡선(18세 최고 ~900, 상향 1,000)에 맞춘다 */
+  var GRADE_STEPS = [[700, 'EX'], [480, 'SSS'], [340, 'SS'], [240, 'S'], [150, 'A'],
+    [95, 'B'], [60, 'C'], [30, 'D'], [0, 'E']];
+  var FAME_STEPS = [[20, 'SSS'], [15, 'SS'], [12, 'S'], [8, 'A'], [5, 'B'], [3, 'C'], [1, 'D'], [0, 'E']];
+  function _stepGrade(steps, v) {
+    for (var i = 0; i < steps.length; i++) {
+      if (v >= steps[i][0]) {
+        var next = i > 0 ? steps[i - 1] : null;
+        return { g: steps[i][1], next: next ? (next[0] - v) : 0, nextG: next ? next[1] : '' };
       }
     }
     return { g: 'E', next: 0, nextG: '' };
   }
+  function gradeOf(v) { return _stepGrade(GRADE_STEPS, v); }
+  function fameGradeOf(v) { return _stepGrade(FAME_STEPS, v); }
   var prevStats = {};
   var statBase = null, statMonthKey = null; /* 이번 달 첫 활동 직전의 능력치 — 변화 화살표(▲/▼)의 기준 */
   function snapStats() {
@@ -19186,11 +19315,9 @@ window.RG_EN_DICT = {
       h += '<div class="hud-open"><div class="hud-stat-grid">';
       vals.forEach(function (r) {
         var m = r.m, val = r.val;
-        var pct = m.k === 'fame' ? Math.min(100, val / 20 * 100) : (val > 0 ? Math.max(4, Math.min(100, val / 250 * 100)) : 0);
-        var gr = m.k === 'fame'
-          ? { g: val >= 10 ? 'S' : (val >= 6 ? 'A' : (val >= 4 ? 'B' : (val >= 2 ? 'C' : 'E'))), next: 0, nextG: '' }
-          : gradeOf(val);
-        h += '<div class="hs"' + (gr.next ? ' title="다음 등급 ' + gr.nextG + '까지 +' + gr.next + '"' : '') + '>' +
+        var pct = m.k === 'fame' ? Math.min(100, val / 20 * 100) : (val > 0 ? Math.max(4, Math.min(100, val / 800 * 100)) : 0);
+        var gr = m.k === 'fame' ? fameGradeOf(val) : gradeOf(val);
+        h += '<div class="hs"' + (gr.next ? ' title="' + (isEnLang() ? ('Next rank ' + gr.nextG + ' · +' + gr.next + ' more') : ('다음 등급 ' + gr.nextG + '까지 +' + gr.next)) + '"' : '') + '>' +
           '<span class="hs-l">' + m.n + '</span>' +
           '<span class="hs-bar"><b style="width:' + pct + '%;background:' + m.c + '"></b></span>' +
           '<span class="hs-v' + r.delta + '">' + r.arrow + val + '</span>' +
@@ -19603,7 +19730,7 @@ window.RG_EN_DICT = {
       var f = [];
       for (var k in e.fx) {
         if (!e.fx[k]) continue;
-        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (k === 'stress' ? '+' : (e.fx[k] > 0 ? '+' : '')) + e.fx[k]);
+        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (e.fx[k] > 0 ? '+' : '') + e.fx[k]);
       }
       sub = bits.join(' · ') + (f.length ? '<br>' + f.slice(0, 3).join(' · ') : '');
     } else if (done) {
@@ -19639,6 +19766,36 @@ window.RG_EN_DICT = {
       '<button class="pb-btn" data-act="fun" data-id="pending">확인하기</button></div>';
   }
 
+  /* 2026-12-23 — 3개월 연속 실행 전에 몇 개월을 어떤 편성으로 돌릴지 미리 보여 준다 */
+  function upcomingMonthsText(n) {
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var mm = S.month + i, aa = S.age;
+      while (mm > 12) { mm -= 12; aa++; }
+      out.push(isEnLang() ? (MON_EN[mm - 1] + (aa !== S.age ? ' (age ' + aa + ')' : '')) : (mm + '월'));
+    }
+    return out[0] + ' → ' + out[out.length - 1];
+  }
+  function planSlotNames(useLast) {
+    var names = [], en = isEnLang();
+    for (var i = 0; i < 3; i++) {
+      var sp = planGet(i);
+      if (!sp && useLast && Array.isArray(S.lastPlan) && S.lastPlan[i]) sp = S.lastPlan[i];
+      var it = sp ? planItem(sp) : null;
+      var nm = it ? it.n : (en ? 'Free Rest' : '자유 휴식');
+      if (en) { try { nm = RG_I18N.t(nm); } catch (e1) {} }
+      names.push(nm);
+    }
+    return names;
+  }
+  function planPreviewHTML(n, useLast) {
+    var en = isEnLang();
+    var names = planSlotNames(useLast);
+    return '<div class="plan-pv">' +
+      '<b>' + (en ? (n + '-month preview · ' + upcomingMonthsText(n)) : ('3개월 미리보기 · ' + n + '개월 (' + upcomingMonthsText(n) + ')')) + '</b>' +
+      '<span>' + (en ? 'Same plan every month: ' : '매달 같은 편성으로 실행: ') + '<i>' + esc(names.join(' · ')) + '</i></span>' +
+      '<span>' + (en ? 'Birthdays, rivals and proposals wait until the run ends — they will not stop it.' : '생일·라이벌·제안은 연속 실행을 멈추지 않고 끝난 뒤 차례로 열립니다.') + '</span></div>';
+  }
   function planOverviewHTML() {
     var rem = planRemain();
     var tot = planTotals();
@@ -19691,6 +19848,7 @@ window.RG_EN_DICT = {
       chips += '<i>' + (LABEL[k] || k) + ' ' + (tot.fx[k] > 0 ? '+' : '') + tot.fx[k] + '</i>';
     }
     if (chips) h += '<div class="plan-fx">' + chips + '</div>';
+    h += planPreviewHTML(3, true);
 
     if (tot.cost > S.gold) {
       h += '<p class="plan-warn">골드가 <b>' + fmt(tot.cost - S.gold) + 'G</b> 부족합니다. 수강료가 낮은 활동으로 바꾸거나 지금은 실행할 수 없습니다.</p>';
@@ -19743,7 +19901,7 @@ window.RG_EN_DICT = {
       var f = [];
       for (var k in e.fx) {
         if (!e.fx[k]) continue;
-        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (k === 'stress' ? '+' : (e.fx[k] > 0 ? '+' : '')) + e.fx[k]);
+        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (e.fx[k] > 0 ? '+' : '') + e.fx[k]);
       }
       if (f.length) sub += ' · ' + f.join(' · ');
       if (r.k === 'class') sub += '<div style="margin-top:3px">' + CLASS_LV[classLvOf(it.id) - 1].n + (classNextOf(it.id) ? ' · 다음 단계까지 ' + classNextOf(it.id).need + '회' : ' · 최고 단계') + '</div>';
@@ -19812,7 +19970,7 @@ window.RG_EN_DICT = {
     var snap = planSnapNow();
     batch = { log: [], gold0: S.gold, stress0: S.st.stress, month0: S.month, age0: S.age, auto: auto,
       monthsLeft: Math.max(0, (n || 1) - 1), monthsDone: 1, planned: Math.max(1, n || 1), planSnap: snap,
-      startAge: S.age, startMonth: S.month, endAge: S.age, endMonth: S.month, months: [{ age: S.age, month: S.month }] };
+      startAge: S.age, startMonth: S.month, endAge: S.age, endMonth: S.month, months: [{ age: S.age, month: S.month }], lastBeat: Date.now() };
     planEditSlot = null;
     closeSheet();
     if (auto) toast('비어 있던 ' + auto + '칸은 자유 휴식으로 채웠습니다');
@@ -19822,7 +19980,7 @@ window.RG_EN_DICT = {
   }
   function runMonth() {
     if (!S || S.ended) return;
-    if (batch) return;
+    if (batch) { if (!clearStaleBatch()) return; }
     if (S.ill > 0) {
       if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
       toast('몸져누워 있어 휴식만 진행합니다');
@@ -19831,18 +19989,41 @@ window.RG_EN_DICT = {
   }
   /* 같은 편성(지금 편성)을 n개월 연속 실행 */
   function runMonths(n) {
-    if (!S || S.ended || batch) return;
+    if (!S || S.ended) return;
+    if (batch) { if (!clearStaleBatch()) return; }
     n = Math.max(1, n || 1);
     if (S.ill > 0) {
       if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
       toast('몸져누워 있어 휴식만 진행합니다');
     }
+    /* 2026-12-23 — 요약 시트에서 누르면 이번 달 편성이 비어 있어 지난달 편성이 휴식×3으로
+       덮이던 문제: 빈 편성이면 지난달 편성을 그대로 채운 뒤 연속 실행한다. */
+    var anyPlan = false;
+    planRemain().forEach(function (i) { if (planGet(i)) anyPlan = true; });
+    if (!anyPlan && Array.isArray(S.lastPlan) && applyLastPlan()) {
+      toast(isEnLang() ? 'No plan set for this month — filled with last month\'s plan' : '이번 달 편성이 비어 있어 지난달 편성으로 채웠습니다');
+    }
     startBatch(n);
+  }
+  /* 집행 중 표시(batch)만 남은 채 아무것도 돌지 않는 먹통을 스스로 푼다 */
+  function clearStaleBatch() {
+    if (!batch) return true;
+    if (sheetUp()) return false;
+    var ids = ['festLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
+    for (var i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e && !e.hidden) return false; }
+    var now = Date.now();
+    if (!batch.lastBeat) batch.lastBeat = now;
+    if (batch.paused) { batch.pausedAt = 0; return false; }
+    if (now - batch.lastBeat < 4000) return false;
+    batch = null;
+    try { renderAll(); } catch (e) {}
+    return true;
   }
 
   /* 한 달 실행이 paused 상태로 남아 아무것도 못 하는 경우를 스스로 푼다.
      (축제 시트가 다른 시트로 밀리거나 닫히는 경로가 하나라도 어긋나면 진행이 멈춘 것처럼 보였다) */
   function batchWatchdog() {
+    if (batch && !batch.paused) { try { if (clearStaleBatch()) { batch = null; toast(isEnLang() ? 'A stuck run was cleared — please press Run again' : '멈춰 있던 진행을 정리했습니다. 다시 실행해 주세요'); } } catch (eSW) {} }
     if (!batch || !batch.paused) { return; }
     if (dialogOpen() || sheetUp()) { batch.pausedAt = 0; return; }
     var ids2 = ['festLayer', 'sceneLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
@@ -19861,13 +20042,14 @@ window.RG_EN_DICT = {
 
   function batchStep() {
     if (!batch) return;
+    batch.lastBeat = Date.now();
     if (!S || S.ended) { batch = null; renderAll(); return; }
     if (S.age !== batch.age0 || S.month !== batch.month0) { finishMonth(); return; }
     if (festivalDue() && skipFestKey !== festKey()) { batch.paused = true; openFestival(); return; }
     var sp = planGet(S.slot) || specOf('rest', 'rest');
     if (S.ill > 0 && sp.k !== 'rest') {
       /* 병상: 이번 달 남은 칸은 휴식으로 대신 진행 (갇힘 없음) */
-      toast('몸져누워 ' + SLOTS[S.slot] + '은(는) 휴식으로 대신합니다');
+      toast('몸져누워 ' + JW(SLOTS[S.slot], '은') + ' 휴식으로 대신합니다');
       sp = specOf('rest', 'rest');
     }
     batchExec(sp);
@@ -19885,7 +20067,7 @@ window.RG_EN_DICT = {
     }
     cost = kind === 'rest' ? (item.cost || 0) : specCost(sp);
     if (cost > S.gold) {
-      toast('골드가 모자라 ' + SLOTS[S.slot] + '은(는) 휴식으로');
+      toast('골드가 모자라 ' + JW(SLOTS[S.slot], '은') + ' 휴식으로');
       sp = specOf('rest', 'rest'); kind = 'rest'; item = planItem(sp); cost = 0;
     }
     if (cost) S.gold -= cost;
@@ -19900,6 +20082,7 @@ window.RG_EN_DICT = {
   }
 
   function batchCommit(res) {
+    if (batch) batch.lastBeat = Date.now();
     commitActivity(res);
     floaters(floatList(res.fx));
     var row = {
@@ -19936,12 +20119,9 @@ window.RG_EN_DICT = {
     var _lm = (b.months && b.months.length) ? b.months[b.months.length - 1] : { age: S.age, month: S.month };
     b.endAge = _lm.age; b.endMonth = _lm.month;
     var stopWhy = '';
-    var pend = fun().pending;
-    /* 2026-12-22 — 목표 선택(goalPick)은 화면을 막지 않는 1줄 칩으로 바뀌었으므로 연속 실행을 멈추지 않는다.
-       (예전에는 목표 미선택 상태에서 3개월 편성이 1개월 만에 멈췄다) 생일만 잠시 멈춘다. */
-    for (var qi = 0; qi < pend.length; qi++) {
-      if (pend[qi] && pend[qi].type === 'birthday') { stopWhy = 'birthday'; break; }
-    }
+    /* 2026-12-23 — 생일·라이벌·제안 같은 기다리는 일이 있어도 연속 실행을 멈추지 않는다.
+       (예전에는 생일이 대기 중이면 1개월에서 끊겨 3개월 편성이 1개월 만에 멈춘 것처럼 보였다)
+       밀린 생일·라이벌·제안은 연속 실행과 요약이 끝난 뒤 차례로 열린다. */
     if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopWhy) {
       b.monthsLeft--;
       b.monthsDone++;
@@ -19952,7 +20132,9 @@ window.RG_EN_DICT = {
       applySnapPlan(b.planSnap);
       save();
       renderAll();
-      toast('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)');
+      toast(isEnLang()
+        ? ('⏩ Same plan · moving on to ' + MON_EN[S.month - 1] + ' — ' + b.monthsLeft + (b.monthsLeft === 1 ? ' month' : ' months') + ' left')
+        : ('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)'));
       after(settings.sceneMode === 'all' ? 420 : 160, batchStep);
       return;
     }
@@ -19967,14 +20149,14 @@ window.RG_EN_DICT = {
 
   function monthRangeText(b) {
     var en = isEnLang();
-    var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MN = MON_EN;
     var sa = b.startAge, sm = b.startMonth, ea = b.endAge, em = b.endMonth;
     var one = function (a, m) { return en ? (MN[m - 1] || m) + (sa !== ea ? ' (age ' + a + ')' : '') : (m + '월'); };
     if (b.monthsDone > 1) {
       var rng = one(sa, sm) + '–' + one(ea, em);
-      return en ? ('Auto-scheduled ' + b.monthsDone + ' months (' + rng + ')') : ('자동 편성 ' + b.monthsDone + '개월 (' + rng + ')');
+      return en ? (rng + ' · ' + b.monthsDone + ' months') : (b.monthsDone + '개월 (' + rng + ')');
     }
-    return en ? ('Auto-scheduled 1 month (' + (MN[sm - 1] || sm) + ')') : ('자동 편성 1개월 (' + sm + '월)');
+    return en ? ((MN[sm - 1] || sm) + ' · 1 month') : (sm + '월 · 1개월');
   }
   function openMonthSummary(b) {
     var dGold = S.gold - b.gold0;
@@ -19987,11 +20169,11 @@ window.RG_EN_DICT = {
         : '<b>Monthly Summary · ' + esc(S.name) + '</b> moves on to age ' + S.age + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][S.month - 1] + ' (early). Here are the three slots of the month.';
     } else {
       headNote = (b.monthsDone > 1)
-        ? '<b>' + monthRangeText(b) + '</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. ' + b.monthsDone + '개월을 이어서 진행했고, 아래는 마지막 달 세 순의 결과입니다.'
-        : '<b>' + b.month0 + '월 월간 결과 요약</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.';
+        ? '<b>' + monthRangeText(b) + '</b> · ' + JW(esc(S.name), '은') + ' ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. ' + b.monthsDone + '개월을 이어서 진행했고, 아래는 마지막 달 세 순의 결과입니다.'
+        : '<b>' + b.month0 + '월 월간 결과 요약</b> · ' + JW(esc(S.name), '은') + ' ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.';
     }
     if (b.monthsDone > 1 && b.stopped) {
-      var whyEn = b.stopped === 'birthday' ? 'birthday' : (b.stopped === 'goalPick' ? 'goal choice' : (b.stopped === 'ill' ? 'illness' : 'a milestone'));
+      var whyEn = b.stopped === 'ill' ? 'illness' : 'a milestone';
       var whyKo = b.stopped === 'birthday' ? '생일' : (b.stopped === 'goalPick' ? '목표 선택' : (b.stopped === 'ill' ? '병상' : '중요한 일'));
       headNote += en ? (' (Stopped after ' + b.monthsDone + ' of ' + b.planned + ' months: ' + whyEn + '.)')
                      : (' (' + b.planned + '개월 중 ' + b.monthsDone + '개월 진행 후 ' + whyKo + ' 때문에 멈췄습니다.)');
@@ -20026,6 +20208,7 @@ window.RG_EN_DICT = {
     for (var ak in agg) { if (agg[ak] && ak !== 'stress') aggBits.push((ak === 'gold' ? '골드' : (LABEL[ak] || ak)) + ' ' + (agg[ak] > 0 ? '+' : '') + (ak === 'gold' ? fmt(agg[ak]) : agg[ak])); }
     if (aggBits.length) h += '<p class="sheet-note" style="margin-top:8px">이번 달 능력 변화 합계 · <b>' + aggBits.join(' · ') + '</b></p>';
     h += planBannerHTML();
+    h += planPreviewHTML(3, true);
     h += '<div class="plan-pace"><span>장면</span>' + paceRowHtml() + '</div>';
     h += '<button class="btn btn-main wide" data-act="planOpen">' + S.month + '월 편성하기</button>';
     h += '<div class="plan-quick" style="margin-top:8px">' +
@@ -20035,9 +20218,10 @@ window.RG_EN_DICT = {
     h += '<button class="btn btn-ghost wide" data-act="sumClose" style="margin-top:8px">닫기</button>';
     var _sumTitle;
     if (b.monthsDone > 1) {
-      _sumTitle = isEnLang() ? ('Auto-scheduled ' + b.monthsDone + ' months · Summary')
+      var _rngT = (MON_EN[b.startMonth - 1] || b.startMonth) + '–' + (MON_EN[b.endMonth - 1] || b.endMonth);
+      _sumTitle = isEnLang() ? (b.monthsDone + '-Month Summary · ' + _rngT)
         : ((b.startAge === b.endAge ? (b.startMonth + '–' + b.endMonth + '월') : (b.startMonth + '월–' + b.endMonth + '월')) + ' · ' + b.monthsDone + '개월 결과 요약');
-    } else _sumTitle = b.month0 + '월 결과 요약';
+    } else _sumTitle = isEnLang() ? ((MON_EN[b.month0 - 1] || b.month0) + ' Summary') : (b.month0 + '월 결과 요약');
     openSheet(_sumTitle, h);
   }
 
@@ -20376,26 +20560,38 @@ window.RG_EN_DICT = {
     cure: { n: '진찰과 치료', ico: '🩺', cost: 200, slots: 1, stress: 40, desc: '병을 즉시 낫게 하고 피로를 40 내립니다.' },
     spa: { n: '온천 요양', ico: '🌿', cost: 450, slots: 2, stress: 70, desc: '따뜻한 온천에서 이틀을 쉬며 피로를 70 내리고 체력이 조금 오릅니다.' }
   };
+  function healNeeded(kind) {
+    /* 2026-12-23 — 병도 없고 피로도 낮으며 체력도 넉넉하면 200G/450G 치료는 불필요 */
+    var stress = Math.round(S.st.stress || 0);
+    if (kind === 'cure') return S.ill > 0 || stress >= 10;
+    if (kind === 'spa') return S.ill > 0 || stress >= 20 || (S.st.hp || 0) < 80;
+    return true;
+  }
   function sheetHospital() {
     var stress = Math.round(S.st.stress);
     var h = '<div class="court-top">' +
       '<span class="cs gold"><span class="csi">🩺</span>피로 <b>' + stress + '</b>/100</span>' +
       '<span class="cs"><span class="csi">💰</span>소지금 <b>' + fmt(S.gold) + 'G</b></span>' +
       '<span class="cs"><span class="csi">' + (S.ill > 0 ? '🤒' : '🌿') + '</span>' + (S.ill > 0 ? '앓아누움' : '건강') + '</span></div>';
-    h += '<p class="sheet-note">' + (S.ill > 0 ? '지금 <b>' + esc(S.name) + '이(가) 앓아누워 있습니다.</b>' : '지금은 건강합니다. 그래도 진찰은 언제든 받을 수 있습니다.') + '</p>';
+    h += '<p class="sheet-note">' + (S.ill > 0 ? '지금 <b>' + JW(esc(S.name), '이') + ' 앓아누워 있습니다.</b>' : '지금은 건강합니다. 그래도 진찰은 언제든 받을 수 있습니다.') + '</p>';
     Object.keys(HEALS).forEach(function (k) {
       var m = HEALS[k];
       var lack = m.cost - S.gold;
       var after = Math.max(0, stress - m.stress);
-      h += '<div class="diet-card">' +
+      var need = healNeeded(k);
+      var dis = lack > 0 || !need;
+      var lockTx = !need
+        ? (isEnLang() ? 'Not needed right now — she is healthy and her fatigue is low' : '지금은 필요하지 않습니다 · 건강하고 피로도 낮은 상태입니다')
+        : ('골드가 ' + fmt(lack) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G)');
+      h += '<div class="diet-card' + (need ? '' : ' off') + '">' +
         '<div class="dc-top"><span class="dc-ico">' + m.ico + '</span>' +
         '<div class="dc-nm">' + m.n + '</div>' +
-        '<button class="dc-go' + (lack > 0 ? ' off' : '') + '" data-act="' + (lack > 0 ? 'locked" data-lock="' + esc('골드가 ' + fmt(lack) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G)') : 'heal" data-id="' + k) + '">' +
+        '<button class="dc-go' + (dis ? ' off' : '') + '" data-act="' + (dis ? 'locked" data-lock="' + esc(lockTx) + '"' : 'heal" data-id="' + k + '"') + '>' +
         (k === 'spa' ? '요양' : '치료') + '</button></div>' +
         '<div class="dc-desc">' + m.desc + '</div>' +
         '<div class="dc-tags"><i class="cost">' + m.cost + 'G</i><i class="free">' + m.slots + '순</i>' +
         '<i class="up">피로 ' + stress + ' → ' + after + '</i></div>' +
-        (lack > 0 ? '<div class="dc-warn">골드가 ' + fmt(lack) + 'G 모자랍니다 · 지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G</div>' : '') +
+        (!need ? '<div class="dc-warn">' + lockTx + '</div>' : (lack > 0 ? '<div class="dc-warn">골드가 ' + fmt(lack) + 'G 모자랍니다 · 지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G</div>' : '')) +
         '</div>';
     });
     h += '<p class="sheet-note" style="margin-top:6px">치료·요양은 시간을 쓰는 선택이라, 누르면 비용과 소요 시간을 한 번 더 확인합니다.</p>';
@@ -20404,9 +20600,10 @@ window.RG_EN_DICT = {
   function sheetHealConfirm(kind) {
     var m = HEALS[kind];
     if (!m) return;
+    if (!healNeeded(kind)) { toast(isEnLang() ? 'Treatment is not needed right now' : '지금은 치료가 필요하지 않습니다 · 건강하고 피로도 낮은 상태입니다'); return; }
     if (S.gold < m.cost) { toast('골드가 ' + fmt(m.cost - S.gold) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G)'); return; }
     var afterStress = Math.max(0, Math.round(S.st.stress) - m.stress);
-    var h = '<div class="confirm-box"><b>' + m.ico + ' ' + m.n + '을(를) 진행할까요?</b>' +
+    var h = '<div class="confirm-box"><b>' + m.ico + ' ' + JW(m.n, '을') + ' 진행할까요?</b>' +
       '<p>' + m.desc + '<br>비용 <b>' + m.cost + 'G</b> (소지금 ' + fmt(S.gold) + 'G → ' + fmt(S.gold - m.cost) + 'G)<br>' +
       '소요 시간 <b>' + m.slots + '순</b> · 피로 ' + Math.round(S.st.stress) + ' → ' + afterStress + '</p></div>';
     var _enH = isEnLang();
@@ -20738,7 +20935,10 @@ window.RG_EN_DICT = {
     var arr = store.get(K_ARCH, []);
     var g = null;
     (Array.isArray(arr) ? arr : []).forEach(function (a) { if (a.id === id && !g) g = a; });
-    var h = '<div class="dex-hero"><img src="' + e.img + '" alt="' + esc(g ? e.title : '미발견 결말') + '"></div>';
+    /* 2026-12-23 — 미발견 결말은 일러스트를 숨기고 실루엣 상자로만 보여 준다(스포일러 방지) */
+    var h = g
+      ? '<div class="dex-hero"><img src="' + e.img + '" alt="' + esc(e.title) + '"></div>'
+      : '<div class="dex-hero locked"><span class="dex-hero-q">?</span><span class="dex-hero-t">' + (isEnLang() ? 'Undiscovered ending' : '미발견 결말') + '</span></div>';
     h += '<div class="lines" style="margin-top:8px"><span class="pill">' + e.rank + '</span><span class="pill">' + (g ? '달성' : '미발견') + '</span>' +
       (g ? '<span class="pill">' + esc(g.name) + ' · 친밀도 ' + (g.aff || 0) + '</span>' : '') +
       (g ? '<span class="pill">' + esc(endWhenText(g)) + ' 달성</span>' : '') +
@@ -20827,6 +21027,8 @@ window.RG_EN_DICT = {
       h += '</div>';
     });
     openSheet('갤러리', h);
+    /* 2026-12-23 — 갤러리가 중간 스크롤 상태로 열리던 문제: 항상 맨 위에서 연다 */
+    var _gb = $('sheetBody'); if (_gb) _gb.scrollTop = 0;
   }
   function sheetGalleryView(si, ii) {
     var sec = galleryItems()[si];
@@ -20909,6 +21111,13 @@ window.RG_EN_DICT = {
     hideDialog();
     haptic([20, 18, 20, 18, 45]);   /* 📳 엔딩 달성 — 길게 울리는 여운 */
     $('endingLayer').hidden = false;
+    /* 2026-12-23 — 엔딩 오버레이 아래에 HUD(메뉴 버튼·목표 칩)가 가려진 채 남지 않게 숨긴다 */
+    try {
+      document.body.classList.add('ending-on');
+      var _hcb = $('cmdbar'); if (_hcb) _hcb.style.visibility = 'hidden';
+      var _hst = $('stats'); if (_hst) _hst.style.visibility = 'hidden';
+      var _hdg = $('dialog'); if (_hdg) _hdg.hidden = true;
+    } catch (eHid) {}
     $('endKicker').textContent = '18세 12월 · 마지막 날';
     $('endTitle').textContent = e.title;
     $('endRank').textContent = 'RANK ' + e.rank;
@@ -21378,7 +21587,7 @@ window.RG_EN_DICT = {
       toast(ok ? '지난달 편성을 불러왔습니다' : '불러올 편성이 없습니다');
       sheetSchedule(); return;
     }
-    if (act === 'planClear') { S.plan = {}; toast('편성을 비웠습니다'); sheetSchedule(); return; }
+    if (act === 'planClear') { S.plan = {}; try { save(); } catch (ePC) {} toast('편성을 비웠습니다'); sheetSchedule(); return; }
     if (act === 'fun') { onFunAct(id); return; }
     if (act === 'planRun') { runMonth(); return; }
     if (act === 'planOpen') { planEditSlot = null; sheetSchedule(); return; }
@@ -21536,6 +21745,7 @@ window.RG_EN_DICT = {
   }
 
   function doHeal(kind) {
+    if (!healNeeded(kind)) { toast(isEnLang() ? 'Treatment is not needed right now' : '지금은 치료가 필요하지 않습니다 · 건강하고 피로도 낮은 상태입니다'); closeSheet(); return; }
     if (kind === 'cure') {
       if (S.gold < 200) { toast('돈이 부족합니다'); return; }
       S.gold -= 200;
@@ -21638,7 +21848,7 @@ window.RG_EN_DICT = {
       out.push({ ico: '🎯', k: '중반 목표', t: '아직 이 나이대의 목표를 정하지 않으셨습니다. 스케줄에서 무술 대회·왕궁 무도회·마법 시험 중 하나를 골라 보십시오. 목표가 있으면 다음 달이 기다려집니다.' });
     }
     if (fun().pending.length) {
-      out.push({ ico: '✉️', k: '기다리는 일', t: funPendingNote() + '이(가) 기다리고 있습니다. 편성 전에 먼저 확인하시지요.' });
+      out.push({ ico: '✉️', k: '기다리는 일', t: JW(funPendingNote(), '이') + ' 기다리고 있습니다. 편성 전에 먼저 확인하시지요.' });
     }
     out.push({ ico: '🧭', k: '진로', t: careerLine() });
     if (S.audienceLv < 3 && (v.grace || 0) >= (AUDIENCE[S.audienceLv] ? AUDIENCE[S.audienceLv].req.grace : 999)) {
@@ -21775,7 +21985,7 @@ window.RG_EN_DICT = {
     };
     f.goalPickChapter = ch;
     f.pending = f.pending.filter(function (x) { return x.type !== 'goalPick'; });
-    funLog('목표 선택', CHAPTERS[ch].n + ' · ' + t.n + '을(를) 목표로 정했다.');
+    funLog('목표 선택', CHAPTERS[ch].n + ' · ' + JW(t.n, '을') + ' 목표로 정했다.');
     save();
   }
   function goalProgress() {
@@ -21834,7 +22044,7 @@ window.RG_EN_DICT = {
     var stage = g.claimed.filter(Boolean).length;
     if (!g.done) {
       f.goalHistory.push({ chapter: g.chapter, track: g.track, stage: stage, atAge: S.age });
-      funLog('목표 마감', CHAPTERS[oldChapter].n + ' · ' + p.t.n + '은(는) ' + stage + '/3단계까지 닿았다.');
+      funLog('목표 마감', CHAPTERS[oldChapter].n + ' · ' + JW(p.t.n, '은') + ' ' + stage + '/3단계까지 닿았다.');
       if (stage >= 2) { applyFx({ gold: 200, fame: 1 }); toast('🎯 ' + p.t.n + ' 목표를 훌륭히 마쳤습니다 · +200G · 명성 +1'); }
       else if (stage === 1) { applyFx({ gold: 90 }); toast('🎯 ' + p.t.n + ' 목표의 첫 고비를 넘긴 채 마쳤습니다 · +90G'); }
       else toast('🎯 ' + p.t.n + ' 목표는 아쉽게 닿지 못했습니다. 다음 나이대에서 다시 도전하세요');
@@ -21933,7 +22143,7 @@ window.RG_EN_DICT = {
       magic: '탑의 종이 울렸다. 합격자 명단 맨 위에 그녀의 이름이 있었다. 루나가 안경을 고쳐 쓰며 말했다. "…예상보다 빨랐네요. 축하해요."'
     };
     var h = '<div class="rival-note"><img src="' + rival.img + '" alt="' + esc(rival.n) + '"><div><b>' + t.ico + ' ' + t.n + ' 최종 목표 달성</b>' +
-      '<span>' + CHAPTERS[hist.chapter].n + '의 목표였던 「' + t.final + '」을(를) 해냈습니다.</span></div></div>' +
+      '<span>' + CHAPTERS[hist.chapter].n + '의 목표였던 「' + t.final + '」' + JOJ(t.final, '을') + ' 해냈습니다.</span></div></div>' +
       '<p class="sheet-note" style="font-size:12.5px">' + esc(lines[t.id]) + '</p>' +
       '<button class="btn btn-main wide" data-act="fun" data-id="goalDoneOk">자랑스럽게 돌아가기</button>';
     openSheet('🏆 목표 달성', h);
@@ -22552,7 +22762,7 @@ window.RG_EN_DICT = {
     var avail = miniRewardAvail(id);
     var ctxNote = ctx.context === 'festival' ? '축제 종목으로 참가합니다. 점수에 따라 축제 보상이 정해져요.'
       : ctx.context === 'event' ? '이번 달 사건으로 이어진 도전입니다.'
-      : ctx.rival ? rivalById(ctx.rival).n + '과(와)의 대결입니다. 잘하면 사이가 가까워져요.'
+      : ctx.rival ? JW(rivalById(ctx.rival).n, '과') + '의 대결입니다. 잘하면 사이가 가까워져요.'
       : avail ? '이번 달 보상을 받을 수 있습니다.' : '이번 달 보상은 이미 받았어요. 연습으로 기록을 노려 보세요.';
     var layer = miniLayer();
     $('miniInner').innerHTML =
@@ -22628,7 +22838,7 @@ window.RG_EN_DICT = {
       if (ctx.rival) {
         var bondGain = grade === 'S' || grade === 'A' ? 9 : (grade === 'B' ? 6 : 3);
         bondAdd(ctx.rival, bondGain);
-        rewardText = (rewardText ? rewardText + ' · ' : '') + rivalById(ctx.rival).n + '와(과) 사이 +' + bondGain;
+        rewardText = (rewardText ? rewardText + ' · ' : '') + JW(rivalById(ctx.rival).n, '와') + ' 사이 +' + bondGain;
       }
       if (!rewardText) rewardText = fxSummary(fx);
       else if (fxSummary(fx)) rewardText += ' · ' + fxSummary(fx);
@@ -23633,7 +23843,7 @@ window.RG_EN_DICT = {
       planSet(slot, sp.k, sp.id);
     });
     var names = { balance: '균형 편성', focus: '목표 집중 편성', money: '돈벌이 편성', recover: '회복 편성' };
-    toast('📜 ' + names[kind] + '을(를) 채웠습니다. 확인 후 한 달 실행을 누르세요');
+    toast('📜 ' + JW(names[kind], '을') + ' 채웠습니다. 확인 후 한 달 실행을 누르세요');
     save();
     sheetSchedule();
   }
@@ -23686,7 +23896,7 @@ window.RG_EN_DICT = {
       var t = GOAL_TRACKS[p[1]];
       closeSheet();
       say('🎯 ' + CHAPTERS[chapterOf(S.age)].n + '의 목표는 「' + t.n + '」입니다.\n\n' +
-        LABEL[t.stat] + '을(를) 세 고비까지 끌어올리면 보상과 라이벌 ' + rivalById(t.rival).n + '과의 장면이 이어집니다. 스케줄에서 진행도를 볼 수 있어요.');
+        JW(LABEL[t.stat], '을') + ' 세 고비까지 끌어올리면 보상과 라이벌 ' + rivalById(t.rival).n + '과의 장면이 이어집니다. 스케줄에서 진행도를 볼 수 있어요.');
       renderAll(); pumpFunSoon();
       return;
     }
@@ -23840,6 +24050,11 @@ window.RG_EN_DICT = {
     });
     if ($('btnEndNew')) $('btnEndNew').addEventListener('click', function () {
       $('endingLayer').hidden = true;
+      try {
+        document.body.classList.remove('ending-on');
+        var _cb2 = $('cmdbar'); if (_cb2) _cb2.style.visibility = '';
+        var _st2 = $('stats'); if (_st2) _st2.style.visibility = '';
+      } catch (eHid2) {}
       S = null; shownStage = null; shownOutfit = null;
       showTitle();
     });
@@ -26657,6 +26872,7 @@ window.RG_SCENE_DEFS = {"sprites":{"edel_act_sword":{"src":"rv_sact_edel_act_swo
         list.push({ c: pc, m: pm, pet: true });
       }
     }
+    var nmList = [];
     list.sort(function (a, b) { return (a.c.y - b.c.y) || (a.pet ? 1 : -1); });
     for (var k = 0; k < list.length; k++) {
       var it = list[k], cc = it.c, mm = it.m;
@@ -26694,6 +26910,16 @@ window.RG_SCENE_DEFS = {"sprites":{"edel_act_sword":{"src":"rv_sact_edel_act_swo
         nm.style.top = (topVis - 8).toFixed(1) + 'px';
         nm.setAttribute('data-for', cc.s);
         box.appendChild(nm);
+        nmList.push({ el: nm, x: cc.x, y: topVis - 8, w: String(nm.textContent || '').length * 13 + 28 });
+      }
+    }
+    /* 2026-12-23 — 이름표가 서로 겹치거나 다른 배우 발밑에 붙지 않게: 겹치면 위로 비켜 올린다 */
+    for (var na = 0; na < nmList.length; na++) {
+      for (var nb = 0; nb < na; nb++) {
+        var LA = nmList[na], LB = nmList[nb];
+        if (Math.abs(LA.x - LB.x) < (LA.w + LB.w) / 2 + 4 && Math.abs(LA.y - LB.y) < 30) {
+          LA.y = LB.y - 30; LA.el.style.top = LA.y.toFixed(1) + 'px'; nb = -1;
+        }
       }
     }
     var bubs = (def && def.bubbles) || [];
@@ -27224,8 +27450,8 @@ window.RG_SCENE_DEFS = {"sprites":{"edel_act_sword":{"src":"rv_sact_edel_act_swo
       return {
         t: a
           ? V3(c, '이거요? 제 ' + a + '! 아침에 거울 보면서 혼자 웃었어요. ' + c.outfitN + '랑 같이 하면 진짜 예뻐요.',
-            '지금 ' + a + '을(를) 하고 있어요. ' + c.outfitN + '에 맞춰 본 거예요. 나름대로… 괜찮죠?',
-            '오늘은 ' + a + '을(를) 갖췄습니다. ' + c.outfitN + '에 맞춘 것이지요. 작은 것 하나가 하루의 품위를 바꿔 놓습니다.')
+            '지금 ' + JW(a, '을') + ' 하고 있어요. ' + c.outfitN + '에 맞춰 본 거예요. 나름대로… 괜찮죠?',
+            '오늘은 ' + JW(a, '을') + ' 갖췄습니다. ' + c.outfitN + '에 맞춘 것이지요. 작은 것 하나가 하루의 품위를 바꿔 놓습니다.')
           : V3(c, '장신구는 아직 없어요! 상점 구경만 해봤는데 화관이랑 리본이 진짜 예뻐요.',
             '아직은 아무것도 못 샀어요. 티아라는 너무 비싸고요. 그래도 언젠가는 꼭 하고 싶어요.',
             '지금은 아무 장신구도 착용하지 않았습니다. 귀걸이 하나만 해도 사람이 달라 보인다고 하더군요.'),
@@ -27245,11 +27471,11 @@ window.RG_SCENE_DEFS = {"sprites":{"edel_act_sword":{"src":"rv_sact_edel_act_swo
         suit: '이 슈트는 하얗고 남색인데 금빛 선이 몸을 따라 흐르고 있어요. 가슴의 마공석이 아주 약하게 빛나는데… 그거 저만 보여요.',
         academy: '왕립 아카데미 제복이에요. 금빛 브레이드랑 체크 치마가 엄청 단정해 보이죠? 이거 입으면 말투까지 차분해지는 기분이에요.',
         dancer: '석양빛 무희 드레스예요. 오렌지랑 코랄이 겹쳐 올라가는데 돌면 치맛자락이 노을 같대요. 제가 그렇게 말한 건 아니고 선생님이요.'
-      }[id] || ('오늘은 ' + n + '을(를) 입고 있어요.');
+      }[id] || ('오늘은 ' + JW(n, '을') + ' 입고 있어요.');
       return {
         t: V3(c, '지금 ' + n + ' 입었어요! ' + desc,
           '오늘은 ' + n + '이에요. ' + desc + ' 아빠 봐도 어때요?',
-          '오늘은 ' + n + '을(를) 갖춰 입었습니다. ' + desc),
+          '오늘은 ' + JW(n, '을') + ' 갖춰 입었습니다. ' + desc),
         q: V3(c, '이거 그대로 입고 놀아도 돼요?', '아빠, 이 옷 나한테 어울려요?', '이 차림이 격식에 어긋나지는 않습니까?'),
         aff: 3, chips: ['정말 예쁘다', '잘 어울려', '또 하나 맞춰줄까?']
       };
@@ -27702,7 +27928,7 @@ window.RG_SCENE_DEFS = {"sprites":{"edel_act_sword":{"src":"rv_sact_edel_act_swo
       var left = c.plan.filter(Boolean);
       return {
         t: V3(c,
-          '스케줄! 이번 달 ' + (left.length ? left.join(', ') + '이(가) 남았어요.' : '아직 안 짰어요. 아빠가 정해 주세요!'),
+          '스케줄! 이번 달 ' + (left.length ? JW(left.join(', '), '이') + ' 남았어요.' : '아직 안 짰어요. 아빠가 정해 주세요!'),
           '이번 달 남은 순은 ' + (left.length ? left.join(', ') + '이에요.' : '아직 비어 있어요.') + ' 세 칸을 한 번에 짜면 편해요.',
           (left.length ? '이번 달 남은 일정은 ' + left.join(', ') + '입니다.' : '이번 달 편성은 아직 비어 있습니다.')),
         q: V3(c, '아빠가 정해줄래요?', '아빠는 뭐가 좋을 것 같아요?', '무엇을 넣어야 할까요?'),
@@ -32729,7 +32955,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         RG.say(d.n + iga(d.n) + ' ' + STAGE[st1] + ' 모습으로 자랐다! ' + (st1 === 2 ? '날개와 빛이 자라난다.' : '몸집이 한 뼘 커졌다.'));
       } catch (e) {}
       toast(d.ico + ' ' + d.n + ' · ' + STAGE[st1] + ' 진화!');
-      try { if (window.RG_ALBUM) RG_ALBUM.add('💎', d.n + '의 ' + STAGE[st1], '오늘 ' + d.n + '이(가) ' + STAGE[st1] + ' 모습이 되었다. 어제보다 따뜻한 무게였고, 나는 그게 조금 자랑스러웠다.'); } catch (e0) {}
+      try { if (window.RG_ALBUM) RG_ALBUM.add('💎', d.n + '의 ' + STAGE[st1], '오늘 ' + JW(d.n, '이') + ' ' + STAGE[st1] + ' 모습이 되었다. 어제보다 따뜻한 무게였고, 나는 그게 조금 자랑스러웠다.'); } catch (e0) {}
     } else if (why) {
       toast(d_name() + ' 유대 +' + n + ' (' + p.bond + '/100)');
     }
@@ -36538,7 +36764,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (M.quest === 'done' && !M.questReward) {
         M.questReward = true;
         var rel = BOSS_RELIC[M.area.id];
-        if (rel && !hasGear(rel)) { addGear(rel, false); flash('기사가 유물 ' + (GEAR_BY_ID[rel] || {}).n + '을(를) 건넸다'); }
+        if (rel && !hasGear(rel)) { addGear(rel, false); flash('기사가 유물 ' + JW((GEAR_BY_ID[rel] || {}).n, '을') + ' 건넸다'); }
         else { RG.S.items.potion = (RG.S.items.potion || 0) + 2; flash('기사가 물약 두 병을 건넸다'); }
         RG.S.fame = Math.min(20, (RG.S.fame || 0) + 1);
         sfx('fanfare'); saveSoon(); closeModal('pxDialog'); render(); return;
@@ -36727,7 +36953,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         var price2 = Math.round(it2.price * 1.5);
         if (RG.S.gold < price2) { flash('은화가 모자란다'); return; }
         RG.S.gold -= price2; addGear(it2.id);
-        flash(it2.n + '을(를) 샀다'); sfx('coin'); saveSoon();
+        flash(JW(it2.n, '을') + ' 샀다'); sfx('coin'); saveSoon();
         b4.disabled = true; b4.textContent = '판매됨';
         render();
       };
@@ -36812,7 +37038,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
             if (!done) { RG.S.gold += it.price; flash('감정할 장비가 없다 — 값을 돌려받았다'); }
           }
           sfx('coin'); saveSoon(); paint(); render();
-          flash(it.n + '을(를) 샀다');
+          flash(JW(it.n, '을') + ' 샀다');
         };
       });
       el.querySelector('[data-close]').onclick = function () { closeModal('pxShop'); render(); };
@@ -36942,7 +37168,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var nameEl = $('pxbFoeName');
     if (nameEl) nameEl.textContent = foe.n + (foe.boss ? ' · 지역 보스' : (foe.elite ? ' · 우두머리' : ''));
     drawBattleStage(0);
-    blog(pre ? '등 뒤에서 덮쳤다! ' + foe.n + '이(가) 미처 돌아보지 못했다 — 선제공격!' : ((kind === 'boss' ? '보스 ' : '') + foe.n + '이(가) 앞을 막아섰다!'));
+    blog(pre ? '등 뒤에서 덮쳤다! ' + JW(foe.n, '이') + ' 미처 돌아보지 못했다 — 선제공격!' : ((kind === 'boss' ? '보스 ' : '') + JW(foe.n, '이') + ' 앞을 막아섰다!'));
     updateBattleBars();
     after(420, function () { if (BATTLE) { BATTLE.phase = 'player'; paintBattleButtons(); battleLoop(); } });
   }
@@ -37842,7 +38068,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       dmgFloat('-' + res.dmg, '#ffe6a8');
       sfx('parry'); sfx('crit');
       haptic([25, 18, 42]);   /* 📳 반격 패링 CLANG! 성공 */
-      blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + mv.n + '을(를) 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
+      blog('⚡ 반격 패링 성공! ' + f.n + '의 ' + JW(mv.n, '을') + ' 받아넘기고 치명타 — ' + res.dmg + '의 피해!');
       checkBossPhase();
       updateBattleBars();
       if (f.hp <= 0) {
@@ -37967,7 +38193,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         b.critHit = true; b.spark = now(); shakeStage(true);
         if (f.hp <= 0) {
           updateBattleBars();
-          blog(f.n + '의 강공격을 흘리고 반격 — ' + f.n + '이(가) 쓰러졌다!');
+          blog(f.n + '의 강공격을 흘리고 반격 — ' + JW(f.n, '이') + ' 쓰러졌다!');
           after(520, winBattle); return;
         }
       }
@@ -38926,6 +39152,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (!s.village.talk) s.village.talk = {};
       s.village.talk[id] = (s.village.talk[id] || 0) + 1;
       c.talks = s.village.talk[id];
+      /* 2026-12-23 — 마을 사람과의 대화도 성적표 「함께한 시간·대화」에 잡히게 */
+      try { if (window.LIVING && LIVING.onTalk) LIVING.onTalk(id); } catch (eLt) {}
     }
     RG.openSheet(data.ico + ' ' + data.n, sheetFor(data, c, true));
     var body = document.getElementById('sheetBody');
@@ -43910,7 +44138,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     LIFE.got.push(f2);
     ensure().fish[f2.id] = (ensure().fish[f2.id] || 0) + 1;
     sfx(f2.price >= 120 ? 'fanfare' : 'coin');
-    toast(f2.ico + ' ' + f2.n + '을(를) 낚았다! (' + f2.size + ')');
+    toast(f2.ico + ' ' + JW(f2.n, '을') + ' 낚았다! (' + f2.size + ')');
     try { if (RG_ALBUM && f2.price >= 150) RG_ALBUM.add('🐟', '큰 물고기', '물 위로 튀어 오른 것은 생각보다 무거웠다. 손아귀에 남은 비늘을 오래 들여다보았다.'); } catch (e) {}
     /* 물고기가 물에서 튀어 오르는 연출 — 찌 자리에서 물보라와 함께 세라(와 아빠) 쪽으로 */
     LIFE.jump = { f: f2, t0: Date.now(), dur: LIFE.dad ? 1200 : 1050 };
@@ -45313,7 +45541,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (!window.RG_PET || !RG_PET.hasPet || !RG_PET.hasPet()) { toast('함께하는 펫이 없습니다'); return; }
     if (!pantryValue()) { toast('선물할 것이 없습니다'); return; }
     takeOne(); RG_PET.addBond(5, 'gift'); sfx('petFeed');
-    toast('🎁 ' + RG_PET.name() + '이(가) 맛있게 먹었다 · 유대 +5');
+    toast('🎁 ' + JW(RG_PET.name(), '이') + ' 맛있게 먹었다 · 유대 +5');
     try { RG.save && RG.save(); } catch (e) {}
     pantry();
   }
@@ -45385,7 +45613,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         (find < 0.74 ? { id: 'searose', ico: '🌺', n: '산호 조각', g: 45 } : { id: 'goldpearl', ico: '🟡', n: '황금 진주 조개', g: 140 });
       L.produce[item.id] = (L.produce[item.id] || 0) + 1;
       try { RG.applyFx({ stress: -6, sense: 1 }); } catch (e) {}
-      h += '<p class="l2-note">물이 발목을 스치고, 모래에서 ' + item.ico + ' ' + item.n + '을(를) 주웠습니다. (피로 -6 · 감수성 +1)</p>' +
+      h += '<p class="l2-note">물이 발목을 스치고, 모래에서 ' + item.ico + ' ' + JW(item.n, '을') + ' 주웠습니다. (피로 -6 · 감수성 +1)</p>' +
         '<div class="l2-seeds"><button disabled>' + item.ico + ' ' + item.n + ' · ' + item.g + 'G</button></div>';
       sfx('coin');
       try { RG.save && RG.save(); } catch (e) {}
@@ -45891,7 +46119,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if ((s.rivalWins || 0) > 0) arts.push({ ico: '🏆', img: 'cg.dress.harvest', t: '수확제 무대의 새 별', b: '수확제에서 ' + s.rivalWins + '번의 승리를 거둔 ' + (s.name || '세라') + '. 광장에서는 그녀의 이름이 이미 노래가 되었습니다.' });
     if (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet()) {
       var p = RG_PET.ensure();
-      if (p && p.bond >= 66) arts.push({ ico: '💎', img: 'pet', t: '환수가 날개를 폈다', b: '저택의 환수 ' + RG_PET.name() + '이(가) 각성했습니다. 목격자들은 “밤에도 빛이 났다”고 말합니다.' });
+      if (p && p.bond >= 66) arts.push({ ico: '💎', img: 'pet', t: '환수가 날개를 폈다', b: '저택의 환수 ' + JW(RG_PET.name(), '이') + ' 각성했습니다. 목격자들은 “밤에도 빛이 났다”고 말합니다.' });
     }
     try { if (window.LIVING && LIVING.newsItems) arts = arts.concat(LIVING.newsItems()); } catch (e0) {}
     var L = (s.village && s.village.life) || {};
@@ -46031,7 +46259,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     p.bond = p.bonds[k] || 0;
     p.seen[k] = 1;
     sfx('ok');
-    toast('👣 ' + (RG_PET.PETS[k] || {}).n + '이(가) 함께 걷기 시작했습니다');
+    toast('👣 ' + JW((RG_PET.PETS[k] || {}).n, '이') + ' 함께 걷기 시작했습니다');
     try { RG_PET.refresh(); RG.save && RG.save(); } catch (e) {}
     openRanch();
   }
@@ -46491,7 +46719,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   function rvLine(rv) { return isEn() ? rv.lineEn : rv.line; }
   function labelOf() { return isEn() ? (KIND_EN[F.kind] || 'Stage') : ((F.opt && F.opt.label) || KIND_KO[F.kind] || '무대'); }
   function labelShort() { return isEn() ? (SHORT_EN[F.kind] || 'Stage') : (SHORT_KO[F.kind] || labelOf()); }
-  function festNameOf() { var n = (F.opt && F.opt.festName) || '왕국 수확제'; return isEn() ? (FEST_EN[n] || n) : n; }
+  function festNameOf() {
+    /* 2026-12-23 — 축제 이름을 못 받았을 때 결투(친선 검술제)까지 '왕국 수확제/Harvest Festival'로 잘못 표시되던 문제 */
+    var fb = (F.kind === 'duel' || F.kind === 'ball' || F.kind === 'poem') ? '봄 왕국 축전' : '왕국 수확제';
+    var n = (F.opt && F.opt.festName) || fb;
+    return isEn() ? (FEST_EN[n] || n) : n;
+  }
   function stageName() { return F.round === 0 ? L('준결승', 'Semifinal') : L('결승', 'Final'); }
   function roundBadge() { return F.round === 0 ? 'ROUND 1' : 'ROUND 3'; }
   function footHtml() { return '<footer class="fv2-foot">© 2026 흑풍동자(wins1983). All rights reserved.</footer>'; }
@@ -52193,7 +52426,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
 
   function refreshLeft() {
     var el = $('outLeft');
-    if (el) el.textContent = '이번 달 외출 ' + outLeft() + '회 남음';
+    if (el) {
+      var _o2 = outLeft();
+      el.textContent = (window.LANG === 'en')
+        ? (_o2 === 1 ? '1 outing left this month' : _o2 + ' outings left this month')
+        : ('이번 달 외출 ' + _o2 + '회 남음');
+    }
   }
 
   function spawnPetals(id) {
@@ -52369,7 +52607,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var msg = '', fx = null;
     if (kind === 'vial') {
       fx = it.fx; RG.applyFx(it.fx);
-      RG.toast(it.n + '을(를) 마셨습니다 · ' + RG.fxSummary(it.fx));
+      RG.toast(JW(it.n, '을') + ' 마셨습니다 · ' + RG.fxSummary(it.fx));
       msg = V('달콤한 냄새가 났어요! 몸이 따뜻해져요!', '목이 조금 얼얼해요. 몸속이 바뀌는 기분이에요.', '약 기운이 몸 안에서 천천히 돕니다. 이제 돌이킬 수 없는 변화입니다.');
     } else if (kind === 'gear') {
       if (it.acc) {
@@ -52380,7 +52618,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         });
         S.wardrobe.acc.push(it.acc);
         msg = V('반짝이는 걸 받았어요! 이거 진짜예요?', '이건… 상점에 없던 거네요. 언제 써 볼까요.', '진품입니다. 감정서까지 붙어 있습니다.');
-        RG.toast(it.n + '을(를) 받아 바로 착용했습니다');
+        RG.toast(JW(it.n, '을') + ' 받아 바로 착용했습니다');
       } else {
         if (!S.arms) S.arms = { weapon: 'none', weaponLv: 0, tent: 0, elixir: 0 };
         if (!S.arms.weapon) S.arms.weapon = 'wood';
@@ -52646,7 +52884,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
           var vf = addVillageFame(6);
           bits.push('✨ ' + NPCS[id].n + ' 전용 이벤트! 명성 +1' + (vf ? ' · ' + vf : ''));
         } else {
-          bits.push('💛 ' + NPCS[id].n + '와(과) 절친! ' + NPCS[id].statN + ' 보너스 +12 (결말 판정에도 반영)');
+          bits.push('💛 ' + JW(NPCS[id].n, '와') + ' 절친! ' + NPCS[id].statN + ' 보너스 +12 (결말 판정에도 반영)');
         }
       }
     });
@@ -52801,7 +53039,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (RG.S.gold < ip) { RG.toast('골드가 부족합니다 (필요 ' + RG.fmt(ip) + 'G)'); return; }
     RG.applyFx({ gold: -ip });
     RG.applyFx(f.item.fx);
-    RG.toast(f.item.ico + ' ' + f.item.n + '을(를) 샀습니다 · ' + RG.fxSummary(f.item.fx));
+    RG.toast(f.item.ico + ' ' + JW(f.item.n, '을') + ' 샀습니다 · ' + RG.fxSummary(f.item.fx));
     RG.save(); RG.renderAll();
     openFestival();
   }
@@ -52952,7 +53190,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var win = mine >= their;
     if (RG.bondAdd) RG.bondAdd(rival, win ? 6 : 3);
     RG.applyFx(win ? { gold: 200, fame: 1 } : { stress: 3 });
-    RG.toast('⚔️ 약속 대결! ' + area.n + ' 입구에서 ' + RG.rivalName(rival) + '와(과) 겨뤄 ' +
+    RG.toast('⚔️ 약속 대결! ' + area.n + ' 입구에서 ' + JW(RG.rivalName(rival), '와') + ' 겨뤄 ' +
       (win ? '승리했습니다 · +200G · 명성 +1' : '아쉽게 졌습니다 · 피로 +3') + ' (나 ' + mine + ' vs ' + their + ')');
     RG.save();
   }
@@ -52999,7 +53237,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (q) parts.push('📜 진행 중 의뢰: <b>' + q.n + '</b> (' + q.need.label + ' ' +
         Math.min(v.quest.prog, q.need.n) + '/' + q.need.n + ') — 완료하면 ' + NPCS[q.giver].n + '에게 보고');
     }
-    if (v.promise) parts.push('⚔️ 라이벌 약속: <b>' + RG.rivalName(v.promise.rival) + '</b>와(과) ' +
+    if (v.promise) parts.push('⚔️ 라이벌 약속: <b>' + RG.rivalName(v.promise.rival) + '</b>' + JOJ(RG.rivalName(v.promise.rival), '와') + ' ' +
       '해당 지역에 들어가면 대결이 열립니다');
     if (v.loot.length) parts.push('🎒 전리품 ' + v.loot.length + '개 보유 — 마을 상인에게 팔 수 있습니다');
     if (!parts.length) return '';
@@ -53014,7 +53252,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     pool.push(mf > 1.05 ? '다음 달 소모품 값이 오를 거래요. 지금 사 두는 게 이득이래요.'
       : (mf < 0.95 ? '다음 달엔 물가가 내릴 거래요. 큰 쇼핑은 조금 미루는 게 좋대요.' : '물가는 당분간 조용할 거래요.'));
     var offer = questOffer();
-    if (offer) pool.push(NPCS[offer.giver].n + '이(가) 누군가에게 부탁할 일이 있대요. 찾아가 보세요.');
+    if (offer) pool.push(JW(NPCS[offer.giver].n, '이') + ' 누군가에게 부탁할 일이 있대요. 찾아가 보세요.');
     var f = festivalNow();
     if (f) pool.push('지금은 ' + f.n + ' 기간이에요! 미니게임과 한정 아이템을 놓치지 마세요.');
     else pool.push('다음 축제는 ' + ([4, 7, 10, 12].filter(function (m) { return m > S.month; })[0] || 4) + '월에 열린대요.');
@@ -53101,6 +53339,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       var vf = addVillageFame(sc >= 260 ? 5 : 3);
       msg = '🎤 광장 공연 완료 · +' + gold + 'G' + (vf ? ' · ' + vf : '');
       var a5 = addNpcAff('bard', 2, 'act'); if (a5) msg += ' · ' + a5;
+      try { if (window.LIVING && LIVING.onPlay) LIVING.onPlay('perform'); } catch (eP) {}
     } else if (actId === 'rumor') {
       RG.applyFx({ sense: 2 });
       var vf2 = addVillageFame(1);
@@ -53132,13 +53371,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
   }
   function makePromise(rival) {
     var v = ensureVillage();
-    if (v.promise) { RG.toast('이미 ' + RG.rivalName(v.promise.rival) + '와(과) 약속이 있습니다. 해당 무사수행 지역으로 가세요'); return; }
+    if (v.promise) { RG.toast('이미 ' + JW(RG.rivalName(v.promise.rival), '와') + ' 약속이 있습니다. 해당 무사수행 지역으로 가세요'); return; }
     var areas = ['forest', 'temple', 'cave', 'desert', 'dark', 'snow', 'volcano', 'sky'];
     var minAge = { forest: 10, temple: 12, cave: 13, desert: 14, dark: 15, snow: 16, volcano: 17, sky: 18 };
     var area = areas.filter(function (a) { return !(RG.S.cleared || {})[a] && RG.S.age + 1 >= minAge[a]; })[0] || 'forest';
     v.promise = { rival: rival, area: area };
     var names = { forest: '바람숲', temple: '옛 신전', cave: '수정 동굴', desert: '사막 유적', dark: '암흑 숲', snow: '설원', volcano: '화산', sky: '하늘섬' };
-    RG.toast('⚔️ ' + RG.rivalName(rival) + '와(과) 약속! ' + names[area] + ' 무사수행에 들어가면 대결이 열립니다');
+    RG.toast('⚔️ ' + JW(RG.rivalName(rival), '와') + ' 약속! ' + names[area] + ' 무사수행에 들어가면 대결이 열립니다');
     RG.save();
   }
 
@@ -53788,7 +54027,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       return;
     }
     u.phase = 'intro';
-    u.line = '<b>' + esc(foes[u.i].n) + '</b>이(가) 테이블 앞에 섰습니다. (' + u.wins + '승 / ' + (u.i - u.wins) + '패)';
+    u.line = '<b>' + esc(foes[u.i].n) + '</b>' + JOJ(foes[u.i].n, '이') + ' 테이블 앞에 섰습니다. (' + u.wins + '승 / ' + (u.i - u.wins) + '패)';
     renderUnion();
   }
   function showUnionCG() {
@@ -54293,7 +54532,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     DEN.paid += amt;
     DEN.pot += amt;
     DEN.phase = 'dealer';
-    DEN.line = '⬆️ <b>' + num(amt) + '칩 레이즈!</b> ' + esc(t.opponent.n) + '이(가) 카드를 다시 보고 있다…';
+    DEN.line = '⬆️ <b>' + num(amt) + '칩 레이즈!</b> ' + JW(esc(t.opponent.n), '이') + ' 카드를 다시 보고 있다…';
     if (RG.sfx) RG.sfx.coin();
     RG.save(); RG.renderAll();
     renderDenTable();
@@ -54304,12 +54543,12 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (Math.random() < callProb) {
         DEN.oppPaid += amt;
         DEN.pot += amt;
-        DEN.line = '“받지.” ' + esc(t.opponent.n) + '이(가) 칩 ' + num(amt) + '개를 밀어 넣었다. 쇼다운!';
+        DEN.line = '“받지.” ' + JW(esc(t.opponent.n), '이') + ' 칩 ' + num(amt) + '개를 밀어 넣었다. 쇼다운!';
         renderDenTable();
         denTimer(950, denPokerShowdown);
       } else {
         denFinish('poker', 'win', DEN.paid, DEN.pot, '🏆 상대 폴드 · 승리!', [
-          ['결과', esc(t.opponent.n) + '이(가) 레이즈를 받고 카드를 덮었습니다. 판돈을 모두 가져갑니다.'],
+          ['결과', JW(esc(t.opponent.n), '이') + ' 레이즈를 받고 카드를 덮었습니다. 판돈을 모두 가져갑니다.'],
           ['내 족보', pokerEval(DEN.player).name + (DEN.bluffing ? ' (상대는 블러핑 중이었습니다)' : '')],
           ['판돈 회수', num(DEN.pot) + '칩']
         ], 'win');
@@ -54324,7 +54563,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (Math.random() < raiseChance) {
       DEN.npcRaiseAmt = Math.max(t.min, Math.round(DEN.stake * 0.5));
       DEN.phase = 'npcRaise';
-      DEN.line = '🔥 ' + esc(t.opponent.n) + '이(가) 칩 ' + num(DEN.npcRaiseAmt) + '개를 더 밀어 넣었다. “레이즈.” ' +
+      DEN.line = '🔥 ' + JW(esc(t.opponent.n), '이') + ' 칩 ' + num(DEN.npcRaiseAmt) + '개를 더 밀어 넣었다. “레이즈.” ' +
         (DEN.bluffing ? '저 자신감… 진짜일까, 블러핑일까.' : '표정이 흔들리지 않는다.') +
         '<br>콜해서 쇼다운으로 갈까요, 폴드할까요?';
       if (RG.sfx) RG.sfx.coin();
@@ -54659,6 +54898,20 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (festivalNow() && BOOTH.x === x && BOOTH.y === y) return true;
     return false;
   }
+  /* 2026-12-23 — 통이미지 마을(RG_RV)의 보행 충돌을 칸 반올림이 아니라 점 단위로 검사한다.
+     몸 반경만큼 가장자리 4점까지 확인해 벽·지붕·카운터 모서리 위로 걸어 올라가는 일을 막는다. */
+  function pointBlocked(x, y) {
+    if (window.RG_RV && RG_RV.usesMap && RG_RV.usesMap()) {
+      var id = (window.RG_TOWN && RG_TOWN.id) ? RG_TOWN.id() : 'byeolbit';
+      if (!RG_RV.walkable) return tileBlocked(Math.round(x), Math.round(y));
+      var R = 0.22;
+      if (!RG_RV.walkable(id, x, y)) return true;
+      if (!RG_RV.walkable(id, x + R, y) || !RG_RV.walkable(id, x - R, y)) return true;
+      if (!RG_RV.walkable(id, x, y + R) || !RG_RV.walkable(id, x, y - R)) return true;
+      return false;
+    }
+    return tileBlocked(Math.round(x), Math.round(y));
+  }
   /* 스폰·이동 지점이 막힌 칸에 걸렸으면 가장 가까운 빈 칸으로 밀어낸다.
      (마차 정류장 위에 서서 나면 그 자리에서 걸음이 아예 막힌 채 갇히는 문제를 막는다) */
   function freeNear(x, y, maxR) {
@@ -54883,9 +55136,17 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (!el || !RG.S) return;
     var v = ensureVillage();
     var f = festivalNow();
-    el.textContent = RG.S.age + '세 ' + RG.S.month + '월 · 외출 ' + outLeft() + '회 남음 · 마을 명성 ' +
-      Math.round(v ? v.fame : 0) + (f ? ' · ' + f.ico + ' ' + f.n : '') +
-      (v && v.quest ? ' · 📜 의뢰 진행 중' : '');
+    var _ol = outLeft();
+    if (window.LANG === 'en') {
+      var _monN = (window.RG_I18N && RG_I18N.month) ? RG_I18N.month(RG.S.month) : RG.S.month;
+      el.textContent = 'Age ' + RG.S.age + ' · ' + _monN + ' · ' + (_ol === 1 ? '1 outing left' : _ol + ' outings left') + ' · village fame ' +
+        Math.round(v ? v.fame : 0) + (f ? ' · ' + ((window.RG_I18N && RG_I18N.t) ? RG_I18N.t(f.ico + ' ' + f.n) : f.ico + ' ' + f.n) : '') +
+        (v && v.quest ? ' · 📜 quest in progress' : '');
+    } else {
+      el.textContent = RG.S.age + '세 ' + RG.S.month + '월 · 외출 ' + _ol + '회 남음 · 마을 명성 ' +
+        Math.round(v ? v.fame : 0) + (f ? ' · ' + f.ico + ' ' + f.n : '') +
+        (v && v.quest ? ' · 📜 의뢰 진행 중' : '');
+    }
   }
   /* 버튼이 두 줄을 넘어 스크롤로 더 있다는 것을 아래쪽 흐림으로 알린다 */
   function markMore(box) {
@@ -54987,7 +55248,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (targets.length) {
       var t0 = targets[0];
       if (t0.kind === 'building') { var _d0 = distById(t0.b.id); townLog(_d0 ? _d0.desc : ((t0.b && t0.b.label) || '건물')); }
-      else if (t0.kind === 'npc') townLog(t0.n.npc ? ((NPCS[t0.n.npc] || {}).n || '마을 사람') + '이(가) 가까이에 있습니다.' : t0.n.n + '이(가) 가까이에 있습니다.');
+      else if (t0.kind === 'npc') townLog(t0.n.npc ? JW(((NPCS[t0.n.npc] || {}).n || '마을 사람'), '이') + ' 가까이에 있습니다.' : JW(t0.n.n, '이') + ' 가까이에 있습니다.');
       else if (t0.kind === 'den') townLog(nightUnlocked()
         ? '등불 아래, 간판 없는 지하 문 틈으로 카드 섞는 소리와 낮은 웃음소리가 새어 나옵니다.'
         : '굳게 닫힌 지하 문입니다. 밤이 깊어져야 열릴 것 같습니다.');
@@ -55510,7 +55771,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var speed = 4.2; /* 칸/초 */
     var dx = 0, dy = 0;
     /* 어떤 이유로든 막힌 칸에 서 있으면 먼저 빈 칸으로 빠져나온다 — 걸음이 잠기는 일 없음 */
-    if (tileBlocked(Math.round(town.px), Math.round(town.py))) {
+    if (pointBlocked(town.px, town.py)) {
       var esc = freeNear(town.px, town.py, 8);
       if (!tileBlocked(esc.x, esc.y)) { town.px = esc.x; town.py = esc.y; town.path = []; town.held = null; }
     }
@@ -55529,8 +55790,8 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       var d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[town.held];
       var nx = town.px + d[0] * speed * dt;
       var ny = town.py + d[1] * speed * dt;
-      if (!tileBlocked(Math.round(nx), Math.round(town.py))) town.px = nx;
-      if (!tileBlocked(Math.round(town.px), Math.round(ny))) town.py = ny;
+      if (!pointBlocked(nx, town.py)) town.px = nx;
+      if (!pointBlocked(town.px, ny)) town.py = ny;
       var _rvDm = (window.RG_RV && RG_RV.dims) ? RG_RV.dims() : null;
       var _gwC = _rvDm ? _rvDm.w : GW, _ghC = _rvDm ? _rvDm.h : GH;
       town.px = Math.max(1, Math.min(_gwC - 2, town.px));
@@ -56459,7 +56720,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
         if (info && info.result === 'win') {
           mm.hp = 0;
           try { RG.addGold(mm.gold); } catch (e) { S().gold += mm.gold; }
-          toast('⚔️ ' + mm.n + '을(를) 물리쳤습니다 · ' + mm.gold + 'G');
+          toast('⚔️ ' + JW(mm.n, '을') + ' 물리쳤습니다 · ' + mm.gold + 'G');
           try { RG_CG.show('boss', '동굴 너머의 승리'); } catch (e) {}
           try { RG.save && RG.save(); } catch (e) {}
           try { RG_VILLAGE.showTown(); } catch (e) {}
@@ -57157,7 +57418,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       if (!d) return;
       try {
         var inner = t.querySelector('.title-inner') || t;
-        var avail = Math.max(240, (inner.clientWidth || window.innerWidth || 393) - 24);
+        var avail = Math.max(200, (d.clientWidth || ((inner.clientWidth || window.innerWidth || 393) - 40)) - 2);
         var fs = 8.8, lo = 5.2;
         d.style.fontSize = fs.toFixed(2) + 'px';
         for (var it = 0; it < 48 && d.scrollWidth > avail && fs > lo; it++) { fs -= 0.15; d.style.fontSize = fs.toFixed(2) + 'px'; }
@@ -58256,7 +58517,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     }
     h.items.push({ id: key });
     sfx('ok');
-    toast('🛋️ ' + it.n + '을(를) 방에 들였습니다');
+    toast('🛋️ ' + JW(it.n, '을') + ' 방에 들였습니다');
     refreshMyRoom();
     try { RG.save && RG.save(); } catch (e) {}
   }
@@ -60202,7 +60463,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (!e || e.fork || !S()) return;
     if (S().age > 10 || S().month > 2) { e.fork = 'auto'; return; }
     var nm = S().name;
-    var h = '<p class="sheet-note">열 살의 첫 봄. ' + esc(nm) + '이(가) 처음으로 물었습니다.<br><b>"나는 어떤 여왕이 될까요?"</b><br>' +
+    var h = '<p class="sheet-note">열 살의 첫 겨울. ' + JW(esc(nm), '이') + ' 처음으로 물었습니다.<br><b>"나는 어떤 여왕이 될까요?"</b><br>' +
       '고른 갈래에 맞춰 첫 선물과 라이벌의 첫 반응이 열립니다. 되돌릴 수는 없지만, 언제든 다른 길도 배울 수 있습니다.</p>' +
       '<div class="eh-fork">';
     ['knight', 'art', 'road'].forEach(function (k) {
@@ -60210,7 +60471,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       h += '<button class="eh-fk" type="button" data-fk="' + k + '"><span class="ico">' + f.ico + '</span>' +
         '<span><b>' + esc(f.n) + '</b><span>' + esc(f.d) + '</span><i>' + esc(f.tag) + ' · 선물 ' + esc(f.gift) + '</i></span></button>';
     });
-    h += '</div><p class="sheet-note" style="margin-top:2px">지금 고르지 않으면 이달 말에 ' + esc(nm) + '이(가) 스스로 정합니다.</p>';
+    h += '</div><p class="sheet-note" style="margin-top:2px">지금 고르지 않으면 이달 말에 ' + JW(esc(nm), '이') + ' 스스로 정합니다.</p>';
     /* 진로 갈림길은 화면을 크게 쓰는 선택이다 — 상태바에 눌리던 event 모드 대신
        시트 전체(최대 92dvh)를 쓰고, 넘칠 때만 내부가 스크롤된다. */
     RG.openSheet('🛤️ 운명의 진로 갈림길', h, true);
@@ -60732,7 +60993,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       }
       h += '<div class="row"><div class="ico">🛤️</div><div class="txt">' +
         '<div class="nm">운명의 진로 갈림길</div>' +
-        '<div class="sub">아직 정하지 않았습니다. 열 살 봄에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.</div></div>' +
+        '<div class="sub">아직 정하지 않았습니다. 열 살 첫 겨울에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.</div></div>' +
         (s.age === 10 && s.month <= 2 ? '<button class="go" type="button" data-fkg="1">고르기</button>' : '') +
         '</div>';
       return h;
@@ -60905,6 +61166,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (typeof l.visits !== 'number') l.visits = 0;
     if (typeof l.lastSeen !== 'number') l.lastSeen = 0;
     if (l.prop === undefined) l.prop = null;
+    if (!Array.isArray(l.propHist)) l.propHist = [];
     if (l.reb === undefined) l.reb = null;
     if (typeof l.rebelRisk !== 'number') l.rebelRisk = 0;
     return l;
@@ -61295,6 +61557,10 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     (RG.JOBS || []).forEach(function (j) { if (!j.req || !j.req.age || s.age >= j.req.age) pool.push({ k: 'job', id: j.id, n: j.n }); });
     (RG.RESTS || []).forEach(function (r) { if (r.id !== 'vacation') pool.push({ k: 'rest', id: r.id, n: r.n }); });
     if (!pool.length) return null;
+    /* 2026-12-23 — 최근에 냈던 제안은 다시 고르지 않는다(같은 제안 반복 방지) */
+    var hist = (l.propHist || []).slice(-4);
+    var fresh = pool.filter(function (x) { return hist.indexOf(x.k + ':' + x.id) < 0; });
+    if (fresh.length) pool = fresh;
     /* 성향 반영: 능력치가 낮은 쪽 수업을 조금 더 고른다 */
     var want = pool[(Math.random() * pool.length) | 0];
     return want;
@@ -61304,7 +61570,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     var b = band();
     var line = pick(PROPOSE_LINES[b]).replace('{x}', cand.n);
     var h = '<div class="lv-card"><div class="lv-ico">💬</div><div><b>' + esc(name()) + '의 제안</b><p>' + esc(line) + '</p></div></div>' +
-      '<p class="sheet-note">수락하면 이번 달 빈 칸에 바로 편성됩니다. 무시하고 다른 활동만 하면 딸이 조금 삐칩니다.</p>' +
+      '<p class="sheet-note">수락하면 이번 달 빈 칸에 바로 편성됩니다. 미뤄도 이번 달 스케줄 실행은 그대로 할 수 있어요.</p>' +
       '<div class="lv-choices">' +
       '<button class="lv-ch" data-act="lvProposal" data-id="yes"><b>스케줄에 넣는다</b><span>“좋아, 이번 달은 그걸 해 보자.”</span><i>' + esc(cand.n) + ' 편성 · 실행하면 친밀도 보너스</i></button>' +
       '<button class="lv-ch" data-act="lvProposal" data-id="no"><b>이번 달은 미룬다</b><span>“다음에 하자. 이번 달은 다른 걸 하자.”</span><i>살짝 서운함 · 다음 달 반응 변화</i></button>' +
@@ -61319,7 +61585,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     if (ans === 'yes') {
       var slot = -1;
       for (var i = (s.slot || 0); i < 3; i++) { if (!s.plan || !s.plan[i]) { slot = i; break; } }
-      if (slot < 0) { toast('이번 달은 이미 세 칸이 다 찼습니다'); RG.closeSheet(); return; }
+      if (slot < 0) { p.state = 'declined'; toast('이번 달은 이미 세 칸이 다 찼습니다'); RG.closeSheet(); RG.save && RG.save(); return; }
       try { RG.planSet(slot, p.k, p.id); } catch (e) { }
       p.state = 'accepted';
       var line = b === 'child' ? '“진짜? 신난다! 나 잘할 거야!” 딸이 방 안을 한 바퀴 돌았다.'
@@ -61553,6 +61819,13 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
     l.cnt.talk++; dadHp(+4); l.cnt.play++;
     RG.save && RG.save();
   }
+  /* 마을 공연·거리 활동도 「함께한 시간」에 잡히게 (2026-12-23) */
+  function onPlay(tag) {
+    var l = live(); if (!l) return;
+    l.cnt.play++;
+    if (tag === 'walk') l.cnt.walk++;
+    RG.save && RG.save();
+  }
   function onGift(g) {
     var s = S(), l = live(); if (!s || !l) return;
     l.cnt.gift++;
@@ -61590,6 +61863,9 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
       var cand = proposeCandidate();
       if (cand) {
         l.prop = { k: cand.k, id: cand.id, n: cand.n, age: age, month: month, state: 'open' };
+        if (!Array.isArray(l.propHist)) l.propHist = [];
+        l.propHist.push(cand.k + ':' + cand.id);
+        if (l.propHist.length > 8) l.propHist = l.propHist.slice(-8);
         after(1600, function () {
           if (s.ended) return;
           /* 2026-12-22 — 팝업이 뜨기 전에 이미 처리(수락/보류)했거나 달이 바뀌었으면 다시 띄우지 않는다 */
@@ -61701,7 +61977,7 @@ window.RG_PIXIMG2 = {"bld":{"castle2":"assets/a2/bld/castle2.webp","temple2":"as
 
   window.LIVING = {
     css: css, greet: greet, onSessionStart: onSessionStart,
-    onActivity: onActivity, onTalk: onTalk, onGift: onGift, onPet: onPet, onClothes: onClothes, onOuting: onOuting,
+    onActivity: onActivity, onTalk: onTalk, onPlay: onPlay, onGift: onGift, onPet: onPet, onClothes: onClothes, onOuting: onOuting,
     onMonthStart: onMonthStart,
     chipHTML: chipHTML, newsItems: newsItems, rumor: rumor,
     reportHTML: reportHTML, reportData: reportData, commentText: commentText, cardQuote: cardQuote,
@@ -62331,12 +62607,18 @@ window.RG_RV_MAPS = {"byeolbit":{"name":"별빛 왕도","spawn":[22,27.4],"walk"
       n.y = Math.max(3, Math.min(r.h - 4, p[1]));
     });
   }
+  /* 2026-12-23 — rv(통이미지) 방 충돌: 그림 속 가구·카운터·벽 앞 소품(objs)과 NPC가 있는 칸은
+     건너갈 수 없다. 예전에는 이 함수가 objs 를 전혀 막지 않아 침대·화덕·찻상·옷장 위를 걸어 다녔다. */
   function roomBlocked(ST, x, y) {
     var r = ST.room; if (!r) return true;
     if (x < 1 || x > r.w - 2 || y < 3 || y > r.h - 2) return true;
-    for (var i = 0; i < r.objs.length; i++) { var o = r.objs[i]; if (o.x === x && o.y === y && o.ghost && !o.ghostPass) continue; }
-    for (var j = 0; j < r.npcs.length; j++) { if (r.npcs[j].x === x && r.npcs[j].y === y) return false; } /* NPC 뒤쪽 칸은 못 지나가지 않도록 아래에서 처리 */
-    for (var k = 0; k < r.npcs.length; k++) { if (r.npcs[k].x === x && r.npcs[k].y === y) return true; }
+    var objs = r.objs || [];
+    for (var i = 0; i < objs.length; i++) {
+      var o = objs[i];
+      if (o.x === x && o.y === y) { if (o.ghostPass) continue; return true; }
+    }
+    var npcs = r.npcs || [];
+    for (var k = 0; k < npcs.length; k++) { if (npcs[k].x === x && npcs[k].y === y) return true; }
     return false;
   }
   function drawRoomNpc(ctx, n, ox, oy, ts2, t, sc, W, H) {

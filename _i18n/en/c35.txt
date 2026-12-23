@@ -68,7 +68,7 @@ Impact
  rounds — match decided.
 Her stamina gave out first.
 On the harvest festival stage
-The crowd's roar called her name. The stage lights were blinding, but I was smiling. I trembled only as much as I had practised.
+The crowd's roar called her name. The stage lights were blinding, but I was smiling. I trembled only as much as I had practiced.
 Defeat…
  — three judges give their scores.
 Kingdom Artist
@@ -76,7 +76,7 @@ Guild Master Craftsman
 Court Noble
 The stage lights came on. The judges raise their scoreboards.
 Beat
-Centre
+Center
 Focus on the stage
 Perfect timing! The judge nods.
 That was a good beat.
@@ -131,7 +131,7 @@ Saving the image
 Time to Be Queen · Hall of Fame
 Crimson Hatchling Dragon
 Martial · Fire
-Breathes flame to melt the enemy's hard defence. Its temper resembles a child with a gift for combat.
+Breathes flame to melt the enemy's hard defense. Its temper resembles a child with a gift for combat.
 Flame Breath
 Star Fox
 Magic · Charm
@@ -189,7 +189,7 @@ Not enough silver for a treat (20G)
 's tasty treat! bond 
 💎 She found a starlight egg! She can hatch it at the manor
 🥚 She found a mysterious egg! She can hatch it at the manor
-'s Flame Breath! Melts the defence and 
+'s Flame Breath! Melts the defense and 
 's Starlight Song — mana +
 , the enemy's spirit broke
 's Moonlight Tracking — struck the weak spot (+

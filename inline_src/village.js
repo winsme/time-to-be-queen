@@ -670,7 +670,12 @@
 
   function refreshLeft() {
     var el = $('outLeft');
-    if (el) el.textContent = '이번 달 외출 ' + outLeft() + '회 남음';
+    if (el) {
+      var _o2 = outLeft();
+      el.textContent = (window.LANG === 'en')
+        ? (_o2 === 1 ? '1 outing left this month' : _o2 + ' outings left this month')
+        : ('이번 달 외출 ' + _o2 + '회 남음');
+    }
   }
 
   function spawnPetals(id) {
@@ -846,7 +851,7 @@
     var msg = '', fx = null;
     if (kind === 'vial') {
       fx = it.fx; RG.applyFx(it.fx);
-      RG.toast(it.n + '을(를) 마셨습니다 · ' + RG.fxSummary(it.fx));
+      RG.toast(JW(it.n, '을') + ' 마셨습니다 · ' + RG.fxSummary(it.fx));
       msg = V('달콤한 냄새가 났어요! 몸이 따뜻해져요!', '목이 조금 얼얼해요. 몸속이 바뀌는 기분이에요.', '약 기운이 몸 안에서 천천히 돕니다. 이제 돌이킬 수 없는 변화입니다.');
     } else if (kind === 'gear') {
       if (it.acc) {
@@ -857,7 +862,7 @@
         });
         S.wardrobe.acc.push(it.acc);
         msg = V('반짝이는 걸 받았어요! 이거 진짜예요?', '이건… 상점에 없던 거네요. 언제 써 볼까요.', '진품입니다. 감정서까지 붙어 있습니다.');
-        RG.toast(it.n + '을(를) 받아 바로 착용했습니다');
+        RG.toast(JW(it.n, '을') + ' 받아 바로 착용했습니다');
       } else {
         if (!S.arms) S.arms = { weapon: 'none', weaponLv: 0, tent: 0, elixir: 0 };
         if (!S.arms.weapon) S.arms.weapon = 'wood';
@@ -1123,7 +1128,7 @@
           var vf = addVillageFame(6);
           bits.push('✨ ' + NPCS[id].n + ' 전용 이벤트! 명성 +1' + (vf ? ' · ' + vf : ''));
         } else {
-          bits.push('💛 ' + NPCS[id].n + '와(과) 절친! ' + NPCS[id].statN + ' 보너스 +12 (결말 판정에도 반영)');
+          bits.push('💛 ' + JW(NPCS[id].n, '와') + ' 절친! ' + NPCS[id].statN + ' 보너스 +12 (결말 판정에도 반영)');
         }
       }
     });
@@ -1278,7 +1283,7 @@
     if (RG.S.gold < ip) { RG.toast('골드가 부족합니다 (필요 ' + RG.fmt(ip) + 'G)'); return; }
     RG.applyFx({ gold: -ip });
     RG.applyFx(f.item.fx);
-    RG.toast(f.item.ico + ' ' + f.item.n + '을(를) 샀습니다 · ' + RG.fxSummary(f.item.fx));
+    RG.toast(f.item.ico + ' ' + JW(f.item.n, '을') + ' 샀습니다 · ' + RG.fxSummary(f.item.fx));
     RG.save(); RG.renderAll();
     openFestival();
   }
@@ -1429,7 +1434,7 @@
     var win = mine >= their;
     if (RG.bondAdd) RG.bondAdd(rival, win ? 6 : 3);
     RG.applyFx(win ? { gold: 200, fame: 1 } : { stress: 3 });
-    RG.toast('⚔️ 약속 대결! ' + area.n + ' 입구에서 ' + RG.rivalName(rival) + '와(과) 겨뤄 ' +
+    RG.toast('⚔️ 약속 대결! ' + area.n + ' 입구에서 ' + JW(RG.rivalName(rival), '와') + ' 겨뤄 ' +
       (win ? '승리했습니다 · +200G · 명성 +1' : '아쉽게 졌습니다 · 피로 +3') + ' (나 ' + mine + ' vs ' + their + ')');
     RG.save();
   }
@@ -1476,7 +1481,7 @@
       if (q) parts.push('📜 진행 중 의뢰: <b>' + q.n + '</b> (' + q.need.label + ' ' +
         Math.min(v.quest.prog, q.need.n) + '/' + q.need.n + ') — 완료하면 ' + NPCS[q.giver].n + '에게 보고');
     }
-    if (v.promise) parts.push('⚔️ 라이벌 약속: <b>' + RG.rivalName(v.promise.rival) + '</b>와(과) ' +
+    if (v.promise) parts.push('⚔️ 라이벌 약속: <b>' + RG.rivalName(v.promise.rival) + '</b>' + JOJ(RG.rivalName(v.promise.rival), '와') + ' ' +
       '해당 지역에 들어가면 대결이 열립니다');
     if (v.loot.length) parts.push('🎒 전리품 ' + v.loot.length + '개 보유 — 마을 상인에게 팔 수 있습니다');
     if (!parts.length) return '';
@@ -1491,7 +1496,7 @@
     pool.push(mf > 1.05 ? '다음 달 소모품 값이 오를 거래요. 지금 사 두는 게 이득이래요.'
       : (mf < 0.95 ? '다음 달엔 물가가 내릴 거래요. 큰 쇼핑은 조금 미루는 게 좋대요.' : '물가는 당분간 조용할 거래요.'));
     var offer = questOffer();
-    if (offer) pool.push(NPCS[offer.giver].n + '이(가) 누군가에게 부탁할 일이 있대요. 찾아가 보세요.');
+    if (offer) pool.push(JW(NPCS[offer.giver].n, '이') + ' 누군가에게 부탁할 일이 있대요. 찾아가 보세요.');
     var f = festivalNow();
     if (f) pool.push('지금은 ' + f.n + ' 기간이에요! 미니게임과 한정 아이템을 놓치지 마세요.');
     else pool.push('다음 축제는 ' + ([4, 7, 10, 12].filter(function (m) { return m > S.month; })[0] || 4) + '월에 열린대요.');
@@ -1578,6 +1583,7 @@
       var vf = addVillageFame(sc >= 260 ? 5 : 3);
       msg = '🎤 광장 공연 완료 · +' + gold + 'G' + (vf ? ' · ' + vf : '');
       var a5 = addNpcAff('bard', 2, 'act'); if (a5) msg += ' · ' + a5;
+      try { if (window.LIVING && LIVING.onPlay) LIVING.onPlay('perform'); } catch (eP) {}
     } else if (actId === 'rumor') {
       RG.applyFx({ sense: 2 });
       var vf2 = addVillageFame(1);
@@ -1609,13 +1615,13 @@
   }
   function makePromise(rival) {
     var v = ensureVillage();
-    if (v.promise) { RG.toast('이미 ' + RG.rivalName(v.promise.rival) + '와(과) 약속이 있습니다. 해당 무사수행 지역으로 가세요'); return; }
+    if (v.promise) { RG.toast('이미 ' + JW(RG.rivalName(v.promise.rival), '와') + ' 약속이 있습니다. 해당 무사수행 지역으로 가세요'); return; }
     var areas = ['forest', 'temple', 'cave', 'desert', 'dark', 'snow', 'volcano', 'sky'];
     var minAge = { forest: 10, temple: 12, cave: 13, desert: 14, dark: 15, snow: 16, volcano: 17, sky: 18 };
     var area = areas.filter(function (a) { return !(RG.S.cleared || {})[a] && RG.S.age + 1 >= minAge[a]; })[0] || 'forest';
     v.promise = { rival: rival, area: area };
     var names = { forest: '바람숲', temple: '옛 신전', cave: '수정 동굴', desert: '사막 유적', dark: '암흑 숲', snow: '설원', volcano: '화산', sky: '하늘섬' };
-    RG.toast('⚔️ ' + RG.rivalName(rival) + '와(과) 약속! ' + names[area] + ' 무사수행에 들어가면 대결이 열립니다');
+    RG.toast('⚔️ ' + JW(RG.rivalName(rival), '와') + ' 약속! ' + names[area] + ' 무사수행에 들어가면 대결이 열립니다');
     RG.save();
   }
 
@@ -2265,7 +2271,7 @@
       return;
     }
     u.phase = 'intro';
-    u.line = '<b>' + esc(foes[u.i].n) + '</b>이(가) 테이블 앞에 섰습니다. (' + u.wins + '승 / ' + (u.i - u.wins) + '패)';
+    u.line = '<b>' + esc(foes[u.i].n) + '</b>' + JOJ(foes[u.i].n, '이') + ' 테이블 앞에 섰습니다. (' + u.wins + '승 / ' + (u.i - u.wins) + '패)';
     renderUnion();
   }
   function showUnionCG() {
@@ -2770,7 +2776,7 @@
     DEN.paid += amt;
     DEN.pot += amt;
     DEN.phase = 'dealer';
-    DEN.line = '⬆️ <b>' + num(amt) + '칩 레이즈!</b> ' + esc(t.opponent.n) + '이(가) 카드를 다시 보고 있다…';
+    DEN.line = '⬆️ <b>' + num(amt) + '칩 레이즈!</b> ' + JW(esc(t.opponent.n), '이') + ' 카드를 다시 보고 있다…';
     if (RG.sfx) RG.sfx.coin();
     RG.save(); RG.renderAll();
     renderDenTable();
@@ -2781,12 +2787,12 @@
       if (Math.random() < callProb) {
         DEN.oppPaid += amt;
         DEN.pot += amt;
-        DEN.line = '“받지.” ' + esc(t.opponent.n) + '이(가) 칩 ' + num(amt) + '개를 밀어 넣었다. 쇼다운!';
+        DEN.line = '“받지.” ' + JW(esc(t.opponent.n), '이') + ' 칩 ' + num(amt) + '개를 밀어 넣었다. 쇼다운!';
         renderDenTable();
         denTimer(950, denPokerShowdown);
       } else {
         denFinish('poker', 'win', DEN.paid, DEN.pot, '🏆 상대 폴드 · 승리!', [
-          ['결과', esc(t.opponent.n) + '이(가) 레이즈를 받고 카드를 덮었습니다. 판돈을 모두 가져갑니다.'],
+          ['결과', JW(esc(t.opponent.n), '이') + ' 레이즈를 받고 카드를 덮었습니다. 판돈을 모두 가져갑니다.'],
           ['내 족보', pokerEval(DEN.player).name + (DEN.bluffing ? ' (상대는 블러핑 중이었습니다)' : '')],
           ['판돈 회수', num(DEN.pot) + '칩']
         ], 'win');
@@ -2801,7 +2807,7 @@
     if (Math.random() < raiseChance) {
       DEN.npcRaiseAmt = Math.max(t.min, Math.round(DEN.stake * 0.5));
       DEN.phase = 'npcRaise';
-      DEN.line = '🔥 ' + esc(t.opponent.n) + '이(가) 칩 ' + num(DEN.npcRaiseAmt) + '개를 더 밀어 넣었다. “레이즈.” ' +
+      DEN.line = '🔥 ' + JW(esc(t.opponent.n), '이') + ' 칩 ' + num(DEN.npcRaiseAmt) + '개를 더 밀어 넣었다. “레이즈.” ' +
         (DEN.bluffing ? '저 자신감… 진짜일까, 블러핑일까.' : '표정이 흔들리지 않는다.') +
         '<br>콜해서 쇼다운으로 갈까요, 폴드할까요?';
       if (RG.sfx) RG.sfx.coin();
@@ -3136,6 +3142,20 @@
     if (festivalNow() && BOOTH.x === x && BOOTH.y === y) return true;
     return false;
   }
+  /* 2026-12-23 — 통이미지 마을(RG_RV)의 보행 충돌을 칸 반올림이 아니라 점 단위로 검사한다.
+     몸 반경만큼 가장자리 4점까지 확인해 벽·지붕·카운터 모서리 위로 걸어 올라가는 일을 막는다. */
+  function pointBlocked(x, y) {
+    if (window.RG_RV && RG_RV.usesMap && RG_RV.usesMap()) {
+      var id = (window.RG_TOWN && RG_TOWN.id) ? RG_TOWN.id() : 'byeolbit';
+      if (!RG_RV.walkable) return tileBlocked(Math.round(x), Math.round(y));
+      var R = 0.22;
+      if (!RG_RV.walkable(id, x, y)) return true;
+      if (!RG_RV.walkable(id, x + R, y) || !RG_RV.walkable(id, x - R, y)) return true;
+      if (!RG_RV.walkable(id, x, y + R) || !RG_RV.walkable(id, x, y - R)) return true;
+      return false;
+    }
+    return tileBlocked(Math.round(x), Math.round(y));
+  }
   /* 스폰·이동 지점이 막힌 칸에 걸렸으면 가장 가까운 빈 칸으로 밀어낸다.
      (마차 정류장 위에 서서 나면 그 자리에서 걸음이 아예 막힌 채 갇히는 문제를 막는다) */
   function freeNear(x, y, maxR) {
@@ -3360,9 +3380,17 @@
     if (!el || !RG.S) return;
     var v = ensureVillage();
     var f = festivalNow();
-    el.textContent = RG.S.age + '세 ' + RG.S.month + '월 · 외출 ' + outLeft() + '회 남음 · 마을 명성 ' +
-      Math.round(v ? v.fame : 0) + (f ? ' · ' + f.ico + ' ' + f.n : '') +
-      (v && v.quest ? ' · 📜 의뢰 진행 중' : '');
+    var _ol = outLeft();
+    if (window.LANG === 'en') {
+      var _monN = (window.RG_I18N && RG_I18N.month) ? RG_I18N.month(RG.S.month) : RG.S.month;
+      el.textContent = 'Age ' + RG.S.age + ' · ' + _monN + ' · ' + (_ol === 1 ? '1 outing left' : _ol + ' outings left') + ' · village fame ' +
+        Math.round(v ? v.fame : 0) + (f ? ' · ' + ((window.RG_I18N && RG_I18N.t) ? RG_I18N.t(f.ico + ' ' + f.n) : f.ico + ' ' + f.n) : '') +
+        (v && v.quest ? ' · 📜 quest in progress' : '');
+    } else {
+      el.textContent = RG.S.age + '세 ' + RG.S.month + '월 · 외출 ' + _ol + '회 남음 · 마을 명성 ' +
+        Math.round(v ? v.fame : 0) + (f ? ' · ' + f.ico + ' ' + f.n : '') +
+        (v && v.quest ? ' · 📜 의뢰 진행 중' : '');
+    }
   }
   /* 버튼이 두 줄을 넘어 스크롤로 더 있다는 것을 아래쪽 흐림으로 알린다 */
   function markMore(box) {
@@ -3464,7 +3492,7 @@
     if (targets.length) {
       var t0 = targets[0];
       if (t0.kind === 'building') { var _d0 = distById(t0.b.id); townLog(_d0 ? _d0.desc : ((t0.b && t0.b.label) || '건물')); }
-      else if (t0.kind === 'npc') townLog(t0.n.npc ? ((NPCS[t0.n.npc] || {}).n || '마을 사람') + '이(가) 가까이에 있습니다.' : t0.n.n + '이(가) 가까이에 있습니다.');
+      else if (t0.kind === 'npc') townLog(t0.n.npc ? JW(((NPCS[t0.n.npc] || {}).n || '마을 사람'), '이') + ' 가까이에 있습니다.' : JW(t0.n.n, '이') + ' 가까이에 있습니다.');
       else if (t0.kind === 'den') townLog(nightUnlocked()
         ? '등불 아래, 간판 없는 지하 문 틈으로 카드 섞는 소리와 낮은 웃음소리가 새어 나옵니다.'
         : '굳게 닫힌 지하 문입니다. 밤이 깊어져야 열릴 것 같습니다.');
@@ -3987,7 +4015,7 @@
     var speed = 4.2; /* 칸/초 */
     var dx = 0, dy = 0;
     /* 어떤 이유로든 막힌 칸에 서 있으면 먼저 빈 칸으로 빠져나온다 — 걸음이 잠기는 일 없음 */
-    if (tileBlocked(Math.round(town.px), Math.round(town.py))) {
+    if (pointBlocked(town.px, town.py)) {
       var esc = freeNear(town.px, town.py, 8);
       if (!tileBlocked(esc.x, esc.y)) { town.px = esc.x; town.py = esc.y; town.path = []; town.held = null; }
     }
@@ -4006,8 +4034,8 @@
       var d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[town.held];
       var nx = town.px + d[0] * speed * dt;
       var ny = town.py + d[1] * speed * dt;
-      if (!tileBlocked(Math.round(nx), Math.round(town.py))) town.px = nx;
-      if (!tileBlocked(Math.round(town.px), Math.round(ny))) town.py = ny;
+      if (!pointBlocked(nx, town.py)) town.px = nx;
+      if (!pointBlocked(town.px, ny)) town.py = ny;
       var _rvDm = (window.RG_RV && RG_RV.dims) ? RG_RV.dims() : null;
       var _gwC = _rvDm ? _rvDm.w : GW, _ghC = _rvDm ? _rvDm.h : GH;
       town.px = Math.max(1, Math.min(_gwC - 2, town.px));

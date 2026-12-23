@@ -644,7 +644,7 @@
         if (info && info.result === 'win') {
           mm.hp = 0;
           try { RG.addGold(mm.gold); } catch (e) { S().gold += mm.gold; }
-          toast('⚔️ ' + mm.n + '을(를) 물리쳤습니다 · ' + mm.gold + 'G');
+          toast('⚔️ ' + JW(mm.n, '을') + ' 물리쳤습니다 · ' + mm.gold + 'G');
           try { RG_CG.show('boss', '동굴 너머의 승리'); } catch (e) {}
           try { RG.save && RG.save(); } catch (e) {}
           try { RG_VILLAGE.showTown(); } catch (e) {}
@@ -1342,7 +1342,7 @@
       if (!d) return;
       try {
         var inner = t.querySelector('.title-inner') || t;
-        var avail = Math.max(240, (inner.clientWidth || window.innerWidth || 393) - 24);
+        var avail = Math.max(200, (d.clientWidth || ((inner.clientWidth || window.innerWidth || 393) - 40)) - 2);
         var fs = 8.8, lo = 5.2;
         d.style.fontSize = fs.toFixed(2) + 'px';
         for (var it = 0; it < 48 && d.scrollWidth > avail && fs > lo; it++) { fs -= 0.15; d.style.fontSize = fs.toFixed(2) + 'px'; }

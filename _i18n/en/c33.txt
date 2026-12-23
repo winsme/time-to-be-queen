@@ -6,9 +6,9 @@ I waved the lantern I was holding. Marina waved from above. "I saw it! It was yo
 The First Voyage
 Marina's boat finally floated. She laid a hand on the hull and said, "Will you come with me? They say a first voyage shouldn't be made alone."
 Go aboard with her
-Once out of the harbour the wind filled the sail. Marina laughed and shouted, "We start here!"
-Marina's old boat left the harbour for the first time. Two of them stood at the bow.
-See her off from the harbour
+Once out of the harbor the wind filled the sail. Marina laughed and shouted, "We start here!"
+Marina's old boat left the harbor for the first time. Two of them stood at the bow.
+See her off from the harbor
 "The first voyage is yours." Marina nodded. "When I come back I'll show you first."
 Beyond the Steam
 Across the open-air bath Yuna waved. Her face was blurred by the steam. "This side is hot. Careful."
@@ -49,7 +49,7 @@ At the desert well I said I would stay. Zahira laughed and cried.
 "Rather than staying here, I'd like to go with you where you want to be." Zahira nodded. "That's good too."
 Edel was leaning on the station railing, looking down. "From here all five villages show. Small, aren't they?"
 Look down with her
-"There's Starlight Capital, there's the harbour. My home is up there." Edel pointed with her fingertip one by one. "I can see your home too."
+"There's Starlight Capital, there's the harbor. My home is up there." Edel pointed with her fingertip one by one. "I can see your home too."
 Take her hand
 The Name of a Star
 At the observatory Edel stepped aside from the telescope. "Something special shows today. …Tomorrow it might not."
@@ -101,11 +101,11 @@ Could not open the duel
 The Grand Festival of the Five Villages
 The Grand Festival of Five Villages
 📸 The Grand Festival of the Five Villages
-Under five-coloured banners the faces of five villages gathered in one place. Starlight, salt, steam, sand and cloud mixed in one square.
+Under five-colored banners the faces of five villages gathered in one place. Starlight, salt, steam, sand and cloud mixed in one square.
 " alt="The grand festival square">
 The night five villages gathered in one square
-The people of Starlight, the harbour, the hot spring, the desert and the sky, and the rival daughters, all gathered. Under five banners the one-night-only festival opens.
-The Five-Colour Banner Parade
+The people of Starlight, the harbor, the hot spring, the desert and the sky, and the rival daughters, all gathered. Under five banners the one-night-only festival opens.
+The Five-Color Banner Parade
 Walk beneath the banners of five villages together · Grace · Charm check
 The Inter-Village Relay
 Team up with the rivals and compete against other villages
@@ -123,7 +123,7 @@ The banners of five villages stood in a line. My feet were in the middle of that
 G · village fame rises
 🏹 Inter-village relay 
 points · +
-Five villages gathered in one square. The banners of Starlight, the harbour, the hot spring, the desert and the sky hang side by side, and the rival daughters wave. A night that comes only once a year.
+Five villages gathered in one square. The banners of Starlight, the harbor, the hot spring, the desert and the sky hang side by side, and the rival daughters wave. A night that comes only once a year.
 Go out to the square
 Parade · relay · group photo
 Stepping into the square, five banners opened in the wind. Tonight was no one's stage — it was everyone's.
@@ -136,7 +136,7 @@ Decorate
 The tales of the rivals
 Lea, Kailyn, Luna, Marina, Yuna, Zahira, Edel — 3 chapters each · now 
 /21 chapters · new chapters open as you grow closer
-The people of Starlight, the harbour, the hot spring, the desert and the sky, and the rival daughters, gather in one square
+The people of Starlight, the harbor, the hot spring, the desert and the sky, and the rival daughters, gather in one square
  · joined this year
 Go
 The five villages' gambling rooms
@@ -154,5 +154,5 @@ One in each of the five villages, each gambling room with a completely different
 The back-alley cellar
 Starlight Capital · the hidden door beside the night tavern
 The sailors' cabin
-Blue Harbour · the back door of the Saltwater Tavern
+Blue Harbor · the back door of the Saltwater Tavern
 The tatami secret room

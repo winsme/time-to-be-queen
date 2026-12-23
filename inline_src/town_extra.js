@@ -60,7 +60,7 @@
     if ((s.rivalWins || 0) > 0) arts.push({ ico: '🏆', img: 'cg.dress.harvest', t: '수확제 무대의 새 별', b: '수확제에서 ' + s.rivalWins + '번의 승리를 거둔 ' + (s.name || '세라') + '. 광장에서는 그녀의 이름이 이미 노래가 되었습니다.' });
     if (window.RG_PET && RG_PET.hasPet && RG_PET.hasPet()) {
       var p = RG_PET.ensure();
-      if (p && p.bond >= 66) arts.push({ ico: '💎', img: 'pet', t: '환수가 날개를 폈다', b: '저택의 환수 ' + RG_PET.name() + '이(가) 각성했습니다. 목격자들은 “밤에도 빛이 났다”고 말합니다.' });
+      if (p && p.bond >= 66) arts.push({ ico: '💎', img: 'pet', t: '환수가 날개를 폈다', b: '저택의 환수 ' + JW(RG_PET.name(), '이') + ' 각성했습니다. 목격자들은 “밤에도 빛이 났다”고 말합니다.' });
     }
     try { if (window.LIVING && LIVING.newsItems) arts = arts.concat(LIVING.newsItems()); } catch (e0) {}
     var L = (s.village && s.village.life) || {};
@@ -200,7 +200,7 @@
     p.bond = p.bonds[k] || 0;
     p.seen[k] = 1;
     sfx('ok');
-    toast('👣 ' + (RG_PET.PETS[k] || {}).n + '이(가) 함께 걷기 시작했습니다');
+    toast('👣 ' + JW((RG_PET.PETS[k] || {}).n, '이') + ' 함께 걷기 시작했습니다');
     try { RG_PET.refresh(); RG.save && RG.save(); } catch (e) {}
     openRanch();
   }

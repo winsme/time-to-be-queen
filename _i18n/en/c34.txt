@@ -35,7 +35,7 @@ Over there,
 🎨 "I want to make beautiful things."
 "A child who chooses beauty is remembered a long time. Watch Lea's stage once. Then it's your turn."
 🧭 "I want to see the world."
-"If you mean to see the world, start with shoes. The salt of the harbour, the sand of the desert, the wind of the sky — five villages wait for you."
+"If you mean to see the world, start with shoes. The salt of the harbor, the sand of the desert, the wind of the sky — five villages wait for you."
 That's enough of the first walk for now. 
 Return to the manor
  Let's plan this month.
@@ -67,7 +67,7 @@ Adventure · Merchant
 Road and market · Sensitivity · Gold
 The key that opens what is closed, the smell of salt and spice, how to walk a road not on the map.
 A purse for the road (260G)
-"Come out to the harbour. Let's see whether the wind my boat reads or the map you read is more accurate."
+"Come out to the harbor. Let's see whether the wind my boat reads or the map you read is more accurate."
 She chose the road
 The first spring of her tenth year. 
  asked for the first time.
@@ -103,8 +103,8 @@ She caught the slime!
 Sticky gold dust stained her hands. 
 Lost it
 The grass shook and a yellow shadow vanished deep into the wood. Fatigue +7.
-Harbour Specialty Half-Price
-At the harbour's morning market they said it was half price today only, and she carried a whole box away. Taken to Starlight Capital it should fetch a price.
+Harbor Specialty Half-Price
+At the harbor's morning market they said it was half price today only, and she carried a whole box away. Taken to Starlight Capital it should fetch a price.
 🐟 Buy the box (70G)
 Her purse is thin
 The merchant shrugged. 70G of silver is needed.
@@ -112,8 +112,8 @@ The merchant is off today
 They say all the boxes are gone today.
 The hold is full
 There is no room to set the goods down.
-The harbour half-price box, to Starlight
-The harbour market's half-price box came over to Starlight Capital. Taken to another village it leaves a margin.
+The harbor half-price box, to Starlight
+The harbor market's half-price box came over to Starlight Capital. Taken to another village it leaves a margin.
  two boxes
  in the hold 
  ×2 loaded. Selling in another village leaves a margin. (-70G)

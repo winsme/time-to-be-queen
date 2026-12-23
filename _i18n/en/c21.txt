@@ -21,7 +21,7 @@ Crates with price tags are stacked in layers.
 Examine the salt jar
 Opening the lid, a sharp salty smell rises.
 Look at the spice jars
-Each jar has a different coloured lid.
+Each jar has a different colored lid.
 Examine the stall cloth
 The striped cloth sways a little in the wind.
 Examine the fruit crate
@@ -145,7 +145,7 @@ A good seat to sit quietly.
 Examine the barrel
 Opening the lid brings the smell of the sea.
 Examine the box
-Yard goods from the harbour are inside.
+Yard goods from the harbor are inside.
 Light the lamp
 Warm light mixes with the steam.
 Sit on the cushion
@@ -264,7 +264,7 @@ Summer
 Autumn
 Basic dress
 Knight's armour
-Travelling cloak
+Traveling cloak
 Resort dress
 Formal wear
 Academy uniform

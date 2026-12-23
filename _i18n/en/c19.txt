@@ -6,7 +6,7 @@ Welcome, {tier}. Which table will you take today?
 Silas the Informant
 "Here a face is a hand. …Yours still reads easily."
 The Sailors' Cabin Table
-Blue Harbour · beyond the tavern's back door
+Blue Harbor · beyond the tavern's back door
 A creaking cabin, an oil lamp, the sound of waves. Sailors spread out dice and cards.
 Master of the cabin · tavern bartender
 A game you can't play on land. Here on the ship, the winner takes the tiller.
@@ -25,7 +25,7 @@ The Velvet Tent Lounge
 Golden Desert · inside the tent market
 Red velvet cushions, brass candlesticks, dice on a carpet.
 Mistress of the tent · spice merchant
-In the desert rumour costs more than water. Sit here and you wager both.
+In the desert rumor costs more than water. Sit here and you wager both.
 {tier}, which side will you take today? The sun, or the shadow.
 Rashid
 "Dice are honest. It's the throwing hand that's the problem."
@@ -98,7 +98,7 @@ The quietest room above the sky. Only the chips fall like stars.
 Here we lower our voices. The stars are listening.
 A Stranger
 A Regular
-The table's guest of honour
+The table's guest of honor
 High card
 One pair
 Two pair
@@ -136,7 +136,7 @@ Next stage “
 ” at reputation 
  left · 
 Reached the highest stage · 
-From regular (15) surrender returns 55%, from card sharp (30) the high table opens, from guest of honour (60) surrender returns 60%, from legendary gambler (110) blackjack pays 2:1
+From regular (15) surrender returns 55%, from card sharp (30) the high table opens, from guest of honor (60) surrender returns 60%, from legendary gambler (110) blackjack pays 2:1
 🪙 Chip counter
 Game gold 
 1G = 1 chip

@@ -45,22 +45,22 @@ The night market has things you never see by day. To bargain you must first show
 The Nameless Informant
 Dad, that person is talking about us. I'm scared.
 I heard my name in the alley. When I turned there was no one.
-The mouths of the alley use her name and the rumours of night work in the same sentence.
+The mouths of the alley use her name and the rumors of night work in the same sentence.
 "Quiet. The child heard everything."
-"Young lady, rumours are cheap. Today I'll sell at half price."
+"Young lady, rumors are cheap. Today I'll sell at half price."
 "Night talk is not used by day. Especially on a night with a name in it."
 Tell her father the truth
 Repeat exactly what she heard
 Try to trace where it came from
 Her father held her tight. It was less frightening.
 Saying it made her heart heavy, but it was better than hiding it.
-She traced the path her name was travelling in reverse. The danger shrank but did not vanish.
+She traced the path her name was traveling in reverse. The danger shrank but did not vanish.
 Pretend not to know and go back
 Ignore it and pass by
 Step out of the alley
 I just walked quickly. I was scared.
 I pretended nothing happened. But I kept looking back.
-Rumours pass. But night words stay long.
+Rumors pass. But night words stay long.
 Dad, that man keeps laughing while saying he's talking about me!
 The bartender set a glass before me. It was juice, but the mood was strange.
 The bartender set the glass down the moment she sat. This house's trust has a price.
@@ -68,10 +68,10 @@ The bartender set the glass down the moment she sat. This house's trust has a pr
 "Here we don't sell names, only who has been coming. Do you want to hear that?"
 "Court people don't come here often. When they do there is usually a reason."
 Hear the information
-Ask today's rumours
+Ask today's rumors
 Ask for the regulars' stories
 I overheard the grown-ups' talk. I don't understand half of it.
-The bartender picked today's rumours to tell me. It wasn't rude.
+The bartender picked today's rumors to tell me. It wasn't rude.
 She bought a noble house's debts, the court's tastes and one dangerous name, cheaply.
 Just sit there
 Only touch the glass and get up
@@ -137,7 +137,7 @@ Move
 another village
 . Moving villages does not change your outings, and the fare is charged once a month.
 👑 Starlight Capital
-⛵ Blue Harbour
+⛵ Blue Harbor
 ♨️ Misty Hot Spring
 🐪 Golden Desert
 🛩️ Sky Village

@@ -381,6 +381,7 @@
         list.push({ c: pc, m: pm, pet: true });
       }
     }
+    var nmList = [];
     list.sort(function (a, b) { return (a.c.y - b.c.y) || (a.pet ? 1 : -1); });
     for (var k = 0; k < list.length; k++) {
       var it = list[k], cc = it.c, mm = it.m;
@@ -418,6 +419,16 @@
         nm.style.top = (topVis - 8).toFixed(1) + 'px';
         nm.setAttribute('data-for', cc.s);
         box.appendChild(nm);
+        nmList.push({ el: nm, x: cc.x, y: topVis - 8, w: String(nm.textContent || '').length * 13 + 28 });
+      }
+    }
+    /* 2026-12-23 — 이름표가 서로 겹치거나 다른 배우 발밑에 붙지 않게: 겹치면 위로 비켜 올린다 */
+    for (var na = 0; na < nmList.length; na++) {
+      for (var nb = 0; nb < na; nb++) {
+        var LA = nmList[na], LB = nmList[nb];
+        if (Math.abs(LA.x - LB.x) < (LA.w + LB.w) / 2 + 4 && Math.abs(LA.y - LB.y) < 30) {
+          LA.y = LB.y - 30; LA.el.style.top = LA.y.toFixed(1) + 'px'; nb = -1;
+        }
       }
     }
     var bubs = (def && def.bubbles) || [];

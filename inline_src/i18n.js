@@ -21,6 +21,46 @@
   var lang = readLang();
   window.LANG = lang;
 
+  /* ---------------- 한국어 조사 선택 (2026-12-23) ----------------
+     JW('세라','이') -> '세라가', JW('세라','은') -> '세라는' ...
+     영어 모드에서는 기존 번역 규칙(이(가)/은(는) 자리표시자)이 그대로 돌도록 자리표시자를 붙여 돌려준다. */
+  function _hasBatchim(w) {
+    var s = String(w == null ? '' : w).trim();
+    if (!s) return false;
+    var ch = s.charAt(s.length - 1);
+    var c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) !== 0;
+    if (c >= 0x3131 && c <= 0x3163) {
+      /* ㄱ ㄲ ㄳ ㄴ ㄵ ㄶ ㄷ ㄹ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅁ ㅂ ㅄ ㅅ ㅆ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ */
+      return 'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'.indexOf(ch) >= 0;
+    }
+    if (/[0-9]/.test(ch)) return '013678'.indexOf(ch) >= 0;   /* 영 일 삼 육 칠 팔 */
+    if (/[a-z]/i.test(ch)) return 'bcdfghjklmnpqrstvwxyz'.indexOf(ch.toLowerCase()) >= 0;
+    if (ch === '」' || ch === '』' || ch === '”' || ch === '"' || ch === ')' ) return false;
+    return false;
+  }
+  var _JOSA_PH = { '이': '이(가)', '은': '은(는)', '을': '을(를)', '와': '와(과)', '과': '과(와)', '으로': '으로(로)', '이다': '이다(다)' };
+  window.JW = function (word, k) {
+    var w = (word == null) ? '' : String(word);
+    if (window.LANG === 'en') return w + (_JOSA_PH[k] || '');
+    var b = _hasBatchim(w);
+    switch (k) {
+      case '이': return w + (b ? '이' : '가');
+      case '은': return w + (b ? '은' : '는');
+      case '을': return w + (b ? '을' : '를');
+      case '와': return w + (b ? '과' : '와');
+      case '과': return w + (b ? '과' : '와');
+      case '으로': return w + (b ? '으로' : '로');
+      case '이다': return w + (b ? '이다' : '다');
+    }
+    return w;
+  };
+  window.JOJ = function (word, k) {
+    var w = (word == null) ? '' : String(word);
+    var full = window.JW(w, k);
+    return full.slice(w.length);
+  };
+
   /* ---------------- 사전 색인 ---------------- */
   var byFirst = Object.create(null);
   var maxKey = 1;
@@ -343,6 +383,16 @@
     [/^🔥 (.+?)이\(가\) 칩 ([\d,]+)개를 더 밀어 넣었다\. “레이즈\.” (.+)$/, function (m) { return '🔥 ' + tr(m[1]) + ' pushes in ' + m[2] + ' more chips. "Raise." ' + tr(m[3]); }],
     [/^“받지\.” (.+?)이\(가\) 칩 ([\d,]+)개를 밀어 넣었다\. 쇼다운!$/, function (m) { return '"I\'ll take that." ' + tr(m[1]) + ' pushes in ' + m[2] + ' chips. Showdown!'; }],
     [/^⬆️ ([\d,]+)칩 레이즈! (.+?)이\(가\) 카드를 다시 보고 있다…$/, function (m) { return '⬆️ Raise of ' + m[1] + ' chips! ' + tr(m[2]) + ' is looking at the cards again…'; }],
+    /* --- 2026-12-23 2차 검수(EN 문법·표기) --- */
+    [/^(\d{1,2})세 생일$/, function (m) { var n = +m[1]; var suf = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] || 'th'); return n + suf + ' birthday'; }],
+    [/^(\d{1,2})월 편성하기$/, function (m) { return 'Plan ' + (MON[+m[1] - 1] || m[1]); }],
+    [/^(\d{1,2})월 (\d{1,2})일$/, function (m) { return (MON[+m[1] - 1] || m[1]) + ' ' + m[2]; }],
+    [/^이번 달 외출 (\d{1,2})회 남음$/, function (m) { return +m[1] === 1 ? '1 outing left this month' : m[1] + ' outings left this month'; }],
+    [/^(\d{1,2})회 남음$/, function (m) { return +m[1] === 1 ? '1 left this month' : m[1] + ' left this month'; }],
+    [/^(\d{1,3})가지 결말$/, function (m) { return +m[1] === 1 ? '1 ending' : m[1] + ' endings'; }],
+    [/^(\d{1,3})회 남음$/, function (m) { return +m[1] === 1 ? '1 left' : m[1] + ' left'; }],
+    [/^(.+?) \((\d{1,2})~(\d{1,2})세\)$/, function (m) { return tr(m[1]) + ' (' + tr(m[2] + '~' + m[3] + '세') + ')'; }],
+    [/^아빠, 나 (.+?)에 관심 생겼어\. 넣어 줄 수 있어\?$/, function (m) { return 'Dad, I\'m interested in ' + tr(m[1]) + '. Could you add it to my plan?'; }],
   ];
 
   function splitFoeKo(t) {
@@ -716,7 +766,21 @@
     lang = next;
     window.LANG = lang;
     try { localStorage.setItem(LS, lang); } catch (e) {}
-    if (lang === 'ko') restore(document.body);
+    if (lang === 'ko') {
+      restore(document.body);
+      /* 2026-12-23 — 영어 기본 이름 'Sera'가 한글판에 남지 않게: 입력칸 기본값과 저장된 기본 이름을 '세라'로 되돌린다 */
+      try {
+        var _ni = document.getElementById('nameInput');
+        if (_ni && !(_ni.dataset && _ni.dataset.i18nTouched) && _ni.value === 'Sera') { _ni.value = '세라'; _ni.defaultValue = '세라'; }
+      } catch (eN1) {}
+      try {
+        if (window.RG && RG.S && RG.S.name === 'Sera') {
+          RG.S.name = '세라';
+          if (RG.S.plan && RG.S.fun && RG.S.fun.pending) { /* noop */ }
+          if (typeof RG.save === 'function') RG.save();
+        }
+      } catch (eN2) {}
+    }
     applyDocLang();
     if (lang === 'en') {
       walk(document.body); translateInputs();

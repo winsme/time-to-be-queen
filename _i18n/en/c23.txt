@@ -5,7 +5,7 @@ Ask for a book recommendation
 "This time I recommend 『Footprints of Stars』. It's the story of someone lost reading the stars."
 Ask for study tips
 "Better to read one book three times than one book an hour. By the third it becomes yours.
-Intellect lessons favour repetition."
+Intellect lessons favor repetition.
 Read quietly together
 "…This kind of time is part of the library too."
 "You've got living eyes for a small one. Take up a wooden sword today."
@@ -21,15 +21,15 @@ Ask about the barracks' worries
 "The soldiers talk of constellations these days. …Turning that from fear into hope is my job."
 "For a young customer it's juice. But bad news isn't free."
 "That animal remembers my glass. Better manners than some guests."
-"Summer nights bring many guests. Many rumours too, and the accounts get dirtier."
+"Summer nights bring many guests. Many rumors too, and the accounts get dirtier."
 "When you come I keep a quiet seat empty. That's my kind of trust."
-"Kingdom rumours travel faster than a glass."
-Ask about kingdom rumours
+"Kingdom rumors travel faster than a glass."
+Ask about kingdom rumors
 "They say the north frontier's magistrate is moving. Not for any good reason."
 Ask for a warm drink
 "Here, today's glass. I'll take the price in a story."
 Leave a tip
-"For this, I'll bring the next rumour to you first."
+"For this, I'll bring the next rumor to you first."
 "A little child in an alley like this. …Well, you're not bad people. Not yet."
 "You carried the cave map out three times, they say. More accurate than my information. My pride hurts."
 "That familiar can smell hidden doors? …Better than me."
@@ -47,7 +47,7 @@ You can find a starlight egg in the cave
 A Pedlar
 "That companion sniffed around here and found treasure. We'll trade next time; for now I'm being lenient."
 "I heard you brought back a stag's antler. Customers like that don't haggle, which suits me."
-"Seeing a traveller like you makes me want to go once without a map."
+"Seeing a traveler like you makes me want to go once without a map."
 "Meeting on the road is beyond price. Not that I can sell it."
 Look over the goods
 "I have good things. Though next month's purse will suit them better than this one."
@@ -70,7 +70,7 @@ Share tea
 "Hot tea and a hot heart kept together will hurt you."
 Ria
 "We meet again. Three meetings on the road and I may call you friend."
-"Seeing the two of you, you look like a pair of travellers. You seem unable to lose the way even without a map."
+"Seeing the two of you, you look like a pair of travelers. You seem unable to lose the way even without a map."
 "The summer riverside road is cool but the sand catches your ankles. Watch your ankles."
 "All the way far from home, I sometimes look back. To check that home is still there."
 Ask the way
@@ -85,7 +85,7 @@ A Patrol Knight
 "Footprints on the snowfield vanish fast. If you're lost, stand with your back to the wind."
 "A knight is not one who wins but one who comes back."
 Take the request
-"Bring me the great antlers from inside the cave. One favour, that's all."
+"Bring me the great antlers from inside the cave. One favor, that's all."
 "See the tell of a heavy attack and block it. Once you block, the chance to counter comes.
 Blocking lets the tell pass and opens a counter."
 Thank him for the peace
@@ -99,12 +99,12 @@ Ask for protection
 "May the starlight watch your next step."
 Talk about the cave
 "The monuments here carry forgotten names. Not forgetting is the oldest prayer."
-A Traveller
+A Traveler
 "You seem to have lost your way around here."
 Part
 "Travel safely."
 Together: 
-📰 Rumours lately · 
+📰 Rumors lately · 
 👗 My daughter as she is now
 Bow and part
 💗 Closeness +

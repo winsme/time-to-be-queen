@@ -56,17 +56,17 @@ Flower
 Round 
 Watch closely…
 Press them in order
-Memorise the order the runes glow
+Memorize the order the runes glow
  · runes: 
- to memorise
+ to memorize
 Now press them in the same order (
 )
-She memorised all three rounds. The flow of the spell is in her hands.
+She memorized all three rounds. The flow of the spell is in her hands.
 All correct!
 Correct! The next round is longer
  …Good, keep going
 Wrong… this round ends here
-She did not memorise the order to the end, but the feel of it has grown.
+She did not memorize the order to the end, but the feel of it has grown.
 Your opponent takes a stance…
 Kailyn
 Luna
@@ -108,7 +108,7 @@ Cooking
 ingredients added 
  · mistakes 
 th
-Memorise the recipe order!
+Memorize the recipe order!
 Press the ingredients in order
 Good! What was the next ingredient?
 Oops, wrong order. Think again (mistake 
@@ -152,7 +152,7 @@ The Square Before the Castle
 Flagstones where banners flutter. The castle bell rings right down to your feet.
 The Prince
 The Minstrel
-Performances · Rumours · Royal connections
+Performances · Rumors · Royal connections
 The Busy Quarter · Shops
 The smell of baked bread and spice, the calls of prices. The place where a day goes fastest.
 The Blacksmith
@@ -238,7 +238,7 @@ When I bowed first Lea lowered her fan. The guard eased a little.
 The Gate Captain
 Dad, the gate captain greeted me!
 The captain remembered my name. He said he saw me every time I passed the gate.
-The captain set his spear upright and stepped aside. The rumours of the castle gather with him.
+The captain set his spear upright and stepped aside. The rumors of the castle gather with him.
 "Your name? You're the child who went into the Starlight Wood alone."
 "Your story is going round the castle these days. For good and for ill."
 "It's quiet today. Only, the back alley gets loud at night. Don't go there, young lady."

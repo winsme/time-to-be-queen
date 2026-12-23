@@ -153,7 +153,7 @@
         RG.say(d.n + iga(d.n) + ' ' + STAGE[st1] + ' 모습으로 자랐다! ' + (st1 === 2 ? '날개와 빛이 자라난다.' : '몸집이 한 뼘 커졌다.'));
       } catch (e) {}
       toast(d.ico + ' ' + d.n + ' · ' + STAGE[st1] + ' 진화!');
-      try { if (window.RG_ALBUM) RG_ALBUM.add('💎', d.n + '의 ' + STAGE[st1], '오늘 ' + d.n + '이(가) ' + STAGE[st1] + ' 모습이 되었다. 어제보다 따뜻한 무게였고, 나는 그게 조금 자랑스러웠다.'); } catch (e0) {}
+      try { if (window.RG_ALBUM) RG_ALBUM.add('💎', d.n + '의 ' + STAGE[st1], '오늘 ' + JW(d.n, '이') + ' ' + STAGE[st1] + ' 모습이 되었다. 어제보다 따뜻한 무게였고, 나는 그게 조금 자랑스러웠다.'); } catch (e0) {}
     } else if (why) {
       toast(d_name() + ' 유대 +' + n + ' (' + p.bond + '/100)');
     }

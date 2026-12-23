@@ -6,7 +6,7 @@ Pressing Spell lets you choose from six elemental spells: Fireball, Ice Lance, C
 Tent
 Buying a tent in the shop lets her light a campfire during an adventure and recover a lot of energy. Monsters may come at night.
 Night Work
-Night jobs open from seventeen. The pay is very high, but morals and grace suffer and there are risks such as raids and rumours.
+Night jobs open from seventeen. The pay is very high, but morals and grace suffer and there are risks such as raids and rumors.
 Walking the Village
 Pressing the Village button lets you move Sera yourself around the square, the market, the temple, the tower, the barracks and the night village. You can use the D-pad, swipe or tap to move, and in front of buildings or NPCs the options to enter or speak appear. The "🐎 Other villages · Map" button below takes you to the port, the hot spring, the desert and the sky village.
 Village NPCs
@@ -14,15 +14,15 @@ Talking with the merchant, the minstrel, the prince, the blacksmith, the priest,
 Seasonal Festivals
 The April spring festival, the July summer night market, the October harvest festival and the December winter snow festival open only in their own month. The contests are real mini-games, and there are limited items to buy.
 Monthly Events
-One choice event comes every month. Guests, rumours, scenes with rivals and the like change her stats, gold and bonds depending on your choice. You can also let them pass lightly.
+One choice event comes every month. Guests, rumors, scenes with rivals and the like change her stats, gold and bonds depending on your choice. You can also let them pass lightly.
 Mid-game Goals
 For each age range — 10–12, 13–15, 16–18 — you choose one goal among a martial tournament, a palace ball and a magic examination. Each of the three hurdles brings a reward and a scene with a rival.
 Five Mini-games
-Archery (a moving target and wind), market haggling blackjack (bet gold and face a merchant over rune cards), rune memory (remember the order), fencing (block the direction and counter) and a cooking contest (recipe order and heat control). Each game pays a reward once a month, and you can practise any time. Open them from Record > Mini-games.
+Archery (a moving target and wind), market haggling blackjack (bet gold and face a merchant over rune cards), rune memory (remember the order), fencing (block the direction and counter) and a cooking contest (recipe order and heat control). Each game pays a reward once a month, and you can practice any time. Open them from Record > Mini-games.
 Market Prices
 Shop prices change every month. A merchant's child sees next month's prices in advance and gets an extra discount. Village fame and closeness with the merchant lower prices, and winning at market haggling blackjack adds a discount for the month.
-Rumours · Requests
-Hear rumours in the square and take requests from NPCs. Requests lead to unlocking adventure regions and boss fights, and the spoils can be sold to village merchants. Beating a boss brings a celebration in the village.
+Rumors · Requests
+Hear rumors in the square and take requests from NPCs. Requests lead to unlocking adventure regions and boss fights, and the spoils can be sold to village merchants. Beating a boss brings a celebration in the village.
 Night Village
 The night market and back alleys open from fifteen, or earlier if she explores a great deal. There are rare night-only goods, stargazing and secret events. Beneath the back alley hides an unmarked private gambling hall with blackjack, poker (hand ranking, bluffing, reading faces) and baccarat (player, banker or tie, with tie at 8:1). At the chip counter you change game gold (G) into chips and play the low, middle and high tables, building a win streak and a reputation. No real money is involved.
 The autosave and three manual slots are separate. In the save slots of the Record menu you can see the name, age, month and save time, and save, load or delete.
@@ -110,8 +110,8 @@ Ordinary days
 An ending met with no special conditions.
 If no other ending's conditions are met, this is the one.
 Night route
-Build up night work and rumours while morals fall. Charm matters.
-Needs morals 30 or less, eight or more night jobs, roughly Charm 420 and 3 rumours.
+Build up night work and rumors while morals fall. Charm matters.
+Needs morals 30 or less, eight or more night jobs, roughly Charm 420 and 3 rumors.
 Chancellor route
 Bring together intellect, grace, audiences and statecraft.
 Needs Intellect 700, Grace 520, audience stage 3, fame 5 and intermediate statecraft or better.
@@ -127,7 +127,7 @@ Needs four or more regions cleared, roughly Strength 560 and Sensitivity 420.
 Gambling route · hidden ending
 Build your reputation to the top in the underground hall of the night village and finish while ahead.
 Needs gambling-hall reputation 110 (Legendary Gambler) or more, 30 or more games and a positive running total.
-Become a guest of honour at the hall, with both money and charm.
+Become a guest of honor at the hall, with both money and charm.
 Needs gambling-hall reputation 60 or more, 8,000G or more and roughly Charm 380.
 This is the ending reached by losing heavily at the hall and finishing empty-handed.
 30 or more games, a running loss of 3,000 chips or more, and finishing with 800G or less.

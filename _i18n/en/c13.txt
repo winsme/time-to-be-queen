@@ -4,12 +4,12 @@ Just reading the faces of the big players was a lesson.
 Politely decline and go home
 Morals · Grace ↑ · Fatigue ↓
 "One who knows when to stop is the true gambler." The dealer bowed.
-Rumours at the Table
+Rumors at the Table
 Word came that her nickname was going around the underground salon. The story was not of the hands she won but of the hand she folded.
-Enjoy the rumour and play one more hand
+Enjoy the rumor and play one more hand
 Charm ↑ · gambling-hall reputation ↑ · Fatigue ↑
 Onlookers gathered. Her nickname grew firmer tonight.
-Go and find where the rumour came from
+Go and find where the rumor came from
 Sensitivity · Intellect ↑
 The source was a noble who had lost to her. Knowing it felt hollow.
 Quietly cash in her chips and leave
@@ -39,7 +39,7 @@ In the training yard Kailyn tossed her a wooden sword. "Take it. No going easy t
 Accept the fencing match
 Fencing mini-game · match against Kailyn
 She took the wooden sword and faced her. Kailyn's eyes shone.
-Practise the basic stance together
+Practice the basic stance together
 Strength · Stamina ↑ · closer
 "Your stance isn't bad." Kailyn's praise was always short.
 Back off, saying next time
@@ -86,14 +86,14 @@ Month's Event
 Read the moving target and the wind and shoot at the right moment. Five arrows.
 The target moves left and right. 
 Shoot
-Press it and the arrow flies, pushed sideways by the wind shown. The nearer the centre, the higher the score. Higher stamina slows the target a little.
+Press it and the arrow flies, pushed sideways by the wind shown. The nearer the center, the higher the score. Higher stamina slows the target a little.
 Market Haggling Blackjack
 One round of rune-card blackjack with a merchant. Place a bet: win for a discount and your money back, lose for your bet and full price.
 Bet gold (G) and use sword, cup, coin and staff rune cards to get 
 as close to 21 as you can
 . Going over 21 loses as a bust, and the merchant stands on 17 or more. You can hit, stand, double down or surrender, and a blackjack — 21 on the first two cards — brings a big discount. Win: discount plus your bet back and a prize. Lose: your bet and full price. Draw: your bet back. A merchant father adds a 3% bonus to the discount!
 Rune Spell Memory
-Memorise the order in which the runes glow and press them the same way. Three rounds, each longer.
+Memorize the order in which the runes glow and press them the same way. Three rounds, each longer.
 Watch the order as the runes light one by one. When it ends, press them in the same order. One mistake ends that round. Higher intellect slows the glowing a little.
 Read the direction of your opponent's attack and block it, then counter. Eight exchanges.
 Watch which way your opponent leans and press 
@@ -101,13 +101,13 @@ Block the same way
 . If you block, the 
 Counter
  button lights up. The faster you counter, the higher the score. Higher strength gives you more reaction time.
-Memorise the recipe order, add the ingredients and finish by timing the heat.
+Memorize the recipe order, add the ingredients and finish by timing the heat.
 The recipe shows briefly and is hidden. Press the ingredients 
 in order
 , and at the end stop the moving heat needle in the green band. Higher sensitivity shows the recipe longer.
 Short games to enjoy at festivals, the market and the training yard. 
 Each game rewards once a month
- only, and you can practise any time. Higher stats make the games a little easier.
+ only, and you can practice any time. Higher stats make the games a little easier.
 Best 
  points · 
 rank
@@ -120,7 +120,7 @@ You are entering as a festival event. Your score decides the festival reward.
 A challenge that came from this month's event.
  — a match with her. Do well and your bond grows closer.
 You can take this month's reward.
-You have already taken this month's reward. Practise for a record.
+You have already taken this month's reward. Practice for a record.
  — start
 She decided to stop for today. She can try again next time.
 Shop prices this month -
@@ -142,7 +142,7 @@ Best record
  points · total 
 Once more (practice)
 Finish
-Read the wind and shoot when the target is in the centre
+Read the wind and shoot when the target is in the center
 🏹 Shoot
 No wind
 Wind → 
@@ -152,8 +152,8 @@ Score
 Record 
 Aim for the first shot
 Aim
-🎯 Dead centre! A perfect shot!
-Excellent! Right near the centre
+🎯 Dead center! A perfect shot!
+Excellent! Right near the center
 A good shot
 Hit the target
 Just barely hit

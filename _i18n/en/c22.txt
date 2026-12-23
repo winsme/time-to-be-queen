@@ -6,10 +6,10 @@ Make a joke
 "Clothes don't change a person. They only bring out what was hidden."
 Have a dress made
 "Waist this much, shoulders this much. …Good. This is fitted not to your body but to your walk."
-Consult her on colour
+Consult her on color
 "Purple is grace, pale pink is society, ink black is resolve. Choose by the stage."
 Ask about the current fashion
-"These days the noble houses favour star-embroidered hems. Shall I add them to your clothes next season?"
+"These days the noble houses favor star-embroidered hems. Shall I add them to your clothes next season?"
 "Your name comes up often in the castle records. In a good way."
 "Bringing a familiar to the audience chamber. The prince would like it; the clerk would not."
 "A young guest walking the audience corridor so confidently. I should straighten my back too."
@@ -36,7 +36,7 @@ Ask lightly about her feelings
 Talks with Lea continue after the stage
 "Are you eating properly? …You look like nothing but training. Here, I'll share this one loaf."
 "Your hands will be cold and the hilt will hurt. Wrap your wrists. That's skill too."
-"I hear you caught something big in the cave. …Rumours travel fast. Next time go with someone."
+"I hear you caught something big in the cave. …Rumors travel fast. Next time go with someone."
 "That one guarded your back in the fight, didn't it. A good companion. …I mean in a real fight."
 "Words short. Training long."
 Ask for a training secret
@@ -55,7 +55,7 @@ Ask for magic study advice
 "Connecting matters more than memorising. Link constellations, festivals and people and it lasts longer than magic."
 Ask about her constellation fortune
 "Your star sits in the meeting place this month. Move and it grows; stay still and it cools.
-This month favours audiences and outings."
+This month favors audiences and outings.
 Thank her for the help so far
 "…I'll put that in my notebook. I'm sure I won't erase it."
 "I seem to hear a young soul climbing the steps. The temple is always open."
@@ -91,7 +91,7 @@ The iron-wall kind is weak to heavy blows and magic
 Have gear checked
 "…Look at this mark. You've used it carefully. I'll true it for free today."
 Hear about weapons
-"I tended the royal arms when I was young. One sword I made then is still travelling somewhere, they say."
+"I tended the royal arms when I was young. One sword I made then is still traveling somewhere, they say."
 "A young customer, first time. A first customer gets half off… a joke. Half off is a loss."
 "At harvest time seed prices rise. Buying now would pay, you know?"
 "When you come I can't inflate prices. …My real profit came from you."
@@ -100,7 +100,7 @@ Hear about weapons
 Ask about prices
 "Leather will fall, seed will rise. What you need, buy now."
 This month's price information is updated
-Ask about suspicious rumours
+Ask about suspicious rumors
 "They say the back-alley door of the night village opens. Only when your purse is heavy."
 Beg for a discount
 "Haah… In front of you a merchant has no face left. Five percent only!"

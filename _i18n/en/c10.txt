@@ -36,7 +36,7 @@ Martial Tournament
 Train sword and body and stand shoulder to shoulder with Kailyn on the tournament stage.
 Standing on the final stage of the tournament
 Palace Ball
-Polish etiquette and charm, stand at the centre of the ball and go beyond Lea.
+Polish etiquette and charm, stand at the center of the ball and go beyond Lea.
 Becoming the star of the ball's first waltz
 Magic Examination
 Dig into spells and scholarship, pass the tower's trial and match yourself against Luna.
@@ -67,7 +67,7 @@ Rival
  · bond 
  · about 
  months left
- practise
+ practice
 All mini-games
 The goal runs until this age range ends, and each hurdle brings gold, fame and closeness. 
 Choosing her strongest path is the easier way; choosing a weak one makes her grow that much more.
@@ -94,15 +94,15 @@ Her hands were clumsy, but the old woman laughed and ate two sweets.
 Say she is tired and send her to bed early
 Fatigue ↓ · Grace slightly ↓
 She gained a quiet night, but the sound of the closing door stayed a while.
-A Rumour in the Village
+A Rumor in the Village
 Word came that her name was being passed around the market. Half good, half exaggerated.
 Go out to the square and be seen
 Chance of Charm · Fame ↑ · Fatigue ↑
-People saw her and stopped whispering. A rumour loses its strength when it meets a face.
+People saw her and stopped whispering. A rumor loses its strength when it meets a face.
 Ignore it and do her work
 Morals · Sensitivity ↑
-In a few days the rumour was pushed aside by other stories and faded.
-Trace where the rumour came from
+In a few days the rumor was pushed aside by other stories and faded.
+Trace where the rumor came from
 Intellect ↑ · Fatigue ↑
 The source was the mouth of an envious merchant. Knowing it felt hollow.
 A Rainy Afternoon
@@ -164,8 +164,8 @@ With next month's festival ahead the village was busy. Word came that there were
 Help decorate the stage
 Artistry · Village fame ↑ · Fatigue ↑
 The stage was finished with flowers and cloth. On festival day, seeing it will fill her with pride.
-Choose an event and practise
-Practise the goal stat · Fatigue ↑
+Choose an event and practice
+Practice the goal stat · Fatigue ↑
 Counting the days to the festival, she made a practice plan.
 Rest quietly at home
 Fatigue down a lot

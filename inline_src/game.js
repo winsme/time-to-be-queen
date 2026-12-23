@@ -33,6 +33,8 @@
     var t = String(v || '').replace(/[<>&"'\\\/]/g, '').trim().slice(0, 8);
     return t || '세라';
   }
+  var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STAT_CEIL = { 10: 66, 11: 110, 12: 220, 13: 345, 14: 480, 15: 620, 16: 770, 17: 900, 18: 1000 };
   function waGwa(name) {
     var c = String(name).charCodeAt(String(name).length - 1);
     if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? '과' : '와';
@@ -1146,7 +1148,7 @@
     save();
     renderAll();
     playBgm();
-    say(label + '을(를) 불러왔습니다. ' + S.name + ' ' + S.age + '세 ' + S.month + '월 ' + SLOTS[S.slot || 0] + '부터 이어갑니다.');
+    say(JW(label, '을') + ' 불러왔습니다. ' + S.name + ' ' + S.age + '세 ' + S.month + '월 ' + SLOTS[S.slot || 0] + '부터 이어갑니다.');
     funBootstrap(false);
     try { if (window.EARLY && EARLY.onLoad) EARLY.onLoad(); } catch (ehL) {}
     try { if (window.LIVING) setTimeout(function () { LIVING.onSessionStart(); }, 1800); } catch (lvL) {}
@@ -2030,10 +2032,13 @@
         var nx = $('dlgNext');
         if (nx) { nx.hidden = false; nx.textContent = sayPageIdx < sayPages.length - 1 ? '다음 터치 ▼' : '닫기 터치 ✕'; }
       }
+      /* 2026-12-23 — 타이핑 중에도 마지막 줄이 잘려 보이지 않게 아래로 따라 스크롤 */
+      try { if (dlg && dlg.scrollHeight > dlg.clientHeight + 1) dlg.scrollTop = dlg.scrollHeight; } catch (eSc) {}
     };
     if ($('dlgNext')) { $('dlgNext').hidden = false; $('dlgNext').textContent = '터치하면 전체 표시 ▼'; }
     step();
-    if (i < sayFull.length) sayTimer = setInterval(step, 20);
+    /* 2026-12-23 — 영문 번역문이 한글 원문보다 길 때 글자 수가 모자라 문장이 잘리던 문제: 표시 길이 기준으로 찍는다 */
+    if (i < sayShown.length) sayTimer = setInterval(step, 20);
   }
   /* ---------------- 대화 순서 지키기 ----------------
      대화창이 떠 있는 동안 다른 연출(인사·제안·드라마·라이벌 조우)이 끼어들면
@@ -2242,6 +2247,7 @@
   function applyFx(fx, opt) {
     opt = opt || {};
     var changed = [];
+    var _goldTouched = false;
     for (var k in fx) {
       var v = fx[k];
       if (!v) { changed.push({ k: k, v: 0 }); continue; }
@@ -2249,6 +2255,7 @@
         var before0 = S.gold;
         S.gold = Math.max(0, S.gold + v);
         changed.push({ k: 'gold', v: S.gold - before0 });
+        if (S.gold !== before0) _goldTouched = true;
       } else if (k === 'fame') {
         S.fame = Math.max(0, Math.min(20, S.fame + v));
         changed.push({ k: 'fame', v: v });
@@ -2259,19 +2266,20 @@
       } else if (LABEL[k]) {
         var old = S.st[k] || 0;
         var add = v;
-        /* 2026-12-22 밸런스: 능력치가 높을수록 성장폭이 줄어드는 완만한 상한 곡선
-           (80 이하는 그대로, 999에 가까울수록 최대 1/6까지) — 11세 100 돌파·후반 999 도달 완화 */
-        if (v > 0 && k !== 'hp') {
-          var soft = clamp(1 - Math.max(0, old - 80) / 1150, 0.17, 1);
-          add = v * soft;
-        } else if (v > 0 && k === 'hp') {
-          var softH = clamp(1 - Math.max(0, old - 100) / 1300, 0.2, 1);
-          add = v * softH;
+        /* 2026-12-23 밸런스 2차: 나이대마다 완만한 성장 한계(소프트 상한)를 둔다.
+           어린 시절엔 천천히, 나이가 들며 한계가 올라가 마지막 해에 ~1,000에 닿는다.
+           (한 스탯 몰빵으로 11세 100 돌파·후반 999·경연 점수 폭주가 나오던 문제) */
+        if (v > 0) {
+          var _ageC = STAT_CEIL[Math.max(10, Math.min(18, S.age || 10))] || 900;
+          var _soft = clamp((_ageC - old) / Math.max(40, _ageC - 40), 0.05, 1);
+          add = v * _soft;
         }
         S.st[k] = clamp(old + add, 0, 999);
         changed.push({ k: k, v: round1(S.st[k] - old) });
       }
     }
+    /* 2026-12-23 — 골드 변화는 화면에 바로 반영(경연 상금·진로 선물·모험 보상 지연 제거) */
+    if (_goldTouched) { try { renderTop(); } catch (eRT) {} }
     return changed;
   }
   function fxSummary(fx) {
@@ -2425,6 +2433,7 @@
   function planSet(slot, kind, id) {
     if (!S.plan || typeof S.plan !== 'object') S.plan = {};
     S.plan[slot] = { k: kind, id: id };
+    try { save(); } catch (ePS) {}   /* 2026-12-23 — 편성 중인 계획도 즉시 저장(새로고침 후 복원) */
   }
   function planDel(slot) { if (S.plan) { try { delete S.plan[slot]; } catch (e) { S.plan[slot] = null; } } }
   function planMark(slot, sp) {
@@ -2479,7 +2488,7 @@
     if (r.age && S.age < r.age) return r.age + '세부터 할 수 있습니다 (지금 ' + S.age + '세, ' + (r.age - S.age) + '년 남음)';
     var map = { grace: '기품', int: '지력', charm: '매력', str: '근력', hp: '체력', moral: '도덕성', art: '예술성', sense: '감수성', faith: '신앙심' };
     for (var k in map) {
-      if (r[k] && (S.st[k] || 0) < r[k]) return map[k] + '이(가) ' + (r[k] - Math.round(S.st[k] || 0)) + ' 모자랍니다 (지금 ' + Math.round(S.st[k] || 0) + ' / 필요 ' + r[k] + ')';
+      if (r[k] && (S.st[k] || 0) < r[k]) return JW(map[k], '이') + ' ' + (r[k] - Math.round(S.st[k] || 0)) + ' 모자랍니다 (지금 ' + Math.round(S.st[k] || 0) + ' / 필요 ' + r[k] + ')';
     }
     return null;
   }
@@ -2967,7 +2976,7 @@
           S.bondGift[id + after2] = true;
           applyFx(g.fx);
           after(420, function () {
-            toast('🎁 ' + g.n + ' — ' + (rivalById(id) || {}).n + '과(와) ' + STAGE_NAME[after2]);
+            toast('🎁 ' + g.n + ' — ' + JW((rivalById(id) || {}).n, '과') + ' ' + STAGE_NAME[after2]);
             say(g.line + '\n\n' + fxSummary(g.fx));
           });
         }
@@ -3084,7 +3093,7 @@
     else { S.rivalLosses = (S.rivalLosses || 0) + 1; bondAdd(r.id, -4); }
     floaters(floatList(fx2));
     if (win) sfx.fanfare(); else sfx.hurt();
-    say((win ? '⚔ ' + r.n + '을(를) 이겼다!' : '⚔ ' + r.n + '에게 졌다.') +
+    say((win ? '⚔ ' + JW(r.n, '을') + ' 이겼다!' : '⚔ ' + r.n + '에게 졌다.') +
       '\n\n내 점수 ' + fmt(mine) + ' · ' + r.n + ' ' + fmt(their) +
       '\n' + (fxSummary(fx2) || '') + '\n' + r.field + ' 라이벌 · 사이 ' + bondLabel(bondOf(r.id)));
     renderAll(); save();
@@ -3268,14 +3277,16 @@
     h += '<p class="sheet-note">딸의 생일입니다. 어떤 선물을 건네시겠습니까? 선물마다 마음이 움직이는 방향이 다릅니다.</p>';
     h += '<div class="gift-grid">';
     BDAY_GIFTS.forEach(function (g) {
-      var own = g.outfit && S.wardrobe && S.wardrobe.own.indexOf(g.outfit) >= 0;
-      var ownA = g.acc && S.wardrobe && S.wardrobe.ownA.indexOf(g.acc) >= 0;
+      var own = !!(g.outfit && S.wardrobe && S.wardrobe.own.indexOf(g.outfit) >= 0);
+      var ownA = !!(g.acc && S.wardrobe && S.wardrobe.ownA.indexOf(g.acc) >= 0);
+      var dupe = own || ownA;
       var afford = S.gold >= g.cost;
-      h += '<button class="gift-card' + (afford ? '' : ' off') + '" data-act="bday" data-id="' + g.id + '"' + (afford ? '' : ' disabled') + '>' +
+      var can = afford && !dupe;
+      h += '<button class="gift-card' + (can ? '' : ' off') + '" data-act="bday" data-id="' + g.id + '"' + (can ? '' : ' disabled') + '>' +
         '<span class="gc-ico">' + g.ico + '</span>' +
-        '<b>' + g.n + (own ? ' <i>보유</i>' : (ownA ? ' <i>보유</i>' : '')) + '</b>' +
+        '<b>' + g.n + (dupe ? ' <i>' + (isEnLang() ? 'Owned' : '보유') + '</i>' : '') + '</b>' +
         '<span class="gc-desc">' + g.desc + '</span>' +
-        '<span class="gc-cost">' + g.cost + 'G · 친밀도 +' + g.aff + (Object.keys(g.fx).length ? ' · ' + fxSummary(g.fx) : '') + '</span>' +
+        '<span class="gc-cost">' + (dupe ? (isEnLang() ? 'Already owned — cannot buy again' : '이미 보유 중 · 중복 구매 불가') : (g.cost + 'G · 친밀도 +' + g.aff + (Object.keys(g.fx).length ? ' · ' + fxSummary(g.fx) : ''))) + '</span>' +
         '</button>';
     });
     h += '</div>';
@@ -3287,6 +3298,9 @@
     var g = null;
     BDAY_GIFTS.forEach(function (x) { if (x.id === id) g = x; });
     if (!g) return;
+    /* 2026-12-23 — 이미 가진 드레스·장신구를 생일 선물로 또 사지 못하게 막는다 */
+    var _dupe = (g.outfit && S.wardrobe && S.wardrobe.own.indexOf(g.outfit) >= 0) || (g.acc && S.wardrobe && S.wardrobe.ownA.indexOf(g.acc) >= 0);
+    if (_dupe) { toast(isEnLang() ? 'You already own this — pick another gift' : '이미 보유 중인 선물입니다 · 다른 선물을 골라 주세요'); return; }
     if (S.gold < g.cost) { toast('소지금이 부족합니다'); return; }
     S.gold -= g.cost;
     applyFx(g.fx);
@@ -3304,7 +3318,7 @@
       S.wardrobe.acc.push(g.acc);
     }
     var line = giftReaction(g);
-    var extra = esc(S.name) + '이(가) 선물을 받아 들고 한참을 들여다보았다.';
+    var extra = JW(esc(S.name), '이') + ' 선물을 받아 들고 한참을 들여다보았다.';
     var h = '<div class="bday-say">' + esc(line) + '</div>' +
       '<p class="sheet-note">' + esc(extra) + '</p>' +
       '<p class="sheet-note">친밀도 +' + g.aff + (Object.keys(g.fx).length ? ' · ' + fxSummary(g.fx) : '') + ' · -' + g.cost + 'G</p>' +
@@ -3638,7 +3652,7 @@
     if ($('btFoeIco')) $('btFoeIco').textContent = B.foe.ico || '';
     if (rgBgmScene) rgBgmScene('battle');
     B.log = [];
-    bLog((B.boss ? '👑 ' : '') + '<b>' + esc(f.n) + '</b>' + (B.boss ? '이(가) 앞을 가로막았다!' : '이(가) 덤벼들었다.'), 'sys');
+    bLog((B.boss ? '👑 ' : '') + '<b>' + esc(f.n) + '</b>' + JOJ(f.n, '이') + (B.boss ? ' 앞을 가로막았다!' : ' 덤벼들었다.'), 'sys');
     $('btActs').hidden = false;
     if ($('btContinue')) $('btContinue').hidden = true;
     if (window.RG_ACTOR && RG_ACTOR.setLook) RG_ACTOR.setLook(stageOf(S.age), outfitOf());
@@ -3821,7 +3835,7 @@
 
     if (foe.hp <= 0) {
       B.kills++;
-      bLog('✔ ' + esc(foe.n) + '을(를) 쓰러뜨렸다.', 'gold');
+      bLog('✔ ' + JW(esc(foe.n), '을') + ' 쓰러뜨렸다.', 'gold');
       sfx.lvl();
       endBattle('win');
       return;
@@ -3873,7 +3887,7 @@
     }
     if (sk === 'shield') {
       foe.shield = 3;
-      bLog('🛡 ' + esc(foe.n) + '이(가) ' + FOE_SKILL_NAME.shield + '을 두르며 다음 타격을 막아 세운다', 'sys');
+      bLog('🛡 ' + JW(esc(foe.n), '이') + ' ' + FOE_SKILL_NAME.shield + '을 두르며 다음 타격을 막아 세운다', 'sys');
       return true;
     }
     if (sk === 'double') {
@@ -3945,7 +3959,7 @@
     if (blockedByIllness()) return;
     if (!areaUnlocked(a.id)) { toast(areaLockNote(a) + ' (' + a.n + ')'); return; }
     var questEarly = window.RG_VILLAGE && RG_VILLAGE.questArea && RG_VILLAGE.questArea() === a.id;
-    if (S.age < a.minAge && !questEarly) { toast(a.n + '은(는) ' + a.minAge + '세부터 걸어 들어갈 수 있습니다'); return; }
+    if (S.age < a.minAge && !questEarly) { toast(JW(a.n, '은') + ' ' + a.minAge + '세부터 걸어 들어갈 수 있습니다'); return; }
     if (window.RG_VILLAGE && RG_VILLAGE.onTripStart) RG_VILLAGE.onTripStart(a);
     if (S.st.stress >= 92) { toast('너무 지쳐 있습니다. 먼저 쉬어야 합니다'); return; }
     closeSheet();
@@ -3989,7 +4003,7 @@
       text = a.n + '의 보스를 쓰러뜨리고 돌파해 돌아왔다.';
       sfx.fanfare();
     } else if (result === 'explore') {
-      text = a.n + '을(를) 탐험률 ' + (extra.exploreRate || 35) + '%까지 살펴보고 귀환했다. 보스는 아직 남아 있다.';
+      text = JW(a.n, '을') + ' 탐험률 ' + (extra.exploreRate || 35) + '%까지 살펴보고 귀환했다. 보스는 아직 남아 있다.';
       sfx.ok();
     } else if (result === 'flee') {
       text = '숨을 몰아쉬며 저택으로 돌아왔다.';
@@ -4015,7 +4029,7 @@
     var nx = nextAreaOf(a.id);
     var h = '<div class="chapter-clear">' +
       '<div class="cc-badge">👑 지역 돌파</div>' +
-      '<b class="cc-title">' + esc(a.n) + '의 ' + esc((BOSSES[a.id] || {}).n || '보스') + '을(를) 쓰러뜨렸습니다</b>' +
+      '<b class="cc-title">' + esc(a.n) + '의 ' + JW(esc((BOSSES[a.id] || {}).n || '보스'), '을') + ' 쓰러뜨렸습니다</b>' +
       '<p class="cc-sub">' + esc(S.name) + '의 이름이 이 변경에 조금 더 남았습니다.' +
       (extra && extra.kills ? ' 전투 ' + extra.kills + '승.' : '') + '</p></div>';
     if (nx) {
@@ -4129,10 +4143,10 @@
       checkAchv();
       var fr2 = festRival(kind);
       var rivalLine = rank === 1
-        ? fr2.n + '이(가) 잠시 숨을 삼키더니, 이내 고개를 숙였다. "…다음엔 이대로 두지 않아. 축하해, ' + S.name + '."'
+        ? JW(fr2.n, '이') + ' 잠시 숨을 삼키더니, 이내 고개를 숙였다. "…다음엔 이대로 두지 않아. 축하해, ' + S.name + '."'
         : (rank === 2
-          ? fr2.n + '이(가) 다가와 말했다. "아깝네요. 반 걸음 차이예요. 다음 무대에서 봐요."'
-          : fr2.n + '은(는) 무대 위에서 한 번도 이쪽을 보지 않았다. 그게 가장 아팠다.');
+          ? JW(fr2.n, '이') + ' 다가와 말했다. "아깝네요. 반 걸음 차이예요. 다음 무대에서 봐요."'
+          : JW(fr2.n, '은') + ' 무대 위에서 한 번도 이쪽을 보지 않았다. 그게 가장 아팠다.');
       var head = rank === 1 ? '🏆 ' + f.n + ' 우승!' : (rank === 2 ? '🥈 ' + f.n + ' 준우승' : '🎗 ' + f.n + ' 참가');
       var body = rank === 1
         ? '관중석이 일어났다. 왕국 전체가 그녀의 이름을 외쳤다.'
@@ -4206,17 +4220,21 @@
 
   var STAT_ICON = { hp: '❤️', str: '⚔️', int: '📖', grace: '👑', charm: '🌸',
     moral: '🕊️', faith: '✨', art: '🎨', sense: '🌿', fame: '⭐' };
-  var GRADE_STEPS = [[400, 'EX'], [250, 'SSS'], [150, 'SS'], [100, 'S'], [70, 'A'],
-    [50, 'B'], [35, 'C'], [20, 'D'], [0, 'E']];
-  function gradeOf(v) {
-    for (var i = 0; i < GRADE_STEPS.length; i++) {
-      if (v >= GRADE_STEPS[i][0]) {
-        var next = i > 0 ? GRADE_STEPS[i - 1] : null;
-        return { g: GRADE_STEPS[i][1], next: next ? (next[0] - v) : 0, nextG: next ? next[1] : '' };
+  /* 2026-12-23 등급 기준을 새 성장 곡선(18세 최고 ~900, 상향 1,000)에 맞춘다 */
+  var GRADE_STEPS = [[700, 'EX'], [480, 'SSS'], [340, 'SS'], [240, 'S'], [150, 'A'],
+    [95, 'B'], [60, 'C'], [30, 'D'], [0, 'E']];
+  var FAME_STEPS = [[20, 'SSS'], [15, 'SS'], [12, 'S'], [8, 'A'], [5, 'B'], [3, 'C'], [1, 'D'], [0, 'E']];
+  function _stepGrade(steps, v) {
+    for (var i = 0; i < steps.length; i++) {
+      if (v >= steps[i][0]) {
+        var next = i > 0 ? steps[i - 1] : null;
+        return { g: steps[i][1], next: next ? (next[0] - v) : 0, nextG: next ? next[1] : '' };
       }
     }
     return { g: 'E', next: 0, nextG: '' };
   }
+  function gradeOf(v) { return _stepGrade(GRADE_STEPS, v); }
+  function fameGradeOf(v) { return _stepGrade(FAME_STEPS, v); }
   var prevStats = {};
   var statBase = null, statMonthKey = null; /* 이번 달 첫 활동 직전의 능력치 — 변화 화살표(▲/▼)의 기준 */
   function snapStats() {
@@ -4278,11 +4296,9 @@
       h += '<div class="hud-open"><div class="hud-stat-grid">';
       vals.forEach(function (r) {
         var m = r.m, val = r.val;
-        var pct = m.k === 'fame' ? Math.min(100, val / 20 * 100) : (val > 0 ? Math.max(4, Math.min(100, val / 250 * 100)) : 0);
-        var gr = m.k === 'fame'
-          ? { g: val >= 10 ? 'S' : (val >= 6 ? 'A' : (val >= 4 ? 'B' : (val >= 2 ? 'C' : 'E'))), next: 0, nextG: '' }
-          : gradeOf(val);
-        h += '<div class="hs"' + (gr.next ? ' title="다음 등급 ' + gr.nextG + '까지 +' + gr.next + '"' : '') + '>' +
+        var pct = m.k === 'fame' ? Math.min(100, val / 20 * 100) : (val > 0 ? Math.max(4, Math.min(100, val / 800 * 100)) : 0);
+        var gr = m.k === 'fame' ? fameGradeOf(val) : gradeOf(val);
+        h += '<div class="hs"' + (gr.next ? ' title="' + (isEnLang() ? ('Next rank ' + gr.nextG + ' · +' + gr.next + ' more') : ('다음 등급 ' + gr.nextG + '까지 +' + gr.next)) + '"' : '') + '>' +
           '<span class="hs-l">' + m.n + '</span>' +
           '<span class="hs-bar"><b style="width:' + pct + '%;background:' + m.c + '"></b></span>' +
           '<span class="hs-v' + r.delta + '">' + r.arrow + val + '</span>' +
@@ -4695,7 +4711,7 @@
       var f = [];
       for (var k in e.fx) {
         if (!e.fx[k]) continue;
-        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (k === 'stress' ? '+' : (e.fx[k] > 0 ? '+' : '')) + e.fx[k]);
+        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (e.fx[k] > 0 ? '+' : '') + e.fx[k]);
       }
       sub = bits.join(' · ') + (f.length ? '<br>' + f.slice(0, 3).join(' · ') : '');
     } else if (done) {
@@ -4731,6 +4747,36 @@
       '<button class="pb-btn" data-act="fun" data-id="pending">확인하기</button></div>';
   }
 
+  /* 2026-12-23 — 3개월 연속 실행 전에 몇 개월을 어떤 편성으로 돌릴지 미리 보여 준다 */
+  function upcomingMonthsText(n) {
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var mm = S.month + i, aa = S.age;
+      while (mm > 12) { mm -= 12; aa++; }
+      out.push(isEnLang() ? (MON_EN[mm - 1] + (aa !== S.age ? ' (age ' + aa + ')' : '')) : (mm + '월'));
+    }
+    return out[0] + ' → ' + out[out.length - 1];
+  }
+  function planSlotNames(useLast) {
+    var names = [], en = isEnLang();
+    for (var i = 0; i < 3; i++) {
+      var sp = planGet(i);
+      if (!sp && useLast && Array.isArray(S.lastPlan) && S.lastPlan[i]) sp = S.lastPlan[i];
+      var it = sp ? planItem(sp) : null;
+      var nm = it ? it.n : (en ? 'Free Rest' : '자유 휴식');
+      if (en) { try { nm = RG_I18N.t(nm); } catch (e1) {} }
+      names.push(nm);
+    }
+    return names;
+  }
+  function planPreviewHTML(n, useLast) {
+    var en = isEnLang();
+    var names = planSlotNames(useLast);
+    return '<div class="plan-pv">' +
+      '<b>' + (en ? (n + '-month preview · ' + upcomingMonthsText(n)) : ('3개월 미리보기 · ' + n + '개월 (' + upcomingMonthsText(n) + ')')) + '</b>' +
+      '<span>' + (en ? 'Same plan every month: ' : '매달 같은 편성으로 실행: ') + '<i>' + esc(names.join(' · ')) + '</i></span>' +
+      '<span>' + (en ? 'Birthdays, rivals and proposals wait until the run ends — they will not stop it.' : '생일·라이벌·제안은 연속 실행을 멈추지 않고 끝난 뒤 차례로 열립니다.') + '</span></div>';
+  }
   function planOverviewHTML() {
     var rem = planRemain();
     var tot = planTotals();
@@ -4783,6 +4829,7 @@
       chips += '<i>' + (LABEL[k] || k) + ' ' + (tot.fx[k] > 0 ? '+' : '') + tot.fx[k] + '</i>';
     }
     if (chips) h += '<div class="plan-fx">' + chips + '</div>';
+    h += planPreviewHTML(3, true);
 
     if (tot.cost > S.gold) {
       h += '<p class="plan-warn">골드가 <b>' + fmt(tot.cost - S.gold) + 'G</b> 부족합니다. 수강료가 낮은 활동으로 바꾸거나 지금은 실행할 수 없습니다.</p>';
@@ -4835,7 +4882,7 @@
       var f = [];
       for (var k in e.fx) {
         if (!e.fx[k]) continue;
-        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (k === 'stress' ? '+' : (e.fx[k] > 0 ? '+' : '')) + e.fx[k]);
+        f.push((k === 'stress' ? '피로' : (LABEL[k] || k)) + ' ' + (e.fx[k] > 0 ? '+' : '') + e.fx[k]);
       }
       if (f.length) sub += ' · ' + f.join(' · ');
       if (r.k === 'class') sub += '<div style="margin-top:3px">' + CLASS_LV[classLvOf(it.id) - 1].n + (classNextOf(it.id) ? ' · 다음 단계까지 ' + classNextOf(it.id).need + '회' : ' · 최고 단계') + '</div>';
@@ -4904,7 +4951,7 @@
     var snap = planSnapNow();
     batch = { log: [], gold0: S.gold, stress0: S.st.stress, month0: S.month, age0: S.age, auto: auto,
       monthsLeft: Math.max(0, (n || 1) - 1), monthsDone: 1, planned: Math.max(1, n || 1), planSnap: snap,
-      startAge: S.age, startMonth: S.month, endAge: S.age, endMonth: S.month, months: [{ age: S.age, month: S.month }] };
+      startAge: S.age, startMonth: S.month, endAge: S.age, endMonth: S.month, months: [{ age: S.age, month: S.month }], lastBeat: Date.now() };
     planEditSlot = null;
     closeSheet();
     if (auto) toast('비어 있던 ' + auto + '칸은 자유 휴식으로 채웠습니다');
@@ -4914,7 +4961,7 @@
   }
   function runMonth() {
     if (!S || S.ended) return;
-    if (batch) return;
+    if (batch) { if (!clearStaleBatch()) return; }
     if (S.ill > 0) {
       if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
       toast('몸져누워 있어 휴식만 진행합니다');
@@ -4923,18 +4970,41 @@
   }
   /* 같은 편성(지금 편성)을 n개월 연속 실행 */
   function runMonths(n) {
-    if (!S || S.ended || batch) return;
+    if (!S || S.ended) return;
+    if (batch) { if (!clearStaleBatch()) return; }
     n = Math.max(1, n || 1);
     if (S.ill > 0) {
       if (!illRestOk()) { toast('몸져누워 있습니다. 병원에 가거나 휴식만 남겨 주세요'); sheetSchedule(); return; }
       toast('몸져누워 있어 휴식만 진행합니다');
     }
+    /* 2026-12-23 — 요약 시트에서 누르면 이번 달 편성이 비어 있어 지난달 편성이 휴식×3으로
+       덮이던 문제: 빈 편성이면 지난달 편성을 그대로 채운 뒤 연속 실행한다. */
+    var anyPlan = false;
+    planRemain().forEach(function (i) { if (planGet(i)) anyPlan = true; });
+    if (!anyPlan && Array.isArray(S.lastPlan) && applyLastPlan()) {
+      toast(isEnLang() ? 'No plan set for this month — filled with last month\'s plan' : '이번 달 편성이 비어 있어 지난달 편성으로 채웠습니다');
+    }
     startBatch(n);
+  }
+  /* 집행 중 표시(batch)만 남은 채 아무것도 돌지 않는 먹통을 스스로 푼다 */
+  function clearStaleBatch() {
+    if (!batch) return true;
+    if (sheetUp()) return false;
+    var ids = ['festLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
+    for (var i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e && !e.hidden) return false; }
+    var now = Date.now();
+    if (!batch.lastBeat) batch.lastBeat = now;
+    if (batch.paused) { batch.pausedAt = 0; return false; }
+    if (now - batch.lastBeat < 4000) return false;
+    batch = null;
+    try { renderAll(); } catch (e) {}
+    return true;
   }
 
   /* 한 달 실행이 paused 상태로 남아 아무것도 못 하는 경우를 스스로 푼다.
      (축제 시트가 다른 시트로 밀리거나 닫히는 경로가 하나라도 어긋나면 진행이 멈춘 것처럼 보였다) */
   function batchWatchdog() {
+    if (batch && !batch.paused) { try { if (clearStaleBatch()) { batch = null; toast(isEnLang() ? 'A stuck run was cleared — please press Run again' : '멈춰 있던 진행을 정리했습니다. 다시 실행해 주세요'); } } catch (eSW) {} }
     if (!batch || !batch.paused) { return; }
     if (dialogOpen() || sheetUp()) { batch.pausedAt = 0; return; }
     var ids2 = ['festLayer', 'sceneLayer', 'miniLayer', 'battleLayer', 'mapLayer', 'townLayer', 'outLayer', 'campLayer', 'chatLayer'];
@@ -4953,13 +5023,14 @@
 
   function batchStep() {
     if (!batch) return;
+    batch.lastBeat = Date.now();
     if (!S || S.ended) { batch = null; renderAll(); return; }
     if (S.age !== batch.age0 || S.month !== batch.month0) { finishMonth(); return; }
     if (festivalDue() && skipFestKey !== festKey()) { batch.paused = true; openFestival(); return; }
     var sp = planGet(S.slot) || specOf('rest', 'rest');
     if (S.ill > 0 && sp.k !== 'rest') {
       /* 병상: 이번 달 남은 칸은 휴식으로 대신 진행 (갇힘 없음) */
-      toast('몸져누워 ' + SLOTS[S.slot] + '은(는) 휴식으로 대신합니다');
+      toast('몸져누워 ' + JW(SLOTS[S.slot], '은') + ' 휴식으로 대신합니다');
       sp = specOf('rest', 'rest');
     }
     batchExec(sp);
@@ -4977,7 +5048,7 @@
     }
     cost = kind === 'rest' ? (item.cost || 0) : specCost(sp);
     if (cost > S.gold) {
-      toast('골드가 모자라 ' + SLOTS[S.slot] + '은(는) 휴식으로');
+      toast('골드가 모자라 ' + JW(SLOTS[S.slot], '은') + ' 휴식으로');
       sp = specOf('rest', 'rest'); kind = 'rest'; item = planItem(sp); cost = 0;
     }
     if (cost) S.gold -= cost;
@@ -4992,6 +5063,7 @@
   }
 
   function batchCommit(res) {
+    if (batch) batch.lastBeat = Date.now();
     commitActivity(res);
     floaters(floatList(res.fx));
     var row = {
@@ -5028,12 +5100,9 @@
     var _lm = (b.months && b.months.length) ? b.months[b.months.length - 1] : { age: S.age, month: S.month };
     b.endAge = _lm.age; b.endMonth = _lm.month;
     var stopWhy = '';
-    var pend = fun().pending;
-    /* 2026-12-22 — 목표 선택(goalPick)은 화면을 막지 않는 1줄 칩으로 바뀌었으므로 연속 실행을 멈추지 않는다.
-       (예전에는 목표 미선택 상태에서 3개월 편성이 1개월 만에 멈췄다) 생일만 잠시 멈춘다. */
-    for (var qi = 0; qi < pend.length; qi++) {
-      if (pend[qi] && pend[qi].type === 'birthday') { stopWhy = 'birthday'; break; }
-    }
+    /* 2026-12-23 — 생일·라이벌·제안 같은 기다리는 일이 있어도 연속 실행을 멈추지 않는다.
+       (예전에는 생일이 대기 중이면 1개월에서 끊겨 3개월 편성이 1개월 만에 멈춘 것처럼 보였다)
+       밀린 생일·라이벌·제안은 연속 실행과 요약이 끝난 뒤 차례로 열린다. */
     if (b.monthsLeft > 0 && !S.ended && S.ill <= 0 && !stopWhy) {
       b.monthsLeft--;
       b.monthsDone++;
@@ -5044,7 +5113,9 @@
       applySnapPlan(b.planSnap);
       save();
       renderAll();
-      toast('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)');
+      toast(isEnLang()
+        ? ('⏩ Same plan · moving on to ' + MON_EN[S.month - 1] + ' — ' + b.monthsLeft + (b.monthsLeft === 1 ? ' month' : ' months') + ' left')
+        : ('⏩ 같은 편성으로 ' + S.month + '월을 이어서 진행합니다 (남은 ' + b.monthsLeft + '개월)'));
       after(settings.sceneMode === 'all' ? 420 : 160, batchStep);
       return;
     }
@@ -5059,14 +5130,14 @@
 
   function monthRangeText(b) {
     var en = isEnLang();
-    var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var MN = MON_EN;
     var sa = b.startAge, sm = b.startMonth, ea = b.endAge, em = b.endMonth;
     var one = function (a, m) { return en ? (MN[m - 1] || m) + (sa !== ea ? ' (age ' + a + ')' : '') : (m + '월'); };
     if (b.monthsDone > 1) {
       var rng = one(sa, sm) + '–' + one(ea, em);
-      return en ? ('Auto-scheduled ' + b.monthsDone + ' months (' + rng + ')') : ('자동 편성 ' + b.monthsDone + '개월 (' + rng + ')');
+      return en ? (rng + ' · ' + b.monthsDone + ' months') : (b.monthsDone + '개월 (' + rng + ')');
     }
-    return en ? ('Auto-scheduled 1 month (' + (MN[sm - 1] || sm) + ')') : ('자동 편성 1개월 (' + sm + '월)');
+    return en ? ((MN[sm - 1] || sm) + ' · 1 month') : (sm + '월 · 1개월');
   }
   function openMonthSummary(b) {
     var dGold = S.gold - b.gold0;
@@ -5079,11 +5150,11 @@
         : '<b>Monthly Summary · ' + esc(S.name) + '</b> moves on to age ' + S.age + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][S.month - 1] + ' (early). Here are the three slots of the month.';
     } else {
       headNote = (b.monthsDone > 1)
-        ? '<b>' + monthRangeText(b) + '</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. ' + b.monthsDone + '개월을 이어서 진행했고, 아래는 마지막 달 세 순의 결과입니다.'
-        : '<b>' + b.month0 + '월 월간 결과 요약</b> · ' + esc(S.name) + '은(는) ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.';
+        ? '<b>' + monthRangeText(b) + '</b> · ' + JW(esc(S.name), '은') + ' ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. ' + b.monthsDone + '개월을 이어서 진행했고, 아래는 마지막 달 세 순의 결과입니다.'
+        : '<b>' + b.month0 + '월 월간 결과 요약</b> · ' + JW(esc(S.name), '은') + ' ' + S.age + '세 ' + S.month + '월 상순으로 넘어갑니다. 세 순의 결과를 한 장으로 정리했어요.';
     }
     if (b.monthsDone > 1 && b.stopped) {
-      var whyEn = b.stopped === 'birthday' ? 'birthday' : (b.stopped === 'goalPick' ? 'goal choice' : (b.stopped === 'ill' ? 'illness' : 'a milestone'));
+      var whyEn = b.stopped === 'ill' ? 'illness' : 'a milestone';
       var whyKo = b.stopped === 'birthday' ? '생일' : (b.stopped === 'goalPick' ? '목표 선택' : (b.stopped === 'ill' ? '병상' : '중요한 일'));
       headNote += en ? (' (Stopped after ' + b.monthsDone + ' of ' + b.planned + ' months: ' + whyEn + '.)')
                      : (' (' + b.planned + '개월 중 ' + b.monthsDone + '개월 진행 후 ' + whyKo + ' 때문에 멈췄습니다.)');
@@ -5118,6 +5189,7 @@
     for (var ak in agg) { if (agg[ak] && ak !== 'stress') aggBits.push((ak === 'gold' ? '골드' : (LABEL[ak] || ak)) + ' ' + (agg[ak] > 0 ? '+' : '') + (ak === 'gold' ? fmt(agg[ak]) : agg[ak])); }
     if (aggBits.length) h += '<p class="sheet-note" style="margin-top:8px">이번 달 능력 변화 합계 · <b>' + aggBits.join(' · ') + '</b></p>';
     h += planBannerHTML();
+    h += planPreviewHTML(3, true);
     h += '<div class="plan-pace"><span>장면</span>' + paceRowHtml() + '</div>';
     h += '<button class="btn btn-main wide" data-act="planOpen">' + S.month + '월 편성하기</button>';
     h += '<div class="plan-quick" style="margin-top:8px">' +
@@ -5127,9 +5199,10 @@
     h += '<button class="btn btn-ghost wide" data-act="sumClose" style="margin-top:8px">닫기</button>';
     var _sumTitle;
     if (b.monthsDone > 1) {
-      _sumTitle = isEnLang() ? ('Auto-scheduled ' + b.monthsDone + ' months · Summary')
+      var _rngT = (MON_EN[b.startMonth - 1] || b.startMonth) + '–' + (MON_EN[b.endMonth - 1] || b.endMonth);
+      _sumTitle = isEnLang() ? (b.monthsDone + '-Month Summary · ' + _rngT)
         : ((b.startAge === b.endAge ? (b.startMonth + '–' + b.endMonth + '월') : (b.startMonth + '월–' + b.endMonth + '월')) + ' · ' + b.monthsDone + '개월 결과 요약');
-    } else _sumTitle = b.month0 + '월 결과 요약';
+    } else _sumTitle = isEnLang() ? ((MON_EN[b.month0 - 1] || b.month0) + ' Summary') : (b.month0 + '월 결과 요약');
     openSheet(_sumTitle, h);
   }
 
@@ -5468,26 +5541,38 @@
     cure: { n: '진찰과 치료', ico: '🩺', cost: 200, slots: 1, stress: 40, desc: '병을 즉시 낫게 하고 피로를 40 내립니다.' },
     spa: { n: '온천 요양', ico: '🌿', cost: 450, slots: 2, stress: 70, desc: '따뜻한 온천에서 이틀을 쉬며 피로를 70 내리고 체력이 조금 오릅니다.' }
   };
+  function healNeeded(kind) {
+    /* 2026-12-23 — 병도 없고 피로도 낮으며 체력도 넉넉하면 200G/450G 치료는 불필요 */
+    var stress = Math.round(S.st.stress || 0);
+    if (kind === 'cure') return S.ill > 0 || stress >= 10;
+    if (kind === 'spa') return S.ill > 0 || stress >= 20 || (S.st.hp || 0) < 80;
+    return true;
+  }
   function sheetHospital() {
     var stress = Math.round(S.st.stress);
     var h = '<div class="court-top">' +
       '<span class="cs gold"><span class="csi">🩺</span>피로 <b>' + stress + '</b>/100</span>' +
       '<span class="cs"><span class="csi">💰</span>소지금 <b>' + fmt(S.gold) + 'G</b></span>' +
       '<span class="cs"><span class="csi">' + (S.ill > 0 ? '🤒' : '🌿') + '</span>' + (S.ill > 0 ? '앓아누움' : '건강') + '</span></div>';
-    h += '<p class="sheet-note">' + (S.ill > 0 ? '지금 <b>' + esc(S.name) + '이(가) 앓아누워 있습니다.</b>' : '지금은 건강합니다. 그래도 진찰은 언제든 받을 수 있습니다.') + '</p>';
+    h += '<p class="sheet-note">' + (S.ill > 0 ? '지금 <b>' + JW(esc(S.name), '이') + ' 앓아누워 있습니다.</b>' : '지금은 건강합니다. 그래도 진찰은 언제든 받을 수 있습니다.') + '</p>';
     Object.keys(HEALS).forEach(function (k) {
       var m = HEALS[k];
       var lack = m.cost - S.gold;
       var after = Math.max(0, stress - m.stress);
-      h += '<div class="diet-card">' +
+      var need = healNeeded(k);
+      var dis = lack > 0 || !need;
+      var lockTx = !need
+        ? (isEnLang() ? 'Not needed right now — she is healthy and her fatigue is low' : '지금은 필요하지 않습니다 · 건강하고 피로도 낮은 상태입니다')
+        : ('골드가 ' + fmt(lack) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G)');
+      h += '<div class="diet-card' + (need ? '' : ' off') + '">' +
         '<div class="dc-top"><span class="dc-ico">' + m.ico + '</span>' +
         '<div class="dc-nm">' + m.n + '</div>' +
-        '<button class="dc-go' + (lack > 0 ? ' off' : '') + '" data-act="' + (lack > 0 ? 'locked" data-lock="' + esc('골드가 ' + fmt(lack) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G)') : 'heal" data-id="' + k) + '">' +
+        '<button class="dc-go' + (dis ? ' off' : '') + '" data-act="' + (dis ? 'locked" data-lock="' + esc(lockTx) + '"' : 'heal" data-id="' + k + '"') + '>' +
         (k === 'spa' ? '요양' : '치료') + '</button></div>' +
         '<div class="dc-desc">' + m.desc + '</div>' +
         '<div class="dc-tags"><i class="cost">' + m.cost + 'G</i><i class="free">' + m.slots + '순</i>' +
         '<i class="up">피로 ' + stress + ' → ' + after + '</i></div>' +
-        (lack > 0 ? '<div class="dc-warn">골드가 ' + fmt(lack) + 'G 모자랍니다 · 지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G</div>' : '') +
+        (!need ? '<div class="dc-warn">' + lockTx + '</div>' : (lack > 0 ? '<div class="dc-warn">골드가 ' + fmt(lack) + 'G 모자랍니다 · 지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G</div>' : '')) +
         '</div>';
     });
     h += '<p class="sheet-note" style="margin-top:6px">치료·요양은 시간을 쓰는 선택이라, 누르면 비용과 소요 시간을 한 번 더 확인합니다.</p>';
@@ -5496,9 +5581,10 @@
   function sheetHealConfirm(kind) {
     var m = HEALS[kind];
     if (!m) return;
+    if (!healNeeded(kind)) { toast(isEnLang() ? 'Treatment is not needed right now' : '지금은 치료가 필요하지 않습니다 · 건강하고 피로도 낮은 상태입니다'); return; }
     if (S.gold < m.cost) { toast('골드가 ' + fmt(m.cost - S.gold) + 'G 모자랍니다 (지금 ' + fmt(S.gold) + 'G / 필요 ' + m.cost + 'G)'); return; }
     var afterStress = Math.max(0, Math.round(S.st.stress) - m.stress);
-    var h = '<div class="confirm-box"><b>' + m.ico + ' ' + m.n + '을(를) 진행할까요?</b>' +
+    var h = '<div class="confirm-box"><b>' + m.ico + ' ' + JW(m.n, '을') + ' 진행할까요?</b>' +
       '<p>' + m.desc + '<br>비용 <b>' + m.cost + 'G</b> (소지금 ' + fmt(S.gold) + 'G → ' + fmt(S.gold - m.cost) + 'G)<br>' +
       '소요 시간 <b>' + m.slots + '순</b> · 피로 ' + Math.round(S.st.stress) + ' → ' + afterStress + '</p></div>';
     var _enH = isEnLang();
@@ -5830,7 +5916,10 @@
     var arr = store.get(K_ARCH, []);
     var g = null;
     (Array.isArray(arr) ? arr : []).forEach(function (a) { if (a.id === id && !g) g = a; });
-    var h = '<div class="dex-hero"><img src="' + e.img + '" alt="' + esc(g ? e.title : '미발견 결말') + '"></div>';
+    /* 2026-12-23 — 미발견 결말은 일러스트를 숨기고 실루엣 상자로만 보여 준다(스포일러 방지) */
+    var h = g
+      ? '<div class="dex-hero"><img src="' + e.img + '" alt="' + esc(e.title) + '"></div>'
+      : '<div class="dex-hero locked"><span class="dex-hero-q">?</span><span class="dex-hero-t">' + (isEnLang() ? 'Undiscovered ending' : '미발견 결말') + '</span></div>';
     h += '<div class="lines" style="margin-top:8px"><span class="pill">' + e.rank + '</span><span class="pill">' + (g ? '달성' : '미발견') + '</span>' +
       (g ? '<span class="pill">' + esc(g.name) + ' · 친밀도 ' + (g.aff || 0) + '</span>' : '') +
       (g ? '<span class="pill">' + esc(endWhenText(g)) + ' 달성</span>' : '') +
@@ -5919,6 +6008,8 @@
       h += '</div>';
     });
     openSheet('갤러리', h);
+    /* 2026-12-23 — 갤러리가 중간 스크롤 상태로 열리던 문제: 항상 맨 위에서 연다 */
+    var _gb = $('sheetBody'); if (_gb) _gb.scrollTop = 0;
   }
   function sheetGalleryView(si, ii) {
     var sec = galleryItems()[si];
@@ -6001,6 +6092,13 @@
     hideDialog();
     haptic([20, 18, 20, 18, 45]);   /* 📳 엔딩 달성 — 길게 울리는 여운 */
     $('endingLayer').hidden = false;
+    /* 2026-12-23 — 엔딩 오버레이 아래에 HUD(메뉴 버튼·목표 칩)가 가려진 채 남지 않게 숨긴다 */
+    try {
+      document.body.classList.add('ending-on');
+      var _hcb = $('cmdbar'); if (_hcb) _hcb.style.visibility = 'hidden';
+      var _hst = $('stats'); if (_hst) _hst.style.visibility = 'hidden';
+      var _hdg = $('dialog'); if (_hdg) _hdg.hidden = true;
+    } catch (eHid) {}
     $('endKicker').textContent = '18세 12월 · 마지막 날';
     $('endTitle').textContent = e.title;
     $('endRank').textContent = 'RANK ' + e.rank;
@@ -6470,7 +6568,7 @@
       toast(ok ? '지난달 편성을 불러왔습니다' : '불러올 편성이 없습니다');
       sheetSchedule(); return;
     }
-    if (act === 'planClear') { S.plan = {}; toast('편성을 비웠습니다'); sheetSchedule(); return; }
+    if (act === 'planClear') { S.plan = {}; try { save(); } catch (ePC) {} toast('편성을 비웠습니다'); sheetSchedule(); return; }
     if (act === 'fun') { onFunAct(id); return; }
     if (act === 'planRun') { runMonth(); return; }
     if (act === 'planOpen') { planEditSlot = null; sheetSchedule(); return; }
@@ -6628,6 +6726,7 @@
   }
 
   function doHeal(kind) {
+    if (!healNeeded(kind)) { toast(isEnLang() ? 'Treatment is not needed right now' : '지금은 치료가 필요하지 않습니다 · 건강하고 피로도 낮은 상태입니다'); closeSheet(); return; }
     if (kind === 'cure') {
       if (S.gold < 200) { toast('돈이 부족합니다'); return; }
       S.gold -= 200;
@@ -6730,7 +6829,7 @@
       out.push({ ico: '🎯', k: '중반 목표', t: '아직 이 나이대의 목표를 정하지 않으셨습니다. 스케줄에서 무술 대회·왕궁 무도회·마법 시험 중 하나를 골라 보십시오. 목표가 있으면 다음 달이 기다려집니다.' });
     }
     if (fun().pending.length) {
-      out.push({ ico: '✉️', k: '기다리는 일', t: funPendingNote() + '이(가) 기다리고 있습니다. 편성 전에 먼저 확인하시지요.' });
+      out.push({ ico: '✉️', k: '기다리는 일', t: JW(funPendingNote(), '이') + ' 기다리고 있습니다. 편성 전에 먼저 확인하시지요.' });
     }
     out.push({ ico: '🧭', k: '진로', t: careerLine() });
     if (S.audienceLv < 3 && (v.grace || 0) >= (AUDIENCE[S.audienceLv] ? AUDIENCE[S.audienceLv].req.grace : 999)) {
@@ -6867,7 +6966,7 @@
     };
     f.goalPickChapter = ch;
     f.pending = f.pending.filter(function (x) { return x.type !== 'goalPick'; });
-    funLog('목표 선택', CHAPTERS[ch].n + ' · ' + t.n + '을(를) 목표로 정했다.');
+    funLog('목표 선택', CHAPTERS[ch].n + ' · ' + JW(t.n, '을') + ' 목표로 정했다.');
     save();
   }
   function goalProgress() {
@@ -6926,7 +7025,7 @@
     var stage = g.claimed.filter(Boolean).length;
     if (!g.done) {
       f.goalHistory.push({ chapter: g.chapter, track: g.track, stage: stage, atAge: S.age });
-      funLog('목표 마감', CHAPTERS[oldChapter].n + ' · ' + p.t.n + '은(는) ' + stage + '/3단계까지 닿았다.');
+      funLog('목표 마감', CHAPTERS[oldChapter].n + ' · ' + JW(p.t.n, '은') + ' ' + stage + '/3단계까지 닿았다.');
       if (stage >= 2) { applyFx({ gold: 200, fame: 1 }); toast('🎯 ' + p.t.n + ' 목표를 훌륭히 마쳤습니다 · +200G · 명성 +1'); }
       else if (stage === 1) { applyFx({ gold: 90 }); toast('🎯 ' + p.t.n + ' 목표의 첫 고비를 넘긴 채 마쳤습니다 · +90G'); }
       else toast('🎯 ' + p.t.n + ' 목표는 아쉽게 닿지 못했습니다. 다음 나이대에서 다시 도전하세요');
@@ -7025,7 +7124,7 @@
       magic: '탑의 종이 울렸다. 합격자 명단 맨 위에 그녀의 이름이 있었다. 루나가 안경을 고쳐 쓰며 말했다. "…예상보다 빨랐네요. 축하해요."'
     };
     var h = '<div class="rival-note"><img src="' + rival.img + '" alt="' + esc(rival.n) + '"><div><b>' + t.ico + ' ' + t.n + ' 최종 목표 달성</b>' +
-      '<span>' + CHAPTERS[hist.chapter].n + '의 목표였던 「' + t.final + '」을(를) 해냈습니다.</span></div></div>' +
+      '<span>' + CHAPTERS[hist.chapter].n + '의 목표였던 「' + t.final + '」' + JOJ(t.final, '을') + ' 해냈습니다.</span></div></div>' +
       '<p class="sheet-note" style="font-size:12.5px">' + esc(lines[t.id]) + '</p>' +
       '<button class="btn btn-main wide" data-act="fun" data-id="goalDoneOk">자랑스럽게 돌아가기</button>';
     openSheet('🏆 목표 달성', h);
@@ -7644,7 +7743,7 @@
     var avail = miniRewardAvail(id);
     var ctxNote = ctx.context === 'festival' ? '축제 종목으로 참가합니다. 점수에 따라 축제 보상이 정해져요.'
       : ctx.context === 'event' ? '이번 달 사건으로 이어진 도전입니다.'
-      : ctx.rival ? rivalById(ctx.rival).n + '과(와)의 대결입니다. 잘하면 사이가 가까워져요.'
+      : ctx.rival ? JW(rivalById(ctx.rival).n, '과') + '의 대결입니다. 잘하면 사이가 가까워져요.'
       : avail ? '이번 달 보상을 받을 수 있습니다.' : '이번 달 보상은 이미 받았어요. 연습으로 기록을 노려 보세요.';
     var layer = miniLayer();
     $('miniInner').innerHTML =
@@ -7720,7 +7819,7 @@
       if (ctx.rival) {
         var bondGain = grade === 'S' || grade === 'A' ? 9 : (grade === 'B' ? 6 : 3);
         bondAdd(ctx.rival, bondGain);
-        rewardText = (rewardText ? rewardText + ' · ' : '') + rivalById(ctx.rival).n + '와(과) 사이 +' + bondGain;
+        rewardText = (rewardText ? rewardText + ' · ' : '') + JW(rivalById(ctx.rival).n, '와') + ' 사이 +' + bondGain;
       }
       if (!rewardText) rewardText = fxSummary(fx);
       else if (fxSummary(fx)) rewardText += ' · ' + fxSummary(fx);
@@ -8725,7 +8824,7 @@
       planSet(slot, sp.k, sp.id);
     });
     var names = { balance: '균형 편성', focus: '목표 집중 편성', money: '돈벌이 편성', recover: '회복 편성' };
-    toast('📜 ' + names[kind] + '을(를) 채웠습니다. 확인 후 한 달 실행을 누르세요');
+    toast('📜 ' + JW(names[kind], '을') + ' 채웠습니다. 확인 후 한 달 실행을 누르세요');
     save();
     sheetSchedule();
   }
@@ -8778,7 +8877,7 @@
       var t = GOAL_TRACKS[p[1]];
       closeSheet();
       say('🎯 ' + CHAPTERS[chapterOf(S.age)].n + '의 목표는 「' + t.n + '」입니다.\n\n' +
-        LABEL[t.stat] + '을(를) 세 고비까지 끌어올리면 보상과 라이벌 ' + rivalById(t.rival).n + '과의 장면이 이어집니다. 스케줄에서 진행도를 볼 수 있어요.');
+        JW(LABEL[t.stat], '을') + ' 세 고비까지 끌어올리면 보상과 라이벌 ' + rivalById(t.rival).n + '과의 장면이 이어집니다. 스케줄에서 진행도를 볼 수 있어요.');
       renderAll(); pumpFunSoon();
       return;
     }
@@ -8932,6 +9031,11 @@
     });
     if ($('btnEndNew')) $('btnEndNew').addEventListener('click', function () {
       $('endingLayer').hidden = true;
+      try {
+        document.body.classList.remove('ending-on');
+        var _cb2 = $('cmdbar'); if (_cb2) _cb2.style.visibility = '';
+        var _st2 = $('stats'); if (_st2) _st2.style.visibility = '';
+      } catch (eHid2) {}
       S = null; shownStage = null; shownOutfit = null;
       showTitle();
     });

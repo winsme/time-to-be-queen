@@ -908,7 +908,7 @@
     if (!e || e.fork || !S()) return;
     if (S().age > 10 || S().month > 2) { e.fork = 'auto'; return; }
     var nm = S().name;
-    var h = '<p class="sheet-note">열 살의 첫 봄. ' + esc(nm) + '이(가) 처음으로 물었습니다.<br><b>"나는 어떤 여왕이 될까요?"</b><br>' +
+    var h = '<p class="sheet-note">열 살의 첫 겨울. ' + JW(esc(nm), '이') + ' 처음으로 물었습니다.<br><b>"나는 어떤 여왕이 될까요?"</b><br>' +
       '고른 갈래에 맞춰 첫 선물과 라이벌의 첫 반응이 열립니다. 되돌릴 수는 없지만, 언제든 다른 길도 배울 수 있습니다.</p>' +
       '<div class="eh-fork">';
     ['knight', 'art', 'road'].forEach(function (k) {
@@ -916,7 +916,7 @@
       h += '<button class="eh-fk" type="button" data-fk="' + k + '"><span class="ico">' + f.ico + '</span>' +
         '<span><b>' + esc(f.n) + '</b><span>' + esc(f.d) + '</span><i>' + esc(f.tag) + ' · 선물 ' + esc(f.gift) + '</i></span></button>';
     });
-    h += '</div><p class="sheet-note" style="margin-top:2px">지금 고르지 않으면 이달 말에 ' + esc(nm) + '이(가) 스스로 정합니다.</p>';
+    h += '</div><p class="sheet-note" style="margin-top:2px">지금 고르지 않으면 이달 말에 ' + JW(esc(nm), '이') + ' 스스로 정합니다.</p>';
     /* 진로 갈림길은 화면을 크게 쓰는 선택이다 — 상태바에 눌리던 event 모드 대신
        시트 전체(최대 92dvh)를 쓰고, 넘칠 때만 내부가 스크롤된다. */
     RG.openSheet('🛤️ 운명의 진로 갈림길', h, true);
@@ -1438,7 +1438,7 @@
       }
       h += '<div class="row"><div class="ico">🛤️</div><div class="txt">' +
         '<div class="nm">운명의 진로 갈림길</div>' +
-        '<div class="sub">아직 정하지 않았습니다. 열 살 봄에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.</div></div>' +
+        '<div class="sub">아직 정하지 않았습니다. 열 살 첫 겨울에 고르면 첫 선물과 라이벌의 첫 반응이 열립니다.</div></div>' +
         (s.age === 10 && s.month <= 2 ? '<button class="go" type="button" data-fkg="1">고르기</button>' : '') +
         '</div>';
       return h;

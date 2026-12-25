@@ -13,10 +13,33 @@
   var LS = 'lang_v1';
   var DICT = window.RG_EN_DICT || {};
 
+  /* 2026-12-25 — 첫 방문 언어 감지 (PlayDrop 대응)
+     우선순위:
+       1) 게임 안 언어 토글로 저장된 값(localStorage 'lang_v1') — 저장된 선택은 언제나 이긴다.
+       2) 저장된 값이 없을 때만 URL 쿼리 ?lang=en / ?lang=ko (PlayDrop Studio 에서 게임 주소를
+          https://winsme.github.io/time-to-be-queen/?lang=en 으로 두면 첫 방문이 영문으로 뜬다).
+       3) 저장도 쿼리도 없으면 PlayDrop(playdrop.ai) 에서 넘어온 첫 방문이면 'en'.
+       4) 그 밖에는 'ko' (GitHub Pages 직접 방문·피클 미니앱 기본값).
+     여기서는 localStorage 에 쓰지 않는다. 플레이어가 토글을 누를 때 setLang 이 저장하고,
+     그 뒤로는 1) 이 우선하므로 PlayDrop/?lang=en 주소로 다시 들어와도 플레이어가 고른 언어가 유지된다. */
   function readLang() {
-    var v = 'ko';
-    try { v = localStorage.getItem(LS) || 'ko'; } catch (e) {}
-    return v === 'en' ? 'en' : 'ko';
+    var saved = null;
+    try { saved = localStorage.getItem(LS); } catch (e) {}
+    if (saved === 'en' || saved === 'ko') return saved;
+    try {
+      var m = /[?&]lang=(en|ko)(?:&|#|$)/i.exec(location.search || '');
+      if (m) return m[1].toLowerCase();
+    } catch (e2) {}
+    try {
+      var ref = document.referrer || '';
+      if (ref) {
+        var host = '';
+        try { host = new URL(ref).hostname.toLowerCase(); } catch (e3) {}
+        if (host === 'playdrop.ai' || /\.playdrop\.ai$/.test(host)) return 'en';
+        if (!host && /(^|[\/.])playdrop\.ai([\/:?#]|$)/i.test(ref)) return 'en';
+      }
+    } catch (e4) {}
+    return 'ko';
   }
   var lang = readLang();
   window.LANG = lang;
